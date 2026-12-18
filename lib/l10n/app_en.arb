@@ -1,0 +1,13 @@
+{
+  "@@locale": "en",
+  "appTitle": "Hangman",
+  "tagline": "Guess the word letter by letter!",
+  "onePlayer": "1 player",
+  "twoPlayers": "2 players",
+  "language": "Language",
+  "spanish": "Spanish",
+  "english": "English",
+  "comingSoon": "Coming soon!",
+  "back": "Back",
+  "hangmanIllustration": "A smiling hangman figure drawn in kawaii style"
+}

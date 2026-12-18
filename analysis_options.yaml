@@ -1,8 +1,11 @@
 include: package:flutter_lints/flutter.yaml
 
+
 analyzer:
   exclude:
     - build/**
     - android/**
     - ios/**
     - web/**
+    # gen-l10n output still references the pre-material_ui delegates.
+    - lib/l10n/generated/**
