@@ -84,13 +84,15 @@ void main() {
     await expectAccessible(tester);
   });
 
-  testWidgets('text at 200% does not overflow in compact', (tester) async {
-    setWindowSize(tester, compact);
-    await tester.pumpWidget(home(textScaler: const TextScaler.linear(2)));
+  for (final (name, size) in [('compact', compact), ('expanded', expanded)]) {
+    testWidgets('$name: text at 200% does not overflow', (tester) async {
+      setWindowSize(tester, size);
+      await tester.pumpWidget(home(textScaler: const TextScaler.linear(2)));
 
-    expect(tester.takeException(), isNull);
-    expect(find.text('1 jugador'), findsOneWidget);
-  });
+      expect(tester.takeException(), isNull);
+      expect(find.text('1 jugador'), findsOneWidget);
+    });
+  }
 
   testWidgets('title is announced as a header', (tester) async {
     setWindowSize(tester, compact);
