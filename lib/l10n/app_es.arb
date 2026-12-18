@@ -1,0 +1,35 @@
+{
+  "@@locale": "es",
+  "appTitle": "Ahorcado",
+  "@appTitle": {
+    "description": "Game title on the home screen and browser tab."
+  },
+  "tagline": "¡Adivina la palabra letra a letra!",
+  "@tagline": {
+    "description": "Short subtitle under the title."
+  },
+  "onePlayer": "1 jugador",
+  "@onePlayer": {
+    "description": "Button that opens single-player mode."
+  },
+  "twoPlayers": "2 jugadores",
+  "@twoPlayers": {
+    "description": "Button that opens two-player mode."
+  },
+  "language": "Idioma",
+  "@language": {
+    "description": "Accessible label of the language selector."
+  },
+  "comingSoon": "¡Próximamente!",
+  "@comingSoon": {
+    "description": "Placeholder message for modes not built yet."
+  },
+  "back": "Volver",
+  "@back": {
+    "description": "Button that returns to the home screen."
+  },
+  "hangmanIllustration": "Un muñeco del ahorcado sonriente, dibujado en estilo kawaii",
+  "@hangmanIllustration": {
+    "description": "Screen-reader description of the home illustration."
+  }
+}

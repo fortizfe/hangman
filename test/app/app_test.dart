@@ -1,0 +1,85 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hangman/app/app.dart';
+import 'package:hangman/ui/coming_soon/widgets/coming_soon_screen.dart';
+import 'package:hangman/ui/core/view_models/locale_view_model.dart';
+import 'package:hangman/ui/home/widgets/home_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers/test_app.dart';
+
+void main() {
+  Future<void> pumpApp(WidgetTester tester, List<Locale> deviceLocales) async {
+    setWindowSize(tester, const Size(390, 844));
+    tester.platformDispatcher.localesTestValue = deviceLocales;
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    await tester.pumpWidget(App(localeViewModel: LocaleViewModel()));
+    await tester.pumpAndSettle();
+  }
+
+  group('starting language', () {
+    testWidgets('Spanish device opens in Spanish', (tester) async {
+      await pumpApp(tester, const [Locale('es', 'ES')]);
+      expect(find.text('Ahorcado'), findsOneWidget);
+    });
+
+    testWidgets('English device opens in English', (tester) async {
+      await pumpApp(tester, const [Locale('en', 'GB')]);
+      expect(find.text('Hangman'), findsOneWidget);
+    });
+
+    testWidgets('unsupported language opens in English', (tester) async {
+      await pumpApp(tester, const [Locale('fr', 'FR')]);
+      expect(find.text('Hangman'), findsOneWidget);
+    });
+  });
+
+  group('routes', () {
+    testWidgets('1 player opens its coming-soon page and Back returns', (
+      tester,
+    ) async {
+      await pumpApp(tester, const [Locale('es')]);
+
+      await tester.tap(find.text('1 jugador'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ComingSoonScreen), findsOneWidget);
+      expect(find.text('1 jugador'), findsOneWidget);
+      expect(find.text('¡Próximamente!'), findsOneWidget);
+
+      await tester.tap(find.text('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+
+    testWidgets('2 players opens its coming-soon page', (tester) async {
+      await pumpApp(tester, const [Locale('es')]);
+
+      await tester.tap(find.text('2 jugadores'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ComingSoonScreen), findsOneWidget);
+      expect(find.text('2 jugadores'), findsOneWidget);
+    });
+
+    testWidgets('an unknown address shows the home page', (tester) async {
+      await pumpApp(tester, const [Locale('es')]);
+
+      GoRouter.of(tester.element(find.byType(HomeScreen))).go('/nope');
+      await tester.pumpAndSettle();
+
+      expect(find.byType(HomeScreen), findsOneWidget);
+    });
+  });
+
+  testWidgets('changing language on the home page updates the whole app', (
+    tester,
+  ) async {
+    await pumpApp(tester, const [Locale('es')]);
+
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hangman'), findsOneWidget);
+    expect(find.text('1 player'), findsOneWidget);
+  });
+}

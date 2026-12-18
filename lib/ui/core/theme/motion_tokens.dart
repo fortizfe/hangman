@@ -1,0 +1,9 @@
+import 'package:flutter/animation.dart';
+
+/// Durations and curves; nothing outside the theme hardcodes motion.
+abstract final class MotionTokens {
+  static const Duration press = Duration(milliseconds: 120);
+  static const Curve pressCurve = Curves.easeOut;
+  static const double pressedScale = 0.97;
+  static const double pressedOpacity = 0.7;
+}

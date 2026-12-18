@@ -1,0 +1,137 @@
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../theme/app_palette.dart';
+
+/// Paints the kawaii hangman up to [stage] (0 = empty, [stages] = complete).
+/// Order: base, post, beam, brace, rope, head, face, body, arms, legs.
+class KawaiiHangmanPainter extends CustomPainter {
+  KawaiiHangmanPainter({required this.stage, required this.palette})
+    : assert(stage >= 0 && stage <= stages, 'stage must be 0-$stages');
+
+  static const int stages = 12;
+
+  /// Design canvas; the drawing is scaled to fit the available size.
+  static const Size designSize = Size(200, 240);
+
+  final int stage;
+  final AppPalette palette;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = math.min(
+      size.width / designSize.width,
+      size.height / designSize.height,
+    );
+    canvas
+      ..save()
+      ..translate(
+        (size.width - designSize.width * scale) / 2,
+        (size.height - designSize.height * scale) / 2,
+      )
+      ..scale(scale);
+
+    final outline = Paint()
+      ..color = palette.ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    final limb = Paint()
+      ..color = palette.ink
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 6
+      ..strokeCap = StrokeCap.round;
+    Paint fill(Color color) => Paint()..color = color;
+
+    void woodPiece(RRect piece) {
+      canvas
+        ..drawRRect(piece, fill(palette.lavender))
+        ..drawRRect(piece, outline);
+    }
+
+    final steps = <VoidCallback>[
+      () => woodPiece(
+        RRect.fromLTRBR(16, 216, 144, 232, const Radius.circular(8)),
+      ),
+      () =>
+          woodPiece(RRect.fromLTRBR(42, 28, 58, 220, const Radius.circular(8))),
+      () =>
+          woodPiece(RRect.fromLTRBR(42, 22, 152, 38, const Radius.circular(8))),
+      () => canvas..drawLine(const Offset(58, 76), const Offset(92, 38), limb),
+      () => canvas.drawLine(
+        const Offset(130, 38),
+        const Offset(130, 62),
+        Paint()
+          ..color = palette.butter
+          ..strokeWidth = 6
+          ..strokeCap = StrokeCap.round,
+      ),
+      () => canvas
+        ..drawCircle(const Offset(130, 86), 24, fill(palette.face))
+        ..drawCircle(const Offset(130, 86), 24, outline),
+      () => _face(canvas),
+      () {
+        final body = RRect.fromLTRBR(
+          113,
+          112,
+          147,
+          162,
+          const Radius.circular(17),
+        );
+        canvas
+          ..drawRRect(body, fill(palette.pink))
+          ..drawRRect(body, outline);
+      },
+      () =>
+          canvas.drawLine(const Offset(114, 126), const Offset(94, 148), limb),
+      () =>
+          canvas.drawLine(const Offset(146, 126), const Offset(166, 148), limb),
+      () =>
+          canvas.drawLine(const Offset(122, 162), const Offset(112, 196), limb),
+      () =>
+          canvas.drawLine(const Offset(138, 162), const Offset(148, 196), limb),
+    ];
+
+    for (final step in steps.take(stage)) {
+      step();
+    }
+    canvas.restore();
+  }
+
+  void _face(Canvas canvas) {
+    final eye = Paint()..color = palette.onPastel;
+    final sparkle = Paint()..color = Colors.white;
+    final blush = Paint()..color = palette.pink;
+    final smile = Paint()
+      ..color = palette.onPastel
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5
+      ..strokeCap = StrokeCap.round;
+    canvas
+      ..drawOval(
+        Rect.fromCenter(center: const Offset(116, 95), width: 9, height: 5),
+        blush,
+      )
+      ..drawOval(
+        Rect.fromCenter(center: const Offset(144, 95), width: 9, height: 5),
+        blush,
+      )
+      ..drawCircle(const Offset(121, 84), 3.5, eye)
+      ..drawCircle(const Offset(139, 84), 3.5, eye)
+      ..drawCircle(const Offset(122.2, 82.8), 1.2, sparkle)
+      ..drawCircle(const Offset(140.2, 82.8), 1.2, sparkle)
+      ..drawArc(
+        Rect.fromCenter(center: const Offset(130, 92), width: 12, height: 9),
+        0.2,
+        2.74,
+        false,
+        smile,
+      );
+  }
+
+  @override
+  bool shouldRepaint(KawaiiHangmanPainter oldDelegate) =>
+      oldDelegate.stage != stage || oldDelegate.palette != palette;
+}

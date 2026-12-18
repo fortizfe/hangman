@@ -14,6 +14,7 @@ lib/
     router.dart              buildRouter(LocaleViewModel) → GoRouter: '/', '/one-player', '/two-players'
     locale_resolver.dart     resolveLocale(List<Locale>?) → es | en  (función pura, testeable)
   l10n/
+    app_locales.dart         constantes `spanish`/`english` (las usan app/ y ui/ sin que ui/ dependa de app/)
     app_es.arb, app_en.arb   textos de la portada, «Próximamente», «Volver», «Idioma», etiqueta de la ilustración
   ui/
     core/
@@ -59,10 +60,9 @@ pantalla); no hay `data/` ni `domain/` en esta HU: no hay datos. Llegan en HU-02
 - gen-l10n con ARB `es` (plantilla) y `en`.
 - `resolveLocale(deviceLocales)`: primer `languageCode == 'es'` → `es`, si no → `en`.
 - `MaterialApp.locale = viewModel.override` (null → resuelve el callback).
-- Atributo `lang` de la página: comprobar en la implementación si el engine web
-  de Flutter 3.50 lo actualiza al cambiar `locale`. Si no lo hace, un servicio
-  `DocumentLanguageService` con import condicional (`package:web` en web, no-op
-  en el resto) en `lib/data/services/`, llamado desde `App` al cambiar el idioma.
+- Atributo `lang` de la página: el engine web de Flutter 3.50 ya lo actualiza al
+  cambiar `locale` (verificado en Chrome con CDP: `en` → `es`). No hace falta
+  servicio propio.
 
 ## Tema kawaii (tokens solo en `ui/core/theme/`)
 | Rol | Claro | Oscuro |
@@ -100,7 +100,8 @@ Radios grandes (24 en botones), sombras suaves; botones de al menos 64 px de alt
   `flutter pub get` → `dart format --output=none --set-exit-if-changed .` →
   `flutter analyze` → `flutter test`.
 - Job `deploy` (`needs: checks`; solo PRs del mismo repo, no forks):
-  `flutter build web --release` → `npm i -g vercel@latest` →
+  `flutter build web --release --no-web-resources-cdn` (CanvasKit servido desde
+  Vercel, sin peticiones a gstatic.com: privacidad infantil) → `npm i -g vercel@<versión fijada>` (`VERCEL_CLI_VERSION`, porque corre con `VERCEL_TOKEN`) →
   `vercel deploy build/web --yes --token $VERCEL_TOKEN` (+ `--prod` en `main`),
   con `VERCEL_ORG_ID` y `VERCEL_PROJECT_ID` como secrets. En PR publica la URL
   con `gh pr comment --edit-last --create-if-none` (un solo comentario que se actualiza).
@@ -126,9 +127,9 @@ Radios grandes (24 en botones), sombras suaves; botones de al menos 64 px de alt
 | unit | `test/ui/core/theme/app_palette_contrast_test.dart` | contraste ≥ 4.5:1 de cada par texto/fondo, claro y oscuro |
 | widget | `test/ui/home/home_screen_test.dart` | título, ilustración etiquetada y dos botones; compacto apilado / expandido en dos columnas; guidelines de a11y; texto al 200 % sin overflow; orden de foco |
 | widget | `test/ui/core/widgets/language_selector_test.dart` | cambiar a EN cambia los textos sin recargar; semántica «Idioma» |
+| widget | `test/ui/coming_soon/coming_soon_screen_test.dart` | guidelines de a11y y texto al 200 % en compacto y expandido; «Volver»; título como cabecera |
 | widget | `test/ui/core/widgets/pressable_test.dart` | escala en pointer-down; con animaciones desactivadas no escala |
-| widget | `test/app/router_test.dart` | botones → `/one-player` y `/two-players`; «Volver» → `/`; ruta desconocida → `/` |
-| integration | `integration_test/home_flow_test.dart` | abrir, cambiar idioma, entrar a un modo y volver (se ejecuta en local con `-d chrome`/`flutter drive`; en CI no, hasta que haya un runner con navegador) |
+| widget (flujo) | `test/app/app_test.dart` | idioma inicial; botones → `/one-player` y `/two-players`; «Volver» → `/`; ruta desconocida → `/`; cambiar idioma. ponytail: sin `integration_test` web (necesita chromedriver); se añade cuando HU-02 tenga un flujo de juego que lo justifique |
 El CI (format, analyze, test, deploy) se verifica en la propia PR.
 
 ## Alternativas descartadas
