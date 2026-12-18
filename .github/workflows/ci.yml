@@ -14,6 +14,8 @@ permissions:
 
 env:
   FLUTTER_VERSION: 3.50.1
+  # Pinned: the deploy step runs with VERCEL_TOKEN in its environment.
+  VERCEL_CLI_VERSION: 69.5.1
 
 jobs:
   checks:
@@ -60,7 +62,7 @@ jobs:
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
       - run: flutter build web --release --no-web-resources-cdn
-      - run: npm install --global vercel@latest
+      - run: npm install --global vercel@${{ env.VERCEL_CLI_VERSION }}
       - name: Deploy
         id: deploy
         run: |
