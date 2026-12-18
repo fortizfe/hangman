@@ -1,0 +1,22 @@
+# Hangman — Ahorcado kawaii
+
+## Project profile
+
+- **Product**: hangman game for kids, kawaii style. 1 player (easy/medium/hard, ES/EN) and 2 players (one writes, the other guesses, scoreboard).
+- **Stack**: Flutter 3.50 / Dart 3.14. App at the repo root (`pubspec.yaml`), package `hangman`, application id `com.fortizfe.hangman`.
+- **Clients**: web (published). `android/` and `ios/` exist but are not built in CI yet; never add web-only code outside a service in `lib/data/services/`.
+- **Architecture**: `flutter-architecture` (View / ViewModel / Repository / Service), `flutter-design`, one class per file, Test-First (`test-first`).
+- **Design**: kawaii tokens only in `lib/ui/core/theme/`; font Fredoka bundled (no runtime Google Fonts). Breakpoint compact < 600 px ≤ expanded.
+- **Accessibility**: WCAG 2.1 AA (contrast, ≥ 48 px targets, Semantics, keyboard on web, text scaling 200 %, reduced motion).
+- **Privacy**: audience is children — no analytics, tracking, cookies or personal data; nothing persisted between visits.
+- **Data**: words in local JSON assets (kid-safe, by language and category). No network calls.
+- **Language**: docs, HUs and UI copy in Spanish (UI also in English via ARB); code identifiers in English.
+- **Gates** (local and CI): `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, `flutter test`.
+- **CI/CD**: `.github/workflows/ci.yml` — checks, then `flutter build web` + `vercel deploy build/web` (preview on PR, `--prod` on `main`). Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. The Vercel project is not Git-connected.
+- **Repo**: github.com/fortizfe/hangman (public), default branch `main`.
+- **HUs**: `.hu/` · designs: `specs/<NNN>/`.
+- **Branches**: `hu-<plan>-<hu>-<slug>-<KEY-NN>` (e.g. `hu-001-01-portada-y-despliegue-HANGMAN-2`).
+- **PR title**: conventional commit + key, e.g. `feat: portada kawaii ES/EN publicada en Vercel (HANGMAN-2)`.
+- **Jira**: site fortizfe.atlassian.net, project `HANGMAN`, Epic + `Historia` (Story) per HU.
+- **Jira workflow**: Por hacer → En curso → En revisión → Listo
+  - Sync → Por hacer · start of an HU's design (`architect`) → En curso · PR opened → En revisión · PR merged (Close HU) → Listo.
