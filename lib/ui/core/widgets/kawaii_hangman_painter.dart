@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
@@ -18,10 +20,10 @@ class KawaiiHangmanPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final scale =
-        (size.width / designSize.width) < (size.height / designSize.height)
-        ? size.width / designSize.width
-        : size.height / designSize.height;
+    final scale = math.min(
+      size.width / designSize.width,
+      size.height / designSize.height,
+    );
     canvas
       ..save()
       ..translate(
