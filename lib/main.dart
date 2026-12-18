@@ -1,16 +1,10 @@
+import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'app/app.dart';
+import 'ui/core/view_models/locale_view_model.dart';
+
 void main() {
-  runApp(const MainApp());
-}
-
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
-    );
-  }
+  usePathUrlStrategy();
+  runApp(App(localeViewModel: LocaleViewModel()));
 }
