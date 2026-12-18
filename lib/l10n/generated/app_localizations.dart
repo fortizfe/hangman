@@ -128,18 +128,6 @@ abstract class AppLocalizations {
   /// **'Idioma'**
   String get language;
 
-  /// Name of the Spanish language option.
-  ///
-  /// In es, this message translates to:
-  /// **'Español'**
-  String get spanish;
-
-  /// Name of the English language option.
-  ///
-  /// In es, this message translates to:
-  /// **'Inglés'**
-  String get english;
-
   /// Placeholder message for modes not built yet.
   ///
   /// In es, this message translates to:

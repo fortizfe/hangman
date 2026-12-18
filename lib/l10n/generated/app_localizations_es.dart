@@ -25,12 +25,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get language => 'Idioma';
 
   @override
-  String get spanish => 'Español';
-
-  @override
-  String get english => 'Inglés';
-
-  @override
   String get comingSoon => '¡Próximamente!';
 
   @override
