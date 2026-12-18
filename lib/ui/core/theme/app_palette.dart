@@ -12,6 +12,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.mint,
     required this.lavender,
     required this.butter,
+    required this.face,
     required this.focusRing,
     required this.error,
     required this.onError,
@@ -26,6 +27,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     mint: Color(0xFFA8E6CF),
     lavender: Color(0xFFCDB4FF),
     butter: Color(0xFFFFE08A),
+    face: Color(0xFFFFFFFF),
     focusRing: Color(0xFF7B4FD6),
     error: Color(0xFFB3261E),
     onError: Color(0xFFFFFFFF),
@@ -40,6 +42,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     mint: Color(0xFFA8E6CF),
     lavender: Color(0xFFCDB4FF),
     butter: Color(0xFFFFE08A),
+    face: Color(0xFFFFF6EC),
     focusRing: Color(0xFFCDB4FF),
     error: Color(0xFFFFB4AB),
     onError: Color(0xFF690005),
@@ -53,6 +56,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color mint;
   final Color lavender;
   final Color butter;
+
+  /// Fill of the hangman's head; light in both themes so the face shows.
+  final Color face;
   final Color focusRing;
   final Color error;
   final Color onError;
@@ -67,6 +73,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? mint,
     Color? lavender,
     Color? butter,
+    Color? face,
     Color? focusRing,
     Color? error,
     Color? onError,
@@ -80,6 +87,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       mint: mint ?? this.mint,
       lavender: lavender ?? this.lavender,
       butter: butter ?? this.butter,
+      face: face ?? this.face,
       focusRing: focusRing ?? this.focusRing,
       error: error ?? this.error,
       onError: onError ?? this.onError,
@@ -98,6 +106,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       mint: Color.lerp(mint, other.mint, t)!,
       lavender: Color.lerp(lavender, other.lavender, t)!,
       butter: Color.lerp(butter, other.butter, t)!,
+      face: Color.lerp(face, other.face, t)!,
       focusRing: Color.lerp(focusRing, other.focusRing, t)!,
       error: Color.lerp(error, other.error, t)!,
       onError: Color.lerp(onError, other.onError, t)!,

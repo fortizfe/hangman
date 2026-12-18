@@ -22,12 +22,13 @@ void main() {
         expect(_contrast(palette.ink, palette.surface), greaterThan(4.5));
       });
 
-      test('onPastel on every pastel fill', () {
+      test('onPastel on every pastel fill and the face', () {
         for (final fill in [
           palette.pink,
           palette.mint,
           palette.lavender,
           palette.butter,
+          palette.face,
         ]) {
           expect(_contrast(palette.onPastel, fill), greaterThan(4.5));
         }

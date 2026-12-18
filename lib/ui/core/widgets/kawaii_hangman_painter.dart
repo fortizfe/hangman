@@ -67,7 +67,7 @@ class KawaiiHangmanPainter extends CustomPainter {
           ..strokeCap = StrokeCap.round,
       ),
       () => canvas
-        ..drawCircle(const Offset(130, 86), 24, fill(palette.surface))
+        ..drawCircle(const Offset(130, 86), 24, fill(palette.face))
         ..drawCircle(const Offset(130, 86), 24, outline),
       () => _face(canvas),
       () {
