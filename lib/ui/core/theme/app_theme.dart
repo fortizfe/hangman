@@ -1,0 +1,116 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'app_palette.dart';
+import 'app_spacing.dart';
+
+/// Builds the kawaii light and dark [ThemeData].
+abstract final class AppTheme {
+  static const fontFamily = 'Fredoka';
+
+  static ThemeData light() => _build(AppPalette.light, Brightness.light);
+
+  static ThemeData dark() => _build(AppPalette.dark, Brightness.dark);
+
+  static TextStyle _fredoka(
+    double size,
+    FontWeight weight, {
+    double? height,
+    double letterSpacing = 0,
+  }) {
+    return TextStyle(
+      fontFamily: fontFamily,
+      fontSize: size,
+      fontWeight: weight,
+      // Fredoka ships as a variable font: drive its weight axis explicitly.
+      fontVariations: [FontVariation.weight(weight.value.toDouble())],
+      height: height,
+      letterSpacing: letterSpacing,
+    );
+  }
+
+  static ThemeData _build(AppPalette p, Brightness brightness) {
+    final scheme = ColorScheme(
+      brightness: brightness,
+      primary: p.pink,
+      onPrimary: p.onPastel,
+      secondary: p.mint,
+      onSecondary: p.onPastel,
+      tertiary: p.lavender,
+      onTertiary: p.onPastel,
+      error: p.error,
+      onError: p.onError,
+      surface: p.surface,
+      onSurface: p.ink,
+    );
+
+    final textTheme = TextTheme(
+      displaySmall: _fredoka(
+        40,
+        FontWeight.w600,
+        height: 1.1,
+        letterSpacing: -0.4,
+      ),
+      headlineSmall: _fredoka(24, FontWeight.w600, height: 1.2),
+      titleLarge: _fredoka(22, FontWeight.w600, height: 1.2),
+      titleMedium: _fredoka(17, FontWeight.w500, height: 1.3),
+      bodyLarge: _fredoka(17, FontWeight.w400, height: 1.4),
+      bodyMedium: _fredoka(15, FontWeight.w400, height: 1.4),
+      labelLarge: _fredoka(17, FontWeight.w600),
+    ).apply(bodyColor: p.ink, displayColor: p.ink);
+
+    final focusSide = WidgetStateProperty.resolveWith<BorderSide?>(
+      (states) => states.contains(WidgetState.focused)
+          ? BorderSide(color: p.focusRing, width: 3)
+          : null,
+    );
+
+    return ThemeData(
+      brightness: brightness,
+      colorScheme: scheme,
+      fontFamily: fontFamily,
+      textTheme: textTheme,
+      scaffoldBackgroundColor: p.background,
+      extensions: [p],
+      filledButtonTheme: FilledButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(
+            Size(AppSpacing.modeButtonHeight, AppSpacing.modeButtonHeight),
+          ),
+          backgroundColor: WidgetStatePropertyAll(p.pink),
+          foregroundColor: WidgetStatePropertyAll(p.onPastel),
+          textStyle: WidgetStatePropertyAll(textTheme.titleLarge),
+          elevation: const WidgetStatePropertyAll(0),
+          shape: const WidgetStatePropertyAll(
+            RoundedRectangleBorder(
+              borderRadius: BorderRadius.all(
+                Radius.circular(AppSpacing.radiusButton),
+              ),
+            ),
+          ),
+          side: focusSide,
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (states) =>
+                states.contains(WidgetState.selected) ? p.lavender : p.surface,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (states) =>
+                states.contains(WidgetState.selected) ? p.onPastel : p.ink,
+          ),
+          textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
+          side: WidgetStateProperty.resolveWith(
+            (states) => BorderSide(
+              color: states.contains(WidgetState.focused) ? p.focusRing : p.ink,
+              width: states.contains(WidgetState.focused) ? 3 : 1.5,
+            ),
+          ),
+        ),
+      ),
+      focusColor: p.focusRing.withValues(alpha: 0.24),
+    );
+  }
+}
