@@ -59,7 +59,7 @@ jobs:
           channel: stable
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
-      - run: flutter build web --release
+      - run: flutter build web --release --no-web-resources-cdn
       - run: npm install --global vercel@latest
       - name: Deploy
         id: deploy
