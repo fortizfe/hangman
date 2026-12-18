@@ -1,8 +1,6 @@
 import 'dart:ui';
 
-const spanish = Locale('es');
-const english = Locale('en');
-const supportedAppLocales = [spanish, english];
+import '../l10n/app_locales.dart';
 
 /// Spanish when the device prefers it anywhere in its list, English otherwise.
 Locale resolveLocale(List<Locale>? deviceLocales) {

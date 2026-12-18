@@ -35,7 +35,7 @@ class _AppState extends State<App> {
         theme: AppTheme.light(),
         darkTheme: AppTheme.dark(),
         locale: widget.localeViewModel.override,
-        supportedLocales: supportedAppLocales,
+        supportedLocales: AppLocalizations.supportedLocales,
         localizationsDelegates: [
           AppLocalizations.delegate,
           ...GlobalMaterialLocalizations.delegates,
