@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
+import 'package:hangman/ui/core/widgets/kawaii_button.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/ui/home/widgets/mode_buttons.dart';
@@ -113,7 +114,7 @@ void main() {
     await tester.pumpWidget(home());
 
     Key? focusedButton() => FocusManager.instance.primaryFocus?.context
-        ?.findAncestorWidgetOfExactType<FilledButton>()
+        ?.findAncestorWidgetOfExactType<KawaiiButton>()
         ?.key;
     bool focusInLanguage() =>
         FocusManager.instance.primaryFocus?.context

@@ -4,6 +4,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../ui/coming_soon/widgets/coming_soon_screen.dart';
 import '../ui/core/view_models/locale_view_model.dart';
 import '../ui/home/widgets/home_screen.dart';
+import '../ui/one_player/widgets/difficulty_screen.dart';
 
 abstract final class Routes {
   static const home = '/';
@@ -24,8 +25,9 @@ GoRouter buildRouter(LocaleViewModel localeViewModel) {
       ),
       GoRoute(
         path: Routes.onePlayer,
-        builder: (context, state) => ComingSoonScreen(
-          title: AppLocalizations.of(context).onePlayer,
+        builder: (context, state) => DifficultyScreen(
+          onSelected: (difficulty) =>
+              context.go('${Routes.onePlayer}/${difficulty.name}'),
           onBack: () => context.go(Routes.home),
         ),
       ),

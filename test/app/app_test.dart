@@ -4,6 +4,7 @@ import 'package:hangman/app/app.dart';
 import 'package:hangman/ui/coming_soon/widgets/coming_soon_screen.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
+import 'package:hangman/ui/one_player/widgets/difficulty_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../helpers/test_app.dart';
@@ -35,16 +36,14 @@ void main() {
   });
 
   group('routes', () {
-    testWidgets('1 player opens its coming-soon page and Back returns', (
+    testWidgets('1 player opens the difficulty picker and Back returns', (
       tester,
     ) async {
       await pumpApp(tester, const [Locale('es')]);
 
       await tester.tap(find.text('1 jugador'));
       await tester.pumpAndSettle();
-      expect(find.byType(ComingSoonScreen), findsOneWidget);
-      expect(find.text('1 jugador'), findsOneWidget);
-      expect(find.text('¡Próximamente!'), findsOneWidget);
+      expect(find.byType(DifficultyScreen), findsOneWidget);
 
       await tester.tap(find.text('Volver'));
       await tester.pumpAndSettle();

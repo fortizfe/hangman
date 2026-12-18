@@ -31,5 +31,155 @@
   "hangmanIllustration": "Un muñeco del ahorcado sonriente, dibujado en estilo kawaii",
   "@hangmanIllustration": {
     "description": "Screen-reader description of the home illustration."
+  },
+  "chooseDifficulty": "Elige la dificultad",
+  "@chooseDifficulty": {
+    "description": "Title of the difficulty picker."
+  },
+  "easy": "Fácil",
+  "@easy": {
+    "description": "Easy difficulty."
+  },
+  "medium": "Medio",
+  "@medium": {
+    "description": "Medium difficulty."
+  },
+  "hard": "Difícil",
+  "@hard": {
+    "description": "Hard difficulty."
+  },
+  "difficultyDetails": "{minLetters}-{maxLetters} letras · {misses} fallos",
+  "@difficultyDetails": {
+    "description": "Word length and allowed misses of a difficulty.",
+    "placeholders": {
+      "minLetters": {
+        "type": "int"
+      },
+      "maxLetters": {
+        "type": "int"
+      },
+      "misses": {
+        "type": "int"
+      }
+    }
+  },
+  "hint": "Pista: {category}",
+  "@hint": {
+    "description": "Category of the word shown as a hint.",
+    "placeholders": {
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "missesLeft": "{remaining, plural, =1{Te queda 1 fallo} other{Te quedan {remaining} fallos}}",
+  "@missesLeft": {
+    "description": "Misses the player can still make.",
+    "placeholders": {
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "letterHit": "{count, plural, =1{¡Bien! La {letter} está una vez} other{¡Bien! La {letter} está {count} veces}}",
+  "@letterHit": {
+    "description": "Screen-reader announcement after a correct letter.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "letterMiss": "{remaining, plural, =1{La {letter} no está. Te queda 1 fallo} other{La {letter} no está. Te quedan {remaining} fallos}}",
+  "@letterMiss": {
+    "description": "Screen-reader announcement after a wrong letter.",
+    "placeholders": {
+      "letter": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "int"
+      }
+    }
+  },
+  "wordProgress": "Palabra de {count} letras: {letters}",
+  "@wordProgress": {
+    "description": "Screen-reader reading of the word slots.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "letters": {
+        "type": "String"
+      }
+    }
+  },
+  "blank": "hueco",
+  "@blank": {
+    "description": "Screen-reader name of a hidden letter."
+  },
+  "keyHit": "acierto",
+  "@keyHit": {
+    "description": "Screen-reader state of a correct key."
+  },
+  "keyMiss": "fallo",
+  "@keyMiss": {
+    "description": "Screen-reader state of a wrong key."
+  },
+  "drawingProgress": "Dibujo del ahorcado: {stage} de {total} partes",
+  "@drawingProgress": {
+    "description": "Screen-reader description of the game drawing.",
+    "placeholders": {
+      "stage": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "youWon": "¡Muy bien!",
+  "@youWon": {
+    "description": "Title when the word is guessed."
+  },
+  "youLost": "¡Casi!",
+  "@youLost": {
+    "description": "Kind title when the misses run out."
+  },
+  "theWordWas": "La palabra era {word}",
+  "@theWordWas": {
+    "description": "Shows the word at the end of a game.",
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "anotherWord": "Otra palabra",
+  "@anotherWord": {
+    "description": "Starts a new word."
+  },
+  "menu": "Menú",
+  "@menu": {
+    "description": "Goes back to the home page."
+  },
+  "exit": "Salir",
+  "@exit": {
+    "description": "Leaves the game for the difficulty picker."
+  },
+  "loadError": "¡Uy! No hemos podido traer las palabras.",
+  "@loadError": {
+    "description": "Friendly message when the word list cannot load."
+  },
+  "retry": "Reintentar",
+  "@retry": {
+    "description": "Tries loading again."
+  },
+  "loading": "Buscando una palabra…",
+  "@loading": {
+    "description": "Shown while a word loads."
   }
 }
