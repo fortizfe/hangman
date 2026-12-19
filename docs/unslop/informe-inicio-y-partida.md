@@ -2,7 +2,7 @@
 
 Fecha: 19 de diciembre de 2026 · Alcance: portada (`lib/ui/home/`) y partida de un jugador (`lib/ui/one_player/widgets/game_screen.dart` y los widgets compartidos de `lib/ui/core/`). Revisado sobre la build web de `main` (`396d5b9`) en escritorio (1280 × 800) y móvil (390 × 844).
 
-Este informe no cambia código. Recoge los hallazgos y los cambios propuestos con valores exactos.
+Recoge los hallazgos y los cambios propuestos con valores exactos. Se aplicaron en la HU-05 ([HANGMAN-6](https://fortizfe.atlassian.net/browse/HANGMAN-6)).
 
 ## Diagnóstico
 
@@ -19,6 +19,18 @@ Recomendación: **modo pulido**. Se mantienen la paleta, la tipografía, los lay
 | Partida (escritorio) | Partida (móvil) | Final de partida (escritorio) |
 |---|---|---|
 | ![Partida escritorio](before-wide-game.png) | ![Partida móvil](before-phone-game.png) | ![Final escritorio](before-wide-end.png) |
+
+## Después del pulido (HU-05, HANGMAN-6)
+
+| Inicio (escritorio) | Inicio (móvil) |
+|---|---|
+| ![Inicio escritorio, después](after-wide-home.png) | ![Inicio móvil, después](after-phone-home.png) |
+
+| Partida (escritorio) | Partida (móvil) | Final de partida (escritorio) |
+|---|---|---|
+| ![Partida escritorio, después](after-wide-game.png) | ![Partida móvil, después](after-phone-game.png) | ![Final escritorio, después](after-wide-end.png) |
+
+Diferencias con la propuesta: en móvil la partida mantiene margen 16 (con 24 solo cabrían 5 teclas por fila); la portada sigue en 24.
 
 ## Hallazgos
 
