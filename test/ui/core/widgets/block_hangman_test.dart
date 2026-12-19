@@ -2,8 +2,11 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/motion_tokens.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
-import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
-import 'package:hangman/ui/core/widgets/kawaii_hangman_painter.dart';
+import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/widgets/block_hangman_painter.dart';
+
+import 'dart:ui' as ui;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/test_app.dart';
@@ -14,29 +17,29 @@ void main() {
   ) async {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(
-      testApp(const KawaiiHangman(semanticLabel: 'Ahorcado sonriente')),
+      testApp(const BlockHangman(semanticLabel: 'Ahorcado sonriente')),
     );
 
     final paint = tester.widget<CustomPaint>(
       find.descendant(
-        of: find.byType(KawaiiHangman),
+        of: find.byType(BlockHangman),
         matching: find.byType(CustomPaint),
       ),
     );
     expect(
-      (paint.painter! as KawaiiHangmanPainter).stage,
-      KawaiiHangmanPainter.stages,
+      (paint.painter! as BlockHangmanPainter).stage,
+      BlockHangmanPainter.stages,
     );
     expect(find.bySemanticsLabel('Ahorcado sonriente'), findsOneWidget);
     handle.dispose();
   });
 
   test('the last allowed miss completes the drawing; every miss draws', () {
-    expect(KawaiiHangmanPainter.stages, 12);
+    expect(BlockHangmanPainter.stages, 12);
     for (final maxMisses in [12, 10, 8]) {
       final stages = [
         for (var misses = 0; misses <= maxMisses; misses++)
-          KawaiiHangmanPainter.stageFor(misses: misses, maxMisses: maxMisses),
+          BlockHangmanPainter.stageFor(misses: misses, maxMisses: maxMisses),
       ];
       expect(stages.first, 0, reason: '$maxMisses misses');
       expect(stages.last, 12, reason: '$maxMisses misses');
@@ -47,20 +50,20 @@ void main() {
 
   test('repaints when the stage changes', () {
     const palette = AppPalette.light;
-    final a = KawaiiHangmanPainter(stage: 3, palette: palette);
+    final a = BlockHangmanPainter(stage: 3, palette: palette);
     expect(
-      a.shouldRepaint(KawaiiHangmanPainter(stage: 3, palette: palette)),
+      a.shouldRepaint(BlockHangmanPainter(stage: 3, palette: palette)),
       isFalse,
     );
     expect(
-      a.shouldRepaint(KawaiiHangmanPainter(stage: 4, palette: palette)),
+      a.shouldRepaint(BlockHangmanPainter(stage: 4, palette: palette)),
       isTrue,
     );
   });
 
   test('rejects stages outside 0-12', () {
     expect(
-      () => KawaiiHangmanPainter(stage: 13, palette: AppPalette.light),
+      () => BlockHangmanPainter(stage: 13, palette: AppPalette.light),
       throwsAssertionError,
     );
   });
@@ -68,8 +71,8 @@ void main() {
   test('repaints when the mood changes', () {
     const palette = AppPalette.light;
     expect(
-      KawaiiHangmanPainter(stage: 12, palette: palette).shouldRepaint(
-        KawaiiHangmanPainter(
+      BlockHangmanPainter(stage: 12, palette: palette).shouldRepaint(
+        BlockHangmanPainter(
           stage: 12,
           palette: palette,
           mood: HangmanMood.sleepy,
@@ -82,7 +85,7 @@ void main() {
   testWidgets('passes stage and mood to the painter', (tester) async {
     await tester.pumpWidget(
       testApp(
-        const KawaiiHangman(
+        const BlockHangman(
           semanticLabel: 'x',
           stage: 4,
           mood: HangmanMood.sleepy,
@@ -94,7 +97,7 @@ void main() {
     final painter = tester
         .widgetList<CustomPaint>(find.byType(CustomPaint))
         .map((p) => p.painter)
-        .whereType<KawaiiHangmanPainter>()
+        .whereType<BlockHangmanPainter>()
         .single;
     expect((painter.stage, painter.mood), (4, HangmanMood.sleepy));
   });
@@ -106,16 +109,46 @@ void main() {
         tester.widget<AnimatedSwitcher>(find.byType(AnimatedSwitcher)).duration;
 
     await tester.pumpWidget(
-      testApp(const KawaiiHangman(semanticLabel: 'x', stage: 1)),
+      testApp(const BlockHangman(semanticLabel: 'x', stage: 1)),
     );
     expect(fadeOf(), MotionTokens.fade);
 
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(disableAnimations: true),
-        child: testApp(const KawaiiHangman(semanticLabel: 'x', stage: 1)),
+        child: testApp(const BlockHangman(semanticLabel: 'x', stage: 1)),
       ),
     );
     expect(fadeOf(), Duration.zero);
+  });
+
+  test('paints every stage and mood in both themes', () {
+    for (final palette in [AppPalette.light, AppPalette.dark]) {
+      for (final mood in HangmanMood.values) {
+        for (var stage = 0; stage <= BlockHangmanPainter.stages; stage++) {
+          final recorder = ui.PictureRecorder();
+          BlockHangmanPainter(
+            stage: stage,
+            palette: palette,
+            mood: mood,
+          ).paint(ui.Canvas(recorder), const Size(300, 360));
+          recorder.endRecording().dispose();
+        }
+      }
+    }
+  });
+
+  test('repaints when the palette changes (light ↔ dark)', () {
+    expect(
+      BlockHangmanPainter(
+        stage: 5,
+        palette: AppPalette.light,
+      ).shouldRepaint(BlockHangmanPainter(stage: 5, palette: AppPalette.dark)),
+      isTrue,
+    );
+  });
+
+  test('keeps the mockup proportions: a 200 × 240 design canvas', () {
+    expect(BlockHangmanPainter.designSize, const Size(200, 240));
   });
 }

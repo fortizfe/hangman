@@ -4,7 +4,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/view_models/locale_view_model.dart';
 import '../../core/widgets/app_top_bar.dart';
-import '../../core/widgets/kawaii_hangman.dart';
+import '../../core/widgets/block_hangman.dart';
 import '../../core/widgets/language_selector.dart';
 import 'home_title.dart';
 import 'mode_buttons.dart';
@@ -48,7 +48,7 @@ class HomeExpandedLayout extends StatelessWidget {
                           padding: EdgeInsets.symmetric(vertical: gap),
                           child: ConstrainedBox(
                             constraints: const BoxConstraints(maxHeight: 420),
-                            child: KawaiiHangman(
+                            child: BlockHangman(
                               semanticLabel: AppLocalizations.of(context)
                                   .hangmanIllustration,
                             ),

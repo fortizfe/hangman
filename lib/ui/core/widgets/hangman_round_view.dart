@@ -12,8 +12,8 @@ import '../theme/app_spacing.dart';
 import 'game_compact_layout.dart';
 import 'game_expanded_layout.dart';
 import 'hangman_mood.dart';
-import 'kawaii_hangman.dart';
-import 'kawaii_hangman_painter.dart';
+import 'block_hangman.dart';
+import 'block_hangman_painter.dart';
 import 'letter_keyboard.dart';
 import 'sound_scope.dart';
 import 'word_slots.dart';
@@ -171,12 +171,12 @@ class _HangmanRoundViewState extends State<HangmanRoundView> {
     final l10n = AppLocalizations.of(context);
     final stage = game == null
         ? 0
-        : KawaiiHangmanPainter.stageFor(
+        : BlockHangmanPainter.stageFor(
             misses: game.misses,
             maxMisses: game.maxMisses,
           );
-    return KawaiiHangman(
-      semanticLabel: l10n.drawingProgress(stage, KawaiiHangmanPainter.stages),
+    return BlockHangman(
+      semanticLabel: l10n.drawingProgress(stage, BlockHangmanPainter.stages),
       stage: stage,
       mood: game?.isLost ?? false ? HangmanMood.sleepy : HangmanMood.happy,
     );

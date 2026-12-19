@@ -51,6 +51,10 @@ void main() {
         expect(_contrast(palette.accent, palette.background), greaterThan(3));
       });
 
+      test('the monster\'s face (onPiece) reads on its lilac head (3:1)', () {
+        expect(_contrast(palette.onPiece, palette.lilac), greaterThan(3));
+      });
+
       test('the cobalt piece (gallows beam) stands out on the background', () {
         expect(_contrast(palette.cobalt, palette.background), greaterThan(3));
       });

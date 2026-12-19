@@ -5,7 +5,7 @@ import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
-import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
+import 'package:hangman/ui/core/widgets/block_hangman.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
@@ -79,7 +79,7 @@ void main() {
       expect(find.text('Te quedan 12 fallos'), findsOneWidget);
       expect(find.byType(LetterKey), findsNWidgets(27));
       expect(key('Ñ'), findsOneWidget);
-      expect(tester.widget<KawaiiHangman>(find.byType(KawaiiHangman)).stage, 0);
+      expect(tester.widget<BlockHangman>(find.byType(BlockHangman)).stage, 0);
       expect(repository.requests, [('es', Difficulty.easy)]);
     });
 
@@ -173,7 +173,7 @@ void main() {
       await tapKey(tester, 'Z');
 
       expect(find.text('Te quedan 11 fallos'), findsOneWidget);
-      expect(tester.widget<KawaiiHangman>(find.byType(KawaiiHangman)).stage, 1);
+      expect(tester.widget<BlockHangman>(find.byType(BlockHangman)).stage, 1);
       expect(tester.getSemantics(key('Z')).value, 'fallo');
     });
 
@@ -304,7 +304,7 @@ void main() {
 
       expect(find.text('¡Casi!'), findsOneWidget);
       expect(find.text('La palabra era OSO'), findsOneWidget);
-      final drawing = tester.widget<KawaiiHangman>(find.byType(KawaiiHangman));
+      final drawing = tester.widget<BlockHangman>(find.byType(BlockHangman));
       expect((drawing.stage, drawing.mood), (12, HangmanMood.sleepy));
     });
 
@@ -413,7 +413,7 @@ void main() {
   testWidgets('expanded: drawing beside the game', (tester) async {
     await start(tester, game(), size: expanded);
 
-    final drawing = tester.getRect(find.byType(KawaiiHangman));
+    final drawing = tester.getRect(find.byType(BlockHangman));
     final keyboardKey = tester.getRect(key('A'));
     expect(drawing.right, lessThanOrEqualTo(keyboardKey.left));
   });
