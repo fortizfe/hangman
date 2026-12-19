@@ -17,6 +17,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.sunflower,
     required this.mint,
     required this.lilac,
+    required this.cobalt,
     required this.onPiece,
     required this.muted,
     required this.focusRing,
@@ -37,6 +38,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     sunflower: Color(0xFFFFC83D),
     mint: Color(0xFF34C79A),
     lilac: Color(0xFF8E6CF5),
+    cobalt: Color(0xFF2F5BEA),
     onPiece: Color(0xFF1B1B3A),
     muted: Color(0xFFE1E4EE),
     focusRing: Color(0xFF2F5BEA),
@@ -57,6 +59,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     sunflower: Color(0xFFFFC83D),
     mint: Color(0xFF34C79A),
     lilac: Color(0xFFA58BFF),
+    cobalt: Color(0xFF5B7FFF),
     onPiece: Color(0xFF1B1B3A),
     muted: Color(0xFF1A1A33),
     focusRing: Color(0xFFFFC83D),
@@ -100,6 +103,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// The monster and the icon. Never carries text (ink on it is 4.4:1).
   final Color lilac;
 
+  /// Piece colour (the gallows beam); brighter in dark to stay apart from
+  /// the sunflower post. Never carries text.
+  final Color cobalt;
+
   /// Text on [tomato], [sunflower] and [mint], in both themes.
   final Color onPiece;
 
@@ -129,6 +136,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? sunflower,
     Color? mint,
     Color? lilac,
+    Color? cobalt,
     Color? onPiece,
     Color? muted,
     Color? focusRing,
@@ -148,6 +156,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       sunflower: sunflower ?? this.sunflower,
       mint: mint ?? this.mint,
       lilac: lilac ?? this.lilac,
+      cobalt: cobalt ?? this.cobalt,
       onPiece: onPiece ?? this.onPiece,
       muted: muted ?? this.muted,
       focusRing: focusRing ?? this.focusRing,
@@ -172,6 +181,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       sunflower: Color.lerp(sunflower, other.sunflower, t)!,
       mint: Color.lerp(mint, other.mint, t)!,
       lilac: Color.lerp(lilac, other.lilac, t)!,
+      cobalt: Color.lerp(cobalt, other.cobalt, t)!,
       onPiece: Color.lerp(onPiece, other.onPiece, t)!,
       muted: Color.lerp(muted, other.muted, t)!,
       focusRing: Color.lerp(focusRing, other.focusRing, t)!,
