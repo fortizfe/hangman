@@ -70,4 +70,21 @@ void main() {
       );
     }
   });
+
+  test('the choice is marked by an ink border too, not by fill alone', () {
+    for (final (theme, palette) in [
+      (AppTheme.light(), AppPalette.light),
+      (AppTheme.dark(), AppPalette.dark),
+    ]) {
+      final side = theme.segmentedButtonTheme.style!.side!;
+      expect(
+        side.resolve({WidgetState.selected}),
+        BorderSide(color: palette.ink, width: 2),
+      );
+      expect(
+        side.resolve({WidgetState.selected, WidgetState.focused}),
+        BorderSide(color: palette.focusRing, width: 3),
+      );
+    }
+  });
 }

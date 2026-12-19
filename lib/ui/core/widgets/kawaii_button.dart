@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
+import '../theme/app_theme.dart';
 import 'pressable.dart';
 
 /// Big, rounded button with instant press feedback: filled with [color], or
@@ -41,11 +42,7 @@ class KawaiiButton extends StatelessWidget {
       null => ButtonStyle(
         backgroundColor: WidgetStatePropertyAll(palette.surface),
         foregroundColor: WidgetStatePropertyAll(palette.ink),
-        side: WidgetStateProperty.resolveWith(
-          (states) => states.contains(WidgetState.focused)
-              ? BorderSide(color: palette.focusRing, width: 3)
-              : BorderSide(color: palette.hairline),
-        ),
+        side: AppTheme.controlSide(palette),
       ),
     };
     return Pressable(
