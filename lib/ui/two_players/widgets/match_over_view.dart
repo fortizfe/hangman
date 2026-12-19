@@ -5,7 +5,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_top_bar.dart';
-import '../../core/widgets/kawaii_button.dart';
+import '../../core/widgets/block_button.dart';
 import 'centered_phase.dart';
 import 'confetti.dart';
 import 'scoreboard.dart';
@@ -85,7 +85,7 @@ class _MatchOverViewState extends State<MatchOverView> {
             const SizedBox(height: AppSpacing.l),
             Scoreboard(match: widget.match, showGuesser: false),
             const SizedBox(height: AppSpacing.xl),
-            KawaiiButton(
+            BlockButton(
               color: palette.mint,
               icon: Icons.replay_rounded,
               label: Text(l10n.rematch),
@@ -93,7 +93,7 @@ class _MatchOverViewState extends State<MatchOverView> {
               focusNode: _rematchFocus,
             ),
             const SizedBox(height: AppSpacing.m),
-            KawaiiButton(
+            BlockButton(
               color: palette.sunflower,
               icon: Icons.home_rounded,
               label: Text(l10n.menu),

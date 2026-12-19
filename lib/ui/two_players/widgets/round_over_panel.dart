@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/kawaii_button.dart';
+import '../../core/widgets/block_button.dart';
 
 /// End of a word: who got the point, the word and "Next round".
 class RoundOverPanel extends StatelessWidget {
@@ -53,7 +53,7 @@ class RoundOverPanel extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppSpacing.l),
-        KawaiiButton(
+        BlockButton(
           color: theme.extension<AppPalette>()!.mint,
           icon: Icons.arrow_forward_rounded,
           label: Text(l10n.nextRound),

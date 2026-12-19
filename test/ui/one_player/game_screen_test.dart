@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
-import 'package:hangman/ui/core/widgets/kawaii_button.dart';
+import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
@@ -314,11 +314,8 @@ void main() {
       await tapKey(tester, 'O');
       await tapKey(tester, 'S');
 
-      KawaiiButton button(String label) => tester.widget<KawaiiButton>(
-        find.ancestor(
-          of: find.text(label),
-          matching: find.byType(KawaiiButton),
-        ),
+      BlockButton button(String label) => tester.widget<BlockButton>(
+        find.ancestor(of: find.text(label), matching: find.byType(BlockButton)),
       );
       expect(button('Otra palabra').color, AppPalette.light.accent);
       expect(button('Menú').color, isNull);

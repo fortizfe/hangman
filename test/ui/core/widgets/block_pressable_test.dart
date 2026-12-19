@@ -1,0 +1,133 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_spacing.dart';
+import 'package:hangman/ui/core/theme/motion_tokens.dart';
+import 'package:hangman/ui/core/widgets/block_pressable.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../helpers/test_app.dart';
+
+void main() {
+  const childKey = ValueKey('block-child');
+
+  Widget block({bool reduceMotion = false}) {
+    final app = testApp(
+      Center(
+        child: BlockPressable(
+          borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+          child: TextButton(
+            key: childKey,
+            onPressed: () {},
+            child: const Text('Pieza'),
+          ),
+        ),
+      ),
+    );
+    return reduceMotion
+        ? MediaQuery(
+            data: const MediaQueryData(disableAnimations: true),
+            child: app,
+          )
+        : app;
+  }
+
+  double childTop(WidgetTester tester) =>
+      tester.getRect(find.byKey(childKey)).top;
+
+  testWidgets('sits on a solid shadow one block deep', (tester) async {
+    await tester.pumpWidget(block());
+
+    final shadow = find.byKey(BlockPressable.shadowKey);
+    expect(shadow, findsOneWidget);
+    final decoration =
+        tester.widget<DecoratedBox>(shadow).decoration as BoxDecoration;
+    expect(decoration.color, AppPalette.light.shadow);
+    expect(
+      tester.getRect(shadow).top - childTop(tester),
+      AppSpacing.blockDepth,
+    );
+    // The space under the block is reserved, so the shadow covers nothing.
+    expect(
+      tester.getSize(find.byType(BlockPressable)).height,
+      tester.getSize(find.byKey(childKey)).height + AppSpacing.blockDepth,
+    );
+  });
+
+  testWidgets('sinks onto its shadow on pointer down and rises on release', (
+    tester,
+  ) async {
+    await tester.pumpWidget(block());
+    final resting = childTop(tester);
+
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(childKey)),
+    );
+    await tester.pumpAndSettle();
+    expect(childTop(tester), resting + AppSpacing.blockDepth);
+
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(childTop(tester), resting);
+  });
+
+  testWidgets('rises again when the press is cancelled', (tester) async {
+    await tester.pumpWidget(block());
+    final resting = childTop(tester);
+
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(childKey)),
+    );
+    await tester.pumpAndSettle();
+    await gesture.cancel();
+    await tester.pumpAndSettle();
+    expect(childTop(tester), resting);
+  });
+
+  testWidgets('with reduced motion it dims instead of moving', (tester) async {
+    await tester.pumpWidget(block(reduceMotion: true));
+    final resting = childTop(tester);
+
+    await tester.startGesture(tester.getCenter(find.byKey(childKey)));
+    await tester.pumpAndSettle();
+
+    expect(childTop(tester), resting);
+    expect(
+      tester
+          .widget<AnimatedOpacity>(
+            find.descendant(
+              of: find.byType(BlockPressable),
+              matching: find.byType(AnimatedOpacity),
+            ),
+          )
+          .opacity,
+      MotionTokens.pressedOpacity,
+    );
+  });
+
+  testWidgets('shows a focus ring around the block only for keyboard focus', (
+    tester,
+  ) async {
+    await tester.pumpWidget(block());
+    expect(find.byKey(BlockPressable.focusRingKey), findsNothing);
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    final ring = find.byKey(BlockPressable.focusRingKey);
+    expect(ring, findsOneWidget);
+    final decoration =
+        tester.widget<DecoratedBox>(ring).decoration as BoxDecoration;
+    expect(decoration.border!.top.color, AppPalette.light.focusRing);
+    final blockRect = tester.getRect(find.byType(BlockPressable));
+    final ringRect = tester.getRect(ring);
+    expect(ringRect.left, lessThan(blockRect.left));
+    expect(ringRect.bottom, greaterThan(blockRect.bottom));
+  });
+
+  testWidgets('no focus ring when focus came from a tap', (tester) async {
+    await tester.pumpWidget(block());
+    await tester.tap(find.byKey(childKey));
+    await tester.pumpAndSettle();
+    expect(find.byKey(BlockPressable.focusRingKey), findsNothing);
+  });
+}

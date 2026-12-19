@@ -6,7 +6,7 @@ import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
-import '../../core/widgets/kawaii_button.dart';
+import '../../core/widgets/block_button.dart';
 import 'centered_phase.dart';
 
 /// Optional names and the points to win, before a two-player game.
@@ -101,7 +101,7 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
             ),
           ),
           const SizedBox(height: AppSpacing.xl),
-          KawaiiButton(
+          BlockButton(
             color: palette.mint,
             icon: Icons.play_arrow_rounded,
             label: Text(l10n.start),

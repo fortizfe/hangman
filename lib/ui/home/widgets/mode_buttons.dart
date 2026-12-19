@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/kawaii_button.dart';
+import '../../core/widgets/block_button.dart';
 
 /// The two big "1 player" / "2 players" buttons, stacked and stretched.
 /// Both wear the accent: they are equal choices.
@@ -27,7 +27,7 @@ class ModeButtons extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        KawaiiButton(
+        BlockButton(
           key: onePlayerKey,
           color: palette.accent,
           icon: Icons.person_rounded,
@@ -35,7 +35,7 @@ class ModeButtons extends StatelessWidget {
           onPressed: onOnePlayer,
         ),
         const SizedBox(height: AppSpacing.m),
-        KawaiiButton(
+        BlockButton(
           key: twoPlayersKey,
           color: palette.accent,
           icon: Icons.people_rounded,

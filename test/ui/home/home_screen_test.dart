@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
-import 'package:hangman/ui/core/widgets/kawaii_button.dart';
+import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/ui/home/widgets/mode_buttons.dart';
@@ -130,7 +130,7 @@ void main() {
     await tester.pumpWidget(home());
 
     Key? focusedButton() => FocusManager.instance.primaryFocus?.context
-        ?.findAncestorWidgetOfExactType<KawaiiButton>()
+        ?.findAncestorWidgetOfExactType<BlockButton>()
         ?.key;
     bool focusInLanguage() =>
         FocusManager.instance.primaryFocus?.context
@@ -165,7 +165,7 @@ void main() {
     await tester.pumpWidget(home());
 
     for (final key in [ModeButtons.onePlayerKey, ModeButtons.twoPlayersKey]) {
-      final button = tester.widget<KawaiiButton>(find.byKey(key));
+      final button = tester.widget<BlockButton>(find.byKey(key));
       expect(button.color, AppPalette.light.accent);
     }
   });
