@@ -29,18 +29,14 @@ abstract final class AppTheme {
   }
 
   /// Border of quiet controls (language and round pickers, keys, secondary
-  /// buttons): a hairline at rest, an ink line on the chosen option so it is
-  /// not told by its fill alone, and the 3 px focus ring.
+  /// buttons): a hairline, or the 3 px focus ring. A picker resolves it once
+  /// for the whole group, so its chosen option is marked with a check icon.
   static WidgetStateProperty<BorderSide> controlSide(AppPalette p) =>
-      WidgetStateProperty.resolveWith((states) {
-        if (states.contains(WidgetState.focused)) {
-          return BorderSide(color: p.focusRing, width: 3);
-        }
-        if (states.contains(WidgetState.selected)) {
-          return BorderSide(color: p.ink, width: 2);
-        }
-        return BorderSide(color: p.hairline);
-      });
+      WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.focused)
+            ? BorderSide(color: p.focusRing, width: 3)
+            : BorderSide(color: p.hairline),
+      );
 
   static OutlineInputBorder _inputBorder(Color color, double width) =>
       OutlineInputBorder(

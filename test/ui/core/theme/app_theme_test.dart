@@ -71,7 +71,9 @@ void main() {
     }
   });
 
-  test('the choice is marked by an ink border too, not by fill alone', () {
+  test('a selector keeps its hairline while an option is selected', () {
+    // SegmentedButton resolves its outer border once for the whole group,
+    // and the group is "selected" whenever any option is.
     for (final (theme, palette) in [
       (AppTheme.light(), AppPalette.light),
       (AppTheme.dark(), AppPalette.dark),
@@ -79,7 +81,7 @@ void main() {
       final side = theme.segmentedButtonTheme.style!.side!;
       expect(
         side.resolve({WidgetState.selected}),
-        BorderSide(color: palette.ink, width: 2),
+        BorderSide(color: palette.hairline),
       );
       expect(
         side.resolve({WidgetState.selected, WidgetState.focused}),
