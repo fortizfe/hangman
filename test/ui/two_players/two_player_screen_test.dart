@@ -578,4 +578,89 @@ void main() {
     }
     expect(find.byType(ScoreCard), findsNWidgets(2));
   });
+
+  group('on an iPhone 16', () {
+    Future<void> startPhone(
+      WidgetTester tester,
+      (Size, EdgeInsets) phone,
+    ) async {
+      setPhone(tester, phone.$1, phone.$2);
+      await tester.pumpWidget(screen(target: 3));
+      await tester.pumpAndSettle();
+    }
+
+    void expectFits(WidgetTester tester, (Size, EdgeInsets) phone) {
+      expect(tester.takeException(), isNull);
+      expectNoScroll(tester);
+      expectControlsInside(tester, phone.$1, phone.$2);
+    }
+
+    for (final (name, phone) in [
+      ('portrait', iPhonePortrait),
+      ('landscape', iPhoneLandscape),
+    ]) {
+      testWidgets('$name: writing and hand-off fit without scrolling', (
+        tester,
+      ) async {
+        await startPhone(tester, phone);
+        expectFits(tester, phone);
+
+        await write(tester, 'oso');
+        expectFits(tester, phone);
+        expect(find.textContaining('OSO'), findsNothing);
+        expect(find.textContaining('oso'), findsNothing);
+      });
+
+      testWidgets('$name: the match over fits without scrolling', (
+        tester,
+      ) async {
+        await startPhone(tester, phone);
+        for (final leoGuesses in [true, false, true]) {
+          await leoScores(tester, leoGuesses: leoGuesses);
+          if (find.text('Siguiente ronda').evaluate().isNotEmpty) {
+            await tester.ensureVisible(find.text('Siguiente ronda'));
+            await tester.tap(find.text('Siguiente ronda'));
+            await tester.pumpAndSettle();
+          }
+        }
+        expect(find.text('¡Leo gana!'), findsOneWidget);
+
+        expectFits(tester, phone);
+      });
+    }
+
+    testWidgets('landscape: Rematch and Menu side by side', (tester) async {
+      await startPhone(tester, iPhoneLandscape);
+      for (final leoGuesses in [true, false, true]) {
+        await leoScores(tester, leoGuesses: leoGuesses);
+        if (find.text('Siguiente ronda').evaluate().isNotEmpty) {
+          await tester.ensureVisible(find.text('Siguiente ronda'));
+          await tester.tap(find.text('Siguiente ronda'));
+          await tester.pumpAndSettle();
+        }
+      }
+
+      final rematch = tester.getRect(find.text('Revancha'));
+      final menu = tester.getRect(find.text('Menú'));
+      expect(menu.center.dy, closeTo(rematch.center.dy, 1));
+    });
+
+    testWidgets('portrait: a 12-letter word with the scoreboard fits', (
+      tester,
+    ) async {
+      await startPhone(tester, iPhonePortrait);
+      await write(tester, 'rompecabezas');
+      await ready(tester);
+
+      expectFits(tester, iPhonePortrait);
+      for (final finder in [
+        find.text('Salir'),
+        find.byType(ScoreCard).first,
+        key('A'),
+        key('Z'),
+      ]) {
+        expect(finder.hitTestable(), findsWidgets);
+      }
+    });
+  });
 }

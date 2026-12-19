@@ -5,11 +5,19 @@ import '../../core/theme/app_spacing.dart';
 /// Layout of the steps without a board (write, hand-off, winner): the top
 /// bar, then a centred column that scrolls when the text grows.
 class CenteredPhase extends StatelessWidget {
-  const CenteredPhase({super.key, this.topBar, required this.children});
+  const CenteredPhase({
+    super.key,
+    this.topBar,
+    required this.children,
+    this.maxWidth = defaultMaxWidth,
+  });
 
-  static const double _maxWidth = 480;
+  static const double defaultMaxWidth = 480;
 
   final Widget? topBar;
+
+  /// Wider for the steps that spread out in a wide, short window.
+  final double maxWidth;
   final List<Widget> children;
 
   @override
@@ -25,7 +33,7 @@ class CenteredPhase extends StatelessWidget {
               child: Center(
                 child: SingleChildScrollView(
                   child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: _maxWidth),
+                    constraints: BoxConstraints(maxWidth: maxWidth),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: children,

@@ -10,7 +10,9 @@ import 'centered_phase.dart';
 import 'confetti.dart';
 import 'scoreboard.dart';
 
-/// The winner, the final score, confetti, "Rematch" (focused) and "Menu".
+/// The winner, the final score, confetti, "Rematch" (focused) and "Menu";
+/// in a short window (a phone in landscape) without the trophy and with the
+/// buttons side by side, so it fits without scrolling.
 class MatchOverView extends StatefulWidget {
   const MatchOverView({
     super.key,
@@ -56,24 +58,41 @@ class _MatchOverViewState extends State<MatchOverView> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
+    final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
+    final rematch = BlockButton(
+      color: palette.mint,
+      icon: Icons.replay_rounded,
+      label: Text(l10n.rematch),
+      onPressed: widget.onRematch,
+      focusNode: _rematchFocus,
+    );
+    final menu = BlockButton(
+      color: palette.sunflower,
+      icon: Icons.home_rounded,
+      label: Text(l10n.menu),
+      onPressed: widget.onMenu,
+    );
     return Stack(
       children: [
         const Positioned.fill(child: Confetti()),
         CenteredPhase(
           topBar: const AppTopBar(),
           children: [
-            ExcludeSemantics(
-              child: Icon(
-                Icons.emoji_events_rounded,
-                size: 96,
-                color: palette.sunflower,
+            if (!short)
+              ExcludeSemantics(
+                child: Icon(
+                  Icons.emoji_events_rounded,
+                  size: 96,
+                  color: palette.sunflower,
+                ),
               ),
-            ),
             Semantics(
               header: true,
               child: Text(
                 l10n.winner(widget.winnerName),
-                style: theme.textTheme.displaySmall,
+                style: short
+                    ? theme.textTheme.headlineMedium
+                    : theme.textTheme.displaySmall,
                 textAlign: TextAlign.center,
               ),
             ),
@@ -82,23 +101,22 @@ class _MatchOverViewState extends State<MatchOverView> {
               style: theme.textTheme.titleMedium,
               textAlign: TextAlign.center,
             ),
-            const SizedBox(height: AppSpacing.l),
+            SizedBox(height: short ? AppSpacing.s : AppSpacing.l),
             Scoreboard(match: widget.match, showGuesser: false),
-            const SizedBox(height: AppSpacing.xl),
-            BlockButton(
-              color: palette.mint,
-              icon: Icons.replay_rounded,
-              label: Text(l10n.rematch),
-              onPressed: widget.onRematch,
-              focusNode: _rematchFocus,
-            ),
-            const SizedBox(height: AppSpacing.m),
-            BlockButton(
-              color: palette.sunflower,
-              icon: Icons.home_rounded,
-              label: Text(l10n.menu),
-              onPressed: widget.onMenu,
-            ),
+            SizedBox(height: short ? AppSpacing.m : AppSpacing.xl),
+            if (short)
+              Row(
+                spacing: AppSpacing.m,
+                children: [
+                  Expanded(child: rematch),
+                  Expanded(child: menu),
+                ],
+              )
+            else ...[
+              rematch,
+              const SizedBox(height: AppSpacing.m),
+              menu,
+            ],
           ],
         ),
       ],

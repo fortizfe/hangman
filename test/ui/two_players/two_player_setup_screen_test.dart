@@ -3,6 +3,7 @@ import 'package:hangman/domain/models/player_slot.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_setup_screen.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/widgets/block_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -16,12 +17,14 @@ void main() {
   Widget setup({
     Locale locale = const Locale('es'),
     TextScaler textScaler = TextScaler.noScaling,
+    ThemeData? theme,
   }) {
     started = [];
     backs = 0;
     return testApp(
       locale: locale,
       textScaler: textScaler,
+      theme: theme,
       TwoPlayerSetupScreen(onStart: started.add, onBack: () => backs++),
     );
   }
@@ -183,4 +186,82 @@ void main() {
       expectControlsInside(tester, phone.$1, phone.$2);
     });
   }
+
+  group('on an iPhone 16', () {
+    for (final (name, phone) in [
+      ('portrait', iPhonePortrait),
+      ('landscape', iPhoneLandscape),
+    ]) {
+      for (final (themeName, theme) in [
+        ('light', AppTheme.light()),
+        ('dark', AppTheme.dark()),
+      ]) {
+        testWidgets('$name $themeName: fits without scrolling', (tester) async {
+          setPhone(tester, phone.$1, phone.$2);
+          await tester.pumpWidget(setup(theme: theme));
+          await tester.pumpAndSettle();
+
+          expect(tester.takeException(), isNull);
+          expectNoScroll(tester);
+          expectControlsInside(tester, phone.$1, phone.$2);
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+        });
+      }
+    }
+
+    testWidgets('portrait: Start sits in the thumb zone', (tester) async {
+      setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+      await tester.pumpWidget(setup());
+
+      expect(
+        tester.getRect(find.text('Empezar')).center.dy,
+        greaterThan(iPhonePortrait.$1.height / 2),
+      );
+    });
+
+    testWidgets('landscape: names side by side, points beside Start', (
+      tester,
+    ) async {
+      setPhone(tester, iPhoneLandscape.$1, iPhoneLandscape.$2);
+      await tester.pumpWidget(setup());
+
+      final first = tester.getRect(field(1));
+      final second = tester.getRect(field(2));
+      expect(second.top, first.top);
+      expect(second.left, greaterThan(first.right));
+      final points = tester.getRect(find.byType(BlockChoice<int>));
+      final start = tester.getRect(find.text('Empezar'));
+      expect(start.left, greaterThan(points.left));
+      expect(start.top, lessThan(points.bottom));
+    });
+
+    testWidgets('with the system keyboard open the field stays visible', (
+      tester,
+    ) async {
+      setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+      tester.view.viewInsets = FakeViewPadding(
+        bottom: 336 * tester.view.devicePixelRatio,
+      );
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpWidget(setup());
+      await tester.tap(field(2));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      final visible = iPhonePortrait.$1.height - 336;
+      expect(tester.getRect(field(2)).bottom, lessThanOrEqualTo(visible));
+    });
+
+    testWidgets('text at 200 % scrolls without overflowing', (tester) async {
+      setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+      await tester.pumpWidget(setup(textScaler: const TextScaler.linear(2)));
+
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text('Empezar'));
+      expect(find.text('Empezar').hitTestable(), findsOneWidget);
+    });
+  });
 }
