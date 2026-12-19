@@ -35,10 +35,6 @@ class BlockHangmanPainter extends CustomPainter {
   /// How far above its place a new piece starts its fall, in design units.
   static const double dropDistance = 14;
 
-  // Pure white in both themes, as in the mockup: shine on the blocks, the
-  // whites of the eyes, the belly and the tooth.
-  static const Color _white = Colors.white;
-
   final int stage;
   final AppPalette palette;
   final HangmanMood mood;
@@ -98,8 +94,11 @@ class BlockHangmanPainter extends CustomPainter {
     void block(RRect shape, Color color, [double outline = 4]) => canvas
       ..drawRRect(shape, fill(color))
       ..drawRRect(shape, stroke(outline));
-    void shine(Offset from, Offset to, double opacity) =>
-        canvas.drawLine(from, to, stroke(3, _white.withValues(alpha: opacity)));
+    void shine(Offset from, Offset to, double opacity) => canvas.drawLine(
+      from,
+      to,
+      stroke(3, palette.shine.withValues(alpha: opacity)),
+    );
     void triangle(List<Offset> points, Color color) {
       final path = Path()..addPolygon(points, true);
       canvas
@@ -175,7 +174,7 @@ class BlockHangmanPainter extends CustomPainter {
             width: 22,
             height: 26,
           ),
-          fill(_white.withValues(alpha: .45)),
+          fill(palette.shine.withValues(alpha: .45)),
         );
       },
       // 9-12. Arms and legs.
@@ -204,7 +203,7 @@ class BlockHangmanPainter extends CustomPainter {
       )
       ..drawRRect(
         RRect.fromLTRBR(133, 97.5, 138, 101.5, const Radius.circular(1)),
-        fill(_white),
+        fill(palette.shine),
       );
     for (final x in [125.0, 147.0]) {
       if (mood == HangmanMood.sleepy) {
@@ -218,7 +217,7 @@ class BlockHangmanPainter extends CustomPainter {
         continue;
       }
       canvas
-        ..drawCircle(Offset(x, 82), 7, fill(_white))
+        ..drawCircle(Offset(x, 82), 7, fill(palette.shine))
         ..drawCircle(Offset(x, 82), 7, stroke(3, ink))
         ..drawCircle(Offset(x + 1, 83), 3.4, fill(ink));
     }

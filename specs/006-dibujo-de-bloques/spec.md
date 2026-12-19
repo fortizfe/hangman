@@ -20,7 +20,7 @@ Clientes: web (y, por construcción, Android/iOS).
 
 ## Por defecto (sin pregunta, anotado)
 - El cambio de humor (ganar/perder) es instantáneo: la HU no pide transición y la cara cambia a la vez que aparece el panel final.
-- Los brillos blancos de las piezas y el blanco de los ojos son blanco puro en ambos temas, como en la maqueta.
+- Los brillos de las piezas, el blanco de los ojos, el diente y la barriga son blanco puro en ambos temas, como en la maqueta (rol `shine`).
 
 ## Fuera de alcance
 - Saltito de celebración al ganar: si tras probarlo se quiere más «delight».

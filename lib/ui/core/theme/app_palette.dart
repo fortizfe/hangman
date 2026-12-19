@@ -18,6 +18,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.mint,
     required this.lilac,
     required this.cobalt,
+    required this.shine,
     required this.onPiece,
     required this.muted,
     required this.focusRing,
@@ -39,6 +40,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     mint: Color(0xFF34C79A),
     lilac: Color(0xFF8E6CF5),
     cobalt: Color(0xFF2F5BEA),
+    shine: Color(0xFFFFFFFF),
     onPiece: Color(0xFF1B1B3A),
     muted: Color(0xFFE1E4EE),
     focusRing: Color(0xFF2F5BEA),
@@ -60,6 +62,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     mint: Color(0xFF34C79A),
     lilac: Color(0xFFA58BFF),
     cobalt: Color(0xFF5B7FFF),
+    shine: Color(0xFFFFFFFF),
     onPiece: Color(0xFF1B1B3A),
     muted: Color(0xFF1A1A33),
     focusRing: Color(0xFFFFC83D),
@@ -107,6 +110,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// the sunflower post. Never carries text.
   final Color cobalt;
 
+  /// Pure white on the drawing in both themes: shine on the blocks, the
+  /// whites of the eyes, the tooth and the belly.
+  final Color shine;
+
   /// Text on [tomato], [sunflower] and [mint], in both themes.
   final Color onPiece;
 
@@ -137,6 +144,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? mint,
     Color? lilac,
     Color? cobalt,
+    Color? shine,
     Color? onPiece,
     Color? muted,
     Color? focusRing,
@@ -157,6 +165,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       mint: mint ?? this.mint,
       lilac: lilac ?? this.lilac,
       cobalt: cobalt ?? this.cobalt,
+      shine: shine ?? this.shine,
       onPiece: onPiece ?? this.onPiece,
       muted: muted ?? this.muted,
       focusRing: focusRing ?? this.focusRing,
@@ -182,6 +191,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       mint: Color.lerp(mint, other.mint, t)!,
       lilac: Color.lerp(lilac, other.lilac, t)!,
       cobalt: Color.lerp(cobalt, other.cobalt, t)!,
+      shine: Color.lerp(shine, other.shine, t)!,
       onPiece: Color.lerp(onPiece, other.onPiece, t)!,
       muted: Color.lerp(muted, other.muted, t)!,
       focusRing: Color.lerp(focusRing, other.focusRing, t)!,

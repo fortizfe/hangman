@@ -4,8 +4,8 @@
 
 | Fichero | Cambio |
 |---|---|
-| `lib/ui/core/theme/app_palette.dart` | rol nuevo `cobalt` (2F5BEA / 5B7FFF), en `copyWith` y `lerp` |
-| `lib/ui/core/theme/motion_tokens.dart` | `blockSnap` (muelle) y `blockFade` (fundido con reducir movimiento = `fade`) |
+| `lib/ui/core/theme/app_palette.dart` | roles nuevos `cobalt` (2F5BEA / 5B7FFF) y `shine` (blanco en ambos), en `copyWith` y `lerp` |
+| `lib/ui/core/theme/motion_tokens.dart` | `blockSnap` (muelle); con reducir movimiento se reutiliza `fade` |
 | `lib/ui/core/widgets/kawaii_hangman_painter.dart` → `block_hangman_painter.dart` | `BlockHangmanPainter`: 12 piezas, humor, y la pieza nueva desplazada (`newPieceDrop`) y con opacidad (`newPieceOpacity`) |
 | `lib/ui/core/widgets/kawaii_hangman.dart` → `block_hangman.dart` | `BlockHangman` pasa a `StatefulWidget`: anima la pieza nueva cuando sube la fase |
 | `hangman_round_view.dart`, `home_compact_layout.dart`, `home_expanded_layout.dart` | renombrado |
@@ -32,7 +32,7 @@ Se renombra como `KawaiiButton` → `BlockButton` en HU-01: el nombre «kawaii»
 ## Animación (`BlockHangman`)
 - `AnimationController.unbounded`, valor `t` (1 = en reposo). Inicial = 1: la portada y la vuelta a una partida no animan.
 - Sube la fase: con movimiento, `animateWith(SpringSimulation(MotionTokens.blockSnap, 0, 1, 0))` y `drop = (1 - t) * dropDistance`, opacidad 1. El sub-amortiguamiento lleva `t` un poco por encima de 1: la pieza baja unos px de más y vuelve, como al encajar.
-- Con reducir movimiento: `t` de 0 a 1 lineal en `blockFade`, `drop = 0`, `opacity = t`.
+- Con reducir movimiento: `t` de 0 a 1 lineal en `MotionTokens.fade`, `drop = 0`, `opacity = t`.
 - Baja o se mantiene la fase (nueva palabra, cambio de humor): `t = 1` sin animar.
 - Dos fallos seguidos: el segundo reinicia el muelle para la nueva pieza; la anterior ya se pinta en su sitio. El teclado nunca espera a la animación (no hay `IgnorePointer` ni esperas).
 - Muelle: `SpringDescription.withDurationAndBounce(duration: 350 ms, bounce: 0.3)`: rebote corto porque el fallo «carga impulso» (apple-design: rebote solo con momentum); 350 ms, como un encaje rápido.
