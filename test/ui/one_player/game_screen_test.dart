@@ -317,6 +317,21 @@ void main() {
     });
   }
 
+  testWidgets('expanded: Exit on the left, misses left on the right', (
+    tester,
+  ) async {
+    await start(tester, game(), size: expanded);
+
+    expect(
+      tester.getCenter(find.text('Salir')).dx,
+      lessThan(expanded.width / 3),
+    );
+    expect(
+      tester.getCenter(find.text('Te quedan 12 fallos')).dx,
+      greaterThan(expanded.width * 2 / 3),
+    );
+  });
+
   testWidgets('expanded: drawing beside the game', (tester) async {
     await start(tester, game(), size: expanded);
 

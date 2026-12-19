@@ -5,8 +5,8 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/widgets/pressable.dart';
 
-/// One keyboard letter. Once tried it is disabled and shows ✓ or ✗ (never
-/// colour alone), and screen readers hear its state.
+/// One keyboard letter. Once tried it is disabled and wears a ✓ or ✗ badge in
+/// its corner (never colour alone), and screen readers hear its state.
 class LetterKey extends StatelessWidget {
   const LetterKey({
     super.key,
@@ -16,6 +16,9 @@ class LetterKey extends StatelessWidget {
   });
 
   static const double size = 52;
+  static const double _badgeSize = 20;
+  static const double _badgeIconSize = 14;
+  static const double _badgeOffset = 5;
 
   final String letter;
   final LetterState state;
@@ -61,25 +64,35 @@ class LetterKey extends StatelessWidget {
                 : BorderSide(color: palette.ink, width: 1.5),
           ),
         ),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Text(letter),
-            if (mark != null)
-              Positioned(
-                right: 3,
-                bottom: 2,
-                child: Icon(mark, size: 14, color: foreground),
-              ),
-          ],
-        ),
+        child: Text(letter),
       ),
     );
 
+    if (mark == null) {
+      return MergeSemantics(child: Pressable(child: button));
+    }
     return MergeSemantics(
       child: Semantics(
         value: stateLabel,
-        child: state == LetterState.untried ? Pressable(child: button) : button,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            button,
+            Positioned(
+              top: -_badgeOffset,
+              right: -_badgeOffset,
+              child: Container(
+                width: _badgeSize,
+                height: _badgeSize,
+                decoration: BoxDecoration(
+                  color: palette.ink,
+                  shape: BoxShape.circle,
+                ),
+                child: Icon(mark, size: _badgeIconSize, color: palette.surface),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

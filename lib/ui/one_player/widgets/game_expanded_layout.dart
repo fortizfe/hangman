@@ -26,6 +26,7 @@ class GameExpandedLayout extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(AppSpacing.l),
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               topBar,
               Expanded(
