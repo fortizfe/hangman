@@ -57,7 +57,7 @@ class _HandOffViewState extends State<HandOffView> {
           header: true,
           child: Text(
             l10n.passDevice(widget.guesserName),
-            style: theme.textTheme.headlineMedium,
+            style: theme.textTheme.headlineSmall,
             textAlign: TextAlign.center,
           ),
         ),

@@ -208,6 +208,11 @@ void main() {
     await tester.tap(find.text('Siguiente ronda'));
     await tester.pumpAndSettle();
     expect(find.text('Leo, escribe una palabra secreta'), findsOneWidget);
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus,
+      isTrue,
+      reason: 'keyboard users write the next word straight away',
+    );
   });
 
   testWidgets('a failed word: point for the writer', (tester) async {

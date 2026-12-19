@@ -45,7 +45,7 @@ class ScoreCard extends StatelessWidget {
             ),
             Text(
               '$score',
-              style: theme.textTheme.headlineMedium?.copyWith(
+              style: theme.textTheme.headlineSmall?.copyWith(
                 color: guessing ? palette.onPastel : palette.ink,
               ),
             ),

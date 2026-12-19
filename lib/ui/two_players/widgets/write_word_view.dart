@@ -32,11 +32,23 @@ class WriteWordView extends StatefulWidget {
 
 class _WriteWordViewState extends State<WriteWordView> {
   final _controller = TextEditingController();
+  final _fieldFocus = FocusNode(debugLabel: 'secret word');
   bool _hidden = true;
+
+  @override
+  void initState() {
+    super.initState();
+    // Not `autofocus`: the previous round's button still holds the focus
+    // while it fades out, and autofocus would then do nothing.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _fieldFocus.requestFocus();
+    });
+  }
 
   @override
   void dispose() {
     _controller.dispose();
+    _fieldFocus.dispose();
     super.dispose();
   }
 
@@ -54,14 +66,14 @@ class _WriteWordViewState extends State<WriteWordView> {
           header: true,
           child: Text(
             l10n.writeSecretWord(widget.writerName),
-            style: theme.textTheme.headlineMedium,
+            style: theme.textTheme.headlineSmall,
             textAlign: TextAlign.center,
           ),
         ),
         const SizedBox(height: AppSpacing.l),
         TextField(
           controller: _controller,
-          autofocus: true,
+          focusNode: _fieldFocus,
           obscureText: _hidden,
           autocorrect: false,
           enableSuggestions: false,

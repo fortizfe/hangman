@@ -37,7 +37,7 @@ class RoundOverPanel extends StatelessWidget {
             guessed
                 ? l10n.guessedRound(guesserName)
                 : l10n.missedRound(guesserName),
-            style: theme.textTheme.headlineMedium,
+            style: theme.textTheme.headlineSmall,
             textAlign: TextAlign.center,
           ),
         ),
