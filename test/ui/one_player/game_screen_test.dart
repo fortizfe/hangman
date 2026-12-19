@@ -6,6 +6,7 @@ import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
+import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/fake_word_repository.dart';
@@ -77,6 +78,12 @@ void main() {
       expect(key('Ñ'), findsOneWidget);
       expect(tester.widget<KawaiiHangman>(find.byType(KawaiiHangman)).stage, 0);
       expect(repository.requests, [('es', Difficulty.easy)]);
+    });
+
+    testWidgets('the sound button is in the top bar', (tester) async {
+      await start(tester, game());
+
+      expect(find.byType(SoundToggleButton), findsOneWidget);
     });
 
     testWidgets('English keyboard has no Ñ', (tester) async {

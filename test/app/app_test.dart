@@ -1,7 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hangman/app/app.dart';
+import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
+import 'package:hangman/ui/core/view_models/sound_view_model.dart';
+import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/one_player/widgets/difficulty_screen.dart';
@@ -11,6 +14,7 @@ import 'package:hangman/ui/two_players/widgets/two_player_setup_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../fakes/fake_word_repository.dart';
+import '../helpers/fake_sound_effect_player.dart';
 import '../helpers/test_app.dart';
 
 void main() {
@@ -21,6 +25,9 @@ void main() {
     await tester.pumpWidget(
       App(
         localeViewModel: LocaleViewModel(),
+        soundViewModel: SoundViewModel(
+          SoundRepository(FakeSoundEffectPlayer()),
+        ),
         wordRepository: FakeWordRepository(const [
           Word(text: 'oso', category: 'Animales'),
         ]),
@@ -28,6 +35,21 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  testWidgets('sound is shared by every screen: muted stays muted', (
+    tester,
+  ) async {
+    await pumpApp(tester, const [Locale('es')]);
+    expect(find.byIcon(Icons.volume_up_rounded), findsOneWidget);
+
+    await tester.tap(find.byType(SoundToggleButton));
+    await tester.pump();
+    await tester.tap(find.text('1 jugador'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(DifficultyScreen), findsOneWidget);
+    expect(find.byIcon(Icons.volume_off_rounded), findsOneWidget);
+  });
 
   group('starting language', () {
     testWidgets('Spanish device opens in Spanish', (tester) async {

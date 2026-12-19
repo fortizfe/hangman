@@ -60,5 +60,9 @@
   "rematch": "Rematch",
   "exitMatchTitle": "Leave the game?",
   "exitMatchBody": "The score will be lost.",
-  "keepPlaying": "Keep playing"
+  "keepPlaying": "Keep playing",
+  "soundOn": "Sound on",
+  "soundOff": "Sound off",
+  "mute": "Mute",
+  "unmute": "Turn sound on"
 }

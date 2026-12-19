@@ -1,10 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/data/repositories/sound_repository.dart';
+import 'package:hangman/domain/models/sound_effect.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
+import 'package:hangman/ui/core/view_models/sound_view_model.dart';
+import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/announcements.dart';
+import '../../helpers/fake_sound_effect_player.dart';
 import '../../helpers/test_app.dart';
 
 const compact = Size(390, 844);
@@ -12,6 +17,7 @@ const expanded = Size(1280, 800);
 
 void main() {
   late List<String> events;
+  late FakeSoundEffectPlayer player;
 
   Widget screen({
     String first = 'Ana',
@@ -21,9 +27,11 @@ void main() {
     TextScaler textScaler = TextScaler.noScaling,
   }) {
     events = [];
+    player = FakeSoundEffectPlayer();
     return testApp(
       locale: locale,
       textScaler: textScaler,
+      sounds: SoundViewModel(SoundRepository(player)),
       TwoPlayerScreen(
         match: TwoPlayerMatch(
           firstName: first,
@@ -276,6 +284,52 @@ void main() {
 
     expect(find.text('¡Leo gana!'), findsOneWidget);
     expect(find.text('La palabra era OSO'), findsOneWidget);
+  });
+
+  testWidgets('rounds sound win or lose; the deciding one celebrates', (
+    tester,
+  ) async {
+    await start(tester, screen(target: 3));
+
+    for (final leoGuesses in [true, false]) {
+      await leoScores(tester, leoGuesses: leoGuesses);
+      expect(
+        player.played.last,
+        leoGuesses ? SoundEffect.win : SoundEffect.lose,
+      );
+      await tester.tap(find.text('Siguiente ronda'));
+      await tester.pumpAndSettle();
+    }
+    await leoScores(tester, leoGuesses: true);
+
+    expect(find.text('¡Leo gana!'), findsOneWidget);
+    expect(player.played.last, SoundEffect.celebration);
+    expect(
+      player.played.where((s) => s != SoundEffect.hit && s != SoundEffect.miss),
+      [SoundEffect.win, SoundEffect.lose, SoundEffect.celebration],
+      reason: 'the celebration replaces the last word sound',
+    );
+  });
+
+  testWidgets('the sound button is there in every phase', (tester) async {
+    await start(tester, screen(target: 3));
+    final sound = find.byType(SoundToggleButton);
+
+    expect(sound, findsOneWidget, reason: 'writing');
+    await write(tester, 'oso');
+    expect(sound, findsOneWidget, reason: 'hand-off');
+    await ready(tester);
+    expect(sound, findsOneWidget, reason: 'guessing');
+    await guess(tester, 'OS');
+    expect(sound, findsOneWidget, reason: 'round over');
+
+    for (final leoGuesses in [false, true]) {
+      await tester.tap(find.text('Siguiente ronda'));
+      await tester.pumpAndSettle();
+      await leoScores(tester, leoGuesses: leoGuesses);
+    }
+    expect(find.text('¡Leo gana!'), findsOneWidget);
+    expect(sound, findsOneWidget, reason: 'winner');
   });
 
   testWidgets('Menu after the match', (tester) async {

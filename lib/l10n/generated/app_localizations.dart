@@ -468,6 +468,30 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Seguir jugando'**
   String get keepPlaying;
+
+  /// Sound button state for screen readers.
+  ///
+  /// In es, this message translates to:
+  /// **'Sonido activado'**
+  String get soundOn;
+
+  /// Sound button state for screen readers.
+  ///
+  /// In es, this message translates to:
+  /// **'Sonido desactivado'**
+  String get soundOff;
+
+  /// Action of the sound button when sound is on (tooltip and hint).
+  ///
+  /// In es, this message translates to:
+  /// **'Silenciar'**
+  String get mute;
+
+  /// Action of the sound button when sound is off (tooltip and hint).
+  ///
+  /// In es, this message translates to:
+  /// **'Activar sonido'**
+  String get unmute;
 }
 
 class _AppLocalizationsDelegate

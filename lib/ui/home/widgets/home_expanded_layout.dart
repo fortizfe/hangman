@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/view_models/locale_view_model.dart';
+import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/kawaii_hangman.dart';
 import '../../core/widgets/language_selector.dart';
 import 'home_title.dart';
@@ -32,9 +33,8 @@ class HomeExpandedLayout extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.xl),
           child: Column(
             children: [
-              Align(
-                alignment: Alignment.centerRight,
-                child: LanguageSelector(viewModel: localeViewModel),
+              AppTopBar(
+                actions: [LanguageSelector(viewModel: localeViewModel)],
               ),
               Expanded(
                 child: Row(

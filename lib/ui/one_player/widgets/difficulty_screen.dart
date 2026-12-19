@@ -4,6 +4,7 @@ import '../../../domain/models/difficulty.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/kawaii_button.dart';
 
@@ -52,9 +53,11 @@ class DifficultyScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: BackTextButton(label: l10n.back, onPressed: onBack),
+                  AppTopBar(
+                    leading: BackTextButton(
+                      label: l10n.back,
+                      onPressed: onBack,
+                    ),
                   ),
                   const SizedBox(height: AppSpacing.m),
                   Semantics(

@@ -4,8 +4,10 @@ import '../../../data/repositories/word_repository.dart';
 import '../../../domain/models/difficulty.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/game_top_bar.dart';
+import '../../core/widgets/app_top_bar.dart';
+import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/hangman_round_view.dart';
+import '../../core/widgets/misses_left.dart';
 import '../view_models/game_status.dart';
 import '../view_models/game_view_model.dart';
 import 'game_over_panel.dart';
@@ -69,11 +71,15 @@ class _GameScreenState extends State<GameScreen> {
             game: game,
             languageCode: vm.languageCode,
             onGuess: vm.guess,
-            topBar: GameTopBar(
-              onExit: widget.onExit,
-              remaining: vm.status == GameStatus.playing
-                  ? game?.remainingMisses
-                  : null,
+            topBar: AppTopBar(
+              leading: BackTextButton(
+                label: l10n.exit,
+                onPressed: widget.onExit,
+              ),
+              actions: [
+                if (vm.status == GameStatus.playing && game != null)
+                  MissesLeft(remaining: game.remainingMisses),
+              ],
             ),
             hint: vm.difficulty.showsHint && game != null
                 ? HintChip(category: game.word.category)

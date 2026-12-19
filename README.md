@@ -18,7 +18,10 @@ incluye Android e iOS para más adelante.
   papeles se cambian tras cada palabra y gana quien llega antes a la meta.
 - Las tildes no hacen falta (la A descubre la á) y la Ñ tiene su propia tecla en
   español. Se juega con el teclado en pantalla o con el del ordenador.
-- No se guarda nada: al recargar la página se empieza de cero.
+- Suena un efecto al acertar, al fallar, al terminar cada palabra y al ganar una
+  partida de dos jugadores. El botón del altavoz, arriba a la derecha en todas
+  las pantallas, silencia o reactiva todos los sonidos.
+- No se guarda nada: al recargar la página se empieza de cero (con sonido).
 
 ## Requisitos
 
@@ -69,6 +72,23 @@ por categoría (el nombre de la categoría es la pista que ve el niño):
 `test/data/word_lists_test.dart` comprueba estas reglas, que no haya
 repetidas y que cada dificultad tenga al menos 20 palabras por idioma.
 
+## Sonidos
+
+`assets/sounds/*.wav` son obra propia: los genera
+`tool/generate_sounds.dart` con tonos suaves (sin muestras de terceros) y se
+publican con licencia CC0 (ver `assets/sounds/LICENSE.md`). Para cambiarlos,
+edita las notas del script y regenera:
+
+```sh
+dart run tool/generate_sounds.dart
+```
+
+Son WAV PCM mono de 16 bits, porque los reproducen todos los navegadores,
+Android e iOS sin códecs. `test/assets/sounds_test.dart` comprueba el formato,
+que cada efecto dure menos de 1 s y que esté la licencia. Se reproducen con
+`audioplayers`. Si un sonido falla (por ejemplo, porque el navegador bloquea el
+audio), el juego sigue sin él.
+
 ## Estructura
 
 ```
@@ -77,13 +97,17 @@ lib/
   app/                 App, router (go_router) y resolución de idioma
   domain/models/       reglas del juego (Dart puro): dificultad, partida, letras,
                        palabra secreta y marcador de 2 jugadores
-  data/                lectura de las listas de palabras y repositorio
+  data/                lectura de las listas de palabras, reproductor de
+                       sonidos (audioplayers) y repositorios
   l10n/                textos ES/EN (ARB) y código generado
-  ui/core/             tema kawaii, estado de idioma y widgets compartidos
+  ui/core/             tema kawaii, estado de idioma y de sonido, widgets
+                       compartidos (barra superior con el botón de sonido)
   ui/core/widgets/     tablero compartido (HangmanRoundView, teclado, huecos…)
   ui/<modo>/           one_player/ y two_players/ (view_models/ + widgets/)
 assets/fonts/          Fredoka (licencia SIL OFL 1.1, ver OFL.txt)
+assets/sounds/         efectos de sonido (CC0, generados por tool/)
 assets/words/          palabras por idioma y categoría
+tool/                  generate_sounds.dart
 web/vercel.json        rewrite de cualquier ruta a index.html
 ```
 

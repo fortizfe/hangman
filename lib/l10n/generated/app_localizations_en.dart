@@ -268,4 +268,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get keepPlaying => 'Keep playing';
+
+  @override
+  String get soundOn => 'Sound on';
+
+  @override
+  String get soundOff => 'Sound off';
+
+  @override
+  String get mute => 'Mute';
+
+  @override
+  String get unmute => 'Turn sound on';
 }

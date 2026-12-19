@@ -6,6 +6,7 @@ import '../../../domain/models/alphabet.dart';
 import '../../../domain/models/guess_outcome.dart';
 import '../../../domain/models/hangman_game.dart';
 import '../../../domain/models/letter_normalizer.dart';
+import '../../../domain/models/sound_effect.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_spacing.dart';
 import 'game_compact_layout.dart';
@@ -14,11 +15,12 @@ import 'hangman_mood.dart';
 import 'kawaii_hangman.dart';
 import 'kawaii_hangman_painter.dart';
 import 'letter_keyboard.dart';
+import 'sound_scope.dart';
 import 'word_slots.dart';
 
 /// One word of hangman, as both modes play it: drawing, slots and keyboard
-/// (on-screen and physical), each result announced, and at the end the
-/// mode's [endPanel] with focus on [endFocusNode]. With no [game] yet it shows
+/// (on-screen and physical), each result announced and heard, and at the end
+/// the mode's [endPanel] with focus on [endFocusNode]. With no [game] yet it shows
 /// [placeholder] (loading, errors).
 class HangmanRoundView extends StatefulWidget {
   const HangmanRoundView({
@@ -28,6 +30,7 @@ class HangmanRoundView extends StatefulWidget {
     required this.onGuess,
     required this.topBar,
     required this.endAnnouncement,
+    this.endSound,
     this.endPanel,
     this.endFocusNode,
     this.hint,
@@ -40,6 +43,9 @@ class HangmanRoundView extends StatefulWidget {
   final GuessOutcome Function(String letter) onGuess;
   final Widget topBar;
   final String Function(HangmanGame game) endAnnouncement;
+
+  /// Sound of the finished word; null (or no function) plays win or lose.
+  final SoundEffect? Function(HangmanGame game)? endSound;
   final Widget? endPanel;
   final FocusNode? endFocusNode;
   final Widget? hint;
@@ -80,6 +86,16 @@ class _HangmanRoundViewState extends State<HangmanRoundView> {
         Directionality.of(context),
       );
     }
+    // Same rule for sound: the ending plays instead of the last letter.
+    final sound = switch (outcome) {
+      AlreadyTried() || Ignored() => null,
+      _ when game.isOver =>
+        widget.endSound?.call(game) ??
+            (game.isWon ? SoundEffect.win : SoundEffect.lose),
+      Hit() => SoundEffect.hit,
+      Miss() => SoundEffect.miss,
+    };
+    if (sound != null) SoundScope.of(context).play(sound);
   }
 
   KeyEventResult _onKey(FocusNode node, KeyEvent event) {

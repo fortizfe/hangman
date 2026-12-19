@@ -4,6 +4,7 @@ import '../../../domain/models/two_player_match.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/kawaii_button.dart';
 import 'centered_phase.dart';
 import 'confetti.dart';
@@ -59,6 +60,7 @@ class _MatchOverViewState extends State<MatchOverView> {
       children: [
         const Positioned.fill(child: Confetti()),
         CenteredPhase(
+          topBar: const AppTopBar(),
           children: [
             ExcludeSemantics(
               child: Icon(

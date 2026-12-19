@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/ui/one_player/widgets/difficulty_screen.dart';
+import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/test_app.dart';
@@ -29,6 +30,12 @@ void main() {
     expect(find.text('6-8 letras · 10 fallos'), findsOneWidget);
     expect(find.text('Difícil'), findsOneWidget);
     expect(find.text('9-12 letras · 8 fallos'), findsOneWidget);
+  });
+
+  testWidgets('the sound button is in the top bar', (tester) async {
+    await tester.pumpWidget(screen());
+
+    expect(find.byType(SoundToggleButton), findsOneWidget);
   });
 
   testWidgets('reports the chosen difficulty and Back', (tester) async {
