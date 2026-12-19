@@ -1,4 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/data/services/sound_effect_player.dart';
 import 'package:hangman/domain/models/sound_effect.dart';
@@ -18,6 +19,13 @@ class _RecordingAudioPlayer extends Fake implements AudioPlayer {
   @override
   set positionUpdater(PositionUpdater? updater) =>
       calls.add(updater == null ? 'no position updates' : 'position updates');
+
+  @override
+  Future<void> setReleaseMode(ReleaseMode mode) =>
+      _record('release mode ${mode.name}');
+
+  @override
+  Future<void> dispose() => _record('dispose');
 
   @override
   Future<void> setSource(Source source) =>
@@ -48,6 +56,7 @@ void main() {
     expect(created, hasLength(2), reason: 'one player per effect');
     expect(created.first.calls, [
       'no position updates',
+      'release mode stop',
       'source sounds/hit.wav',
       'stop',
       'resume',
@@ -56,6 +65,7 @@ void main() {
     ]);
     expect(created.last.calls, [
       'no position updates',
+      'release mode stop',
       'source sounds/miss.wav',
       'stop',
       'resume',
@@ -70,20 +80,44 @@ void main() {
     await expectLater(sounds.play(SoundEffect.win), completes);
   });
 
-  test('a sound that cannot load is ignored and tried again later', () async {
-    var attempts = 0;
-    final sounds = SoundEffectPlayer(
-      createPlayer: () {
-        attempts++;
-        return _RecordingAudioPlayer(
-          failOn: attempts == 1 ? 'source sounds/lose.wav' : null,
-        );
-      },
-    );
+  test(
+    'a sound that cannot load is freed, ignored and tried again later',
+    () async {
+      final created = <_RecordingAudioPlayer>[];
+      final sounds = SoundEffectPlayer(
+        createPlayer: () {
+          final player = _RecordingAudioPlayer(
+            failOn: created.isEmpty ? 'source sounds/lose.wav' : null,
+          );
+          created.add(player);
+          return player;
+        },
+      );
 
-    await expectLater(sounds.play(SoundEffect.lose), completes);
-    await sounds.play(SoundEffect.lose);
+      await expectLater(sounds.play(SoundEffect.lose), completes);
+      await sounds.play(SoundEffect.lose);
 
-    expect(attempts, 2);
+      expect(created, hasLength(2));
+      expect(created.first.calls.last, 'dispose');
+    },
+  );
+
+  group('audio session', () {
+    test('Android: no audio focus, so other apps keep their music', () {
+      expect(
+        SoundEffectPlayer.audioContext().android.audioFocus,
+        AndroidAudioFocus.none,
+      );
+    });
+
+    test('iOS: ambient, so the silent switch mutes the game', () {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+
+      expect(
+        SoundEffectPlayer.audioContext().iOS.category,
+        AVAudioSessionCategory.ambient,
+      );
+    });
   });
 }

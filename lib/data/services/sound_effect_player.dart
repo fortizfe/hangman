@@ -15,14 +15,22 @@ class SoundEffectPlayer {
   final AudioPlayer Function() _createPlayer;
   final _players = <SoundEffect, Future<AudioPlayer>>{};
 
-  /// Short game sounds: on iOS they respect the silent switch and mix with
-  /// other apps' audio (ambient session). No effect on the web.
+  /// Short game sounds never interrupt other apps' audio: on iOS an ambient
+  /// session (respects the silent switch, mixes with music), on Android no
+  /// audio focus. No effect on the web.
   static Future<void> configureAudioSession() => _quietly(
     'audio session',
-    () => AudioPlayer.global.setAudioContext(
-      AudioContextConfig(respectSilence: true).build(),
-    ),
+    () => AudioPlayer.global.setAudioContext(audioContext()),
   );
+
+  static AudioContext audioContext() {
+    // `mixWithOthers` can't be combined with `respectSilence` in the config,
+    // so the Android focus is set on the built context.
+    final context = AudioContextConfig(respectSilence: true).build();
+    return context.copy(
+      android: context.android.copy(audioFocus: AndroidAudioFocus.none),
+    );
+  }
 
   Future<void> play(SoundEffect effect) => _quietly(effect.name, () async {
     final player = await (_players[effect] ??= _load(effect));
@@ -32,14 +40,18 @@ class SoundEffectPlayer {
 
   Future<AudioPlayer> _load(SoundEffect effect) async {
     // No position stream: nobody reads it, and its default updater requests
-    // a frame on every tick while a sound plays.
+    // a frame on every tick while a sound plays. ReleaseMode.stop keeps the
+    // loaded sound after stop() (the default, release, frees it: Android would
+    // not play it again and the web would fetch it on every letter).
     final player = _createPlayer()..positionUpdater = null;
     try {
+      await player.setReleaseMode(ReleaseMode.stop);
       await player.setSource(AssetSource('sounds/${effect.name}.wav'));
       return player;
     } catch (_) {
-      // Forget it so the next play tries again.
+      // Free it and forget it, so the next play tries again from scratch.
       _players.remove(effect);
+      await player.dispose();
       rethrow;
     }
   }
