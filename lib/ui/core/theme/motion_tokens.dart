@@ -7,7 +7,8 @@ abstract final class MotionTokens {
   static const double pressedScale = 0.97;
   static const double pressedOpacity = 0.7;
 
-  /// Cross-fade for state changes (letters revealed, drawing stages).
+  /// Cross-fade for state changes (letters revealed, a new drawing piece
+  /// with reduced motion).
   static const Duration fade = Duration(milliseconds: 200);
 
   /// A new drawing piece snapping into place after a miss: short, with a
@@ -17,9 +18,6 @@ abstract final class MotionTokens {
         duration: const Duration(milliseconds: 350),
         bounce: 0.3,
       );
-
-  /// The same new piece with reduced motion: a fade, no movement.
-  static const Duration blockFade = fade;
 
   /// One-off celebration (winner confetti).
   static const Duration celebration = Duration(milliseconds: 1500);

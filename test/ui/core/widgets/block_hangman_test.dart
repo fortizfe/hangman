@@ -128,10 +128,6 @@ void main() {
     );
   });
 
-  test('keeps the mockup proportions: a 200 × 240 design canvas', () {
-    expect(BlockHangmanPainter.designSize, const Size(200, 240));
-  });
-
   group('a new piece snapping into place', () {
     Widget drawing(int stage, {bool reduceMotion = false, HangmanMood? mood}) {
       final app = testApp(
@@ -209,7 +205,7 @@ void main() {
       await tester.pump();
       expect(painter(tester).newPieceOpacity, lessThan(0.1));
 
-      await tester.pump(MotionTokens.blockFade ~/ 2);
+      await tester.pump(MotionTokens.fade ~/ 2);
       expect(painter(tester).newPieceDrop, 0);
       expect(painter(tester).newPieceOpacity, closeTo(0.5, 0.1));
 

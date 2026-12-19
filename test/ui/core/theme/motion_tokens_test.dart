@@ -14,8 +14,4 @@ void main() {
     // Settled in well under half a second.
     expect((snap.x(0.45) - 1).abs(), lessThan(0.02));
   });
-
-  test('with reduced motion the block fades in as fast as other changes', () {
-    expect(MotionTokens.blockFade, MotionTokens.fade);
-  });
 }

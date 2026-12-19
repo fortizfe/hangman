@@ -45,7 +45,7 @@ class _BlockHangmanState extends State<BlockHangman>
     if (MediaQuery.disableAnimationsOf(context)) {
       _settle
         ..value = 0
-        ..animateTo(1, duration: MotionTokens.blockFade);
+        ..animateTo(1, duration: MotionTokens.fade);
     } else {
       _settle.animateWith(SpringSimulation(MotionTokens.blockSnap, 0, 1, 0));
     }
