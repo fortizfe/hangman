@@ -4,6 +4,7 @@ import '../../../domain/models/two_player_match.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/kawaii_button.dart';
 import 'centered_phase.dart';
@@ -65,9 +66,8 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
 
     return Scaffold(
       body: CenteredPhase(
-        topBar: Align(
-          alignment: Alignment.centerLeft,
-          child: BackTextButton(label: l10n.back, onPressed: widget.onBack),
+        topBar: AppTopBar(
+          leading: BackTextButton(label: l10n.back, onPressed: widget.onBack),
         ),
         children: [
           Semantics(

@@ -15,7 +15,8 @@ lib/
                                          que no hace nada si está silenciado.
   ui/core/
     view_models/sound_view_model.dart    (nuevo) ChangeNotifier: muted, toggle(), play(effect) → repositorio
-    widgets/sound_scope.dart             (nuevo) InheritedNotifier<SoundViewModel>; SoundScope.of(context)
+    widgets/sound_scope.dart             (nuevo) InheritedWidget con el SoundViewModel; SoundScope.of(context) (sin dependencia:
+                                         quien deba repintarse escucha el ViewModel con ListenableBuilder)
     widgets/sound_toggle_button.dart     (nuevo) IconButton 48×48, icono + tooltip + Semantics (estado y acción)
     widgets/app_top_bar.dart             (renombra game_top_bar.dart) leading opcional (Volver/Salir), estado opcional
                                          (fallos) y SIEMPRE el SoundToggleButton a la derecha
@@ -24,7 +25,7 @@ lib/
   ui/home, one_player/difficulty_screen, two_players/* (cambian) usan AppTopBar (la portada pone el botón junto al idioma;
                                          MatchOverView gana una barra superior solo con el botón)
   app/app.dart, main.dart               (cambian) SoundViewModel(SoundRepository(SoundEffectPlayer())) creado en main;
-                                         `MaterialApp.router(builder:)` lo pone en SoundScope sobre todas las rutas
+                                         `App` envuelve el MaterialApp.router en SoundScope (todas las rutas y diálogos)
   l10n/app_es.arb, app_en.arb            (cambian) soundOn, soundOff, mute, unmute
 README.md                                (cambia) sonidos: origen, licencia, cómo regenerarlos
 ```
@@ -32,7 +33,7 @@ README.md                                (cambia) sonidos: origen, licencia, có
 ## Decisiones
 - **Paquete `audioplayers` 6.8.1**: es el más simple para efectos cortos de assets y funciona en web, Android e iOS (además de escritorio). `just_audio` está pensado para listas y streaming, y `flutter_soloud` trae un motor nativo (FFI/wasm) excesivo para cinco efectos. Las dependencias que arrastra (`http`, `path_provider`…) solo se usan con fuentes por URL o ficheros, y aquí solo reproducimos assets. Se comprobará en el build web que no hay peticiones a otros hosts.
 - **Capas**: la regla de dependencias impide que `ui/` llame a un servicio, así que hay servicio → repositorio → ViewModel. El repositorio guarda la lógica real (el silencio). El ViewModel es lo que escucha el botón. El dominio solo tiene el enum; el motor del juego no sabe nada de audio.
-- **Compartir el ViewModel**: con `InheritedNotifier` del SDK, que es el peldaño del SDK antes que un paquete. Así se cierra el techo anotado en el plan 002 («cuando una pantalla profunda necesite algo compartido… `provider`»): el SDK lo cubre para un objeto y no hace falta `provider`. `LocaleViewModel` y `WordRepository` siguen pasándose por constructor, sin migrarlos. ponytail: un único `InheritedNotifier`. Techo: un tercer objeto compartido por pantallas profundas. Salida: `provider` en `app/` y migrar los tres.
+- **Compartir el ViewModel**: con un `InheritedWidget` del SDK, que es el peldaño del SDK antes que un paquete. `of` no crea dependencia (se puede llamar desde un callback) y el botón escucha el ViewModel con `ListenableBuilder`. Así se cierra el techo anotado en el plan 002 («cuando una pantalla profunda necesite algo compartido… `provider`»): el SDK lo cubre para un objeto y no hace falta `provider`. `LocaleViewModel` y `WordRepository` siguen pasándose por constructor, sin migrarlos. ponytail: un único `InheritedWidget`. Techo: un tercer objeto compartido por pantallas profundas. Salida: `provider` en `app/` y migrar los tres.
 - **Dónde suena**: solo en `HangmanRoundView`, el único punto por donde pasan todas las letras de los dos modos y los finales de palabra. La celebración la decide `TwoPlayerScreen` a través de `endSound`.
 - **Desbloqueo del audio en web**: el primer sonido siempre llega tras una pulsación (tecla o clic), así que el navegador ya lo permite. Si aun así falla, el error se traga y se registra con `debugPrint`. No se precarga nada antes de la primera interacción.
 - **Accesibilidad**: el sonido nunca es la única señal, porque los anuncios y las marcas ✓/✗ de HU-02 y HU-03 ya cubren cada evento. El botón expone `toggled`, una etiqueta con el estado y una pista con la acción, y se usa con Tab + Enter/Espacio como cualquier `IconButton`.

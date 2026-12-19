@@ -5,8 +5,10 @@ import '../../../domain/models/player_slot.dart';
 import '../../../domain/models/two_player_match.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/motion_tokens.dart';
-import '../../core/widgets/game_top_bar.dart';
+import '../../core/widgets/app_top_bar.dart';
+import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/hangman_round_view.dart';
+import '../../core/widgets/misses_left.dart';
 import '../view_models/two_player_phase.dart';
 import '../view_models/two_player_view_model.dart';
 import 'exit_match_dialog.dart';
@@ -88,7 +90,8 @@ class _TwoPlayerScreenState extends State<TwoPlayerScreen> {
     final vm = _viewModel;
     final match = vm.match;
     String name(PlayerSlot player) => playerName(l10n, match, player);
-    final topBar = GameTopBar(onExit: _exit);
+    final exit = BackTextButton(label: l10n.exit, onPressed: _exit);
+    final topBar = AppTopBar(leading: exit);
 
     switch (vm.phase) {
       case TwoPlayerPhase.writing:
@@ -123,9 +126,11 @@ class _TwoPlayerScreenState extends State<TwoPlayerScreen> {
           game: game,
           languageCode: vm.languageCode,
           onGuess: vm.guess,
-          topBar: GameTopBar(
-            onExit: _exit,
-            remaining: game.isOver ? null : game.remainingMisses,
+          topBar: AppTopBar(
+            leading: exit,
+            actions: [
+              if (!game.isOver) MissesLeft(remaining: game.remainingMisses),
+            ],
           ),
           scoreboard: Scoreboard(match: match, showGuesser: !game.isOver),
           endAnnouncement: (_) {

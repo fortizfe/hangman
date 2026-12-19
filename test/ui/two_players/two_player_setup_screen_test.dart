@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/player_slot.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_setup_screen.dart';
+import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/test_app.dart';
@@ -87,6 +88,12 @@ void main() {
     )) {
       expect(editable.autofillHints, isNull);
     }
+  });
+
+  testWidgets('the sound button is in the top bar', (tester) async {
+    await tester.pumpWidget(setup());
+
+    expect(find.byType(SoundToggleButton), findsOneWidget);
   });
 
   testWidgets('Back', (tester) async {

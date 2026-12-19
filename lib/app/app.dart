@@ -5,6 +5,8 @@ import '../data/repositories/word_repository.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../ui/core/theme/app_theme.dart';
 import '../ui/core/view_models/locale_view_model.dart';
+import '../ui/core/view_models/sound_view_model.dart';
+import '../ui/core/widgets/sound_scope.dart';
 import 'locale_resolver.dart';
 import 'router.dart';
 
@@ -12,10 +14,12 @@ class App extends StatefulWidget {
   const App({
     super.key,
     required this.localeViewModel,
+    required this.soundViewModel,
     required this.wordRepository,
   });
 
   final LocaleViewModel localeViewModel;
+  final SoundViewModel soundViewModel;
   final WordRepository wordRepository;
 
   @override
@@ -36,22 +40,25 @@ class _AppState extends State<App> {
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: widget.localeViewModel,
-      builder: (context, _) => MaterialApp.router(
-        onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light(),
-        darkTheme: AppTheme.dark(),
-        locale: widget.localeViewModel.override,
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: [
-          AppLocalizations.delegate,
-          ...GlobalMaterialLocalizations.delegates,
-        ],
-        localeListResolutionCallback: (deviceLocales, _) =>
-            resolveLocale(deviceLocales),
-        routerConfig: _router,
+    return SoundScope(
+      viewModel: widget.soundViewModel,
+      child: ListenableBuilder(
+        listenable: widget.localeViewModel,
+        builder: (context, _) => MaterialApp.router(
+          onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light(),
+          darkTheme: AppTheme.dark(),
+          locale: widget.localeViewModel.override,
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          localeListResolutionCallback: (deviceLocales, _) =>
+              resolveLocale(deviceLocales),
+          routerConfig: _router,
+        ),
       ),
     );
   }

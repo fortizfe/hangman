@@ -5,6 +5,7 @@ import 'package:hangman/ui/core/widgets/kawaii_button.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/ui/home/widgets/mode_buttons.dart';
+import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/test_app.dart';
@@ -45,6 +46,20 @@ void main() {
     expect(find.text('1 jugador'), findsOneWidget);
     expect(find.text('2 jugadores'), findsOneWidget);
   });
+
+  for (final (name, size) in [('compact', compact), ('expanded', expanded)]) {
+    testWidgets('$name: the sound button sits beside the language', (
+      tester,
+    ) async {
+      setWindowSize(tester, size);
+      await tester.pumpWidget(home());
+
+      final sound = tester.getRect(find.byType(SoundToggleButton));
+      final language = tester.getRect(find.byType(SegmentedButton<Locale>));
+      expect(sound.left, greaterThanOrEqualTo(language.right));
+      expect(sound.center.dy, closeTo(language.center.dy, 4));
+    });
+  }
 
   testWidgets('mode buttons report which mode was chosen', (tester) async {
     setWindowSize(tester, compact);
@@ -107,7 +122,7 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('keyboard focus goes language, 1 player, 2 players', (
+  testWidgets('keyboard focus goes language, sound, 1 player, 2 players', (
     tester,
   ) async {
     setWindowSize(tester, compact);
@@ -122,11 +137,18 @@ void main() {
         null;
 
     final order = <String>[];
-    for (var i = 0; i < 4; i++) {
+    bool focusInSound() =>
+        FocusManager.instance.primaryFocus?.context
+            ?.findAncestorWidgetOfExactType<SoundToggleButton>() !=
+        null;
+
+    for (var i = 0; i < 5; i++) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pump();
       if (focusInLanguage()) {
         order.add('language');
+      } else if (focusInSound()) {
+        order.add('sound');
       } else if (focusedButton() == ModeButtons.onePlayerKey) {
         order.add('one');
       } else if (focusedButton() == ModeButtons.twoPlayersKey) {
@@ -134,6 +156,6 @@ void main() {
       }
     }
 
-    expect(order, ['language', 'language', 'one', 'two']);
+    expect(order, ['language', 'language', 'sound', 'one', 'two']);
   });
 }

@@ -2,9 +2,10 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/hangman_game.dart';
 import 'package:hangman/domain/models/word.dart';
-import 'package:hangman/ui/core/widgets/game_top_bar.dart';
+import 'package:hangman/ui/core/widgets/app_top_bar.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/hangman_round_view.dart';
+import 'package:hangman/ui/core/widgets/misses_left.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,7 +52,9 @@ class _HostState extends State<_Host> {
           setState(() {});
           return outcome;
         },
-        topBar: GameTopBar(onExit: () {}, remaining: game.remainingMisses),
+        topBar: AppTopBar(
+          actions: [MissesLeft(remaining: game.remainingMisses)],
+        ),
         scoreboard: widget.scoreboard,
         endAnnouncement: (game) =>
             game.isWon ? 'won ${game.word.text}' : 'lost',

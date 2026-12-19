@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
+import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/announcements.dart';
@@ -276,6 +277,27 @@ void main() {
 
     expect(find.text('¡Leo gana!'), findsOneWidget);
     expect(find.text('La palabra era OSO'), findsOneWidget);
+  });
+
+  testWidgets('the sound button is there in every phase', (tester) async {
+    await start(tester, screen(target: 3));
+    final sound = find.byType(SoundToggleButton);
+
+    expect(sound, findsOneWidget, reason: 'writing');
+    await write(tester, 'oso');
+    expect(sound, findsOneWidget, reason: 'hand-off');
+    await ready(tester);
+    expect(sound, findsOneWidget, reason: 'guessing');
+    await guess(tester, 'OS');
+    expect(sound, findsOneWidget, reason: 'round over');
+
+    for (final leoGuesses in [false, true]) {
+      await tester.tap(find.text('Siguiente ronda'));
+      await tester.pumpAndSettle();
+      await leoScores(tester, leoGuesses: leoGuesses);
+    }
+    expect(find.text('¡Leo gana!'), findsOneWidget);
+    expect(sound, findsOneWidget, reason: 'winner');
   });
 
   testWidgets('Menu after the match', (tester) async {
