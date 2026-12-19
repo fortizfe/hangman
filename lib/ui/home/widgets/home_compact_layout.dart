@@ -11,8 +11,8 @@ import 'mode_buttons.dart';
 
 /// Narrow windows: one column that fills the screen without scrolling — the
 /// drawing takes the room left between the title and the buttons, which sit
-/// low, in the thumb zone. With enlarged text the column scrolls instead and
-/// the drawing keeps a fixed height.
+/// low, in the thumb zone. With enlarged text or a short window the column
+/// scrolls instead and the drawing keeps a fixed height.
 class HomeCompactLayout extends StatelessWidget {
   const HomeCompactLayout({
     super.key,
@@ -35,7 +35,8 @@ class HomeCompactLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fills =
-        MediaQuery.textScalerOf(context).scale(1) <= _maxFillTextScale;
+        MediaQuery.textScalerOf(context).scale(1) <= _maxFillTextScale &&
+        MediaQuery.sizeOf(context).height >= AppSpacing.shortHeight;
     final drawing = Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.l),
       child: Center(

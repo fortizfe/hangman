@@ -300,4 +300,15 @@ void main() {
     await tester.scrollUntilVisible(find.text('2 jugadores'), 100);
     expect(find.text('2 jugadores').hitTestable(), findsOneWidget);
   });
+
+  testWidgets('a short compact window scrolls instead of overflowing', (
+    tester,
+  ) async {
+    setWindowSize(tester, const Size(390, 330));
+    await tester.pumpWidget(home());
+
+    expect(tester.takeException(), isNull);
+    await tester.scrollUntilVisible(find.text('2 jugadores'), 100);
+    expect(find.text('2 jugadores').hitTestable(), findsOneWidget);
+  });
 }
