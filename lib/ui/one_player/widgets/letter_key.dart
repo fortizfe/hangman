@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/letter_state.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
+import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/pressable.dart';
 
 /// One keyboard letter. Once tried it is disabled and wears a ✓ or ✗ badge in
@@ -55,7 +56,9 @@ class LetterKey extends StatelessWidget {
           foregroundColor: WidgetStatePropertyAll(foreground),
           shape: const WidgetStatePropertyAll(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(14)),
+              borderRadius: BorderRadius.all(
+                Radius.circular(AppSpacing.radiusControl),
+              ),
             ),
           ),
           side: WidgetStateProperty.resolveWith(

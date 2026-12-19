@@ -54,6 +54,28 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  List<String> recordAnnouncements(WidgetTester tester) {
+    final announcements = <String>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockDecodedMessageHandler<dynamic>(
+      SystemChannels.accessibility,
+      (message) async {
+        final event = message as Map;
+        if (event['type'] == 'announce') {
+          announcements.add((event['data'] as Map)['message'] as String);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => messenger.setMockDecodedMessageHandler<dynamic>(
+        SystemChannels.accessibility,
+        null,
+      ),
+    );
+    return announcements;
+  }
+
   Future<void> start(
     WidgetTester tester,
     Widget app, {
@@ -151,24 +173,7 @@ void main() {
     });
 
     testWidgets('announces each result to screen readers', (tester) async {
-      final announcements = <String>[];
-      tester.binding.defaultBinaryMessenger
-          .setMockDecodedMessageHandler<dynamic>(SystemChannels.accessibility, (
-            message,
-          ) async {
-            final event = message as Map;
-            if (event['type'] == 'announce') {
-              announcements.add((event['data'] as Map)['message'] as String);
-            }
-            return null;
-          });
-      addTearDown(
-        () => tester.binding.defaultBinaryMessenger
-            .setMockDecodedMessageHandler<dynamic>(
-              SystemChannels.accessibility,
-              null,
-            ),
-      );
+      final announcements = recordAnnouncements(tester);
       await start(tester, game());
 
       await tapKey(tester, 'O');
@@ -178,6 +183,23 @@ void main() {
         '¡Bien! La O está 2 veces',
         'La Z no está. Te quedan 11 fallos',
       ]);
+    });
+
+    testWidgets('a letter off the on-screen keyboard is ignored', (
+      tester,
+    ) async {
+      await start(
+        tester,
+        game(
+          words: const [Word(text: 'cat', category: 'Animals')],
+          locale: const Locale('en'),
+        ),
+      );
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyN, character: 'ñ');
+      await tester.pumpAndSettle();
+
+      expect(find.text('12 misses left'), findsOneWidget);
     });
 
     testWidgets('the word is read as slots and letters', (tester) async {
@@ -214,6 +236,24 @@ void main() {
         ),
         findsOneWidget,
       );
+    });
+
+    testWidgets('winning and losing are announced with the word', (
+      tester,
+    ) async {
+      final announcements = recordAnnouncements(tester);
+      await start(tester, game(difficulty: Difficulty.hard));
+
+      await tapKey(tester, 'O');
+      await tapKey(tester, 'S');
+      expect(announcements.last, '¡Muy bien! La palabra era OSO');
+
+      await tester.tap(find.text('Otra palabra'));
+      await tester.pumpAndSettle();
+      for (final letter in 'BCDEFGHI'.split('')) {
+        await tapKey(tester, letter);
+      }
+      expect(announcements.last, '¡Casi! La palabra era PAN');
     });
 
     testWidgets('Another word starts a new game of the same difficulty', (

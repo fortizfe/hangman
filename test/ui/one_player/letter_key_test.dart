@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/letter_state.dart';
+import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/one_player/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -30,4 +31,21 @@ void main() {
       expect(mark.center.dx, lessThanOrEqualTo(key.right));
     });
   }
+
+  testWidgets('keys use the control radius of the theme', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        LetterKey(letter: 'M', state: LetterState.untried, onPressed: () {}),
+      ),
+    );
+
+    final shape =
+        tester
+                .widget<FilledButton>(find.byType(FilledButton))
+                .style!
+                .shape!
+                .resolve({})!
+            as RoundedRectangleBorder;
+    expect(shape.borderRadius, BorderRadius.circular(AppSpacing.radiusControl));
+  });
 }

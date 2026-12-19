@@ -69,10 +69,16 @@ class _GameScreenState extends State<GameScreen> {
 
   void _guess(String letter) {
     final l10n = AppLocalizations.of(context);
-    final message = switch (_viewModel!.guess(letter)) {
-      Hit(:final count) => l10n.letterHit(letter, count),
-      Miss(:final remaining) => l10n.letterMiss(letter, remaining),
-      AlreadyTried() || Ignored() => null,
+    final vm = _viewModel!;
+    final outcome = vm.guess(letter);
+    final word = vm.game!.word.text.toUpperCase();
+    // The end of the game replaces the last letter's result: it says more.
+    final message = switch ((vm.status, outcome)) {
+      (_, AlreadyTried() || Ignored()) => null,
+      (GameStatus.won, _) => '${l10n.youWon} ${l10n.theWordWas(word)}',
+      (GameStatus.lost, _) => '${l10n.youLost} ${l10n.theWordWas(word)}',
+      (_, Hit(:final count)) => l10n.letterHit(letter, count),
+      (_, Miss(:final remaining)) => l10n.letterMiss(letter, remaining),
     };
     if (message != null) {
       SemanticsService.sendAnnouncement(
@@ -88,9 +94,10 @@ class _GameScreenState extends State<GameScreen> {
     if (event is! KeyDownEvent || character == null || character.isEmpty) {
       return KeyEventResult.ignored;
     }
+    final vm = _viewModel!;
     final letter = normalizeLetter(character);
-    if (!isGuessableLetter(letter) ||
-        _viewModel!.status != GameStatus.playing) {
+    if (vm.status != GameStatus.playing ||
+        !LetterKeyboard.lettersFor(vm.languageCode).contains(letter)) {
       return KeyEventResult.ignored;
     }
     _guess(letter);
@@ -176,6 +183,9 @@ class _GameScreenState extends State<GameScreen> {
     final l10n = AppLocalizations.of(context);
     final game = vm.game;
     final children = switch (vm.status) {
+      // ponytail: a spinner, not a skeleton — the word list is a local asset
+      // and loads at once. Ceiling: a wait the child can notice. Upgrade:
+      // a skeleton of the slots and the keyboard with the same sizes.
       GameStatus.loading => [
         const Center(child: CircularProgressIndicator()),
         const SizedBox(height: AppSpacing.m),
