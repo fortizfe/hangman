@@ -268,4 +268,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get keepPlaying => 'Seguir jugando';
+
+  @override
+  String get soundOn => 'Sonido activado';
+
+  @override
+  String get soundOff => 'Sonido desactivado';
+
+  @override
+  String get mute => 'Silenciar';
+
+  @override
+  String get unmute => 'Activar sonido';
 }

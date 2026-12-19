@@ -373,5 +373,21 @@
   "keepPlaying": "Seguir jugando",
   "@keepPlaying": {
     "description": "Cancels leaving the game."
+  },
+  "soundOn": "Sonido activado",
+  "@soundOn": {
+    "description": "Sound button state for screen readers."
+  },
+  "soundOff": "Sonido desactivado",
+  "@soundOff": {
+    "description": "Sound button state for screen readers."
+  },
+  "mute": "Silenciar",
+  "@mute": {
+    "description": "Action of the sound button when sound is on (tooltip and hint)."
+  },
+  "unmute": "Activar sonido",
+  "@unmute": {
+    "description": "Action of the sound button when sound is off (tooltip and hint)."
   }
 }
