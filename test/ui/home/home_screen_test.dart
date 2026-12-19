@@ -160,13 +160,13 @@ void main() {
     expect(order, ['language', 'language', 'sound', 'one', 'two']);
   });
 
-  testWidgets('both mode buttons share the pink accent', (tester) async {
+  testWidgets('both mode buttons share the accent', (tester) async {
     setWindowSize(tester, compact);
     await tester.pumpWidget(home());
 
     for (final key in [ModeButtons.onePlayerKey, ModeButtons.twoPlayersKey]) {
       final button = tester.widget<KawaiiButton>(find.byKey(key));
-      expect(button.color, AppPalette.light.pink);
+      expect(button.color, AppPalette.light.accent);
     }
   });
 
@@ -178,7 +178,7 @@ void main() {
   });
 
   for (final (name, size, titleSize) in [
-    ('compact', compact, 40.0),
+    ('compact', compact, 44.0),
     ('expanded', expanded, 56.0),
   ]) {
     testWidgets('$name: the title is $titleSize px', (tester) async {

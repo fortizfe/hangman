@@ -34,7 +34,7 @@ class LetterKey extends StatelessWidget {
       LetterState.untried => (palette.surface, palette.ink, null, null),
       LetterState.hit => (
         palette.mint,
-        palette.onPastel,
+        palette.onPiece,
         Icons.check_rounded,
         l10n.keyHit,
       ),

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/widgets/kawaii_button.dart';
 import 'package:hangman/ui/core/widgets/pressable.dart';
 import 'package:material_ui/material_ui.dart';
@@ -30,31 +31,37 @@ void main() {
     expect(taps, 1);
   });
 
-  testWidgets('secondary: paper with a hairline and a 3 px focus ring', (
-    tester,
-  ) async {
-    var taps = 0;
-    await tester.pumpWidget(
-      testApp(
-        KawaiiButton.secondary(
-          icon: Icons.home_rounded,
-          label: const Text('Menú'),
-          onPressed: () => taps++,
+  testWidgets(
+    'secondary: paper with a 3 px outline that turns into the focus ring',
+    (tester) async {
+      var taps = 0;
+      await tester.pumpWidget(
+        testApp(
+          KawaiiButton.secondary(
+            icon: Icons.home_rounded,
+            label: const Text('Menú'),
+            onPressed: () => taps++,
+          ),
         ),
-      ),
-    );
+      );
 
-    const palette = AppPalette.light;
-    expect(find.byType(Pressable), findsOneWidget);
-    final style = tester.widget<FilledButton>(find.byType(FilledButton)).style!;
-    expect(style.backgroundColor!.resolve({}), palette.surface);
-    expect(style.foregroundColor!.resolve({}), palette.ink);
-    expect(style.side!.resolve({}), BorderSide(color: palette.hairline));
-    expect(
-      style.side!.resolve({WidgetState.focused}),
-      BorderSide(color: palette.focusRing, width: 3),
-    );
-    await tester.tap(find.text('Menú'));
-    expect(taps, 1);
-  });
+      const palette = AppPalette.light;
+      expect(find.byType(Pressable), findsOneWidget);
+      final style = tester
+          .widget<FilledButton>(find.byType(FilledButton))
+          .style!;
+      expect(style.backgroundColor!.resolve({}), palette.surface);
+      expect(style.foregroundColor!.resolve({}), palette.ink);
+      expect(
+        style.side!.resolve({}),
+        BorderSide(color: palette.outline, width: AppSpacing.outlineWidth),
+      );
+      expect(
+        style.side!.resolve({WidgetState.focused}),
+        BorderSide(color: palette.focusRing, width: AppSpacing.outlineWidth),
+      );
+      await tester.tap(find.text('Menú'));
+      expect(taps, 1);
+    },
+  );
 }

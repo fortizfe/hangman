@@ -66,7 +66,7 @@ class _MatchOverViewState extends State<MatchOverView> {
               child: Icon(
                 Icons.emoji_events_rounded,
                 size: 96,
-                color: palette.butter,
+                color: palette.sunflower,
               ),
             ),
             Semantics(
@@ -94,7 +94,7 @@ class _MatchOverViewState extends State<MatchOverView> {
             ),
             const SizedBox(height: AppSpacing.m),
             KawaiiButton(
-              color: palette.lavender,
+              color: palette.sunflower,
               icon: Icons.home_rounded,
               label: Text(l10n.menu),
               onPressed: widget.onMenu,

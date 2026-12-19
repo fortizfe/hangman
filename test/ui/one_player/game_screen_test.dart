@@ -320,7 +320,7 @@ void main() {
           matching: find.byType(KawaiiButton),
         ),
       );
-      expect(button('Otra palabra').color, AppPalette.light.pink);
+      expect(button('Otra palabra').color, AppPalette.light.accent);
       expect(button('Menú').color, isNull);
     });
 

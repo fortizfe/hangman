@@ -46,7 +46,7 @@ class GameOverPanel extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.l),
         KawaiiButton(
-          color: palette.pink,
+          color: palette.accent,
           icon: Icons.refresh_rounded,
           label: Text(l10n.anotherWord),
           onPressed: onAnotherWord,

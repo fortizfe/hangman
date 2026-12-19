@@ -34,8 +34,8 @@ class DifficultyScreen extends StatelessWidget {
     };
     final colors = {
       Difficulty.easy: palette.mint,
-      Difficulty.medium: palette.butter,
-      Difficulty.hard: palette.pink,
+      Difficulty.medium: palette.sunflower,
+      Difficulty.hard: palette.tomato,
     };
     const icons = {
       Difficulty.easy: Icons.star_border_rounded,
@@ -89,7 +89,7 @@ class DifficultyScreen extends StatelessWidget {
                                 difficulty.maxMisses,
                               ),
                               style: theme.textTheme.bodyMedium?.copyWith(
-                                color: palette.onPastel,
+                                color: palette.onPiece,
                               ),
                               textAlign: TextAlign.center,
                             ),

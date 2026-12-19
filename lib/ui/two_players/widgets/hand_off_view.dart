@@ -69,7 +69,7 @@ class _HandOffViewState extends State<HandOffView> {
         ),
         const SizedBox(height: AppSpacing.xl),
         KawaiiButton(
-          color: palette.butter,
+          color: palette.sunflower,
           icon: Icons.thumb_up_rounded,
           label: Text(l10n.imReady),
           onPressed: widget.onReady,

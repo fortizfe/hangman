@@ -20,7 +20,10 @@ class HintChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: palette.surface,
-        border: Border.all(color: palette.hairline),
+        border: Border.all(
+          color: palette.outline,
+          width: AppSpacing.outlineWidth,
+        ),
         borderRadius: BorderRadius.circular(AppSpacing.radiusControl),
       ),
       child: Text(

@@ -29,7 +29,7 @@ class ModeButtons extends StatelessWidget {
       children: [
         KawaiiButton(
           key: onePlayerKey,
-          color: palette.pink,
+          color: palette.accent,
           icon: Icons.person_rounded,
           label: Text(l10n.onePlayer),
           onPressed: onOnePlayer,
@@ -37,7 +37,7 @@ class ModeButtons extends StatelessWidget {
         const SizedBox(height: AppSpacing.m),
         KawaiiButton(
           key: twoPlayersKey,
-          color: palette.pink,
+          color: palette.accent,
           icon: Icons.people_rounded,
           label: Text(l10n.twoPlayers),
           onPressed: onTwoPlayers,

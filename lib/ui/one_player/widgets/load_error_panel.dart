@@ -24,7 +24,7 @@ class LoadErrorPanel extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.l),
         KawaiiButton(
-          color: Theme.of(context).extension<AppPalette>()!.butter,
+          color: Theme.of(context).extension<AppPalette>()!.sunflower,
           icon: Icons.refresh_rounded,
           label: Text(l10n.retry),
           onPressed: onRetry,

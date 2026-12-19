@@ -38,6 +38,9 @@ class KawaiiButton extends StatelessWidget {
     final style = switch (color) {
       final color? => ButtonStyle(
         backgroundColor: WidgetStatePropertyAll(color),
+        foregroundColor: WidgetStatePropertyAll(
+          color == palette.accent ? palette.onAccent : palette.onPiece,
+        ),
       ),
       null => ButtonStyle(
         backgroundColor: WidgetStatePropertyAll(palette.surface),

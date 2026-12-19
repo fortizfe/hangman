@@ -30,36 +30,39 @@ class ScoreCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.s),
         decoration: BoxDecoration(
-          color: guessing ? palette.lavender : palette.surface,
+          color: guessing ? palette.sunflower : palette.surface,
           borderRadius: BorderRadius.circular(AppSpacing.radiusControl),
-          border: Border.all(color: palette.ink, width: guessing ? 3 : 1.5),
+          border: Border.all(
+            color: palette.outline,
+            width: AppSpacing.outlineWidth,
+          ),
         ),
         child: Column(
           children: [
             Text(
               name,
               style: theme.textTheme.titleMedium?.copyWith(
-                color: guessing ? palette.onPastel : palette.ink,
+                color: guessing ? palette.onPiece : palette.ink,
               ),
               textAlign: TextAlign.center,
             ),
             Text(
               '$score',
               style: theme.textTheme.headlineSmall?.copyWith(
-                color: guessing ? palette.onPastel : palette.ink,
+                color: guessing ? palette.onPiece : palette.ink,
               ),
             ),
             if (guessing)
               Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(Icons.search_rounded, size: 18, color: palette.onPastel),
+                  Icon(Icons.search_rounded, size: 18, color: palette.onPiece),
                   const SizedBox(width: AppSpacing.xs),
                   Flexible(
                     child: Text(
                       l10n.guessingNow,
                       style: theme.textTheme.bodyMedium?.copyWith(
-                        color: palette.onPastel,
+                        color: palette.onPiece,
                       ),
                     ),
                   ),

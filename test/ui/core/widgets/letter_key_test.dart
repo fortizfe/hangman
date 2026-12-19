@@ -64,10 +64,13 @@ void main() {
         .style!
         .side!;
     const palette = AppPalette.light;
-    expect(side.resolve({}), BorderSide(color: palette.hairline));
+    expect(
+      side.resolve({}),
+      BorderSide(color: palette.outline, width: AppSpacing.outlineWidth),
+    );
     expect(
       side.resolve({WidgetState.focused}),
-      const BorderSide(color: Color(0xFF7B4FD6), width: 3),
+      BorderSide(color: palette.focusRing, width: AppSpacing.outlineWidth),
     );
   });
 }
