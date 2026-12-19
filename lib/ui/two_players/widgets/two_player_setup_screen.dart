@@ -26,6 +26,9 @@ class TwoPlayerSetupScreen extends StatefulWidget {
 }
 
 class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
+  /// Up to this text scale the points and Start share a row.
+  static const double _maxRowTextScale = 1.3;
+
   final _firstName = TextEditingController();
   final _secondName = TextEditingController();
   int _target = TwoPlayerMatch.defaultTarget;
@@ -65,11 +68,14 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
       decoration: InputDecoration(labelText: l10n.playerNameLabel(number)),
     );
 
-    // A phone in landscape: names side by side, points beside Start.
+    // A phone in landscape: names side by side, points beside Start. Larger
+    // text goes back to the stacked column (with scroll), where Start keeps
+    // the full width.
     final size = MediaQuery.sizeOf(context);
     final wide =
         size.width >= AppSpacing.compactBreakpoint &&
-        size.height < AppSpacing.shortHeight;
+        size.height < AppSpacing.shortHeight &&
+        MediaQuery.textScalerOf(context).scale(1) <= _maxRowTextScale;
     final points = Column(
       mainAxisSize: MainAxisSize.min,
       children: [

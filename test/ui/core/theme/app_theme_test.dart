@@ -73,6 +73,13 @@ void main() {
     }
   });
 
+  test('dialogs leave the block to BlockPanel: no fill, no elevation', () {
+    for (final (theme, _) in themes) {
+      expect(theme.dialogTheme.backgroundColor, Colors.transparent);
+      expect(theme.dialogTheme.elevation, 0);
+    }
+  });
+
   test('text fields are filled blocks that show focus and errors', () {
     for (final (theme, palette) in themes) {
       final input = theme.inputDecorationTheme;

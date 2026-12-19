@@ -74,8 +74,7 @@ class BlockChoice<T> extends StatelessWidget {
       child: Wrap(
         alignment: WrapAlignment.center,
         spacing: AppSpacing.s,
-        // Room for each block's shadow when the options wrap.
-        runSpacing: AppSpacing.s + AppSpacing.blockDepth,
+        runSpacing: AppSpacing.s,
         children: [for (final (value, text) in options) option(value, text)],
       ),
     );

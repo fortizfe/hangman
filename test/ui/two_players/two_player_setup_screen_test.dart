@@ -255,6 +255,23 @@ void main() {
       expect(tester.getRect(field(2)).bottom, lessThanOrEqualTo(visible));
     });
 
+    for (final size in [const Size(852, 393), const Size(667, 375)]) {
+      testWidgets('landscape ${size.width.toInt()}×${size.height.toInt()} '
+          'at 200 %: Start keeps its word on one line', (tester) async {
+        setPhone(tester, size, iPhoneLandscape.$2);
+        await tester.pumpWidget(setup(textScaler: const TextScaler.linear(2)));
+
+        expect(tester.takeException(), isNull);
+        await tester.ensureVisible(find.text('Empezar'));
+        final text = tester.getSize(find.text('Empezar'));
+        final style = tester.widget<Text>(find.text('Empezar'));
+        expect(style.data, 'Empezar');
+        // One line: no taller than the line height of its font at 200 %.
+        expect(text.height, lessThan(80));
+        expect(text.width, greaterThan(text.height));
+      });
+    }
+
     testWidgets('text at 200 % scrolls without overflowing', (tester) async {
       setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
       await tester.pumpWidget(setup(textScaler: const TextScaler.linear(2)));
