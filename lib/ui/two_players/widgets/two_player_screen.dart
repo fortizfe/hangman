@@ -112,6 +112,7 @@ class _TwoPlayerScreenState extends State<TwoPlayerScreen> {
           key: const ValueKey('matchOver'),
           match: match,
           winnerName: name(match.winner!),
+          lastWord: vm.game!.word.text,
           onRematch: vm.rematch,
           onMenu: widget.onMenu,
         );
@@ -129,11 +130,12 @@ class _TwoPlayerScreenState extends State<TwoPlayerScreen> {
           scoreboard: Scoreboard(match: match, showGuesser: !game.isOver),
           endAnnouncement: (_) {
             final winner = match.winner;
-            final headline = winner == null
-                ? l10n.pointFor(name(vm.lastScorer!))
-                : l10n.winner(name(winner));
-            final separator = winner == null ? '. ' : ' ';
-            return '$headline$separator${scoreLine(l10n, match)}';
+            final score = scoreLine(l10n, match);
+            if (winner == null) {
+              return '${l10n.pointFor(name(vm.lastScorer!))}. $score';
+            }
+            final word = l10n.theWordWas(game.word.text);
+            return '${l10n.winner(name(winner))} $word. $score';
           },
           endFocusNode: _nextRoundFocus,
           endPanel: vm.lastScorer == null

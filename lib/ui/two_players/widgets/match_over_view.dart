@@ -15,12 +15,17 @@ class MatchOverView extends StatefulWidget {
     super.key,
     required this.match,
     required this.winnerName,
+    required this.lastWord,
     required this.onRematch,
     required this.onMenu,
   });
 
   final TwoPlayerMatch match;
   final String winnerName;
+
+  /// The word of the round that decided the match, shown so nobody loses
+  /// without seeing it.
+  final String lastWord;
   final VoidCallback onRematch;
   final VoidCallback onMenu;
 
@@ -69,6 +74,11 @@ class _MatchOverViewState extends State<MatchOverView> {
                 style: theme.textTheme.displaySmall,
                 textAlign: TextAlign.center,
               ),
+            ),
+            Text(
+              l10n.theWordWas(widget.lastWord),
+              style: theme.textTheme.titleMedium,
+              textAlign: TextAlign.center,
             ),
             const SizedBox(height: AppSpacing.l),
             Scoreboard(match: widget.match, showGuesser: false),

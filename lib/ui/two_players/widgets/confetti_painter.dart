@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/theme/motion_tokens.dart';
+
 /// Pastel confetti that falls from the top and settles scattered over the
 /// area as [progress] goes from 0 to 1.
 class ConfettiPainter extends CustomPainter {
@@ -19,7 +21,7 @@ class ConfettiPainter extends CustomPainter {
       final x = random.nextDouble() * size.width;
       final restY = random.nextDouble() * size.height;
       final delay = random.nextDouble() * 0.4;
-      final t = Curves.easeOut.transform(
+      final t = MotionTokens.celebrationCurve.transform(
         ((progress - delay) / (1 - delay)).clamp(0.0, 1.0),
       );
       final y = -20 + (restY + 20) * t;

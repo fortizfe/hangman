@@ -77,6 +77,9 @@ class _WriteWordViewState extends State<WriteWordView> {
           obscureText: _hidden,
           autocorrect: false,
           enableSuggestions: false,
+          // No autofill: on the web this field is an <input type=password>,
+          // and a password manager must never save or fill the secret word.
+          autofillHints: null,
           textInputAction: TextInputAction.done,
           onChanged: (_) => widget.onChanged(),
           onSubmitted: widget.onSubmit,

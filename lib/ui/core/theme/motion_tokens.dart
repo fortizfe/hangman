@@ -12,4 +12,5 @@ abstract final class MotionTokens {
 
   /// One-off celebration (winner confetti).
   static const Duration celebration = Duration(milliseconds: 1500);
+  static const Curve celebrationCurve = Curves.easeOut;
 }

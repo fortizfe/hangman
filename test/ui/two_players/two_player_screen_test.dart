@@ -104,6 +104,11 @@ void main() {
       expect(editable().obscureText, isTrue);
       expect(editable().autocorrect, isFalse);
       expect(editable().enableSuggestions, isFalse);
+      expect(
+        editable().autofillHints,
+        isNull,
+        reason: 'no password manager may save or fill the secret word',
+      );
       expect(editable().focusNode.hasFocus, isTrue);
 
       await tester.tap(find.byTooltip('Mostrar palabra'));
@@ -241,7 +246,8 @@ void main() {
     }
 
     expect(find.text('¡Leo gana!'), findsOneWidget);
-    expect(announcements.last, '¡Leo gana! Ana 0, Leo 3');
+    expect(announcements.last, '¡Leo gana! La palabra era OSO. Ana 0, Leo 3');
+    expect(find.text('La palabra era OSO'), findsOneWidget);
     expect(hasFocus(tester, 'Revancha'), isTrue);
 
     await tester.tap(find.text('Revancha'));
@@ -250,6 +256,26 @@ void main() {
 
     await leoScores(tester, leoGuesses: true);
     expect(find.bySemanticsLabel(RegExp(r'^Leo: 1 punto')), findsOneWidget);
+  });
+
+  testWidgets('a match won on a failed word still shows that word', (
+    tester,
+  ) async {
+    await start(tester, screen(target: 3));
+
+    // Leo 1 (guessed), Leo 2 (Ana fails), Ana 1 (Leo fails), Leo 3 (Ana fails).
+    for (final letters in ['OS', 'ABCDEFGHIJ', 'ABCDEFGHIJ', 'ABCDEFGHIJ']) {
+      await write(tester, 'oso');
+      await ready(tester);
+      await guess(tester, letters);
+      if (find.text('Siguiente ronda').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Siguiente ronda'));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    expect(find.text('¡Leo gana!'), findsOneWidget);
+    expect(find.text('La palabra era OSO'), findsOneWidget);
   });
 
   testWidgets('Menu after the match', (tester) async {
