@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_spacing.dart';
+import 'fill_column.dart';
 
-/// Narrow windows: one column that fills the screen without scrolling — top
-/// bar, scoreboard (if any), [status], the drawing in the room that is left,
-/// and the board. With enlarged text or a short window it scrolls instead and
-/// the drawing keeps a fixed height.
+/// Narrow windows: one column — top bar, scoreboard (if any), [status], the
+/// drawing in the room that is left, and the board. It fills the screen
+/// without scrolling when everything fits; when it doesn't (a small phone,
+/// enlarged text) the drawing keeps a minimum height and the column scrolls,
+/// so no key is ever cut off.
 class GameCompactLayout extends StatelessWidget {
   const GameCompactLayout({
     super.key,
@@ -16,9 +18,7 @@ class GameCompactLayout extends StatelessWidget {
     this.status,
   });
 
-  /// Up to this text scale the game fits; beyond it, it scrolls.
-  static const double _maxFillTextScale = 1.3;
-  static const double _scrollingDrawingHeight = 190;
+  static const double _minDrawingHeight = 190;
 
   /// Side margin: 12 px, so 7 keys of 48 px fit across an iPhone 16.
   static const double _sideMargin = AppSpacing.s + AppSpacing.xs;
@@ -31,42 +31,36 @@ class GameCompactLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final fills =
-        MediaQuery.textScalerOf(context).scale(1) <= _maxFillTextScale &&
-        MediaQuery.sizeOf(context).height >= AppSpacing.shortHeight;
-    final centredDrawing = Center(child: drawing);
-    final column = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        topBar,
-        if (scoreboard case final scoreboard?) ...[
-          const SizedBox(height: AppSpacing.s),
-          scoreboard,
-        ],
-        if (status case final status?) ...[
-          const SizedBox(height: AppSpacing.s),
-          status,
-        ],
-        const SizedBox(height: AppSpacing.s),
-        if (fills)
-          Expanded(child: centredDrawing)
-        else
-          SizedBox(height: _scrollingDrawingHeight, child: centredDrawing),
-        const SizedBox(height: AppSpacing.s),
-        board,
-      ],
-    );
+    const gap = SizedBox(height: AppSpacing.s);
+    final before = [
+      topBar,
+      if (scoreboard case final scoreboard?) ...[gap, scoreboard],
+      if (status case final status?) ...[gap, status],
+      gap,
+    ];
     const padding = EdgeInsets.symmetric(
       horizontal: _sideMargin,
       vertical: AppSpacing.s,
     );
-    // Each part (drawing, word, keys…) keeps its own screen-reader node, as
-    // the scroll view gave them before.
+    // Each part (drawing, word, keys…) keeps its own screen-reader node.
     return Semantics(
       explicitChildNodes: true,
-      child: fills
-          ? Padding(padding: padding, child: column)
-          : SingleChildScrollView(padding: padding, child: column),
+      child: LayoutBuilder(
+        builder: (context, constraints) => SingleChildScrollView(
+          padding: padding,
+          child: FillColumn(
+            fillIndex: before.length,
+            minFillHeight: _minDrawingHeight,
+            height: constraints.maxHeight - padding.vertical,
+            children: [
+              ...before,
+              Center(child: drawing),
+              gap,
+              board,
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

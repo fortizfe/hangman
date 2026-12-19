@@ -10,7 +10,8 @@
 | `lib/ui/core/widgets/word_slots.dart` | `reveal` opcional (la palabra entera al acabar): las letras no adivinadas se pintan en un hueco relleno (`muted`, con contorno) en vez de subrayado |
 | `lib/ui/core/widgets/misses_left.dart` | `total`: texto + fila de `total` puntos (llenos tomate los que quedan, vacíos con contorno); los puntos excluidos de la semántica |
 | `lib/ui/core/widgets/hangman_round_view.dart` | pinta el contador de fallos (`status`) mientras se juega; quita `hint` (va en la barra); al acabar pasa `reveal` |
-| `lib/ui/core/widgets/game_compact_layout.dart` | sin scroll: barra, marcador, estado, dibujo `Expanded`, tablero; scroll con texto > 130 % o altura < 500 |
+| `lib/ui/core/widgets/game_compact_layout.dart` | barra, marcador, estado, dibujo con el espacio que sobra (mín. 190 px) y tablero; mide con `FillColumn` y solo hace scroll si no cabe (móvil pequeño, texto grande) |
+| `lib/ui/core/widgets/fill_column.dart` + `render_fill_column.dart` (nuevos) | columna que da a una pieza lo que dejan las demás sin desbordar; `Expanded` no sirve dentro de un scroll y `IntrinsicHeight` falla con el `LayoutBuilder` del teclado |
 | `lib/ui/core/widgets/game_expanded_layout.dart` | estado sobre el tablero; reparto 1:2 (dibujo:tablero); con altura < 500 márgenes y huecos de 8 |
 | `lib/ui/one_player/widgets/game_screen.dart` | `HintChip` en las acciones de la barra; sin `MissesLeft` en la barra |
 | `lib/ui/two_players/widgets/two_player_screen.dart` | sin `MissesLeft` en la barra (lo pinta la ronda) |

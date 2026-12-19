@@ -604,4 +604,27 @@ void main() {
       expectControlsInside(tester, iPhoneLandscape.$1, iPhoneLandscape.$2);
     });
   });
+
+  group('small screens scroll instead of cutting keys off', () {
+    for (final size in [const Size(320, 568), const Size(320, 640)]) {
+      testWidgets('${size.width.toInt()}×${size.height.toInt()}: '
+          'no overflow and the last key can be reached', (tester) async {
+        await start(tester, game(), size: size);
+
+        expect(tester.takeException(), isNull);
+        await tester.ensureVisible(key('Z'));
+        await tester.pumpAndSettle();
+        await tester.tap(key('Z'));
+        await tester.pumpAndSettle();
+        expect(find.text('Te quedan 11 fallos'), findsOneWidget);
+      });
+    }
+
+    testWidgets('a roomy phone still fills the screen without scrolling', (
+      tester,
+    ) async {
+      await start(tester, game());
+      expectNoScroll(tester);
+    });
+  });
 }
