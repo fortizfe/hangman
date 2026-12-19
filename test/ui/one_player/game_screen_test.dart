@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/fake_word_repository.dart';
 import '../../helpers/announcements.dart';
+import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/test_app.dart';
 
 const oso = Word(text: 'oso', category: 'Animales');
@@ -429,4 +430,28 @@ void main() {
 
     expect(tester.takeException(), isNull);
   });
+
+  for (final (name, phone) in [
+    ('portrait', iPhonePortrait),
+    ('landscape', iPhoneLandscape),
+  ]) {
+    testWidgets('iPhone 16 $name: no control under the system UI', (
+      tester,
+    ) async {
+      setPhone(tester, phone.$1, phone.$2);
+      await tester.pumpWidget(game());
+      await tester.pumpAndSettle();
+      expectControlsInside(tester, phone.$1, phone.$2);
+    });
+
+    testWidgets('iPhone 16 $name: the load error stays clear of it too', (
+      tester,
+    ) async {
+      setPhone(tester, phone.$1, phone.$2);
+      await tester.pumpWidget(game(failuresLeft: 1));
+      await tester.pumpAndSettle();
+      expect(find.text('Reintentar'), findsOneWidget);
+      expectControlsInside(tester, phone.$1, phone.$2);
+    });
+  }
 }

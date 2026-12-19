@@ -5,6 +5,7 @@ import 'package:hangman/ui/two_players/widgets/two_player_setup_screen.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/test_app.dart';
 
 void main() {
@@ -166,6 +167,19 @@ void main() {
       await tester.pumpWidget(setup(textScaler: const TextScaler.linear(2)));
 
       expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final (name, phone) in [
+    ('portrait', iPhonePortrait),
+    ('landscape', iPhoneLandscape),
+  ]) {
+    testWidgets('iPhone 16 $name: no control under the system UI', (
+      tester,
+    ) async {
+      setPhone(tester, phone.$1, phone.$2);
+      await tester.pumpWidget(setup());
+      expectControlsInside(tester, phone.$1, phone.$2);
     });
   }
 }
