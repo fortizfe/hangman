@@ -10,11 +10,13 @@ incluye Android e iOS para más adelante.
 
 ## Cómo se juega
 
-- **1 jugador**: se elige fácil (3-5 letras, 12 fallos), medio (6-8, 10 fallos)
-  o difícil (9-12, 8 fallos, sin pista) y se adivinan palabras al azar.
+- **1 jugador**: se elige fácil (12 fallos, con pista), medio (9 fallos, pista
+  por 1 fallo) o difícil (6 fallos, sin pista) y se adivinan palabras al azar.
+  Cada modo tiene sus palabras: fácil, las de letras comunes; difícil, las de
+  letras raras (ver abajo).
 - **2 jugadores**: nombres opcionales y meta de 3, 5 o 7 puntos. Uno escribe una
-  palabra secreta, pasa el dispositivo y el otro la adivina (10 fallos, sin
-  pista). Si la acierta, el punto es suyo; si no, de quien la escribió. Los
+  palabra secreta de 4 a 12 letras, pasa el dispositivo y el otro la adivina
+  (10 fallos, sin pista). Si la acierta, el punto es suyo; si no, de quien la escribió. Los
   papeles se cambian tras cada palabra y gana quien llega antes a la meta.
 - Las tildes no hacen falta (la A descubre la á) y la Ñ tiene su propia tecla en
   español. Se juega con el teclado en pantalla o con el del ordenador.
@@ -66,11 +68,19 @@ por categoría (el nombre de la categoría es la pista que ve el niño):
 ```
 
 - Solo letras, en minúscula, de 3 a 12 letras; las tildes y la ñ se escriben tal cual.
-- La dificultad sale de la longitud: fácil 3-5, medio 6-8, difícil 9-12.
+- El juego solo usa las de 4 letras o más.
+- La dificultad no sale de la longitud (en español, una palabra corta cuesta
+  más), sino de las letras: cada palabra se puntúa con los fallos de alguien
+  que prueba las letras del idioma de la más a la menos frecuente
+  (`guessingMisses` en `lib/domain/models/word_difficulty.dart`). Las palabras
+  de cada idioma se ordenan por esa puntuación y se parten en tercios: fácil,
+  medio y difícil. Una palabra con k, z, ñ o j, o con pocas letras distintas
+  («kiwi», «pizza»), acaba en difícil.
 - Que sean palabras aptas para niños.
 
 `test/data/word_lists_test.dart` comprueba estas reglas, que no haya
-repetidas y que cada dificultad tenga al menos 20 palabras por idioma.
+repetidas y que cada dificultad tenga al menos 40 palabras por idioma y cueste
+más de media que la anterior.
 
 ## Sonidos
 
