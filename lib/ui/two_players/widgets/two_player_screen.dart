@@ -2,6 +2,7 @@ import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/player_slot.dart';
+import '../../../domain/models/sound_effect.dart';
 import '../../../domain/models/two_player_match.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/motion_tokens.dart';
@@ -133,6 +134,9 @@ class _TwoPlayerScreenState extends State<TwoPlayerScreen> {
             ],
           ),
           scoreboard: Scoreboard(match: match, showGuesser: !game.isOver),
+          // The word that wins the match celebrates instead.
+          endSound: (_) =>
+              match.winner != null ? SoundEffect.celebration : null,
           endAnnouncement: (_) {
             final winner = match.winner;
             final score = scoreLine(l10n, match);

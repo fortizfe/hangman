@@ -1,7 +1,10 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/domain/models/hangman_game.dart';
+import 'package:hangman/domain/models/sound_effect.dart';
 import 'package:hangman/domain/models/word.dart';
+import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/widgets/app_top_bar.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/hangman_round_view.dart';
@@ -11,6 +14,7 @@ import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/announcements.dart';
+import '../../../helpers/fake_sound_effect_player.dart';
 import '../../../helpers/test_app.dart';
 
 const compact = Size(390, 844);
@@ -18,11 +22,17 @@ const expanded = Size(1280, 800);
 
 /// Plays [word] on the round view the way a screen would.
 class _Host extends StatefulWidget {
-  const _Host({required this.word, this.languageCode = 'es', this.scoreboard});
+  const _Host({
+    required this.word,
+    this.languageCode = 'es',
+    this.scoreboard,
+    this.endSound,
+  });
 
   final String word;
   final String languageCode;
   final Widget? scoreboard;
+  final SoundEffect? Function(HangmanGame game)? endSound;
 
   @override
   State<_Host> createState() => _HostState();
@@ -58,6 +68,7 @@ class _HostState extends State<_Host> {
         scoreboard: widget.scoreboard,
         endAnnouncement: (game) =>
             game.isWon ? 'won ${game.word.text}' : 'lost',
+        endSound: widget.endSound,
         endFocusNode: endFocus,
         endPanel: FilledButton(
           focusNode: endFocus,
@@ -70,9 +81,19 @@ class _HostState extends State<_Host> {
 }
 
 void main() {
+  late FakeSoundEffectPlayer player;
+  late SoundViewModel sounds;
+
+  setUp(() {
+    player = FakeSoundEffectPlayer();
+    sounds = SoundViewModel(SoundRepository(player));
+  });
+
   Future<void> start(WidgetTester tester, Widget host, {Size size = compact}) {
     setWindowSize(tester, size);
-    return tester.pumpWidget(testApp(host)).then((_) => tester.pumpAndSettle());
+    return tester
+        .pumpWidget(testApp(host, sounds: sounds))
+        .then((_) => tester.pumpAndSettle());
   }
 
   Finder key(String letter) =>
@@ -86,6 +107,75 @@ void main() {
     await tester.sendKeyEvent(key, character: c);
     await tester.pumpAndSettle();
   }
+
+  group('sounds', () {
+    testWidgets('a hit and a miss, with either keyboard; repeats are silent', (
+      tester,
+    ) async {
+      await start(tester, const _Host(word: 'oso'));
+
+      await tester.tap(key('O'));
+      await tester.pumpAndSettle();
+      await press(tester, LogicalKeyboardKey.keyZ, 'z');
+      await tester.tap(key('O'));
+      await tester.pumpAndSettle();
+
+      expect(player.played, [SoundEffect.hit, SoundEffect.miss]);
+    });
+
+    testWidgets('the guessed word plays win instead of the last hit', (
+      tester,
+    ) async {
+      await start(tester, const _Host(word: 'oso'));
+
+      await press(tester, LogicalKeyboardKey.keyO, 'o');
+      await press(tester, LogicalKeyboardKey.keyS, 's');
+
+      expect(player.played, [SoundEffect.hit, SoundEffect.win]);
+    });
+
+    testWidgets('the lost word plays lose instead of the last miss', (
+      tester,
+    ) async {
+      await start(tester, const _Host(word: 'oso'));
+
+      for (final (key, c) in [
+        (LogicalKeyboardKey.keyA, 'a'),
+        (LogicalKeyboardKey.keyB, 'b'),
+        (LogicalKeyboardKey.keyC, 'c'),
+      ]) {
+        await press(tester, key, c);
+      }
+
+      expect(player.played, [
+        SoundEffect.miss,
+        SoundEffect.miss,
+        SoundEffect.lose,
+      ]);
+    });
+
+    testWidgets('the screen can choose the ending sound', (tester) async {
+      await start(
+        tester,
+        _Host(word: 'oso', endSound: (_) => SoundEffect.celebration),
+      );
+
+      await press(tester, LogicalKeyboardKey.keyO, 'o');
+      await press(tester, LogicalKeyboardKey.keyS, 's');
+
+      expect(player.played.last, SoundEffect.celebration);
+    });
+
+    testWidgets('muted, nothing plays', (tester) async {
+      await start(tester, const _Host(word: 'oso'));
+      sounds.toggle();
+
+      await press(tester, LogicalKeyboardKey.keyO, 'o');
+      await press(tester, LogicalKeyboardKey.keyZ, 'z');
+
+      expect(player.played, isEmpty);
+    });
+  });
 
   testWidgets('physical keys guess, but only letters of the keyboard', (
     tester,
