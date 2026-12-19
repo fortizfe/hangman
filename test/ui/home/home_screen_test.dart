@@ -311,4 +311,38 @@ void main() {
     await tester.scrollUntilVisible(find.text('2 jugadores'), 100);
     expect(find.text('2 jugadores').hitTestable(), findsOneWidget);
   });
+
+  for (final (locale, description) in [
+    (
+      const Locale('es'),
+      'Un monstruito lila con cuernos y sonriente, junto a una horca de '
+          'bloques de colores',
+    ),
+    (
+      const Locale('en'),
+      'A smiling purple monster with horns, next to a gallows made of '
+          'colourful blocks',
+    ),
+  ]) {
+    testWidgets(
+      'a screen reader describes the monster (${locale.languageCode})',
+      (tester) async {
+        final handle = tester.ensureSemantics();
+        setWindowSize(tester, compact);
+        await tester.pumpWidget(
+          testApp(
+            locale: locale,
+            HomeScreen(
+              localeViewModel: LocaleViewModel(),
+              onOnePlayer: () {},
+              onTwoPlayers: () {},
+            ),
+          ),
+        );
+
+        expect(find.bySemanticsLabel(description), findsOneWidget);
+        handle.dispose();
+      },
+    );
+  }
 }

@@ -137,7 +137,7 @@ abstract class AppLocalizations {
   /// Screen-reader description of the home illustration.
   ///
   /// In es, this message translates to:
-  /// **'Un muñeco del ahorcado sonriente, dibujado en estilo kawaii'**
+  /// **'Un monstruito lila con cuernos y sonriente, junto a una horca de bloques de colores'**
   String get hangmanIllustration;
 
   /// Title of the difficulty picker.

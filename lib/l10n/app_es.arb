@@ -24,7 +24,7 @@
   "@back": {
     "description": "Button that returns to the home screen."
   },
-  "hangmanIllustration": "Un muñeco del ahorcado sonriente, dibujado en estilo kawaii",
+  "hangmanIllustration": "Un monstruito lila con cuernos y sonriente, junto a una horca de bloques de colores",
   "@hangmanIllustration": {
     "description": "Screen-reader description of the home illustration."
   },
