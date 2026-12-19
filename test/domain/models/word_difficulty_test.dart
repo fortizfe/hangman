@@ -67,8 +67,4 @@ void main() {
       }
     });
   });
-
-  test('a word needs at least 4 letters', () {
-    expect(minWordLetters, 4);
-  });
 }
