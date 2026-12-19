@@ -1,5 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/difficulty.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/one_player/widgets/difficulty_screen.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,10 +12,14 @@ import '../../helpers/test_app.dart';
 void main() {
   late List<Object> events;
 
-  Widget screen({TextScaler textScaler = TextScaler.noScaling}) {
+  Widget screen({
+    TextScaler textScaler = TextScaler.noScaling,
+    ThemeData? theme,
+  }) {
     events = [];
     return testApp(
       textScaler: textScaler,
+      theme: theme,
       DifficultyScreen(
         onSelected: events.add,
         onBack: () => events.add('back'),
@@ -105,4 +111,74 @@ void main() {
       expectControlsInside(tester, phone.$1, phone.$2);
     });
   }
+
+  for (final (name, phone) in [
+    ('portrait', iPhonePortrait),
+    ('landscape', iPhoneLandscape),
+  ]) {
+    testWidgets('iPhone 16 $name: fits without scrolling', (tester) async {
+      setPhone(tester, phone.$1, phone.$2);
+      await tester.pumpWidget(screen());
+
+      expect(tester.takeException(), isNull);
+      expectNoScroll(tester);
+      for (final text in ['Elige la dificultad', 'Fácil', 'Medio', 'Difícil']) {
+        expect(find.text(text).hitTestable(), findsOneWidget);
+      }
+    });
+
+    for (final (themeName, theme) in [
+      ('light', AppTheme.light()),
+      ('dark', AppTheme.dark()),
+    ]) {
+      testWidgets('iPhone 16 $name $themeName: meets the a11y guidelines', (
+        tester,
+      ) async {
+        setPhone(tester, phone.$1, phone.$2);
+        await tester.pumpWidget(screen(theme: theme));
+
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+      });
+    }
+  }
+
+  testWidgets('iPhone 16 landscape: the three blocks side by side', (
+    tester,
+  ) async {
+    setPhone(tester, iPhoneLandscape.$1, iPhoneLandscape.$2);
+    await tester.pumpWidget(screen());
+
+    final blocks = find.byType(BlockButton);
+    expect(blocks, findsNWidgets(3));
+    final easy = tester.getRect(blocks.at(0));
+    final hard = tester.getRect(blocks.at(2));
+    expect(hard.top, easy.top);
+    expect(hard.left, greaterThan(easy.right));
+  });
+
+  testWidgets('iPhone 16 portrait: the three blocks stacked, full width', (
+    tester,
+  ) async {
+    setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+    await tester.pumpWidget(screen());
+
+    final blocks = find.byType(BlockButton);
+    final easy = tester.getRect(blocks.at(0));
+    final hard = tester.getRect(blocks.at(2));
+    expect(hard.top, greaterThan(easy.bottom));
+    expect(easy.width, greaterThan(300));
+  });
+
+  testWidgets('iPhone 16 portrait: Back stays at the top, not centred', (
+    tester,
+  ) async {
+    setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+    await tester.pumpWidget(screen());
+
+    final back = tester.getRect(find.text('Volver'));
+    expect(back.top, lessThan(iPhonePortrait.$2.top + 48));
+  });
 }

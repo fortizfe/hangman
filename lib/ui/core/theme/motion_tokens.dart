@@ -4,7 +4,6 @@ import 'package:flutter/animation.dart';
 abstract final class MotionTokens {
   static const Duration press = Duration(milliseconds: 120);
   static const Curve pressCurve = Curves.easeOut;
-  static const double pressedScale = 0.97;
   static const double pressedOpacity = 0.7;
 
   /// Cross-fade for state changes (letters revealed, a new drawing piece

@@ -7,7 +7,6 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/hangman_round_view.dart';
-import '../../core/widgets/misses_left.dart';
 import '../view_models/game_status.dart';
 import '../view_models/game_view_model.dart';
 import 'game_over_panel.dart';
@@ -77,13 +76,12 @@ class _GameScreenState extends State<GameScreen> {
                 onPressed: widget.onExit,
               ),
               actions: [
-                if (vm.status == GameStatus.playing && game != null)
-                  MissesLeft(remaining: game.remainingMisses),
+                if (vm.status == GameStatus.playing &&
+                    game != null &&
+                    vm.difficulty.showsHint)
+                  HintChip(category: game.word.category),
               ],
             ),
-            hint: vm.difficulty.showsHint && game != null
-                ? HintChip(category: game.word.category)
-                : null,
             endAnnouncement: (game) {
               final word = l10n.theWordWas(game.word.text.toUpperCase());
               return '${game.isWon ? l10n.youWon : l10n.youLost} $word';

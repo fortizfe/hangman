@@ -9,6 +9,7 @@ import 'package:hangman/ui/core/widgets/app_top_bar.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/hangman_round_view.dart';
 import 'package:hangman/ui/core/widgets/misses_left.dart';
+import 'package:hangman/ui/core/widgets/word_slots.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:hangman/ui/core/widgets/block_hangman.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
@@ -63,9 +64,7 @@ class _HostState extends State<_Host> {
           setState(() {});
           return outcome;
         },
-        topBar: AppTopBar(
-          actions: [MissesLeft(remaining: game.remainingMisses)],
-        ),
+        topBar: const AppTopBar(),
         scoreboard: widget.scoreboard,
         endAnnouncement: (game) =>
             game.isWon ? 'won ${game.word.text}' : 'lost',
@@ -273,5 +272,41 @@ void main() {
       tester.getRect(find.text('score')).right,
       lessThanOrEqualTo(tester.getRect(key('A')).left),
     );
+  });
+
+  testWidgets('the misses left sit under the bar while playing', (
+    tester,
+  ) async {
+    await start(tester, const _Host(word: 'oso'));
+
+    expect(find.text('Te quedan 3 fallos'), findsOneWidget);
+    expect(
+      tester.getRect(find.byType(MissesLeft)).top,
+      greaterThanOrEqualTo(
+        tester.getRect(find.byType(SoundToggleButton)).bottom,
+      ),
+    );
+    expect(
+      tester.getRect(find.byType(MissesLeft)).bottom,
+      lessThanOrEqualTo(tester.getRect(find.byType(BlockHangman)).top),
+    );
+  });
+
+  testWidgets('a lost word shows its letters in the not-guessed slots', (
+    tester,
+  ) async {
+    await start(tester, const _Host(word: 'oso'));
+    await press(tester, LogicalKeyboardKey.keyO, 'o');
+    for (final (k, c) in [
+      (LogicalKeyboardKey.keyA, 'a'),
+      (LogicalKeyboardKey.keyB, 'b'),
+      (LogicalKeyboardKey.keyC, 'c'),
+    ]) {
+      await press(tester, k, c);
+    }
+
+    expect(find.byType(MissesLeft), findsNothing);
+    expect(find.byKey(WordSlots.missedKey(1)), findsOneWidget);
+    expect(find.byKey(WordSlots.missedKey(0)), findsNothing);
   });
 }

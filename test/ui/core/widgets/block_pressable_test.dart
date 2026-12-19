@@ -94,6 +94,25 @@ void main() {
     expect(childTop(tester), resting);
   });
 
+  testWidgets('a disabled block does not sink', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        Center(
+          child: BlockPressable(
+            enabled: false,
+            borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+            child: const SizedBox(key: childKey, width: 80, height: 48),
+          ),
+        ),
+      ),
+    );
+    final resting = childTop(tester);
+
+    await tester.startGesture(tester.getCenter(find.byKey(childKey)));
+    await tester.pumpAndSettle();
+    expect(childTop(tester), resting);
+  });
+
   testWidgets('rises again when the press is cancelled', (tester) async {
     await tester.pumpWidget(block());
     final resting = childTop(tester);

@@ -60,4 +60,46 @@ void main() {
       lessThanOrEqualTo(tester.getRect(find.byType(WordSlots)).right),
     );
   });
+
+  group('the end of a lost word', () {
+    Widget lost() => testApp(
+      const Center(
+        child: SizedBox(
+          width: 400,
+          child: WordSlots(slots: ['o', null, 'o'], reveal: ['o', 's', 'o']),
+        ),
+      ),
+    );
+
+    testWidgets('shows the whole word', (tester) async {
+      await tester.pumpWidget(lost());
+      expect(find.text('O'), findsNWidgets(2));
+      expect(find.text('S'), findsOneWidget);
+    });
+
+    testWidgets('a letter not guessed sits in a filled slot, not on a line', (
+      tester,
+    ) async {
+      await tester.pumpWidget(lost());
+
+      expect(find.byKey(WordSlots.missedKey(1)), findsOneWidget);
+      expect(find.byKey(WordSlots.missedKey(0)), findsNothing);
+      expect(find.byKey(WordSlots.missedKey(2)), findsNothing);
+      final box =
+          tester
+                  .widget<DecoratedBox>(find.byKey(WordSlots.missedKey(1)))
+                  .decoration
+              as BoxDecoration;
+      expect(box.color, AppPalette.light.muted);
+      expect(box.border!.top.color, AppPalette.light.outline);
+      expect(underlines(), findsNWidgets(2));
+    });
+
+    testWidgets('screen readers hear the whole word', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(lost());
+      expect(find.bySemanticsLabel(RegExp('O, S, O')), findsOneWidget);
+      handle.dispose();
+    });
+  });
 }

@@ -456,4 +456,20 @@ void main() {
       expectControlsInside(tester, phone.$1, phone.$2);
     });
   }
+
+  testWidgets('iPhone SE at 130 % text: guessing does not overflow', (
+    tester,
+  ) async {
+    await start(
+      tester,
+      screen(textScaler: const TextScaler.linear(1.3)),
+      size: const Size(375, 667),
+    );
+    await write(tester, 'oso');
+    await ready(tester);
+
+    expect(tester.takeException(), isNull);
+    await tester.ensureVisible(key('Z'));
+    expect(key('Z').hitTestable(), findsOneWidget);
+  });
 }

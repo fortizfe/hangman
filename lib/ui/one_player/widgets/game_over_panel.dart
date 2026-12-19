@@ -5,7 +5,8 @@ import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/block_button.dart';
 
-/// Win or (kind) loss: the word, "Another word" (focused) and "Menu".
+/// Win or (kind) loss: the word, "Another word" (focused) and "Menu" —
+/// stacked, or side by side in a short window (a phone in landscape).
 class GameOverPanel extends StatelessWidget {
   const GameOverPanel({
     super.key,
@@ -27,6 +28,19 @@ class GameOverPanel extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
+    final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
+    final another = BlockButton(
+      color: palette.accent,
+      icon: Icons.refresh_rounded,
+      label: Text(l10n.anotherWord),
+      onPressed: onAnotherWord,
+      focusNode: anotherWordFocusNode,
+    );
+    final menu = BlockButton.secondary(
+      icon: Icons.home_rounded,
+      label: Text(l10n.menu),
+      onPressed: onMenu,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -34,7 +48,9 @@ class GameOverPanel extends StatelessWidget {
           header: true,
           child: Text(
             won ? l10n.youWon : l10n.youLost,
-            style: theme.textTheme.displaySmall,
+            style: short
+                ? theme.textTheme.headlineMedium
+                : theme.textTheme.displaySmall,
             textAlign: TextAlign.center,
           ),
         ),
@@ -44,20 +60,20 @@ class GameOverPanel extends StatelessWidget {
           style: theme.textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: AppSpacing.l),
-        BlockButton(
-          color: palette.accent,
-          icon: Icons.refresh_rounded,
-          label: Text(l10n.anotherWord),
-          onPressed: onAnotherWord,
-          focusNode: anotherWordFocusNode,
-        ),
-        const SizedBox(height: AppSpacing.m),
-        BlockButton.secondary(
-          icon: Icons.home_rounded,
-          label: Text(l10n.menu),
-          onPressed: onMenu,
-        ),
+        SizedBox(height: short ? AppSpacing.m : AppSpacing.l),
+        if (short)
+          Row(
+            spacing: AppSpacing.m,
+            children: [
+              Expanded(child: another),
+              Expanded(child: menu),
+            ],
+          )
+        else ...[
+          another,
+          const SizedBox(height: AppSpacing.m),
+          menu,
+        ],
       ],
     );
   }

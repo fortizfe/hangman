@@ -1,13 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/widgets/app_top_bar.dart';
 import 'package:hangman/ui/core/widgets/back_text_button.dart';
-import 'package:hangman/ui/core/widgets/misses_left.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/test_app.dart';
 
 void main() {
+  const actionKey = ValueKey('action');
+
   Widget bar({Widget? leading, List<Widget> actions = const []}) =>
       AppTopBar(leading: leading, actions: actions);
 
@@ -31,17 +32,17 @@ void main() {
           alignment: Alignment.topCenter,
           child: bar(
             leading: BackTextButton(label: 'Salir', onPressed: () {}),
-            actions: const [MissesLeft(remaining: 3)],
+            actions: const [Text('Pista: Animales', key: actionKey)],
           ),
         ),
       ),
     );
 
     final back = tester.getRect(find.byType(BackTextButton));
-    final misses = tester.getRect(find.byType(MissesLeft));
+    final action = tester.getRect(find.byKey(actionKey));
     final sound = tester.getRect(find.byType(SoundToggleButton));
     expect(back.left, closeTo(0, 1));
-    expect(misses.right, lessThanOrEqualTo(sound.left));
+    expect(action.right, lessThanOrEqualTo(sound.left));
     expect(sound.right, closeTo(390, 1));
   });
 
@@ -53,7 +54,7 @@ void main() {
           alignment: Alignment.topCenter,
           child: bar(
             leading: BackTextButton(label: 'Salir', onPressed: () {}),
-            actions: const [MissesLeft(remaining: 10)],
+            actions: const [Text('Pista: Profesiones')],
           ),
         ),
         textScaler: const TextScaler.linear(2),

@@ -13,6 +13,7 @@ class BlockPressable extends StatefulWidget {
     super.key,
     required this.borderRadius,
     required this.child,
+    this.enabled = true,
   });
 
   static const shadowKey = ValueKey('block-shadow');
@@ -21,6 +22,9 @@ class BlockPressable extends StatefulWidget {
   /// Corners of [child], repeated by the shadow and, wider, by the ring.
   final BorderRadius borderRadius;
   final Widget child;
+
+  /// A disabled block (a letter already tried) stays up when touched.
+  final bool enabled;
 
   @override
   State<BlockPressable> createState() => _BlockPressableState();
@@ -47,6 +51,7 @@ class _BlockPressableState extends State<BlockPressable> {
       setState(() => _highlightMode = mode);
 
   void _setPressed(bool value) {
+    if (!widget.enabled) value = false;
     if (_pressed != value) setState(() => _pressed = value);
   }
 
@@ -78,7 +83,7 @@ class _BlockPressableState extends State<BlockPressable> {
       skipTraversal: true,
       onFocusChange: (focused) => setState(() => _focused = focused),
       child: MouseRegion(
-        cursor: SystemMouseCursors.click,
+        cursor: widget.enabled ? SystemMouseCursors.click : MouseCursor.defer,
         child: Listener(
           onPointerDown: (_) => _setPressed(true),
           onPointerUp: (_) => _setPressed(false),
