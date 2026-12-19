@@ -1,12 +1,13 @@
-# Hangman — Ahorcado kawaii
+# Hangman — Ahorcado para niños
 
 ## Project profile
 
-- **Product**: hangman game for kids, kawaii style. 1 player (easy/medium/hard, ES/EN) and 2 players (one writes, the other guesses, scoreboard).
+- **Product**: hangman game for kids, «Bloques» style (chunky toy blocks). 1 player (easy/medium/hard, ES/EN) and 2 players (one writes, the other guesses, scoreboard).
 - **Stack**: Flutter 3.50 / Dart 3.14. App at the repo root (`pubspec.yaml`), package `hangman`, application id `com.fortizfe.hangman`.
 - **Clients**: web (published). `android/` and `ios/` exist but are not built in CI yet; never add web-only code outside a service in `lib/data/services/`.
 - **Architecture**: `flutter-architecture` (View / ViewModel / Repository / Service), `flutter-design`, one class per file, Test-First (`test-first`).
-- **Design**: kawaii tokens only in `lib/ui/core/theme/`; font Fredoka bundled (no runtime Google Fonts). Breakpoint compact < 600 px ≤ expanded.
+- **Design**: «Bloques» (plan `.hu/002-rediseno-bloques/`): pieces with a 3 px outline on a solid shadow 6 px deep that sink on press (`BlockButton` / `BlockPressable`); in dark the outline turns light (`#8C8CB8`) to keep 3:1. Tokens only in `lib/ui/core/theme/`; font Fredoka bundled (no runtime Google Fonts). Breakpoint compact < 600 px ≤ expanded; short < 500 px tightens the expanded layout. Alternative themes for later: `docs/temas-futuros.md`.
+- **iPhone / web**: full-screen (`viewport-fit=cover`) — every screen keeps its controls inside `SafeArea` (tested with `setPhone` + `expectControlsInside`); web colours in `web/` stay in sync with `AppPalette` (`test/web/web_config_test.dart`); icons are generated with `flutter test tool/generate_icons.dart`.
 - **Accessibility**: WCAG 2.1 AA (contrast, ≥ 48 px targets, Semantics, keyboard on web, text scaling 200 %, reduced motion).
 - **Privacy**: audience is children — no analytics, tracking, cookies or personal data; nothing persisted between visits.
 - **Data**: words in local JSON assets (kid-safe, by language and category). No network calls.
