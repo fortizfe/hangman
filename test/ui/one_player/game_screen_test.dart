@@ -3,11 +3,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/block_hangman.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
+import 'package:hangman/ui/core/widgets/letter_keyboard.dart';
+import 'package:hangman/ui/core/widgets/misses_left.dart';
+import 'package:hangman/ui/core/widgets/word_slots.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -33,6 +37,7 @@ void main() {
     TextScaler textScaler = TextScaler.noScaling,
     int failuresLeft = 0,
     bool keepRepository = false,
+    ThemeData? theme,
   }) {
     events = keepRepository ? events : [];
     if (!keepRepository) {
@@ -41,6 +46,7 @@ void main() {
     return testApp(
       locale: locale,
       textScaler: textScaler,
+      theme: theme,
       GameScreen(
         repository: repository,
         difficulty: difficulty,
@@ -381,7 +387,7 @@ void main() {
     });
   }
 
-  testWidgets('expanded: Exit on the left, misses left on the right', (
+  testWidgets('expanded: Exit on the left, misses left above the word', (
     tester,
   ) async {
     await start(tester, game(), size: expanded);
@@ -390,9 +396,14 @@ void main() {
       tester.getCenter(find.text('Salir')).dx,
       lessThan(expanded.width / 3),
     );
+    final misses = tester.getRect(find.byType(MissesLeft));
     expect(
-      tester.getCenter(find.text('Te quedan 12 fallos')).dx,
-      greaterThan(expanded.width * 2 / 3),
+      misses.left,
+      greaterThanOrEqualTo(tester.getRect(find.byType(BlockHangman)).right),
+    );
+    expect(
+      misses.bottom,
+      lessThanOrEqualTo(tester.getRect(find.byType(WordSlots)).top),
     );
   });
 
@@ -440,4 +451,136 @@ void main() {
       expectControlsInside(tester, phone.$1, phone.$2);
     });
   }
+
+  group('on an iPhone 16', () {
+    const twelve = Word(text: 'rompecabezas', category: 'Juguetes');
+
+    Future<void> startPhone(
+      WidgetTester tester,
+      (Size, EdgeInsets) phone, {
+      List<Word> words = const [twelve],
+      ThemeData? theme,
+    }) async {
+      setPhone(tester, phone.$1, phone.$2);
+      await tester.pumpWidget(game(words: words, theme: theme));
+      await tester.pumpAndSettle();
+    }
+
+    Rect rectOf(WidgetTester tester, Type type) =>
+        tester.getRect(find.byType(type));
+
+    for (final (name, phone) in [
+      ('portrait', iPhonePortrait),
+      ('landscape', iPhoneLandscape),
+    ]) {
+      testWidgets('$name: a 12-letter game fits without scrolling', (
+        tester,
+      ) async {
+        await startPhone(tester, phone);
+
+        expect(tester.takeException(), isNull);
+        expectNoScroll(tester);
+        final window = Offset.zero & phone.$1;
+        for (final finder in [
+          find.text('Salir'),
+          find.byType(MissesLeft),
+          find.byType(BlockHangman),
+          find.byType(WordSlots),
+          key('A'),
+          key('Z'),
+        ]) {
+          final rect = tester.getRect(finder);
+          expect(
+            window.contains(rect.topLeft) && window.contains(rect.bottomRight),
+            isTrue,
+            reason: '$finder at $rect',
+          );
+        }
+        expectControlsInside(tester, phone.$1, phone.$2);
+      });
+
+      for (final (themeName, theme) in [
+        ('light', AppTheme.light()),
+        ('dark', AppTheme.dark()),
+      ]) {
+        testWidgets('$name $themeName: meets the a11y guidelines', (
+          tester,
+        ) async {
+          await startPhone(tester, phone, words: const [oso], theme: theme);
+          await tapKey(tester, 'O');
+          await tapKey(tester, 'Z');
+
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+        });
+      }
+    }
+
+    testWidgets('portrait: bar, misses, drawing, word and keyboard, in order', (
+      tester,
+    ) async {
+      await startPhone(tester, iPhonePortrait);
+
+      final bar = tester.getRect(find.byType(SoundToggleButton));
+      final misses = rectOf(tester, MissesLeft);
+      final drawing = rectOf(tester, BlockHangman);
+      final word = rectOf(tester, WordSlots);
+      final keyboard = rectOf(tester, LetterKeyboard);
+      expect(misses.top, greaterThanOrEqualTo(bar.bottom));
+      expect(drawing.top, greaterThanOrEqualTo(misses.bottom));
+      expect(word.top, greaterThanOrEqualTo(drawing.bottom));
+      expect(keyboard.top, greaterThanOrEqualTo(word.bottom));
+      // The drawing takes the room that is left: a big share of the screen.
+      expect(drawing.height, greaterThan(250));
+    });
+
+    testWidgets('portrait: the hint is a chip in the bar', (tester) async {
+      await startPhone(tester, iPhonePortrait);
+
+      final hint = tester.getCenter(find.text('Pista: Juguetes'));
+      final sound = tester.getCenter(find.byType(SoundToggleButton));
+      expect((hint.dy - sound.dy).abs(), lessThan(4));
+    });
+
+    testWidgets('portrait: a 7-column keyboard', (tester) async {
+      await startPhone(tester, iPhonePortrait);
+
+      final top = tester.getRect(key('A')).top;
+      expect(tester.getRect(key('G')).top, top);
+      expect(tester.getRect(key('H')).top, greaterThan(top));
+    });
+
+    testWidgets('landscape: drawing on the left, word and keyboard right', (
+      tester,
+    ) async {
+      await startPhone(tester, iPhoneLandscape);
+
+      final drawing = rectOf(tester, BlockHangman);
+      expect(
+        drawing.right,
+        lessThanOrEqualTo(rectOf(tester, LetterKeyboard).left),
+      );
+      expect(drawing.right, lessThanOrEqualTo(rectOf(tester, WordSlots).left));
+      expect(
+        rectOf(tester, MissesLeft).bottom,
+        lessThanOrEqualTo(rectOf(tester, WordSlots).top),
+      );
+    });
+
+    testWidgets('portrait: the end of a word fits, buttons in the thumb zone', (
+      tester,
+    ) async {
+      await startPhone(tester, iPhonePortrait, words: const [oso]);
+      await tapKey(tester, 'O');
+      await tapKey(tester, 'S');
+
+      expect(tester.takeException(), isNull);
+      expectNoScroll(tester);
+      final menu = tester.getRect(find.text('Menú'));
+      expect(menu.bottom, greaterThan(iPhonePortrait.$1.height * 0.75));
+      expectControlsInside(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+    });
+  });
 }

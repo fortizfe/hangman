@@ -9,7 +9,6 @@ import '../../core/theme/motion_tokens.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/hangman_round_view.dart';
-import '../../core/widgets/misses_left.dart';
 import '../view_models/two_player_phase.dart';
 import '../view_models/two_player_view_model.dart';
 import 'exit_match_dialog.dart';
@@ -127,16 +126,7 @@ class _TwoPlayerScreenState extends State<TwoPlayerScreen> {
           game: game,
           languageCode: vm.languageCode,
           onGuess: vm.guess,
-          topBar: AppTopBar(
-            leading: exit,
-            actions: [
-              if (!game.isOver)
-                MissesLeft(
-                  remaining: game.remainingMisses,
-                  total: game.maxMisses,
-                ),
-            ],
-          ),
+          topBar: topBar,
           scoreboard: Scoreboard(match: match, showGuesser: !game.isOver),
           // The word that wins the match celebrates instead.
           endSound: (_) =>
