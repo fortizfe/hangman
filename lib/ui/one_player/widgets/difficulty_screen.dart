@@ -8,7 +8,9 @@ import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/block_button.dart';
 
-/// Lets the child pick easy, medium or hard, each with its rules.
+/// Lets the child pick easy, medium or hard, each with its rules: three
+/// blocks stacked, or side by side in a wide, short window (a phone in
+/// landscape) so they fit without scrolling.
 class DifficultyScreen extends StatelessWidget {
   const DifficultyScreen({
     super.key,
@@ -43,13 +45,48 @@ class DifficultyScreen extends StatelessWidget {
       Difficulty.hard: Icons.star_rounded,
     };
 
+    final size = MediaQuery.sizeOf(context);
+    final sideBySide =
+        size.width >= AppSpacing.compactBreakpoint &&
+        size.height < AppSpacing.shortHeight;
+    final blocks = [
+      for (final difficulty in Difficulty.values)
+        BlockButton(
+          color: colors[difficulty]!,
+          icon: icons[difficulty]!,
+          onPressed: () => onSelected(difficulty),
+          label: Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.s),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(nameOf(difficulty)),
+                Text(
+                  l10n.difficultyDetails(
+                    difficulty.minLetters,
+                    difficulty.maxLetters,
+                    difficulty.maxMisses,
+                  ),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: palette.onPiece,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+        ),
+    ];
+
     return Scaffold(
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.l),
+            padding: EdgeInsets.all(sideBySide ? AppSpacing.s : AppSpacing.l),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: _maxWidth),
+              constraints: BoxConstraints(
+                maxWidth: sideBySide ? AppSpacing.maxContentWidth : _maxWidth,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
@@ -64,41 +101,28 @@ class DifficultyScreen extends StatelessWidget {
                     header: true,
                     child: Text(
                       l10n.chooseDifficulty,
-                      style: theme.textTheme.displaySmall,
+                      style: sideBySide
+                          ? theme.textTheme.headlineMedium
+                          : theme.textTheme.displaySmall,
                       textAlign: TextAlign.center,
                     ),
                   ),
-                  const SizedBox(height: AppSpacing.xl),
-                  for (final difficulty in Difficulty.values) ...[
-                    BlockButton(
-                      color: colors[difficulty]!,
-                      icon: icons[difficulty]!,
-                      onPressed: () => onSelected(difficulty),
-                      label: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          vertical: AppSpacing.s,
-                        ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(nameOf(difficulty)),
-                            Text(
-                              l10n.difficultyDetails(
-                                difficulty.minLetters,
-                                difficulty.maxLetters,
-                                difficulty.maxMisses,
-                              ),
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: palette.onPiece,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
+                  SizedBox(height: sideBySide ? AppSpacing.m : AppSpacing.xl),
+                  if (sideBySide)
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: AppSpacing.m,
+                        children: [
+                          for (final block in blocks) Expanded(child: block),
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.m),
-                  ],
+                    )
+                  else
+                    for (final block in blocks) ...[
+                      block,
+                      const SizedBox(height: AppSpacing.m),
+                    ],
                 ],
               ),
             ),
