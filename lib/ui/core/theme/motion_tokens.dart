@@ -9,4 +9,7 @@ abstract final class MotionTokens {
 
   /// Cross-fade for state changes (letters revealed, drawing stages).
   static const Duration fade = Duration(milliseconds: 200);
+
+  /// One-off celebration (winner confetti).
+  static const Duration celebration = Duration(milliseconds: 1500);
 }
