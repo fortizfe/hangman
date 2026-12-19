@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/domain/models/word.dart';
+import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/widgets/kawaii_button.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
@@ -303,6 +305,23 @@ void main() {
       expect(find.text('La palabra era OSO'), findsOneWidget);
       final drawing = tester.widget<KawaiiHangman>(find.byType(KawaiiHangman));
       expect((drawing.stage, drawing.mood), (12, HangmanMood.sleepy));
+    });
+
+    testWidgets('Another word leads in pink; Menu is the quiet one', (
+      tester,
+    ) async {
+      await start(tester, game());
+      await tapKey(tester, 'O');
+      await tapKey(tester, 'S');
+
+      KawaiiButton button(String label) => tester.widget<KawaiiButton>(
+        find.ancestor(
+          of: find.text(label),
+          matching: find.byType(KawaiiButton),
+        ),
+      );
+      expect(button('Otra palabra').color, AppPalette.light.pink);
+      expect(button('Menú').color, isNull);
     });
 
     testWidgets('Menu leaves the game', (tester) async {
