@@ -89,7 +89,7 @@ void main() {
     WidgetTester tester, {
     required bool leoGuesses,
   }) async {
-    await write(tester, 'oso');
+    await write(tester, 'osos');
     await ready(tester);
     await guess(tester, leoGuesses ? 'OS' : 'ABCDEFGHIJ');
   }
@@ -141,7 +141,7 @@ void main() {
         find.text('Jugador 1, escribe una palabra secreta'),
         findsOneWidget,
       );
-      await write(tester, 'oso');
+      await write(tester, 'osos');
       expect(find.text('Pasa el dispositivo a Jugador 2'), findsOneWidget);
     });
 
@@ -157,7 +157,7 @@ void main() {
           'gato 2',
           'Usa solo letras del teclado, sin espacios, números ni símbolos.',
         ),
-        ('so', 'Tiene que tener al menos 3 letras.'),
+        ('sol', 'Tiene que tener al menos 4 letras.'),
         ('hipopotamosss', 'Puede tener 12 letras como mucho.'),
       ]) {
         await write(tester, word);
@@ -170,7 +170,7 @@ void main() {
     testWidgets('Enter submits the word', (tester) async {
       await start(tester, screen());
 
-      await tester.enterText(find.byType(TextField), 'oso');
+      await tester.enterText(find.byType(TextField), 'osos');
       await tester.testTextInput.receiveAction(TextInputAction.done);
       await tester.pumpAndSettle();
 
@@ -181,11 +181,11 @@ void main() {
   testWidgets('hand-off hides the word and focuses I am ready', (tester) async {
     await start(tester, screen());
 
-    await write(tester, 'oso');
+    await write(tester, 'osos');
 
     expect(find.text('Pasa el dispositivo a Leo'), findsOneWidget);
-    expect(find.textContaining('oso'), findsNothing);
-    expect(find.textContaining('OSO'), findsNothing);
+    expect(find.textContaining('osos'), findsNothing);
+    expect(find.textContaining('OSOS'), findsNothing);
     expect(hasFocus(tester, 'Estoy listo/a'), isTrue);
   });
 
@@ -193,7 +193,7 @@ void main() {
     tester,
   ) async {
     await start(tester, screen());
-    await write(tester, 'oso');
+    await write(tester, 'osos');
     await ready(tester);
 
     expect(find.text('Te quedan 10 fallos'), findsOneWidget);
@@ -219,7 +219,7 @@ void main() {
 
     expect(find.text('¡Leo lo ha adivinado!'), findsOneWidget);
     expect(find.text('Punto para Leo'), findsOneWidget);
-    expect(find.text('La palabra era OSO'), findsOneWidget);
+    expect(find.text('La palabra era OSOS'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp(r'^Leo: 1 punto')), findsOneWidget);
     expect(announcements.last, 'Punto para Leo. Ana 0, Leo 1');
     expect(hasFocus(tester, 'Siguiente ronda'), isTrue);
@@ -260,8 +260,8 @@ void main() {
     }
 
     expect(find.text('¡Leo gana!'), findsOneWidget);
-    expect(announcements.last, '¡Leo gana! La palabra era OSO. Ana 0, Leo 3');
-    expect(find.text('La palabra era OSO'), findsOneWidget);
+    expect(announcements.last, '¡Leo gana! La palabra era OSOS. Ana 0, Leo 3');
+    expect(find.text('La palabra era OSOS'), findsOneWidget);
     expect(hasFocus(tester, 'Revancha'), isTrue);
 
     await tester.tap(find.text('Revancha'));
@@ -279,7 +279,7 @@ void main() {
 
     // Leo 1 (guessed), Leo 2 (Ana fails), Ana 1 (Leo fails), Leo 3 (Ana fails).
     for (final letters in ['OS', 'ABCDEFGHIJ', 'ABCDEFGHIJ', 'ABCDEFGHIJ']) {
-      await write(tester, 'oso');
+      await write(tester, 'osos');
       await ready(tester);
       await guess(tester, letters);
       if (find.text('Siguiente ronda').evaluate().isNotEmpty) {
@@ -289,7 +289,7 @@ void main() {
     }
 
     expect(find.text('¡Leo gana!'), findsOneWidget);
-    expect(find.text('La palabra era OSO'), findsOneWidget);
+    expect(find.text('La palabra era OSOS'), findsOneWidget);
   });
 
   testWidgets('rounds sound win or lose; the deciding one celebrates', (
@@ -322,7 +322,7 @@ void main() {
     final sound = find.byType(SoundToggleButton);
 
     expect(sound, findsOneWidget, reason: 'writing');
-    await write(tester, 'oso');
+    await write(tester, 'osos');
     expect(sound, findsOneWidget, reason: 'hand-off');
     await ready(tester);
     expect(sound, findsOneWidget, reason: 'guessing');
@@ -371,7 +371,7 @@ void main() {
 
     testWidgets('confirming leaves, from any phase', (tester) async {
       await start(tester, screen());
-      await write(tester, 'oso');
+      await write(tester, 'osos');
       await ready(tester);
 
       await tester.tap(find.text('Salir'));
@@ -478,7 +478,7 @@ void main() {
       tester,
     ) async {
       await start(tester, screen(), size: size);
-      await write(tester, 'oso');
+      await write(tester, 'osos');
       await ready(tester);
       await guess(tester, 'OZ');
 
@@ -496,7 +496,7 @@ void main() {
       );
       expect(tester.takeException(), isNull);
       for (final leoGuesses in [true, false, true]) {
-        await write(tester, 'oso');
+        await write(tester, 'osos');
         expect(tester.takeException(), isNull);
         await ready(tester);
         expect(tester.takeException(), isNull);
@@ -525,13 +525,13 @@ void main() {
       await tester.pumpAndSettle();
       expectControlsInside(tester, phone.$1, phone.$2);
 
-      await write(tester, 'sol');
+      await write(tester, 'sola');
       expectControlsInside(tester, phone.$1, phone.$2);
 
       await ready(tester);
       expectControlsInside(tester, phone.$1, phone.$2);
 
-      await guess(tester, 'SOL');
+      await guess(tester, 'SOLA');
       expectControlsInside(tester, phone.$1, phone.$2);
     });
   }
@@ -544,7 +544,7 @@ void main() {
       screen(textScaler: const TextScaler.linear(1.3)),
       size: const Size(375, 667),
     );
-    await write(tester, 'oso');
+    await write(tester, 'osos');
     await ready(tester);
 
     expect(tester.takeException(), isNull);
@@ -556,7 +556,7 @@ void main() {
     tester,
   ) async {
     await start(tester, screen());
-    await write(tester, 'oso');
+    await write(tester, 'osos');
 
     expect(
       find.ancestor(
@@ -605,10 +605,10 @@ void main() {
         await startPhone(tester, phone);
         expectFits(tester, phone);
 
-        await write(tester, 'oso');
+        await write(tester, 'osos');
         expectFits(tester, phone);
-        expect(find.textContaining('OSO'), findsNothing);
-        expect(find.textContaining('oso'), findsNothing);
+        expect(find.textContaining('OSOS'), findsNothing);
+        expect(find.textContaining('osos'), findsNothing);
       });
 
       testWidgets('$name: the match over fits without scrolling', (

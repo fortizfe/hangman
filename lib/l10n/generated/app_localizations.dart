@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// Error: fewer than 3 letters.
   ///
   /// In es, this message translates to:
-  /// **'Tiene que tener al menos 3 letras.'**
+  /// **'Tiene que tener al menos 4 letras.'**
   String get wordErrorTooShort;
 
   /// Error: more than 12 letters.

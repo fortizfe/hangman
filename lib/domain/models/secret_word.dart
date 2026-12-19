@@ -1,11 +1,11 @@
 import 'alphabet.dart';
 import 'letter_normalizer.dart';
 import 'secret_word_error.dart';
+import 'word.dart';
 
-const _minLetters = 3;
 const _maxLetters = 12;
 
-/// Checks a word written for the rival: 3-12 letters, all of them on the
+/// Checks a word written for the rival: [minWordLetters]-12 letters, all of them on the
 /// [languageCode] keyboard (accents allowed). Null means it is playable.
 SecretWordError? validateSecretWord(String text, String languageCode) {
   final word = text.trim();
@@ -14,7 +14,7 @@ SecretWordError? validateSecretWord(String text, String languageCode) {
   if (!word.split('').every((c) => keyboard.contains(normalizeLetter(c)))) {
     return SecretWordError.invalidCharacters;
   }
-  if (word.length < _minLetters) return SecretWordError.tooShort;
+  if (word.length < minWordLetters) return SecretWordError.tooShort;
   if (word.length > _maxLetters) return SecretWordError.tooLong;
   return null;
 }

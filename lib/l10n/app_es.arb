@@ -247,7 +247,7 @@
   "@wordErrorInvalid": {
     "description": "Error: characters that cannot be guessed."
   },
-  "wordErrorTooShort": "Tiene que tener al menos 3 letras.",
+  "wordErrorTooShort": "Tiene que tener al menos 4 letras.",
   "@wordErrorTooShort": {
     "description": "Error: fewer than 3 letters."
   },

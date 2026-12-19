@@ -194,7 +194,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use only keyboard letters: no spaces, numbers or symbols.';
 
   @override
-  String get wordErrorTooShort => 'It needs at least 3 letters.';
+  String get wordErrorTooShort => 'It needs at least 4 letters.';
 
   @override
   String get wordErrorTooLong => 'It can have 12 letters at most.';

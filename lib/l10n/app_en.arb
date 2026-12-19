@@ -43,7 +43,7 @@
   "done": "Done",
   "wordErrorEmpty": "Write a word.",
   "wordErrorInvalid": "Use only keyboard letters: no spaces, numbers or symbols.",
-  "wordErrorTooShort": "It needs at least 3 letters.",
+  "wordErrorTooShort": "It needs at least 4 letters.",
   "wordErrorTooLong": "It can have 12 letters at most.",
   "passDevice": "Pass the device to {name}",
   "noPeeking": "No peeking at the word!",
