@@ -9,6 +9,7 @@ import 'package:hangman/ui/core/widgets/app_top_bar.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/hangman_round_view.dart';
 import 'package:hangman/ui/core/widgets/misses_left.dart';
+import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
@@ -164,6 +165,19 @@ void main() {
       await press(tester, LogicalKeyboardKey.keyS, 's');
 
       expect(player.played.last, SoundEffect.celebration);
+    });
+
+    testWidgets('muting with the mouse keeps the physical keyboard playing', (
+      tester,
+    ) async {
+      await start(tester, const _Host(word: 'oso'));
+
+      await tester.tap(find.byType(SoundToggleButton));
+      await tester.pumpAndSettle();
+      await press(tester, LogicalKeyboardKey.keyO, 'o');
+
+      expect(sounds.muted, isTrue);
+      expect(tester.getSemantics(key('O')), isSemantics(value: 'acierto'));
     });
 
     testWidgets('muted, nothing plays', (tester) async {
