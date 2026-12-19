@@ -3,9 +3,9 @@
     "short_name": "Ahorcado",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#FFF6EC",
-    "theme_color": "#FFF6EC",
-    "description": "Ahorcado kawaii para niños, en español e inglés.",
+    "background_color": "#F2F4FA",
+    "theme_color": "#F2F4FA",
+    "description": "Ahorcado para niños, en español e inglés.",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [
