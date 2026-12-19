@@ -54,6 +54,29 @@ void main() {
     );
   });
 
+  testWidgets('a stretched block stretches its child with it', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        Center(
+          child: SizedBox(
+            width: 300,
+            child: BlockPressable(
+              borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+              child: TextButton(
+                key: childKey,
+                onPressed: () {},
+                child: const Text('Pieza'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(tester.getSize(find.byKey(childKey)).width, 300);
+    expect(tester.getSize(find.byKey(BlockPressable.shadowKey)).width, 300);
+  });
+
   testWidgets('sinks onto its shadow on pointer down and rises on release', (
     tester,
   ) async {

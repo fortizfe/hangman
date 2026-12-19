@@ -84,8 +84,12 @@ void main() {
     setWindowSize(tester, compact);
     await tester.pumpWidget(home());
 
-    final one = tester.getRect(find.byKey(ModeButtons.onePlayerKey));
-    final two = tester.getRect(find.byKey(ModeButtons.twoPlayersKey));
+    // The visible face of each block, not the block with its shadow.
+    Rect face(Key key) => tester.getRect(
+      find.descendant(of: find.byKey(key), matching: find.byType(FilledButton)),
+    );
+    final one = face(ModeButtons.onePlayerKey);
+    final two = face(ModeButtons.twoPlayersKey);
     expect(two.top, greaterThan(one.bottom));
     expect(one.left, two.left);
     expect(one.width, greaterThan(compact.width * 0.8));

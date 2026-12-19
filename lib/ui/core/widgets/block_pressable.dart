@@ -87,6 +87,8 @@ class _BlockPressableState extends State<BlockPressable> {
             padding: const EdgeInsets.only(bottom: depth),
             child: Stack(
               clipBehavior: Clip.none,
+              // The child keeps the size its parent asks for (full width).
+              fit: StackFit.passthrough,
               children: [
                 Positioned(
                   left: 0,
