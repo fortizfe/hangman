@@ -1,10 +1,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/letter_state.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
-import 'package:hangman/ui/one_player/widgets/letter_key.dart';
+import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../helpers/test_app.dart';
+import '../../../helpers/test_app.dart';
 
 void main() {
   for (final (state, icon) in [

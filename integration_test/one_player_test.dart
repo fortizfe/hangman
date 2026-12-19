@@ -4,7 +4,7 @@ import 'package:hangman/app/app.dart';
 import 'package:hangman/data/repositories/word_repository.dart';
 import 'package:hangman/data/services/word_list_asset.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
-import 'package:hangman/ui/one_player/widgets/letter_key.dart';
+import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 

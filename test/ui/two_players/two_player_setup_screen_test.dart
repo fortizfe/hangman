@@ -1,0 +1,142 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/domain/models/player_slot.dart';
+import 'package:hangman/domain/models/two_player_match.dart';
+import 'package:hangman/ui/two_players/widgets/two_player_setup_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../helpers/test_app.dart';
+
+void main() {
+  late List<TwoPlayerMatch> started;
+  late int backs;
+
+  Widget setup({
+    Locale locale = const Locale('es'),
+    TextScaler textScaler = TextScaler.noScaling,
+  }) {
+    started = [];
+    backs = 0;
+    return testApp(
+      locale: locale,
+      textScaler: textScaler,
+      TwoPlayerSetupScreen(onStart: started.add, onBack: () => backs++),
+    );
+  }
+
+  Finder field(int number) =>
+      find.widgetWithText(TextField, 'Nombre del jugador $number');
+
+  testWidgets('two name fields, 5 points preselected and Start', (
+    tester,
+  ) async {
+    await tester.pumpWidget(setup());
+
+    expect(find.text('Preparad la partida'), findsOneWidget);
+    expect(field(1), findsOneWidget);
+    expect(field(2), findsOneWidget);
+    final target = tester.widget<SegmentedButton<int>>(
+      find.byType(SegmentedButton<int>),
+    );
+    expect(target.selected, {5});
+    expect(find.text('3 puntos'), findsOneWidget);
+    expect(find.text('7 puntos'), findsOneWidget);
+    expect(find.text('Empezar'), findsOneWidget);
+  });
+
+  testWidgets('starts with the names and the chosen target', (tester) async {
+    await tester.pumpWidget(setup());
+
+    await tester.enterText(field(1), '  Ana ');
+    await tester.enterText(field(2), 'Leo');
+    await tester.tap(find.text('7 puntos'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Empezar'));
+
+    final match = started.single;
+    expect(match.name(PlayerSlot.first), 'Ana');
+    expect(match.name(PlayerSlot.second), 'Leo');
+    expect(match.target, 7);
+  });
+
+  testWidgets('blank names start too (the game shows Player 1 and 2)', (
+    tester,
+  ) async {
+    await tester.pumpWidget(setup());
+
+    await tester.tap(find.text('Empezar'));
+
+    expect(started.single.name(PlayerSlot.first), isEmpty);
+    expect(started.single.target, TwoPlayerMatch.defaultTarget);
+  });
+
+  testWidgets('names stop at 12 characters and show the limit', (tester) async {
+    await tester.pumpWidget(setup());
+
+    await tester.enterText(field(1), 'Maximilianoooo');
+    await tester.pump();
+
+    expect(find.text('Maximilianoo'), findsOneWidget);
+    expect(find.text('12/12'), findsOneWidget);
+  });
+
+  testWidgets('the browser does not remember or suggest names', (tester) async {
+    await tester.pumpWidget(setup());
+
+    for (final editable in tester.widgetList<EditableText>(
+      find.byType(EditableText),
+    )) {
+      expect(editable.autofillHints, isNull);
+    }
+  });
+
+  testWidgets('Back', (tester) async {
+    await tester.pumpWidget(setup());
+
+    await tester.tap(find.text('Volver'));
+
+    expect(backs, 1);
+  });
+
+  testWidgets('English texts', (tester) async {
+    await tester.pumpWidget(setup(locale: const Locale('en')));
+
+    expect(find.text('Set up the game'), findsOneWidget);
+    expect(find.text("Player 1's name"), findsOneWidget);
+    expect(find.text('5 points'), findsOneWidget);
+  });
+
+  testWidgets('the first name field has the focus', (tester) async {
+    await tester.pumpWidget(setup());
+    await tester.pumpAndSettle();
+
+    expect(
+      tester
+          .widget<EditableText>(find.byType(EditableText).first)
+          .focusNode
+          .hasFocus,
+      isTrue,
+    );
+  });
+
+  for (final (name, size) in [
+    ('compact', const Size(390, 844)),
+    ('expanded', const Size(1280, 800)),
+  ]) {
+    testWidgets('$name: meets the a11y guidelines', (tester) async {
+      setWindowSize(tester, size);
+      await tester.pumpWidget(setup());
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+    });
+
+    testWidgets('$name: text at 200% does not overflow', (tester) async {
+      setWindowSize(tester, size);
+      await tester.pumpWidget(setup(textScaler: const TextScaler.linear(2)));
+
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

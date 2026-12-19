@@ -5,10 +5,11 @@ import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
-import 'package:hangman/ui/one_player/widgets/letter_key.dart';
+import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/fake_word_repository.dart';
+import '../../helpers/announcements.dart';
 import '../../helpers/test_app.dart';
 
 const oso = Word(text: 'oso', category: 'Animales');
@@ -52,28 +53,6 @@ void main() {
     await tester.ensureVisible(key(letter));
     await tester.tap(key(letter));
     await tester.pumpAndSettle();
-  }
-
-  List<String> recordAnnouncements(WidgetTester tester) {
-    final announcements = <String>[];
-    final messenger = tester.binding.defaultBinaryMessenger;
-    messenger.setMockDecodedMessageHandler<dynamic>(
-      SystemChannels.accessibility,
-      (message) async {
-        final event = message as Map;
-        if (event['type'] == 'announce') {
-          announcements.add((event['data'] as Map)['message'] as String);
-        }
-        return null;
-      },
-    );
-    addTearDown(
-      () => messenger.setMockDecodedMessageHandler<dynamic>(
-        SystemChannels.accessibility,
-        null,
-      ),
-    );
-    return announcements;
   }
 
   Future<void> start(

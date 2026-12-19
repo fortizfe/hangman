@@ -20,10 +20,6 @@
   "@language": {
     "description": "Accessible label of the language selector."
   },
-  "comingSoon": "¡Próximamente!",
-  "@comingSoon": {
-    "description": "Placeholder message for modes not built yet."
-  },
   "back": "Volver",
   "@back": {
     "description": "Button that returns to the home screen."
@@ -181,5 +177,201 @@
   "loading": "Buscando una palabra…",
   "@loading": {
     "description": "Shown while a word loads."
+  },
+  "setupTitle": "Preparad la partida",
+  "@setupTitle": {
+    "description": "Title of the two-player setup."
+  },
+  "playerNameLabel": "Nombre del jugador {number}",
+  "@playerNameLabel": {
+    "description": "Label of a name field.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "defaultPlayerName": "Jugador {number}",
+  "@defaultPlayerName": {
+    "description": "Name used when a player leaves it blank.",
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "playTo": "¿A cuántos puntos?",
+  "@playTo": {
+    "description": "Label of the target picker."
+  },
+  "points": "{count, plural, =1{1 punto} other{{count} puntos}}",
+  "@points": {
+    "description": "A number of points.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "start": "Empezar",
+  "@start": {
+    "description": "Starts the two-player game."
+  },
+  "writeSecretWord": "{name}, escribe una palabra secreta",
+  "@writeSecretWord": {
+    "description": "Title when a player writes the word.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "secretWordLabel": "Palabra secreta",
+  "@secretWordLabel": {
+    "description": "Label of the hidden word field."
+  },
+  "showWord": "Mostrar palabra",
+  "@showWord": {
+    "description": "Shows the hidden word."
+  },
+  "hideWord": "Ocultar palabra",
+  "@hideWord": {
+    "description": "Hides the word again."
+  },
+  "done": "Listo",
+  "@done": {
+    "description": "Confirms the written word."
+  },
+  "wordErrorEmpty": "Escribe una palabra.",
+  "@wordErrorEmpty": {
+    "description": "Error: the word is empty."
+  },
+  "wordErrorInvalid": "Usa solo letras del teclado, sin espacios, números ni símbolos.",
+  "@wordErrorInvalid": {
+    "description": "Error: characters that cannot be guessed."
+  },
+  "wordErrorTooShort": "Tiene que tener al menos 3 letras.",
+  "@wordErrorTooShort": {
+    "description": "Error: fewer than 3 letters."
+  },
+  "wordErrorTooLong": "Puede tener 12 letras como mucho.",
+  "@wordErrorTooLong": {
+    "description": "Error: more than 12 letters."
+  },
+  "passDevice": "Pasa el dispositivo a {name}",
+  "@passDevice": {
+    "description": "Hand-off title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noPeeking": "¡Sin mirar la palabra!",
+  "@noPeeking": {
+    "description": "Hand-off reminder."
+  },
+  "imReady": "Estoy listo/a",
+  "@imReady": {
+    "description": "The guesser is ready to play."
+  },
+  "guessingNow": "adivina",
+  "@guessingNow": {
+    "description": "Badge on the player who guesses now."
+  },
+  "playingTo": "A {target} puntos",
+  "@playingTo": {
+    "description": "Target of the match.",
+    "placeholders": {
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "scoreOf": "{name}: {score, plural, =1{1 punto} other{{score} puntos}}",
+  "@scoreOf": {
+    "description": "Screen-reader reading of a player's score.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "score": {
+        "type": "int"
+      }
+    }
+  },
+  "guessedRound": "¡{name} lo ha adivinado!",
+  "@guessedRound": {
+    "description": "Round result: the guesser got it.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "missedRound": "¡{name} no lo ha adivinado!",
+  "@missedRound": {
+    "description": "Round result: the guesser ran out of misses.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "pointFor": "Punto para {name}",
+  "@pointFor": {
+    "description": "Who scores the round.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreLine": "{first} {firstScore}, {second} {secondScore}",
+  "@scoreLine": {
+    "description": "Score read aloud.",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      },
+      "firstScore": {
+        "type": "int"
+      },
+      "second": {
+        "type": "String"
+      },
+      "secondScore": {
+        "type": "int"
+      }
+    }
+  },
+  "nextRound": "Siguiente ronda",
+  "@nextRound": {
+    "description": "Starts the next round."
+  },
+  "winner": "¡{name} gana!",
+  "@winner": {
+    "description": "Winner title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "rematch": "Revancha",
+  "@rematch": {
+    "description": "Plays again with the same names and target."
+  },
+  "exitMatchTitle": "¿Salir de la partida?",
+  "@exitMatchTitle": {
+    "description": "Exit confirmation title."
+  },
+  "exitMatchBody": "Se perderá el marcador.",
+  "@exitMatchBody": {
+    "description": "Exit confirmation text."
+  },
+  "keepPlaying": "Seguir jugando",
+  "@keepPlaying": {
+    "description": "Cancels leaving the game."
   }
 }

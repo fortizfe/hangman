@@ -1,0 +1,381 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/domain/models/two_player_match.dart';
+import 'package:hangman/ui/core/widgets/letter_key.dart';
+import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../helpers/announcements.dart';
+import '../../helpers/test_app.dart';
+
+const compact = Size(390, 844);
+const expanded = Size(1280, 800);
+
+void main() {
+  late List<String> events;
+
+  Widget screen({
+    String first = 'Ana',
+    String second = 'Leo',
+    int target = 3,
+    Locale locale = const Locale('es'),
+    TextScaler textScaler = TextScaler.noScaling,
+  }) {
+    events = [];
+    return testApp(
+      locale: locale,
+      textScaler: textScaler,
+      TwoPlayerScreen(
+        match: TwoPlayerMatch(
+          firstName: first,
+          secondName: second,
+          target: target,
+        ),
+        onExit: () => events.add('exit'),
+        onMenu: () => events.add('menu'),
+      ),
+    );
+  }
+
+  Future<void> start(
+    WidgetTester tester,
+    Widget app, {
+    Size size = compact,
+  }) async {
+    setWindowSize(tester, size);
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+  }
+
+  Finder key(String letter) =>
+      find.byWidgetPredicate((w) => w is LetterKey && w.letter == letter);
+
+  Future<void> write(WidgetTester tester, String word) async {
+    await tester.enterText(find.byType(TextField), word);
+    await tester.ensureVisible(find.text('Listo'));
+    await tester.tap(find.text('Listo'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> ready(WidgetTester tester) async {
+    await tester.ensureVisible(find.text('Estoy listo/a'));
+    await tester.tap(find.text('Estoy listo/a'));
+    await tester.pumpAndSettle();
+  }
+
+  Future<void> guess(WidgetTester tester, String letters) async {
+    for (final letter in letters.split('')) {
+      await tester.ensureVisible(key(letter));
+      await tester.tap(key(letter));
+      await tester.pumpAndSettle();
+    }
+  }
+
+  /// Plays one word: Leo guesses Ana's words, Ana fails Leo's.
+  Future<void> leoScores(
+    WidgetTester tester, {
+    required bool leoGuesses,
+  }) async {
+    await write(tester, 'oso');
+    await ready(tester);
+    await guess(tester, leoGuesses ? 'OS' : 'ABCDEFGHIJ');
+  }
+
+  bool hasFocus(WidgetTester tester, String text) {
+    final focused = FocusManager.instance.primaryFocus?.context;
+    if (focused == null) return false;
+    return find
+        .descendant(
+          of: find.byWidget(focused.widget),
+          matching: find.text(text),
+        )
+        .evaluate()
+        .isNotEmpty;
+  }
+
+  group('writing', () {
+    testWidgets('a hidden field for the writer, with show and hide', (
+      tester,
+    ) async {
+      await start(tester, screen());
+
+      expect(find.text('Ana, escribe una palabra secreta'), findsOneWidget);
+      EditableText editable() =>
+          tester.widget<EditableText>(find.byType(EditableText));
+      expect(editable().obscureText, isTrue);
+      expect(editable().autocorrect, isFalse);
+      expect(editable().enableSuggestions, isFalse);
+      expect(
+        editable().autofillHints,
+        isNull,
+        reason: 'no password manager may save or fill the secret word',
+      );
+      expect(editable().focusNode.hasFocus, isTrue);
+
+      await tester.tap(find.byTooltip('Mostrar palabra'));
+      await tester.pump();
+      expect(editable().obscureText, isFalse);
+
+      await tester.tap(find.byTooltip('Ocultar palabra'));
+      await tester.pump();
+      expect(editable().obscureText, isTrue);
+    });
+
+    testWidgets('blank names become Player 1 and 2', (tester) async {
+      await start(tester, screen(first: '', second: ' '));
+
+      expect(
+        find.text('Jugador 1, escribe una palabra secreta'),
+        findsOneWidget,
+      );
+      await write(tester, 'oso');
+      expect(find.text('Pasa el dispositivo a Jugador 2'), findsOneWidget);
+    });
+
+    testWidgets('invalid words show and announce a concrete error', (
+      tester,
+    ) async {
+      final announcements = recordAnnouncements(tester);
+      await start(tester, screen());
+
+      for (final (word, error) in [
+        ('', 'Escribe una palabra.'),
+        (
+          'gato 2',
+          'Usa solo letras del teclado, sin espacios, números ni símbolos.',
+        ),
+        ('so', 'Tiene que tener al menos 3 letras.'),
+        ('hipopotamosss', 'Puede tener 12 letras como mucho.'),
+      ]) {
+        await write(tester, word);
+        expect(find.text(error), findsOneWidget, reason: word);
+        expect(announcements.last, error);
+        expect(find.text('Ana, escribe una palabra secreta'), findsOneWidget);
+      }
+    });
+
+    testWidgets('Enter submits the word', (tester) async {
+      await start(tester, screen());
+
+      await tester.enterText(find.byType(TextField), 'oso');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pasa el dispositivo a Leo'), findsOneWidget);
+    });
+  });
+
+  testWidgets('hand-off hides the word and focuses I am ready', (tester) async {
+    await start(tester, screen());
+
+    await write(tester, 'oso');
+
+    expect(find.text('Pasa el dispositivo a Leo'), findsOneWidget);
+    expect(find.textContaining('oso'), findsNothing);
+    expect(find.textContaining('OSO'), findsNothing);
+    expect(hasFocus(tester, 'Estoy listo/a'), isTrue);
+  });
+
+  testWidgets('guessing: board with 10 misses, no hint, and the scoreboard', (
+    tester,
+  ) async {
+    await start(tester, screen());
+    await write(tester, 'oso');
+    await ready(tester);
+
+    expect(find.text('Te quedan 10 fallos'), findsOneWidget);
+    expect(find.textContaining('Pista'), findsNothing);
+    expect(find.byType(LetterKey), findsNWidgets(27));
+    expect(find.text('Ana'), findsOneWidget);
+    expect(find.text('Leo'), findsOneWidget);
+    expect(find.text('A 3 puntos'), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(RegExp(r'^Leo: 0 puntos, adivina$')),
+      findsOneWidget,
+    );
+    expect(find.bySemanticsLabel(RegExp(r'^Ana: 0 puntos$')), findsOneWidget);
+  });
+
+  testWidgets('a guessed word: point for the guesser, then roles swap', (
+    tester,
+  ) async {
+    final announcements = recordAnnouncements(tester);
+    await start(tester, screen());
+
+    await leoScores(tester, leoGuesses: true);
+
+    expect(find.text('¡Leo lo ha adivinado!'), findsOneWidget);
+    expect(find.text('Punto para Leo'), findsOneWidget);
+    expect(find.text('La palabra era OSO'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'^Leo: 1 punto')), findsOneWidget);
+    expect(announcements.last, 'Punto para Leo. Ana 0, Leo 1');
+    expect(hasFocus(tester, 'Siguiente ronda'), isTrue);
+
+    await tester.tap(find.text('Siguiente ronda'));
+    await tester.pumpAndSettle();
+    expect(find.text('Leo, escribe una palabra secreta'), findsOneWidget);
+    expect(
+      tester.widget<EditableText>(find.byType(EditableText)).focusNode.hasFocus,
+      isTrue,
+      reason: 'keyboard users write the next word straight away',
+    );
+  });
+
+  testWidgets('a failed word: point for the writer', (tester) async {
+    await start(tester, screen());
+
+    await leoScores(tester, leoGuesses: true);
+    await tester.tap(find.text('Siguiente ronda'));
+    await tester.pumpAndSettle();
+    await leoScores(tester, leoGuesses: false);
+
+    expect(find.text('¡Ana no lo ha adivinado!'), findsOneWidget);
+    expect(find.text('Punto para Leo'), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'^Leo: 2 puntos')), findsOneWidget);
+  });
+
+  testWidgets('reaching the target: winner, rematch and menu', (tester) async {
+    final announcements = recordAnnouncements(tester);
+    await start(tester, screen(target: 3));
+
+    for (final leoGuesses in [true, false, true]) {
+      await leoScores(tester, leoGuesses: leoGuesses);
+      if (find.text('Siguiente ronda').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Siguiente ronda'));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    expect(find.text('¡Leo gana!'), findsOneWidget);
+    expect(announcements.last, '¡Leo gana! La palabra era OSO. Ana 0, Leo 3');
+    expect(find.text('La palabra era OSO'), findsOneWidget);
+    expect(hasFocus(tester, 'Revancha'), isTrue);
+
+    await tester.tap(find.text('Revancha'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ana, escribe una palabra secreta'), findsOneWidget);
+
+    await leoScores(tester, leoGuesses: true);
+    expect(find.bySemanticsLabel(RegExp(r'^Leo: 1 punto')), findsOneWidget);
+  });
+
+  testWidgets('a match won on a failed word still shows that word', (
+    tester,
+  ) async {
+    await start(tester, screen(target: 3));
+
+    // Leo 1 (guessed), Leo 2 (Ana fails), Ana 1 (Leo fails), Leo 3 (Ana fails).
+    for (final letters in ['OS', 'ABCDEFGHIJ', 'ABCDEFGHIJ', 'ABCDEFGHIJ']) {
+      await write(tester, 'oso');
+      await ready(tester);
+      await guess(tester, letters);
+      if (find.text('Siguiente ronda').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Siguiente ronda'));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    expect(find.text('¡Leo gana!'), findsOneWidget);
+    expect(find.text('La palabra era OSO'), findsOneWidget);
+  });
+
+  testWidgets('Menu after the match', (tester) async {
+    await start(tester, screen(target: 3));
+    for (final leoGuesses in [true, false, true]) {
+      await leoScores(tester, leoGuesses: leoGuesses);
+      if (find.text('Siguiente ronda').evaluate().isNotEmpty) {
+        await tester.tap(find.text('Siguiente ronda'));
+        await tester.pumpAndSettle();
+      }
+    }
+
+    await tester.tap(find.text('Menú'));
+
+    expect(events, ['menu']);
+  });
+
+  group('exit', () {
+    testWidgets('asks first; Keep playing stays', (tester) async {
+      await start(tester, screen());
+
+      await tester.tap(find.text('Salir'));
+      await tester.pumpAndSettle();
+      expect(find.text('¿Salir de la partida?'), findsOneWidget);
+      expect(find.text('Se perderá el marcador.'), findsOneWidget);
+      expect(hasFocus(tester, 'Seguir jugando'), isTrue);
+
+      await tester.tap(find.text('Seguir jugando'));
+      await tester.pumpAndSettle();
+      expect(events, isEmpty);
+      expect(find.text('Ana, escribe una palabra secreta'), findsOneWidget);
+    });
+
+    testWidgets('confirming leaves, from any phase', (tester) async {
+      await start(tester, screen());
+      await write(tester, 'oso');
+      await ready(tester);
+
+      await tester.tap(find.text('Salir'));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(of: find.byType(Dialog), matching: find.text('Salir')),
+      );
+      await tester.pumpAndSettle();
+
+      expect(events, ['exit']);
+    });
+  });
+
+  testWidgets('changing language keeps the word keyboard until next word', (
+    tester,
+  ) async {
+    await start(tester, screen());
+    await write(tester, 'niño');
+    await ready(tester);
+
+    await tester.pumpWidget(screen(locale: const Locale('en')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Exit'), findsOneWidget);
+    expect(key('Ñ'), findsOneWidget);
+  });
+
+  for (final (name, size) in [('compact', compact), ('expanded', expanded)]) {
+    testWidgets('$name: meets the a11y guidelines while guessing', (
+      tester,
+    ) async {
+      await start(tester, screen(), size: size);
+      await write(tester, 'oso');
+      await ready(tester);
+      await guess(tester, 'OZ');
+
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+    });
+
+    testWidgets('$name: every phase fits text at 200%', (tester) async {
+      await start(
+        tester,
+        screen(textScaler: const TextScaler.linear(2), target: 3),
+        size: size,
+      );
+      expect(tester.takeException(), isNull);
+      for (final leoGuesses in [true, false, true]) {
+        await write(tester, 'oso');
+        expect(tester.takeException(), isNull);
+        await ready(tester);
+        expect(tester.takeException(), isNull);
+        await guess(tester, leoGuesses ? 'OS' : 'ABCDEFGHIJ');
+        expect(tester.takeException(), isNull);
+        if (find.text('Siguiente ronda').evaluate().isNotEmpty) {
+          await tester.ensureVisible(find.text('Siguiente ronda'));
+          await tester.tap(find.text('Siguiente ronda'));
+          await tester.pumpAndSettle();
+        }
+      }
+      expect(find.text('¡Leo gana!'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+}

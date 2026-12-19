@@ -1,0 +1,170 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/domain/models/hangman_game.dart';
+import 'package:hangman/domain/models/word.dart';
+import 'package:hangman/ui/core/widgets/game_top_bar.dart';
+import 'package:hangman/ui/core/widgets/hangman_mood.dart';
+import 'package:hangman/ui/core/widgets/hangman_round_view.dart';
+import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
+import 'package:hangman/ui/core/widgets/letter_key.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../helpers/announcements.dart';
+import '../../../helpers/test_app.dart';
+
+const compact = Size(390, 844);
+const expanded = Size(1280, 800);
+
+/// Plays [word] on the round view the way a screen would.
+class _Host extends StatefulWidget {
+  const _Host({required this.word, this.languageCode = 'es', this.scoreboard});
+
+  final String word;
+  final String languageCode;
+  final Widget? scoreboard;
+
+  @override
+  State<_Host> createState() => _HostState();
+}
+
+class _HostState extends State<_Host> {
+  late final game = HangmanGame(
+    word: Word(text: widget.word, category: ''),
+    maxMisses: 3,
+  );
+  final endFocus = FocusNode();
+
+  @override
+  void dispose() {
+    endFocus.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: HangmanRoundView(
+        game: game,
+        languageCode: widget.languageCode,
+        onGuess: (letter) {
+          final outcome = game.guess(letter);
+          setState(() {});
+          return outcome;
+        },
+        topBar: GameTopBar(onExit: () {}, remaining: game.remainingMisses),
+        scoreboard: widget.scoreboard,
+        endAnnouncement: (game) =>
+            game.isWon ? 'won ${game.word.text}' : 'lost',
+        endFocusNode: endFocus,
+        endPanel: FilledButton(
+          focusNode: endFocus,
+          onPressed: () {},
+          child: const Text('next'),
+        ),
+      ),
+    );
+  }
+}
+
+void main() {
+  Future<void> start(WidgetTester tester, Widget host, {Size size = compact}) {
+    setWindowSize(tester, size);
+    return tester.pumpWidget(testApp(host)).then((_) => tester.pumpAndSettle());
+  }
+
+  Finder key(String letter) =>
+      find.byWidgetPredicate((w) => w is LetterKey && w.letter == letter);
+
+  Future<void> press(
+    WidgetTester tester,
+    LogicalKeyboardKey key,
+    String c,
+  ) async {
+    await tester.sendKeyEvent(key, character: c);
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('physical keys guess, but only letters of the keyboard', (
+    tester,
+  ) async {
+    await start(tester, const _Host(word: 'cat', languageCode: 'en'));
+
+    await press(tester, LogicalKeyboardKey.keyN, 'ñ');
+    expect(find.text('3 misses left'), findsNothing);
+    expect(find.text('Te quedan 3 fallos'), findsOneWidget);
+
+    await press(tester, LogicalKeyboardKey.keyA, 'a');
+    expect(tester.getSemantics(key('A')), isSemantics(value: 'acierto'));
+  });
+
+  testWidgets('announces each letter, and the ending instead of the last', (
+    tester,
+  ) async {
+    final announcements = recordAnnouncements(tester);
+    await start(tester, const _Host(word: 'oso'));
+
+    await press(tester, LogicalKeyboardKey.keyO, 'o');
+    await press(tester, LogicalKeyboardKey.keyZ, 'z');
+    await press(tester, LogicalKeyboardKey.keyS, 's');
+
+    expect(announcements, [
+      '¡Bien! La O está 2 veces',
+      'La Z no está. Te quedan 2 fallos',
+      'won oso',
+    ]);
+  });
+
+  testWidgets('at the end the panel replaces the keyboard and takes focus', (
+    tester,
+  ) async {
+    await start(tester, const _Host(word: 'oso'));
+
+    await press(tester, LogicalKeyboardKey.keyO, 'o');
+    await press(tester, LogicalKeyboardKey.keyS, 's');
+
+    expect(find.byType(LetterKey), findsNothing);
+    expect(
+      FocusManager.instance.primaryFocus,
+      tester.state<_HostState>(find.byType(_Host)).endFocus,
+    );
+  });
+
+  testWidgets('losing puts the hangman to sleep with the drawing complete', (
+    tester,
+  ) async {
+    await start(tester, const _Host(word: 'oso'));
+
+    for (final (k, c) in [
+      (LogicalKeyboardKey.keyA, 'a'),
+      (LogicalKeyboardKey.keyB, 'b'),
+      (LogicalKeyboardKey.keyC, 'c'),
+    ]) {
+      await press(tester, k, c);
+    }
+
+    final drawing = tester.widget<KawaiiHangman>(find.byType(KawaiiHangman));
+    expect((drawing.stage, drawing.mood), (12, HangmanMood.sleepy));
+  });
+
+  testWidgets('compact: the scoreboard sits above the board', (tester) async {
+    await start(tester, const _Host(word: 'oso', scoreboard: Text('score')));
+
+    expect(
+      tester.getRect(find.text('score')).bottom,
+      lessThanOrEqualTo(tester.getRect(find.byType(KawaiiHangman)).top),
+    );
+  });
+
+  testWidgets('expanded: the scoreboard sits beside the board', (tester) async {
+    await start(
+      tester,
+      const _Host(word: 'oso', scoreboard: Text('score')),
+      size: expanded,
+    );
+
+    expect(
+      tester.getRect(find.text('score')).right,
+      lessThanOrEqualTo(tester.getRect(key('A')).left),
+    );
+  });
+}

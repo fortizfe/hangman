@@ -1,12 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hangman/app/app.dart';
-import 'package:hangman/ui/coming_soon/widgets/coming_soon_screen.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/one_player/widgets/difficulty_screen.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
+import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
+import 'package:hangman/ui/two_players/widgets/two_player_setup_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../fakes/fake_word_repository.dart';
@@ -60,14 +61,16 @@ void main() {
       expect(find.byType(HomeScreen), findsOneWidget);
     });
 
-    testWidgets('2 players opens its coming-soon page', (tester) async {
+    testWidgets('2 players opens the setup and Back returns', (tester) async {
       await pumpApp(tester, const [Locale('es')]);
 
       await tester.tap(find.text('2 jugadores'));
       await tester.pumpAndSettle();
+      expect(find.byType(TwoPlayerSetupScreen), findsOneWidget);
 
-      expect(find.byType(ComingSoonScreen), findsOneWidget);
-      expect(find.text('2 jugadores'), findsOneWidget);
+      await tester.tap(find.text('Volver'));
+      await tester.pumpAndSettle();
+      expect(find.byType(HomeScreen), findsOneWidget);
     });
 
     testWidgets('a difficulty opens its game; Exit goes back to the picker', (
@@ -85,6 +88,32 @@ void main() {
       await tester.tap(find.text('Salir'));
       await tester.pumpAndSettle();
       expect(find.byType(DifficultyScreen), findsOneWidget);
+    });
+
+    testWidgets('Start opens the match with the setup names', (tester) async {
+      await pumpApp(tester, const [Locale('es')]);
+      await tester.tap(find.text('2 jugadores'));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).first, 'Ana');
+      await tester.ensureVisible(find.text('Empezar'));
+      await tester.tap(find.text('Empezar'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TwoPlayerScreen), findsOneWidget);
+      expect(find.text('Ana, escribe una palabra secreta'), findsOneWidget);
+    });
+
+    testWidgets('the match address without a match (reload) shows home', (
+      tester,
+    ) async {
+      await pumpApp(tester, const [Locale('es')]);
+
+      GoRouter.of(tester.element(find.byType(HomeScreen)))
+          .go('/two-players/play');
+      await tester.pumpAndSettle();
+
+      expect(find.byType(HomeScreen), findsOneWidget);
     });
 
     testWidgets('an unknown difficulty shows the home page', (tester) async {

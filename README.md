@@ -8,6 +8,18 @@ incluye Android e iOS para más adelante.
 - Diseño de cada HU: [`specs/`](specs/)
 - Reglas del proyecto (arquitectura, gates, ramas, Jira): [`CLAUDE.md`](CLAUDE.md)
 
+## Cómo se juega
+
+- **1 jugador**: se elige fácil (3-5 letras, 12 fallos), medio (6-8, 10 fallos)
+  o difícil (9-12, 8 fallos, sin pista) y se adivinan palabras al azar.
+- **2 jugadores**: nombres opcionales y meta de 3, 5 o 7 puntos. Uno escribe una
+  palabra secreta, pasa el dispositivo y el otro la adivina (10 fallos, sin
+  pista). Si la acierta, el punto es suyo; si no, de quien la escribió. Los
+  papeles se cambian tras cada palabra y gana quien llega antes a la meta.
+- Las tildes no hacen falta (la A descubre la á) y la Ñ tiene su propia tecla en
+  español. Se juega con el teclado en pantalla o con el del ordenador.
+- No se guarda nada: al recargar la página se empieza de cero.
+
 ## Requisitos
 
 - Flutter 3.50.1 (stable) · Dart 3.14
@@ -34,7 +46,8 @@ flutter analyze
 flutter test
 ```
 
-Prueba de una partida completa en un simulador o dispositivo (no corre en CI):
+Pruebas de partidas completas (1 y 2 jugadores) en un simulador o dispositivo
+(no corren en CI):
 
 ```bash
 flutter test integration_test -d <id del simulador de iOS o Android>
@@ -62,11 +75,13 @@ repetidas y que cada dificultad tenga al menos 20 palabras por idioma.
 lib/
   main.dart            arranque (URLs sin #)
   app/                 App, router (go_router) y resolución de idioma
-  domain/models/       reglas del juego (Dart puro): dificultad, partida, letras
+  domain/models/       reglas del juego (Dart puro): dificultad, partida, letras,
+                       palabra secreta y marcador de 2 jugadores
   data/                lectura de las listas de palabras y repositorio
   l10n/                textos ES/EN (ARB) y código generado
   ui/core/             tema kawaii, estado de idioma y widgets compartidos
-  ui/<pantalla>/       una carpeta por pantalla (view_models/ + widgets/)
+  ui/core/widgets/     tablero compartido (HangmanRoundView, teclado, huecos…)
+  ui/<modo>/           one_player/ y two_players/ (view_models/ + widgets/)
 assets/fonts/          Fredoka (licencia SIL OFL 1.1, ver OFL.txt)
 assets/words/          palabras por idioma y categoría
 web/vercel.json        rewrite de cualquier ruta a index.html

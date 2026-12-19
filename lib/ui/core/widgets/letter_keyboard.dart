@@ -1,7 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../../domain/models/alphabet.dart';
 import '../../../domain/models/letter_state.dart';
-import '../../core/theme/app_spacing.dart';
+import '../theme/app_spacing.dart';
 import 'letter_key.dart';
 
 /// Alphabetical on-screen keyboard; rows wrap to the available width.
@@ -13,15 +14,9 @@ class LetterKeyboard extends StatelessWidget {
     required this.onLetter,
   });
 
-  static const _latin = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  static const _spanish = 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
-
   final String languageCode;
   final LetterState Function(String letter) stateOf;
   final ValueChanged<String> onLetter;
-
-  static List<String> lettersFor(String languageCode) =>
-      (languageCode == 'es' ? _spanish : _latin).split('');
 
   @override
   Widget build(BuildContext context) {
@@ -30,7 +25,7 @@ class LetterKeyboard extends StatelessWidget {
       spacing: AppSpacing.s - 2,
       runSpacing: AppSpacing.s - 2,
       children: [
-        for (final letter in lettersFor(languageCode))
+        for (final letter in alphabetFor(languageCode))
           LetterKey(
             letter: letter,
             state: stateOf(letter),

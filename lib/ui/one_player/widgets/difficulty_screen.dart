@@ -4,6 +4,7 @@ import '../../../domain/models/difficulty.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/kawaii_button.dart';
 
 /// Lets the child pick easy, medium or hard, each with its rules.
@@ -53,15 +54,7 @@ class DifficultyScreen extends StatelessWidget {
                 children: [
                   Align(
                     alignment: Alignment.centerLeft,
-                    child: TextButton.icon(
-                      onPressed: onBack,
-                      style: TextButton.styleFrom(
-                        foregroundColor: palette.ink,
-                        minimumSize: const Size(48, 48),
-                      ),
-                      icon: const Icon(Icons.arrow_back_rounded),
-                      label: Text(l10n.back),
-                    ),
+                    child: BackTextButton(label: l10n.back, onPressed: onBack),
                   ),
                   const SizedBox(height: AppSpacing.m),
                   Semantics(
