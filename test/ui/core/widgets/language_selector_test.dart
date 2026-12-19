@@ -56,4 +56,27 @@ void main() {
     expect(find.bySemanticsLabel('Idioma'), findsOneWidget);
     handle.dispose();
   });
+
+  testWidgets('the chosen language wears a check mark, not just a colour', (
+    tester,
+  ) async {
+    final viewModel = LocaleViewModel();
+    await tester.pumpWidget(selectorApp(viewModel));
+
+    Finder checkIn(String label) => find.descendant(
+      of: find.ancestor(
+        of: find.text(label),
+        matching: find.byType(TextButton),
+      ),
+      matching: find.byIcon(Icons.check),
+    );
+    expect(checkIn('Español'), findsOneWidget);
+    expect(checkIn('English'), findsNothing);
+
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+
+    expect(checkIn('English'), findsOneWidget);
+    expect(checkIn('Español'), findsNothing);
+  });
 }

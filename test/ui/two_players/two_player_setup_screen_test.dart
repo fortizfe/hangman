@@ -44,6 +44,28 @@ void main() {
     expect(find.text('Empezar'), findsOneWidget);
   });
 
+  testWidgets('the chosen target wears a check mark, not just a colour', (
+    tester,
+  ) async {
+    await tester.pumpWidget(setup());
+
+    Finder checkIn(String label) => find.descendant(
+      of: find.ancestor(
+        of: find.text(label),
+        matching: find.byType(TextButton),
+      ),
+      matching: find.byIcon(Icons.check),
+    );
+    expect(checkIn('5 puntos'), findsOneWidget);
+    expect(checkIn('3 puntos'), findsNothing);
+
+    await tester.tap(find.text('7 puntos'));
+    await tester.pumpAndSettle();
+
+    expect(checkIn('7 puntos'), findsOneWidget);
+    expect(checkIn('5 puntos'), findsNothing);
+  });
+
   testWidgets('starts with the names and the chosen target', (tester) async {
     await tester.pumpWidget(setup());
 

@@ -6,13 +6,15 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
 import '../theme/motion_tokens.dart';
 
-/// One underlined slot per letter; revealed letters fade in. Screen readers
-/// hear the whole word at once ("O, blank, O").
+/// One slot per letter, underlined with the drawing's round marker stroke;
+/// revealed letters fade in. Screen readers hear the whole word at once
+/// ("O, blank, O").
 class WordSlots extends StatelessWidget {
   const WordSlots({super.key, required this.slots});
 
-  static const double _gap = 6;
-  static const double _maxSlotWidth = 44;
+  static const double _gap = 8;
+  static const double _maxSlotWidth = 56;
+  static const double _stroke = 4;
 
   final List<String?> slots;
 
@@ -42,24 +44,36 @@ class WordSlots extends StatelessWidget {
             children: [
               for (var i = 0; i < slots.length; i++) ...[
                 if (i > 0) const SizedBox(width: _gap),
-                Container(
+                SizedBox(
                   width: width,
                   height: width * 1.25,
-                  decoration: BoxDecoration(
-                    border: Border(
-                      bottom: BorderSide(color: palette.ink, width: 3),
-                    ),
-                  ),
-                  alignment: Alignment.center,
-                  child: AnimatedSwitcher(
-                    duration: fade,
-                    child: FittedBox(
-                      key: ValueKey(slots[i]),
-                      child: Text(
-                        slots[i]?.toUpperCase() ?? '',
-                        style: theme.textTheme.headlineSmall,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(
+                        child: Center(
+                          child: AnimatedSwitcher(
+                            duration: fade,
+                            child: FittedBox(
+                              key: ValueKey(slots[i]),
+                              child: Text(
+                                slots[i]?.toUpperCase() ?? '',
+                                style: theme.textTheme.headlineMedium,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      SizedBox(
+                        height: _stroke,
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            color: palette.ink,
+                            borderRadius: BorderRadius.circular(_stroke / 2),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],

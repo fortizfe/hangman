@@ -28,6 +28,16 @@ abstract final class AppTheme {
     );
   }
 
+  /// Border of quiet controls (language and round pickers, keys, secondary
+  /// buttons): a hairline, or the 3 px focus ring. A picker resolves it once
+  /// for the whole group, so its chosen option is marked with a check icon.
+  static WidgetStateProperty<BorderSide> controlSide(AppPalette p) =>
+      WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.focused)
+            ? BorderSide(color: p.focusRing, width: 3)
+            : BorderSide(color: p.hairline),
+      );
+
   static OutlineInputBorder _inputBorder(Color color, double width) =>
       OutlineInputBorder(
         borderRadius: BorderRadius.circular(AppSpacing.radiusControl),
@@ -56,6 +66,13 @@ abstract final class AppTheme {
         height: 1.1,
         letterSpacing: -0.4,
       ),
+      displayMedium: _fredoka(
+        56,
+        FontWeight.w600,
+        height: 1.1,
+        letterSpacing: -0.6,
+      ),
+      headlineMedium: _fredoka(32, FontWeight.w600, height: 1.2),
       headlineSmall: _fredoka(24, FontWeight.w600, height: 1.2),
       titleLarge: _fredoka(22, FontWeight.w600, height: 1.2),
       titleMedium: _fredoka(17, FontWeight.w500, height: 1.3),
@@ -101,19 +118,14 @@ abstract final class AppTheme {
           minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
           backgroundColor: WidgetStateProperty.resolveWith(
             (states) =>
-                states.contains(WidgetState.selected) ? p.lavender : p.surface,
+                states.contains(WidgetState.selected) ? p.pink : p.surface,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
             (states) =>
                 states.contains(WidgetState.selected) ? p.onPastel : p.ink,
           ),
           textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
-          side: WidgetStateProperty.resolveWith(
-            (states) => BorderSide(
-              color: states.contains(WidgetState.focused) ? p.focusRing : p.ink,
-              width: states.contains(WidgetState.focused) ? 3 : 1.5,
-            ),
-          ),
+          side: controlSide(p),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(

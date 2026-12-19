@@ -1,19 +1,32 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../theme/app_palette.dart';
+import '../theme/app_theme.dart';
 import 'pressable.dart';
 
-/// Big, rounded, pastel button with instant press feedback.
+/// Big, rounded button with instant press feedback: filled with [color], or
+/// [KawaiiButton.secondary] for the quiet choice beside the main one.
 class KawaiiButton extends StatelessWidget {
   const KawaiiButton({
     super.key,
-    required this.color,
+    required Color this.color,
     required this.icon,
     required this.label,
     required this.onPressed,
     this.focusNode,
   });
 
-  final Color color;
+  /// Paper with a hairline border, for the action that should not compete.
+  const KawaiiButton.secondary({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.onPressed,
+    this.focusNode,
+  }) : color = null;
+
+  /// Fill colour; null for the secondary style.
+  final Color? color;
   final IconData icon;
   final Widget label;
   final VoidCallback onPressed;
@@ -21,11 +34,22 @@ class KawaiiButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = Theme.of(context).extension<AppPalette>()!;
+    final style = switch (color) {
+      final color? => ButtonStyle(
+        backgroundColor: WidgetStatePropertyAll(color),
+      ),
+      null => ButtonStyle(
+        backgroundColor: WidgetStatePropertyAll(palette.surface),
+        foregroundColor: WidgetStatePropertyAll(palette.ink),
+        side: AppTheme.controlSide(palette),
+      ),
+    };
     return Pressable(
       child: FilledButton.icon(
         onPressed: onPressed,
         focusNode: focusNode,
-        style: ButtonStyle(backgroundColor: WidgetStatePropertyAll(color)),
+        style: style,
         icon: Icon(icon),
         label: label,
       ),

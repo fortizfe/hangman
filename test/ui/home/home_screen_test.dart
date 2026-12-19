@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/widgets/kawaii_button.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
@@ -158,4 +159,34 @@ void main() {
 
     expect(order, ['language', 'language', 'sound', 'one', 'two']);
   });
+
+  testWidgets('both mode buttons share the pink accent', (tester) async {
+    setWindowSize(tester, compact);
+    await tester.pumpWidget(home());
+
+    for (final key in [ModeButtons.onePlayerKey, ModeButtons.twoPlayersKey]) {
+      final button = tester.widget<KawaiiButton>(find.byKey(key));
+      expect(button.color, AppPalette.light.pink);
+    }
+  });
+
+  testWidgets('the tagline is calm, without exclamation marks', (tester) async {
+    setWindowSize(tester, compact);
+    await tester.pumpWidget(home());
+
+    expect(find.text('Adivina la palabra letra a letra'), findsOneWidget);
+  });
+
+  for (final (name, size, titleSize) in [
+    ('compact', compact, 40.0),
+    ('expanded', expanded, 56.0),
+  ]) {
+    testWidgets('$name: the title is $titleSize px', (tester) async {
+      setWindowSize(tester, size);
+      await tester.pumpWidget(home());
+
+      final title = tester.widget<Text>(find.text('Ahorcado'));
+      expect(title.style!.fontSize, titleSize);
+    });
+  }
 }

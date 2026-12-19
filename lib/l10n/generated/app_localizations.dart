@@ -107,7 +107,7 @@ abstract class AppLocalizations {
   /// Short subtitle under the title.
   ///
   /// In es, this message translates to:
-  /// **'¡Adivina la palabra letra a letra!'**
+  /// **'Adivina la palabra letra a letra'**
   String get tagline;
 
   /// Button that opens single-player mode.

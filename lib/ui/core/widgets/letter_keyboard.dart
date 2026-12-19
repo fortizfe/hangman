@@ -22,8 +22,8 @@ class LetterKeyboard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Wrap(
       alignment: WrapAlignment.center,
-      spacing: AppSpacing.s - 2,
-      runSpacing: AppSpacing.s - 2,
+      spacing: AppSpacing.s,
+      runSpacing: AppSpacing.s,
       children: [
         for (final letter in alphabetFor(languageCode))
           LetterKey(
