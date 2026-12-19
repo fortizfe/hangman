@@ -65,6 +65,14 @@
       }
     }
   },
+  "hintButton": "Pista (−1 fallo)",
+  "@hintButton": {
+    "description": "Medium mode: asks for the category hint, which costs one miss."
+  },
+  "hintUnavailable": "Te queda solo 1 fallo",
+  "@hintUnavailable": {
+    "description": "Medium mode: the hint button, disabled because the hint would lose the word."
+  },
   "missesLeft": "{remaining, plural, =1{Te queda 1 fallo} other{Te quedan {remaining} fallos}}",
   "@missesLeft": {
     "description": "Misses the player can still make.",

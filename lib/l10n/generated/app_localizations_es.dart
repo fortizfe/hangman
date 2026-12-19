@@ -59,6 +59,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get hintButton => 'Pista (−1 fallo)';
+
+  @override
+  String get hintUnavailable => 'Te queda solo 1 fallo';
+
+  @override
   String missesLeft(int remaining) {
     String _temp0 = intl.Intl.pluralLogic(
       remaining,

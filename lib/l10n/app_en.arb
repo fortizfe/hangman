@@ -13,6 +13,8 @@
   "hard": "Hard",
   "difficultyDetails": "{misses} misses · {hint, select, shown{with hint} onRequest{hint costs 1 miss} other{no hint}}",
   "hint": "Hint: {category}",
+  "hintButton": "Hint (−1 miss)",
+  "hintUnavailable": "Only 1 miss left",
   "missesLeft": "{remaining, plural, =1{1 miss left} other{{remaining} misses left}}",
   "letterHit": "{count, plural, =1{Great! {letter} is there once} other{Great! {letter} is there {count} times}}",
   "letterMiss": "{remaining, plural, =1{No {letter}. 1 miss left} other{No {letter}. {remaining} misses left}}",

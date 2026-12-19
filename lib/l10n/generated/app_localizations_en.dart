@@ -59,6 +59,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get hintButton => 'Hint (−1 miss)';
+
+  @override
+  String get hintUnavailable => 'Only 1 miss left';
+
+  @override
   String missesLeft(int remaining) {
     String _temp0 = intl.Intl.pluralLogic(
       remaining,

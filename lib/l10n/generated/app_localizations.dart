@@ -176,6 +176,18 @@ abstract class AppLocalizations {
   /// **'Pista: {category}'**
   String hint(String category);
 
+  /// Medium mode: asks for the category hint, which costs one miss.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista (−1 fallo)'**
+  String get hintButton;
+
+  /// Medium mode: the hint button, disabled because the hint would lose the word.
+  ///
+  /// In es, this message translates to:
+  /// **'Te queda solo 1 fallo'**
+  String get hintUnavailable;
+
   /// Misses the player can still make.
   ///
   /// In es, this message translates to:
