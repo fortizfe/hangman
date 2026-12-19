@@ -4,26 +4,53 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
 
-/// "5 misses left", with a heart.
+/// "5 misses left" and a row of [total] dots, one per miss allowed: the
+/// [remaining] ones filled, the used ones hollow. The text carries the
+/// information; the dots are decoration and screen readers skip them.
 class MissesLeft extends StatelessWidget {
-  const MissesLeft({super.key, required this.remaining});
+  const MissesLeft({super.key, required this.remaining, required this.total});
+
+  static const double _dot = 12;
+  static const double _dotBorder = 2;
 
   final int remaining;
+  final int total;
 
   @override
   Widget build(BuildContext context) {
     final palette = Theme.of(context).extension<AppPalette>()!;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
+    return Wrap(
+      alignment: WrapAlignment.center,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: AppSpacing.s,
+      runSpacing: AppSpacing.xs,
       children: [
-        Icon(Icons.favorite_rounded, color: palette.tomato),
-        const SizedBox(width: AppSpacing.xs),
-        Flexible(
-          child: Text(
-            AppLocalizations.of(context).missesLeft(remaining),
-            style: Theme.of(context).textTheme.titleMedium
-                ?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
+        ExcludeSemantics(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: AppSpacing.xs,
+            children: [
+              for (var i = 0; i < total; i++)
+                SizedBox.square(
+                  dimension: _dot,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: i < remaining ? palette.tomato : null,
+                      border: Border.all(
+                        color: palette.outline,
+                        width: _dotBorder,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
           ),
+        ),
+        Text(
+          AppLocalizations.of(context).missesLeft(remaining),
+          style: Theme.of(context).textTheme.titleMedium
+              ?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
         ),
       ],
     );

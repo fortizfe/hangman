@@ -78,7 +78,10 @@ class _GameScreenState extends State<GameScreen> {
               ),
               actions: [
                 if (vm.status == GameStatus.playing && game != null)
-                  MissesLeft(remaining: game.remainingMisses),
+                  MissesLeft(
+                    remaining: game.remainingMisses,
+                    total: game.maxMisses,
+                  ),
               ],
             ),
             hint: vm.difficulty.showsHint && game != null

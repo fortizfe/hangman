@@ -64,7 +64,7 @@ class _HostState extends State<_Host> {
           return outcome;
         },
         topBar: AppTopBar(
-          actions: [MissesLeft(remaining: game.remainingMisses)],
+          actions: [MissesLeft(remaining: game.remainingMisses, total: 12)],
         ),
         scoreboard: widget.scoreboard,
         endAnnouncement: (game) =>

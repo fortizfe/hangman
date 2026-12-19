@@ -130,7 +130,11 @@ class _TwoPlayerScreenState extends State<TwoPlayerScreen> {
           topBar: AppTopBar(
             leading: exit,
             actions: [
-              if (!game.isOver) MissesLeft(remaining: game.remainingMisses),
+              if (!game.isOver)
+                MissesLeft(
+                  remaining: game.remainingMisses,
+                  total: game.maxMisses,
+                ),
             ],
           ),
           scoreboard: Scoreboard(match: match, showGuesser: !game.isOver),
