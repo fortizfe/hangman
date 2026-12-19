@@ -44,8 +44,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hard => 'Hard';
 
   @override
-  String difficultyDetails(int minLetters, int maxLetters, int misses) {
-    return '$minLetters-$maxLetters letters · $misses misses';
+  String difficultyDetails(int misses, String difficulty) {
+    String _temp0 = intl.Intl.selectLogic(difficulty, {
+      'easy': 'with hint',
+      'medium': 'hint costs 1 miss',
+      'other': 'no hint',
+    });
+    return '$misses misses · $_temp0';
   }
 
   @override

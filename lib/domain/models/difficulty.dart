@@ -1,24 +1,14 @@
-/// Single-player difficulty: word length, allowed misses and category hint.
+/// Single-player difficulty: allowed misses and category hint. Which words
+/// each one gets comes from `splitByDifficulty`, by their letters.
 enum Difficulty {
-  easy(minLetters: 3, maxLetters: 5, maxMisses: 12, showsHint: true),
-  medium(minLetters: 6, maxLetters: 8, maxMisses: 10, showsHint: true),
-  hard(minLetters: 9, maxLetters: 12, maxMisses: 8, showsHint: false);
+  easy(maxMisses: 12, showsHint: true),
+  medium(maxMisses: 9, showsHint: true),
+  hard(maxMisses: 6, showsHint: false);
 
-  const Difficulty({
-    required this.minLetters,
-    required this.maxLetters,
-    required this.maxMisses,
-    required this.showsHint,
-  });
+  const Difficulty({required this.maxMisses, required this.showsHint});
 
-  final int minLetters;
-  final int maxLetters;
   final int maxMisses;
   final bool showsHint;
-
-  /// Whether [word] (letters only, accents allowed) has this difficulty's length.
-  bool matches(String word) =>
-      word.length >= minLetters && word.length <= maxLetters;
 
   static Difficulty? fromName(String name) => values.asNameMap()[name];
 }

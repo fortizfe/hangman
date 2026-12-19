@@ -62,11 +62,7 @@ class DifficultyScreen extends StatelessWidget {
               children: [
                 Text(nameOf(difficulty)),
                 Text(
-                  l10n.difficultyDetails(
-                    difficulty.minLetters,
-                    difficulty.maxLetters,
-                    difficulty.maxMisses,
-                  ),
+                  l10n.difficultyDetails(difficulty.maxMisses, difficulty.name),
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: palette.onPiece,
                   ),

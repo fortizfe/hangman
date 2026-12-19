@@ -44,18 +44,15 @@
   "@hard": {
     "description": "Hard difficulty."
   },
-  "difficultyDetails": "{minLetters}-{maxLetters} letras · {misses} fallos",
+  "difficultyDetails": "{misses} fallos · {difficulty, select, easy{con pista} medium{pista por 1 fallo} other{sin pista}}",
   "@difficultyDetails": {
-    "description": "Word length and allowed misses of a difficulty.",
+    "description": "Allowed misses and hint of a difficulty; difficulty is easy, medium or hard.",
     "placeholders": {
-      "minLetters": {
-        "type": "int"
-      },
-      "maxLetters": {
-        "type": "int"
-      },
       "misses": {
         "type": "int"
+      },
+      "difficulty": {
+        "type": "String"
       }
     }
   },

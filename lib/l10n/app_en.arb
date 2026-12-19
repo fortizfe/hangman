@@ -11,7 +11,7 @@
   "easy": "Easy",
   "medium": "Medium",
   "hard": "Hard",
-  "difficultyDetails": "{minLetters}-{maxLetters} letters · {misses} misses",
+  "difficultyDetails": "{misses} misses · {difficulty, select, easy{with hint} medium{hint costs 1 miss} other{no hint}}",
   "hint": "Hint: {category}",
   "missesLeft": "{remaining, plural, =1{1 miss left} other{{remaining} misses left}}",
   "letterHit": "{count, plural, =1{Great! {letter} is there once} other{Great! {letter} is there {count} times}}",

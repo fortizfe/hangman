@@ -4,6 +4,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/domain/models/letter_normalizer.dart';
+import 'package:hangman/domain/models/word.dart';
+import 'package:hangman/domain/models/word_difficulty.dart';
 
 /// Guards the real word lists: whatever a child gets must be playable.
 void main() {
@@ -46,13 +48,25 @@ void main() {
         expect(words.toSet().length, words.length);
       });
 
-      test('at least 20 words per difficulty', () {
+      test('each difficulty has 40+ words and is harder than the last', () {
+        final split = splitByDifficulty([
+          for (final text in words) Word(text: text, category: ''),
+        ], language);
+        var previousMean = -1.0;
         for (final difficulty in Difficulty.values) {
+          final texts = [for (final w in split[difficulty]!) w.text];
           expect(
-            words.where(difficulty.matches).length,
-            greaterThanOrEqualTo(20),
+            texts.length,
+            greaterThanOrEqualTo(40),
             reason: difficulty.name,
           );
+          final mean =
+              texts
+                  .map((t) => guessingMisses(t, language))
+                  .reduce((a, b) => a + b) /
+              texts.length;
+          expect(mean, greaterThan(previousMean), reason: difficulty.name);
+          previousMean = mean;
         }
       });
 
