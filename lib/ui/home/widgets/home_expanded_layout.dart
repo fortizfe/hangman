@@ -9,7 +9,8 @@ import '../../core/widgets/language_selector.dart';
 import 'home_title.dart';
 import 'mode_buttons.dart';
 
-/// Illustration on the left, title and buttons on the right, centred.
+/// Illustration on the left, title and buttons on the right, centred. Short
+/// windows (a phone in landscape) tighten margins and title so it all fits.
 class HomeExpandedLayout extends StatelessWidget {
   const HomeExpandedLayout({
     super.key,
@@ -26,11 +27,13 @@ class HomeExpandedLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
+    final gap = short ? AppSpacing.m : AppSpacing.xl;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
         child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
+          padding: EdgeInsets.all(gap),
           child: Column(
             children: [
               AppTopBar(
@@ -41,16 +44,19 @@ class HomeExpandedLayout extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(maxHeight: 420),
-                          child: KawaiiHangman(
-                            semanticLabel: AppLocalizations.of(context)
-                                .hangmanIllustration,
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: gap),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxHeight: 420),
+                            child: KawaiiHangman(
+                              semanticLabel: AppLocalizations.of(context)
+                                  .hangmanIllustration,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                    const SizedBox(width: AppSpacing.xl),
+                    SizedBox(width: gap),
                     Expanded(
                       child: Center(
                         child: SingleChildScrollView(
@@ -58,11 +64,11 @@ class HomeExpandedLayout extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const HomeTitle(
+                              HomeTitle(
                                 textAlign: TextAlign.start,
-                                large: true,
+                                large: !short,
                               ),
-                              const SizedBox(height: AppSpacing.xl),
+                              SizedBox(height: gap),
                               ConstrainedBox(
                                 constraints: const BoxConstraints(
                                   maxWidth: _buttonsMaxWidth,

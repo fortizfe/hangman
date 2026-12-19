@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
@@ -9,6 +10,7 @@ import 'package:hangman/ui/home/widgets/mode_buttons.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/test_app.dart';
 
 const compact = Size(390, 844);
@@ -17,10 +19,14 @@ const expanded = Size(1280, 800);
 void main() {
   late List<String> taps;
 
-  Widget home({TextScaler textScaler = TextScaler.noScaling}) {
+  Widget home({
+    TextScaler textScaler = TextScaler.noScaling,
+    ThemeData? theme,
+  }) {
     taps = [];
     return testApp(
       textScaler: textScaler,
+      theme: theme,
       HomeScreen(
         localeViewModel: LocaleViewModel(),
         onOnePlayer: () => taps.add('one'),
@@ -178,8 +184,9 @@ void main() {
   });
 
   for (final (name, size, titleSize) in [
-    ('compact', compact, 44.0),
+    ('compact', compact, 56.0),
     ('expanded', expanded, 56.0),
+    ('phone landscape', iPhoneLandscape.$1, 44.0),
   ]) {
     testWidgets('$name: the title is $titleSize px', (tester) async {
       setWindowSize(tester, size);
@@ -189,4 +196,104 @@ void main() {
       expect(title.style!.fontSize, titleSize);
     });
   }
+
+  for (final (name, phone) in [
+    ('portrait', iPhonePortrait),
+    ('landscape', iPhoneLandscape),
+  ]) {
+    final (size, padding) = phone;
+
+    testWidgets('iPhone 16 $name: everything fits without scrolling', (
+      tester,
+    ) async {
+      setPhone(tester, size, padding);
+      await tester.pumpWidget(home());
+
+      expect(tester.takeException(), isNull);
+      expectNoScroll(tester);
+      for (final text in ['Ahorcado', '1 jugador', '2 jugadores']) {
+        expect(find.text(text).hitTestable(), findsOneWidget);
+      }
+      expect(find.byType(KawaiiHangman), findsOneWidget);
+    });
+
+    testWidgets('iPhone 16 $name: no control under the island or indicator', (
+      tester,
+    ) async {
+      setPhone(tester, size, padding);
+      await tester.pumpWidget(home());
+
+      expectControlsInside(tester, size, padding);
+    });
+
+    testWidgets('iPhone 16 $name: the drawing gets a generous share', (
+      tester,
+    ) async {
+      setPhone(tester, size, padding);
+      await tester.pumpWidget(home());
+
+      final drawing = tester.getSize(find.byType(KawaiiHangman));
+      expect(drawing.height, greaterThan(size.height * 0.3));
+    });
+  }
+
+  testWidgets('iPhone 16 portrait: mode buttons sit low, in the thumb zone', (
+    tester,
+  ) async {
+    final (size, padding) = iPhonePortrait;
+    setPhone(tester, size, padding);
+    await tester.pumpWidget(home());
+
+    final two = tester.getRect(find.byKey(ModeButtons.twoPlayersKey));
+    expect(two.bottom, greaterThan(size.height * 0.85));
+    final drawing = tester.getRect(find.byType(KawaiiHangman));
+    expect(
+      drawing.bottom,
+      lessThan(tester.getRect(find.byKey(ModeButtons.onePlayerKey)).top),
+    );
+  });
+
+  testWidgets(
+    'iPhone 16 landscape: drawing on the left, buttons on the right',
+    (tester) async {
+      final (size, padding) = iPhoneLandscape;
+      setPhone(tester, size, padding);
+      await tester.pumpWidget(home());
+
+      final drawing = tester.getRect(find.byType(KawaiiHangman));
+      final one = tester.getRect(find.byKey(ModeButtons.onePlayerKey));
+      expect(drawing.right, lessThanOrEqualTo(one.left));
+    },
+  );
+
+  for (final (name, theme) in [
+    ('light', AppTheme.light()),
+    ('dark', AppTheme.dark()),
+  ]) {
+    for (final (layout, phone) in [
+      ('portrait', iPhonePortrait),
+      ('landscape', iPhoneLandscape),
+    ]) {
+      testWidgets('$name $layout: meets the accessibility guidelines', (
+        tester,
+      ) async {
+        setPhone(tester, phone.$1, phone.$2);
+        await tester.pumpWidget(home(theme: theme));
+
+        await expectAccessible(tester);
+      });
+    }
+  }
+
+  testWidgets('text at 200% on an iPhone scrolls instead of overflowing', (
+    tester,
+  ) async {
+    final (size, padding) = iPhonePortrait;
+    setPhone(tester, size, padding);
+    await tester.pumpWidget(home(textScaler: const TextScaler.linear(2)));
+
+    expect(tester.takeException(), isNull);
+    await tester.scrollUntilVisible(find.text('2 jugadores'), 100);
+    expect(find.text('2 jugadores').hitTestable(), findsOneWidget);
+  });
 }

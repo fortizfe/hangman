@@ -9,7 +9,10 @@ import '../../core/widgets/language_selector.dart';
 import 'home_title.dart';
 import 'mode_buttons.dart';
 
-/// Single scrolling column for narrow windows.
+/// Narrow windows: one column that fills the screen without scrolling — the
+/// drawing takes the room left between the title and the buttons, which sit
+/// low, in the thumb zone. With enlarged text the column scrolls instead and
+/// the drawing keeps a fixed height.
 class HomeCompactLayout extends StatelessWidget {
   const HomeCompactLayout({
     super.key,
@@ -18,33 +21,48 @@ class HomeCompactLayout extends StatelessWidget {
     required this.onTwoPlayers,
   });
 
+  /// Up to this text scale the screen fits; beyond it, it scrolls.
+  // ponytail: a text-scale threshold instead of measuring the content, because
+  // the SDK's SegmentedButton can't compute intrinsic sizes (needed by
+  // SliverFillRemaining). Upgrade: measure once that bug is fixed.
+  static const double _maxFillTextScale = 1.3;
+  static const double _scrollingDrawingHeight = 240;
+
   final LocaleViewModel localeViewModel;
   final VoidCallback onOnePlayer;
   final VoidCallback onTwoPlayers;
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      padding: const EdgeInsets.all(AppSpacing.l),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          AppTopBar(actions: [LanguageSelector(viewModel: localeViewModel)]),
-          const SizedBox(height: AppSpacing.l),
-          const HomeTitle(),
-          const SizedBox(height: AppSpacing.l),
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: 260),
-              child: KawaiiHangman(
-                semanticLabel: AppLocalizations.of(context).hangmanIllustration,
-              ),
-            ),
-          ),
-          const SizedBox(height: AppSpacing.xl),
-          ModeButtons(onOnePlayer: onOnePlayer, onTwoPlayers: onTwoPlayers),
-        ],
+    final fills =
+        MediaQuery.textScalerOf(context).scale(1) <= _maxFillTextScale;
+    final drawing = Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.l),
+      child: Center(
+        child: KawaiiHangman(
+          semanticLabel: AppLocalizations.of(context).hangmanIllustration,
+        ),
       ),
     );
+    final column = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppTopBar(actions: [LanguageSelector(viewModel: localeViewModel)]),
+        const SizedBox(height: AppSpacing.m),
+        const HomeTitle(large: true),
+        if (fills)
+          Expanded(child: drawing)
+        else
+          SizedBox(height: _scrollingDrawingHeight, child: drawing),
+        ModeButtons(onOnePlayer: onOnePlayer, onTwoPlayers: onTwoPlayers),
+      ],
+    );
+    const padding = EdgeInsets.symmetric(
+      horizontal: AppSpacing.l,
+      vertical: AppSpacing.m,
+    );
+    return fills
+        ? Padding(padding: padding, child: column)
+        : SingleChildScrollView(padding: padding, child: column);
   }
 }
