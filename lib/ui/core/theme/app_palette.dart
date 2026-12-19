@@ -1,18 +1,23 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Kawaii colour roles. Text on any pastel fill uses [onPastel].
+/// Colour roles of the Bloques theme: chunky outlined pieces on a calm ground.
+/// Text on a piece always uses [onPiece]; text on the accent, [onAccent].
 @immutable
 class AppPalette extends ThemeExtension<AppPalette> {
   const AppPalette({
     required this.background,
     required this.surface,
     required this.ink,
-    required this.onPastel,
-    required this.pink,
+    required this.inkSoft,
+    required this.accent,
+    required this.onAccent,
+    required this.outline,
+    required this.shadow,
+    required this.tomato,
+    required this.sunflower,
     required this.mint,
-    required this.lavender,
-    required this.butter,
-    required this.face,
+    required this.lilac,
+    required this.onPiece,
     required this.muted,
     required this.focusRing,
     required this.error,
@@ -20,69 +25,111 @@ class AppPalette extends ThemeExtension<AppPalette> {
   });
 
   static const light = AppPalette(
-    background: Color(0xFFFFF6EC),
+    background: Color(0xFFF2F4FA),
     surface: Color(0xFFFFFFFF),
-    ink: Color(0xFF3D2C4A),
-    onPastel: Color(0xFF3D2C4A),
-    pink: Color(0xFFFFB3C8),
-    mint: Color(0xFFA8E6CF),
-    lavender: Color(0xFFCDB4FF),
-    butter: Color(0xFFFFE08A),
-    face: Color(0xFFFFFFFF),
-    muted: Color(0xFFE9E1EF),
-    focusRing: Color(0xFF7B4FD6),
+    ink: Color(0xFF1B1B3A),
+    inkSoft: Color(0xFF4A4A6A),
+    accent: Color(0xFF2F5BEA),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF1B1B3A),
+    shadow: Color(0xFF1B1B3A),
+    tomato: Color(0xFFFF5A4E),
+    sunflower: Color(0xFFFFC83D),
+    mint: Color(0xFF34C79A),
+    lilac: Color(0xFF8E6CF5),
+    onPiece: Color(0xFF1B1B3A),
+    muted: Color(0xFFE1E4EE),
+    focusRing: Color(0xFF2F5BEA),
     error: Color(0xFFB3261E),
     onError: Color(0xFFFFFFFF),
   );
 
   static const dark = AppPalette(
-    background: Color(0xFF2A2233),
-    surface: Color(0xFF3A3046),
-    ink: Color(0xFFFFF6EC),
-    onPastel: Color(0xFF3D2C4A),
-    pink: Color(0xFFFFB3C8),
-    mint: Color(0xFFA8E6CF),
-    lavender: Color(0xFFCDB4FF),
-    butter: Color(0xFFFFE08A),
-    face: Color(0xFFFFF6EC),
-    muted: Color(0xFF4A3F57),
-    focusRing: Color(0xFFCDB4FF),
+    background: Color(0xFF14142A),
+    surface: Color(0xFF24244A),
+    ink: Color(0xFFF4F4FF),
+    inkSoft: Color(0xFFB8B8D6),
+    accent: Color(0xFFFFC83D),
+    onAccent: Color(0xFF1B1B3A),
+    outline: Color(0xFF8C8CB8),
+    shadow: Color(0xFF05050F),
+    tomato: Color(0xFFFF5A4E),
+    sunflower: Color(0xFFFFC83D),
+    mint: Color(0xFF34C79A),
+    lilac: Color(0xFFA58BFF),
+    onPiece: Color(0xFF1B1B3A),
+    muted: Color(0xFF1A1A33),
+    focusRing: Color(0xFFFFC83D),
     error: Color(0xFFFFB4AB),
     onError: Color(0xFF690005),
   );
 
+  /// Screen background, also behind the web page and the PWA.
   final Color background;
+
+  /// Secondary buttons, keys, fields and chips.
   final Color surface;
+
+  /// Main text.
   final Color ink;
-  final Color onPastel;
-  final Color pink;
+
+  /// Secondary text.
+  final Color inkSoft;
+
+  /// Main button and the chosen option.
+  final Color accent;
+
+  /// Text and icons on [accent].
+  final Color onAccent;
+
+  /// 3 px contour of blocks and fields; light in dark mode so controls stand out.
+  final Color outline;
+
+  /// Solid shadow under blocks.
+  final Color shadow;
+
+  /// Piece colour.
+  final Color tomato;
+
+  /// Piece colour.
+  final Color sunflower;
+
+  /// Piece colour.
   final Color mint;
-  final Color lavender;
-  final Color butter;
 
-  /// Fill of the hangman's head; light in both themes so the face shows.
-  final Color face;
+  /// The monster and the icon. Never carries text (ink on it is 4.4:1).
+  final Color lilac;
 
-  /// Quiet fill for things already used, like a missed keyboard letter.
+  /// Text on [tomato], [sunflower] and [mint], in both themes.
+  final Color onPiece;
+
+  /// Quiet fill for things already used, like a missed key.
   final Color muted;
-  final Color focusRing;
-  final Color error;
-  final Color onError;
 
-  /// Quiet border for controls: the ink at 16 %.
-  Color get hairline => ink.withValues(alpha: 0.16);
+  /// Keyboard focus ring.
+  final Color focusRing;
+
+  /// Validation errors.
+  final Color error;
+
+  /// Text on [error].
+  final Color onError;
 
   @override
   AppPalette copyWith({
     Color? background,
     Color? surface,
     Color? ink,
-    Color? onPastel,
-    Color? pink,
+    Color? inkSoft,
+    Color? accent,
+    Color? onAccent,
+    Color? outline,
+    Color? shadow,
+    Color? tomato,
+    Color? sunflower,
     Color? mint,
-    Color? lavender,
-    Color? butter,
-    Color? face,
+    Color? lilac,
+    Color? onPiece,
     Color? muted,
     Color? focusRing,
     Color? error,
@@ -92,12 +139,16 @@ class AppPalette extends ThemeExtension<AppPalette> {
       background: background ?? this.background,
       surface: surface ?? this.surface,
       ink: ink ?? this.ink,
-      onPastel: onPastel ?? this.onPastel,
-      pink: pink ?? this.pink,
+      inkSoft: inkSoft ?? this.inkSoft,
+      accent: accent ?? this.accent,
+      onAccent: onAccent ?? this.onAccent,
+      outline: outline ?? this.outline,
+      shadow: shadow ?? this.shadow,
+      tomato: tomato ?? this.tomato,
+      sunflower: sunflower ?? this.sunflower,
       mint: mint ?? this.mint,
-      lavender: lavender ?? this.lavender,
-      butter: butter ?? this.butter,
-      face: face ?? this.face,
+      lilac: lilac ?? this.lilac,
+      onPiece: onPiece ?? this.onPiece,
       muted: muted ?? this.muted,
       focusRing: focusRing ?? this.focusRing,
       error: error ?? this.error,
@@ -112,12 +163,16 @@ class AppPalette extends ThemeExtension<AppPalette> {
       background: Color.lerp(background, other.background, t)!,
       surface: Color.lerp(surface, other.surface, t)!,
       ink: Color.lerp(ink, other.ink, t)!,
-      onPastel: Color.lerp(onPastel, other.onPastel, t)!,
-      pink: Color.lerp(pink, other.pink, t)!,
+      inkSoft: Color.lerp(inkSoft, other.inkSoft, t)!,
+      accent: Color.lerp(accent, other.accent, t)!,
+      onAccent: Color.lerp(onAccent, other.onAccent, t)!,
+      outline: Color.lerp(outline, other.outline, t)!,
+      shadow: Color.lerp(shadow, other.shadow, t)!,
+      tomato: Color.lerp(tomato, other.tomato, t)!,
+      sunflower: Color.lerp(sunflower, other.sunflower, t)!,
       mint: Color.lerp(mint, other.mint, t)!,
-      lavender: Color.lerp(lavender, other.lavender, t)!,
-      butter: Color.lerp(butter, other.butter, t)!,
-      face: Color.lerp(face, other.face, t)!,
+      lilac: Color.lerp(lilac, other.lilac, t)!,
+      onPiece: Color.lerp(onPiece, other.onPiece, t)!,
       muted: Color.lerp(muted, other.muted, t)!,
       focusRing: Color.lerp(focusRing, other.focusRing, t)!,
       error: Color.lerp(error, other.error, t)!,

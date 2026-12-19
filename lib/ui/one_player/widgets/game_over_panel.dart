@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/kawaii_button.dart';
+import '../../core/widgets/block_button.dart';
 
 /// Win or (kind) loss: the word, "Another word" (focused) and "Menu".
 class GameOverPanel extends StatelessWidget {
@@ -45,15 +45,15 @@ class GameOverPanel extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppSpacing.l),
-        KawaiiButton(
-          color: palette.pink,
+        BlockButton(
+          color: palette.accent,
           icon: Icons.refresh_rounded,
           label: Text(l10n.anotherWord),
           onPressed: onAnotherWord,
           focusNode: anotherWordFocusNode,
         ),
         const SizedBox(height: AppSpacing.m),
-        KawaiiButton.secondary(
+        BlockButton.secondary(
           icon: Icons.home_rounded,
           label: Text(l10n.menu),
           onPressed: onMenu,

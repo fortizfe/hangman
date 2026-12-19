@@ -6,7 +6,7 @@ import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
-import '../../core/widgets/kawaii_button.dart';
+import '../../core/widgets/block_button.dart';
 
 /// Lets the child pick easy, medium or hard, each with its rules.
 class DifficultyScreen extends StatelessWidget {
@@ -34,8 +34,8 @@ class DifficultyScreen extends StatelessWidget {
     };
     final colors = {
       Difficulty.easy: palette.mint,
-      Difficulty.medium: palette.butter,
-      Difficulty.hard: palette.pink,
+      Difficulty.medium: palette.sunflower,
+      Difficulty.hard: palette.tomato,
     };
     const icons = {
       Difficulty.easy: Icons.star_border_rounded,
@@ -70,7 +70,7 @@ class DifficultyScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.xl),
                   for (final difficulty in Difficulty.values) ...[
-                    KawaiiButton(
+                    BlockButton(
                       color: colors[difficulty]!,
                       icon: icons[difficulty]!,
                       onPressed: () => onSelected(difficulty),
@@ -89,7 +89,7 @@ class DifficultyScreen extends StatelessWidget {
                                 difficulty.maxMisses,
                               ),
                               style: theme.textTheme.bodyMedium?.copyWith(
-                                color: palette.onPastel,
+                                color: palette.onPiece,
                               ),
                               textAlign: TextAlign.center,
                             ),

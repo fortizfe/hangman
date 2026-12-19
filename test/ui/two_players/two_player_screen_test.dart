@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/announcements.dart';
 import '../../helpers/fake_sound_effect_player.dart';
+import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/test_app.dart';
 
 const compact = Size(390, 844);
@@ -430,6 +431,29 @@ void main() {
       }
       expect(find.text('¡Leo gana!'), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final (name, phone) in [
+    ('portrait', iPhonePortrait),
+    ('landscape', iPhoneLandscape),
+  ]) {
+    testWidgets('iPhone 16 $name: every phase stays clear of the system UI', (
+      tester,
+    ) async {
+      setPhone(tester, phone.$1, phone.$2);
+      await tester.pumpWidget(screen());
+      await tester.pumpAndSettle();
+      expectControlsInside(tester, phone.$1, phone.$2);
+
+      await write(tester, 'sol');
+      expectControlsInside(tester, phone.$1, phone.$2);
+
+      await ready(tester);
+      expectControlsInside(tester, phone.$1, phone.$2);
+
+      await guess(tester, 'SOL');
+      expectControlsInside(tester, phone.$1, phone.$2);
     });
   }
 }

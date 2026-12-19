@@ -18,26 +18,33 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Ahorcado kawaii para niños, en español e inglés · Kawaii hangman for kids.">
-  <meta name="theme-color" content="#FFF6EC">
+  <meta name="description" content="Ahorcado para niños, en español e inglés · Hangman for kids, in Spanish and English.">
+  <meta name="theme-color" content="#F2F4FA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#14142A" media="(prefers-color-scheme: dark)">
 
   <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
+    The app lays out under the notch or Dynamic Island and the home indicator;
+    SafeArea keeps every control clear of them. Pinch zoom stays available.
   -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+  <!--
+    Theme background (AppPalette.background, kept in sync by
+    test/web/web_config_test.dart) while Flutter loads. touch-action stops the
+    double-tap zoom that fast taps on the keyboard would trigger.
+  -->
+  <style>
+    body { background-color: #F2F4FA; touch-action: manipulation; }
+    @media (prefers-color-scheme: dark) {
+      body { background-color: #14142A; }
+    }
+  </style>
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Ahorcado">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" href="icons/Icon-180.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
@@ -45,7 +52,7 @@
   <title>Ahorcado · Hangman</title>
   <link rel="manifest" href="manifest.json">
 </head>
-<body style="background-color: #FFF6EC;">
+<body>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader

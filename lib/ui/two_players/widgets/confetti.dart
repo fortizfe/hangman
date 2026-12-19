@@ -40,10 +40,10 @@ class _ConfettiState extends State<Confetti>
   Widget build(BuildContext context) {
     final palette = Theme.of(context).extension<AppPalette>()!;
     final colors = [
-      palette.pink,
+      palette.tomato,
       palette.mint,
-      palette.lavender,
-      palette.butter,
+      palette.lilac,
+      palette.sunflower,
     ];
     return ExcludeSemantics(
       child: IgnorePointer(

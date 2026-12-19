@@ -16,31 +16,56 @@ void main() {
     ('light', AppPalette.light),
     ('dark', AppPalette.dark),
   ]) {
-    group('$name palette meets WCAG AA for normal text (4.5:1)', () {
-      test('ink on background, surface and muted', () {
-        expect(_contrast(palette.ink, palette.background), greaterThan(4.5));
-        expect(_contrast(palette.ink, palette.surface), greaterThan(4.5));
-        expect(_contrast(palette.ink, palette.muted), greaterThan(4.5));
-      });
-
-      test('onPastel on every pastel fill and the face', () {
-        for (final fill in [
-          palette.pink,
-          palette.mint,
-          palette.lavender,
-          palette.butter,
-          palette.face,
-        ]) {
-          expect(_contrast(palette.onPastel, fill), greaterThan(4.5));
+    group('$name palette meets WCAG AA', () {
+      test('ink and inkSoft on background, surface and muted (4.5:1)', () {
+        for (final text in [palette.ink, palette.inkSoft]) {
+          for (final fill in [
+            palette.background,
+            palette.surface,
+            palette.muted,
+          ]) {
+            expect(_contrast(text, fill), greaterThan(4.5));
+          }
         }
       });
 
-      test('focus ring stands out from the background (3:1 for UI)', () {
-        expect(
-          _contrast(palette.focusRing, palette.background),
-          greaterThan(3),
-        );
+      test('onAccent on the accent (4.5:1)', () {
+        expect(_contrast(palette.onAccent, palette.accent), greaterThan(4.5));
+      });
+
+      test('onPiece on every piece that may carry text (4.5:1)', () {
+        for (final fill in [palette.tomato, palette.sunflower, palette.mint]) {
+          expect(_contrast(palette.onPiece, fill), greaterThan(4.5));
+        }
+      });
+
+      test('outline and focus ring stand out from background and surface '
+          '(3:1 for UI)', () {
+        for (final line in [palette.outline, palette.focusRing]) {
+          expect(_contrast(line, palette.background), greaterThan(3));
+          expect(_contrast(line, palette.surface), greaterThan(3));
+        }
+      });
+
+      test('the accent is a visible control fill on the background (3:1)', () {
+        expect(_contrast(palette.accent, palette.background), greaterThan(3));
+      });
+
+      test('errors are readable (4.5:1)', () {
+        expect(_contrast(palette.error, palette.background), greaterThan(4.5));
+        expect(_contrast(palette.error, palette.surface), greaterThan(4.5));
+        expect(_contrast(palette.onError, palette.error), greaterThan(4.5));
       });
     });
   }
+
+  test('pieces keep the same colours in both themes, the lilac brightens', () {
+    expect(AppPalette.dark.tomato, AppPalette.light.tomato);
+    expect(AppPalette.dark.sunflower, AppPalette.light.sunflower);
+    expect(AppPalette.dark.mint, AppPalette.light.mint);
+    expect(
+      AppPalette.dark.lilac.computeLuminance(),
+      greaterThan(AppPalette.light.lilac.computeLuminance()),
+    );
+  });
 }

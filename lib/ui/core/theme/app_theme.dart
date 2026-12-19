@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app_palette.dart';
 import 'app_spacing.dart';
 
-/// Builds the kawaii light and dark [ThemeData].
+/// Builds the Bloques light and dark [ThemeData].
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
 
@@ -28,14 +28,15 @@ abstract final class AppTheme {
     );
   }
 
-  /// Border of quiet controls (language and round pickers, keys, secondary
-  /// buttons): a hairline, or the 3 px focus ring. A picker resolves it once
-  /// for the whole group, so its chosen option is marked with a check icon.
+  /// Contour of blocks and controls (buttons, pickers, keys): 3 px of
+  /// outline, or of the focus ring while focused. A picker resolves it once for
+  /// the whole group, so its chosen option is marked with a check icon.
   static WidgetStateProperty<BorderSide> controlSide(AppPalette p) =>
       WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.focused)
-            ? BorderSide(color: p.focusRing, width: 3)
-            : BorderSide(color: p.hairline),
+        (states) => BorderSide(
+          color: states.contains(WidgetState.focused) ? p.focusRing : p.outline,
+          width: AppSpacing.outlineWidth,
+        ),
       );
 
   static OutlineInputBorder _inputBorder(Color color, double width) =>
@@ -47,12 +48,12 @@ abstract final class AppTheme {
   static ThemeData _build(AppPalette p, Brightness brightness) {
     final scheme = ColorScheme(
       brightness: brightness,
-      primary: p.pink,
-      onPrimary: p.onPastel,
+      primary: p.accent,
+      onPrimary: p.onAccent,
       secondary: p.mint,
-      onSecondary: p.onPastel,
-      tertiary: p.lavender,
-      onTertiary: p.onPastel,
+      onSecondary: p.onPiece,
+      tertiary: p.sunflower,
+      onTertiary: p.onPiece,
       error: p.error,
       onError: p.onError,
       surface: p.surface,
@@ -61,16 +62,16 @@ abstract final class AppTheme {
 
     final textTheme = TextTheme(
       displaySmall: _fredoka(
-        40,
-        FontWeight.w600,
+        44,
+        FontWeight.w700,
         height: 1.1,
         letterSpacing: -0.4,
       ),
       displayMedium: _fredoka(
         56,
-        FontWeight.w600,
-        height: 1.1,
-        letterSpacing: -0.6,
+        FontWeight.w700,
+        height: 1.05,
+        letterSpacing: -0.5,
       ),
       headlineMedium: _fredoka(32, FontWeight.w600, height: 1.2),
       headlineSmall: _fredoka(24, FontWeight.w600, height: 1.2),
@@ -80,12 +81,6 @@ abstract final class AppTheme {
       bodyMedium: _fredoka(15, FontWeight.w400, height: 1.4),
       labelLarge: _fredoka(17, FontWeight.w600),
     ).apply(bodyColor: p.ink, displayColor: p.ink);
-
-    final focusSide = WidgetStateProperty.resolveWith<BorderSide?>(
-      (states) => states.contains(WidgetState.focused)
-          ? BorderSide(color: p.focusRing, width: 3)
-          : null,
-    );
 
     return ThemeData(
       brightness: brightness,
@@ -97,10 +92,10 @@ abstract final class AppTheme {
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
           minimumSize: const WidgetStatePropertyAll(
-            Size(AppSpacing.modeButtonHeight, AppSpacing.modeButtonHeight),
+            Size(AppSpacing.buttonHeight, AppSpacing.buttonHeight),
           ),
-          backgroundColor: WidgetStatePropertyAll(p.pink),
-          foregroundColor: WidgetStatePropertyAll(p.onPastel),
+          backgroundColor: WidgetStatePropertyAll(p.accent),
+          foregroundColor: WidgetStatePropertyAll(p.onAccent),
           textStyle: WidgetStatePropertyAll(textTheme.titleLarge),
           elevation: const WidgetStatePropertyAll(0),
           shape: const WidgetStatePropertyAll(
@@ -110,7 +105,7 @@ abstract final class AppTheme {
               ),
             ),
           ),
-          side: focusSide,
+          side: controlSide(p),
         ),
       ),
       segmentedButtonTheme: SegmentedButtonThemeData(
@@ -118,11 +113,11 @@ abstract final class AppTheme {
           minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
           backgroundColor: WidgetStateProperty.resolveWith(
             (states) =>
-                states.contains(WidgetState.selected) ? p.pink : p.surface,
+                states.contains(WidgetState.selected) ? p.accent : p.surface,
           ),
           foregroundColor: WidgetStateProperty.resolveWith(
             (states) =>
-                states.contains(WidgetState.selected) ? p.onPastel : p.ink,
+                states.contains(WidgetState.selected) ? p.onAccent : p.ink,
           ),
           textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
           side: controlSide(p),
@@ -137,10 +132,10 @@ abstract final class AppTheme {
         counterStyle: textTheme.bodyMedium?.copyWith(color: p.ink),
         errorStyle: textTheme.bodyMedium?.copyWith(color: p.error),
         errorMaxLines: 3,
-        enabledBorder: _inputBorder(p.ink, 1.5),
-        focusedBorder: _inputBorder(p.focusRing, 3),
-        errorBorder: _inputBorder(p.error, 1.5),
-        focusedErrorBorder: _inputBorder(p.error, 3),
+        enabledBorder: _inputBorder(p.outline, AppSpacing.outlineWidth),
+        focusedBorder: _inputBorder(p.focusRing, AppSpacing.outlineWidth),
+        errorBorder: _inputBorder(p.error, AppSpacing.outlineWidth),
+        focusedErrorBorder: _inputBorder(p.error, AppSpacing.outlineWidth),
       ),
       focusColor: p.focusRing.withValues(alpha: 0.24),
     );

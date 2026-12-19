@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/kawaii_button.dart';
+import '../../core/widgets/block_button.dart';
 import 'centered_phase.dart';
 
 /// "Pass the device to Leo" between writing and guessing; the word is not
@@ -68,8 +68,8 @@ class _HandOffViewState extends State<HandOffView> {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppSpacing.xl),
-        KawaiiButton(
-          color: palette.butter,
+        BlockButton(
+          color: palette.sunflower,
           icon: Icons.thumb_up_rounded,
           label: Text(l10n.imReady),
           onPressed: widget.onReady,

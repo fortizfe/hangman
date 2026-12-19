@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/one_player/widgets/hint_chip.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,7 +23,10 @@ void main() {
     final decoration = box.decoration! as BoxDecoration;
     const palette = AppPalette.light;
     expect(decoration.color, palette.surface);
-    expect(decoration.border, Border.all(color: palette.hairline));
+    expect(
+      decoration.border,
+      Border.all(color: palette.outline, width: AppSpacing.outlineWidth),
+    );
   });
 
   testWidgets('dark theme: the hint text is the ink, readable on paper', (

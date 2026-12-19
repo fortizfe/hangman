@@ -15,6 +15,7 @@ Widget testApp(
   Locale locale = const Locale('es'),
   TextScaler? textScaler,
   SoundViewModel? sounds,
+  ThemeData? theme,
 }) {
   return SoundScope(
     viewModel:
@@ -26,7 +27,7 @@ Widget testApp(
               data: MediaQuery.of(context).copyWith(textScaler: textScaler),
               child: app!,
             ),
-      theme: AppTheme.light(),
+      theme: theme ?? AppTheme.light(),
       locale: locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: [
@@ -44,3 +45,26 @@ void setWindowSize(WidgetTester tester, Size size) {
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
 }
+
+/// Sets the test window to a phone of logical [size] whose system UI (notch or
+/// Dynamic Island, home indicator) takes [padding], for the rest of the test.
+void setPhone(WidgetTester tester, Size size, EdgeInsets padding) {
+  setWindowSize(tester, size);
+  final fake = FakeViewPadding(
+    left: padding.left,
+    top: padding.top,
+    right: padding.right,
+    bottom: padding.bottom,
+  );
+  tester.view.padding = fake;
+  tester.view.viewPadding = fake;
+}
+
+/// iPhone 16 in portrait: Dynamic Island on top, home indicator below.
+const iPhonePortrait = (Size(393, 852), EdgeInsets.only(top: 59, bottom: 34));
+
+/// iPhone 16 in landscape: the island on one side, the indicator below.
+const iPhoneLandscape = (
+  Size(852, 393),
+  EdgeInsets.only(left: 59, right: 59, bottom: 21),
+);

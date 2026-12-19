@@ -57,7 +57,7 @@ class KawaiiHangmanPainter extends CustomPainter {
 
     void woodPiece(RRect piece) {
       canvas
-        ..drawRRect(piece, fill(palette.lavender))
+        ..drawRRect(piece, fill(palette.lilac))
         ..drawRRect(piece, outline);
     }
 
@@ -74,12 +74,12 @@ class KawaiiHangmanPainter extends CustomPainter {
         const Offset(130, 38),
         const Offset(130, 62),
         Paint()
-          ..color = palette.butter
+          ..color = palette.sunflower
           ..strokeWidth = 6
           ..strokeCap = StrokeCap.round,
       ),
       () => canvas
-        ..drawCircle(const Offset(130, 86), 24, fill(palette.face))
+        ..drawCircle(const Offset(130, 86), 24, fill(palette.sunflower))
         ..drawCircle(const Offset(130, 86), 24, outline),
       () => _face(canvas),
       () {
@@ -91,7 +91,7 @@ class KawaiiHangmanPainter extends CustomPainter {
           const Radius.circular(17),
         );
         canvas
-          ..drawRRect(body, fill(palette.pink))
+          ..drawRRect(body, fill(palette.tomato))
           ..drawRRect(body, outline);
       },
       () =>
@@ -111,11 +111,11 @@ class KawaiiHangmanPainter extends CustomPainter {
   }
 
   void _face(Canvas canvas) {
-    final eye = Paint()..color = palette.onPastel;
+    final eye = Paint()..color = palette.onPiece;
     final sparkle = Paint()..color = Colors.white;
-    final blush = Paint()..color = palette.pink;
+    final blush = Paint()..color = palette.tomato;
     final smile = Paint()
-      ..color = palette.onPastel
+      ..color = palette.onPiece
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round;

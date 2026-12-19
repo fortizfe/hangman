@@ -16,7 +16,7 @@ class MissesLeft extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(Icons.favorite_rounded, color: palette.pink),
+        Icon(Icons.favorite_rounded, color: palette.tomato),
         const SizedBox(width: AppSpacing.xs),
         Flexible(
           child: Text(

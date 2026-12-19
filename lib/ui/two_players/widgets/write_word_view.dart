@@ -4,7 +4,7 @@ import '../../../domain/models/secret_word_error.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/kawaii_button.dart';
+import '../../core/widgets/block_button.dart';
 import 'centered_phase.dart';
 import 'secret_word_error_text.dart';
 
@@ -98,7 +98,7 @@ class _WriteWordViewState extends State<WriteWordView> {
           ),
         ),
         const SizedBox(height: AppSpacing.l),
-        KawaiiButton(
+        BlockButton(
           color: theme.extension<AppPalette>()!.mint,
           icon: Icons.check_rounded,
           label: Text(l10n.done),

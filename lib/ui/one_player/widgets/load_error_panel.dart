@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/kawaii_button.dart';
+import '../../core/widgets/block_button.dart';
 
 /// Friendly message and a real retry when the word list cannot load.
 class LoadErrorPanel extends StatelessWidget {
@@ -23,8 +23,8 @@ class LoadErrorPanel extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: AppSpacing.l),
-        KawaiiButton(
-          color: Theme.of(context).extension<AppPalette>()!.butter,
+        BlockButton(
+          color: Theme.of(context).extension<AppPalette>()!.sunflower,
           icon: Icons.refresh_rounded,
           label: Text(l10n.retry),
           onPressed: onRetry,
