@@ -64,7 +64,7 @@ class LetterKey extends StatelessWidget {
           side: WidgetStateProperty.resolveWith(
             (states) => states.contains(WidgetState.focused)
                 ? BorderSide(color: palette.focusRing, width: 3)
-                : BorderSide(color: palette.ink, width: 1.5),
+                : BorderSide(color: palette.hairline),
           ),
         ),
         child: Text(letter),

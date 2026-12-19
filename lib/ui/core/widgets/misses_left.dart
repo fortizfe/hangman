@@ -21,7 +21,8 @@ class MissesLeft extends StatelessWidget {
         Flexible(
           child: Text(
             AppLocalizations.of(context).missesLeft(remaining),
-            style: Theme.of(context).textTheme.titleMedium,
+            style: Theme.of(context).textTheme.titleMedium
+                ?.copyWith(fontFeatures: const [FontFeature.tabularFigures()]),
           ),
         ),
       ],

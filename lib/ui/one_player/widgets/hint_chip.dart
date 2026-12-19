@@ -19,13 +19,14 @@ class HintChip extends StatelessWidget {
         vertical: AppSpacing.s,
       ),
       decoration: BoxDecoration(
-        color: palette.butter,
+        color: palette.surface,
+        border: Border.all(color: palette.hairline),
         borderRadius: BorderRadius.circular(AppSpacing.radiusControl),
       ),
       child: Text(
         AppLocalizations.of(context).hint(category),
         style: Theme.of(context).textTheme.titleMedium
-            ?.copyWith(color: palette.onPastel),
+            ?.copyWith(color: palette.ink),
         textAlign: TextAlign.center,
       ),
     );

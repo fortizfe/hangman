@@ -110,6 +110,41 @@ void main() {
     });
   });
 
+  group('board layout', () {
+    testWidgets('compact: keys 8 apart, six to a row at 390 px', (
+      tester,
+    ) async {
+      await start(tester, game());
+
+      final a = tester.getRect(key('A'));
+      final b = tester.getRect(key('B'));
+      final f = tester.getRect(key('F'));
+      final g = tester.getRect(key('G'));
+      expect(b.left - a.right, 8);
+      expect(f.top, a.top);
+      expect(g.top - a.bottom, 8);
+    });
+
+    testWidgets('the misses count uses tabular figures', (tester) async {
+      await start(tester, game());
+
+      final count = tester.widget<Text>(find.text('Te quedan 12 fallos'));
+      expect(count.style!.fontFeatures, [const FontFeature.tabularFigures()]);
+    });
+
+    testWidgets('expanded: 32 px page margin inside the 1100 cap', (
+      tester,
+    ) async {
+      await start(tester, game(), size: expanded);
+
+      final exit = tester.getRect(find.text('Salir'));
+      final arrow = tester.getRect(find.byIcon(Icons.arrow_back_rounded));
+      expect(arrow.left, lessThan(exit.left));
+      final button = tester.getRect(find.byType(TextButton));
+      expect(button.left, (expanded.width - 1100) / 2 + 32);
+    });
+  });
+
   group('guessing', () {
     testWidgets('a hit reveals the letter and marks the key', (tester) async {
       await start(tester, game());
