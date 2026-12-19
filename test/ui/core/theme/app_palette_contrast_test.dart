@@ -17,9 +17,10 @@ void main() {
     ('dark', AppPalette.dark),
   ]) {
     group('$name palette meets WCAG AA for normal text (4.5:1)', () {
-      test('ink on background and surface', () {
+      test('ink on background, surface and muted', () {
         expect(_contrast(palette.ink, palette.background), greaterThan(4.5));
         expect(_contrast(palette.ink, palette.surface), greaterThan(4.5));
+        expect(_contrast(palette.ink, palette.muted), greaterThan(4.5));
       });
 
       test('onPastel on every pastel fill and the face', () {

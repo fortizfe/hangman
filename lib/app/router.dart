@@ -1,10 +1,14 @@
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
+import '../data/repositories/word_repository.dart';
+import '../domain/models/difficulty.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../ui/coming_soon/widgets/coming_soon_screen.dart';
 import '../ui/core/view_models/locale_view_model.dart';
 import '../ui/home/widgets/home_screen.dart';
 import '../ui/one_player/widgets/difficulty_screen.dart';
+import '../ui/one_player/widgets/game_screen.dart';
 
 abstract final class Routes {
   static const home = '/';
@@ -12,7 +16,10 @@ abstract final class Routes {
   static const twoPlayers = '/two-players';
 }
 
-GoRouter buildRouter(LocaleViewModel localeViewModel) {
+GoRouter buildRouter(
+  LocaleViewModel localeViewModel,
+  WordRepository wordRepository,
+) {
   return GoRouter(
     routes: [
       GoRoute(
@@ -30,6 +37,24 @@ GoRouter buildRouter(LocaleViewModel localeViewModel) {
               context.go('${Routes.onePlayer}/${difficulty.name}'),
           onBack: () => context.go(Routes.home),
         ),
+        routes: [
+          GoRoute(
+            path: ':difficulty',
+            redirect: (context, state) =>
+                Difficulty.fromName(state.pathParameters['difficulty']!) == null
+                ? Routes.home
+                : null,
+            builder: (context, state) => GameScreen(
+              key: ValueKey(state.pageKey),
+              repository: wordRepository,
+              difficulty: Difficulty.fromName(
+                state.pathParameters['difficulty']!,
+              )!,
+              onExit: () => context.go(Routes.onePlayer),
+              onMenu: () => context.go(Routes.home),
+            ),
+          ),
+        ],
       ),
       GoRoute(
         path: Routes.twoPlayers,

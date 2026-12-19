@@ -4,9 +4,12 @@ import 'package:hangman/app/app.dart';
 import 'package:hangman/ui/coming_soon/widgets/coming_soon_screen.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
+import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/one_player/widgets/difficulty_screen.dart';
+import 'package:hangman/ui/one_player/widgets/game_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../fakes/fake_word_repository.dart';
 import '../helpers/test_app.dart';
 
 void main() {
@@ -14,7 +17,14 @@ void main() {
     setWindowSize(tester, const Size(390, 844));
     tester.platformDispatcher.localesTestValue = deviceLocales;
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    await tester.pumpWidget(App(localeViewModel: LocaleViewModel()));
+    await tester.pumpWidget(
+      App(
+        localeViewModel: LocaleViewModel(),
+        wordRepository: FakeWordRepository(const [
+          Word(text: 'oso', category: 'Animales'),
+        ]),
+      ),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -58,6 +68,33 @@ void main() {
 
       expect(find.byType(ComingSoonScreen), findsOneWidget);
       expect(find.text('2 jugadores'), findsOneWidget);
+    });
+
+    testWidgets('a difficulty opens its game; Exit goes back to the picker', (
+      tester,
+    ) async {
+      await pumpApp(tester, const [Locale('es')]);
+      await tester.tap(find.text('1 jugador'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Fácil'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GameScreen), findsOneWidget);
+      expect(find.text('Pista: Animales'), findsOneWidget);
+
+      await tester.tap(find.text('Salir'));
+      await tester.pumpAndSettle();
+      expect(find.byType(DifficultyScreen), findsOneWidget);
+    });
+
+    testWidgets('an unknown difficulty shows the home page', (tester) async {
+      await pumpApp(tester, const [Locale('es')]);
+
+      GoRouter.of(tester.element(find.byType(HomeScreen)))
+          .go('/one-player/impossible');
+      await tester.pumpAndSettle();
+
+      expect(find.byType(HomeScreen), findsOneWidget);
     });
 
     testWidgets('an unknown address shows the home page', (tester) async {
