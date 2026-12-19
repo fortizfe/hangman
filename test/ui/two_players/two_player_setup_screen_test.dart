@@ -3,6 +3,7 @@ import 'package:hangman/domain/models/player_slot.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_setup_screen.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
+import 'package:hangman/ui/core/widgets/block_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/safe_area_matchers.dart';
@@ -36,10 +37,10 @@ void main() {
     expect(find.text('Preparad la partida'), findsOneWidget);
     expect(field(1), findsOneWidget);
     expect(field(2), findsOneWidget);
-    final target = tester.widget<SegmentedButton<int>>(
-      find.byType(SegmentedButton<int>),
+    final target = tester.widget<BlockChoice<int>>(
+      find.byType(BlockChoice<int>),
     );
-    expect(target.selected, {5});
+    expect(target.selected, 5);
     expect(find.text('3 puntos'), findsOneWidget);
     expect(find.text('7 puntos'), findsOneWidget);
     expect(find.text('Empezar'), findsOneWidget);
@@ -53,9 +54,9 @@ void main() {
     Finder checkIn(String label) => find.descendant(
       of: find.ancestor(
         of: find.text(label),
-        matching: find.byType(TextButton),
+        matching: find.byType(FilledButton),
       ),
-      matching: find.byIcon(Icons.check),
+      matching: find.byIcon(Icons.check_rounded),
     );
     expect(checkIn('5 puntos'), findsOneWidget);
     expect(checkIn('3 puntos'), findsNothing);

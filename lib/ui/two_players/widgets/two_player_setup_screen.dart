@@ -7,6 +7,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/block_button.dart';
+import '../../core/widgets/block_choice.dart';
 import 'centered_phase.dart';
 
 /// Optional names and the points to win, before a two-player game.
@@ -85,20 +86,14 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
           const SizedBox(height: AppSpacing.l),
           Text(l10n.playTo, style: theme.textTheme.titleMedium),
           const SizedBox(height: AppSpacing.s),
-          Semantics(
+          BlockChoice<int>(
             label: l10n.playTo,
-            child: SegmentedButton<int>(
-              segments: [
-                for (final target in TwoPlayerMatch.targets)
-                  ButtonSegment(
-                    value: target,
-                    label: Text(l10n.points(target)),
-                  ),
-              ],
-              selected: {_target},
-              onSelectionChanged: (selection) =>
-                  setState(() => _target = selection.single),
-            ),
+            options: [
+              for (final target in TwoPlayerMatch.targets)
+                (target, l10n.points(target)),
+            ],
+            selected: _target,
+            onSelected: (target) => setState(() => _target = target),
           ),
           const SizedBox(height: AppSpacing.xl),
           BlockButton(
