@@ -582,5 +582,26 @@ void main() {
       expect(menu.bottom, greaterThan(iPhonePortrait.$1.height * 0.75));
       expectControlsInside(tester, iPhonePortrait.$1, iPhonePortrait.$2);
     });
+
+    testWidgets('landscape: the end of a word fits, buttons side by side', (
+      tester,
+    ) async {
+      await startPhone(
+        tester,
+        iPhoneLandscape,
+        words: const [Word(text: 'tortilla', category: 'Comida')],
+      );
+      for (final letter in 'BCDFGHJKMNPQ'.split('')) {
+        await tapKey(tester, letter);
+      }
+      expect(find.text('¡Casi!'), findsOneWidget);
+
+      expect(tester.takeException(), isNull);
+      expectNoScroll(tester);
+      final another = tester.getRect(find.text('Otra palabra'));
+      final menu = tester.getRect(find.text('Menú'));
+      expect(menu.center.dy, closeTo(another.center.dy, 1));
+      expectControlsInside(tester, iPhoneLandscape.$1, iPhoneLandscape.$2);
+    });
   });
 }
