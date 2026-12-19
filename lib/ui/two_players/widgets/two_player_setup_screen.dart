@@ -7,6 +7,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/block_button.dart';
+import '../../core/widgets/block_choice.dart';
 import 'centered_phase.dart';
 
 /// Optional names and the points to win, before a two-player game.
@@ -25,6 +26,9 @@ class TwoPlayerSetupScreen extends StatefulWidget {
 }
 
 class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
+  /// Up to this text scale the points and Start share a row.
+  static const double _maxRowTextScale = 1.3;
+
   final _firstName = TextEditingController();
   final _secondName = TextEditingController();
   int _target = TwoPlayerMatch.defaultTarget;
@@ -64,8 +68,42 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
       decoration: InputDecoration(labelText: l10n.playerNameLabel(number)),
     );
 
+    // A phone in landscape: names side by side, points beside Start. Larger
+    // text goes back to the stacked column (with scroll), where Start keeps
+    // the full width.
+    final size = MediaQuery.sizeOf(context);
+    final wide =
+        size.width >= AppSpacing.compactBreakpoint &&
+        size.height < AppSpacing.shortHeight &&
+        MediaQuery.textScalerOf(context).scale(1) <= _maxRowTextScale;
+    final points = Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(l10n.playTo, style: theme.textTheme.titleMedium),
+        const SizedBox(height: AppSpacing.s),
+        BlockChoice<int>(
+          label: l10n.playTo,
+          options: [
+            for (final target in TwoPlayerMatch.targets)
+              (target, l10n.points(target)),
+          ],
+          selected: _target,
+          onSelected: (target) => setState(() => _target = target),
+        ),
+      ],
+    );
+    final start = BlockButton(
+      color: palette.mint,
+      icon: Icons.play_arrow_rounded,
+      label: Text(l10n.start),
+      onPressed: _start,
+    );
+
     return Scaffold(
       body: CenteredPhase(
+        maxWidth: wide
+            ? AppSpacing.maxContentWidth
+            : CenteredPhase.defaultMaxWidth,
         topBar: AppTopBar(
           leading: BackTextButton(label: l10n.back, onPressed: widget.onBack),
         ),
@@ -74,39 +112,40 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
             header: true,
             child: Text(
               l10n.setupTitle,
-              style: theme.textTheme.displaySmall,
+              style: wide
+                  ? theme.textTheme.headlineMedium
+                  : theme.textTheme.displaySmall,
               textAlign: TextAlign.center,
             ),
           ),
-          const SizedBox(height: AppSpacing.xl),
-          nameField(1, _firstName),
-          const SizedBox(height: AppSpacing.m),
-          nameField(2, _secondName),
-          const SizedBox(height: AppSpacing.l),
-          Text(l10n.playTo, style: theme.textTheme.titleMedium),
-          const SizedBox(height: AppSpacing.s),
-          Semantics(
-            label: l10n.playTo,
-            child: SegmentedButton<int>(
-              segments: [
-                for (final target in TwoPlayerMatch.targets)
-                  ButtonSegment(
-                    value: target,
-                    label: Text(l10n.points(target)),
-                  ),
+          SizedBox(height: wide ? AppSpacing.m : AppSpacing.xl),
+          if (wide) ...[
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              spacing: AppSpacing.m,
+              children: [
+                Expanded(child: nameField(1, _firstName)),
+                Expanded(child: nameField(2, _secondName)),
               ],
-              selected: {_target},
-              onSelectionChanged: (selection) =>
-                  setState(() => _target = selection.single),
             ),
-          ),
-          const SizedBox(height: AppSpacing.xl),
-          BlockButton(
-            color: palette.mint,
-            icon: Icons.play_arrow_rounded,
-            label: Text(l10n.start),
-            onPressed: _start,
-          ),
+            const SizedBox(height: AppSpacing.s),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              spacing: AppSpacing.l,
+              children: [
+                points,
+                Expanded(child: start),
+              ],
+            ),
+          ] else ...[
+            nameField(1, _firstName),
+            const SizedBox(height: AppSpacing.m),
+            nameField(2, _secondName),
+            const SizedBox(height: AppSpacing.l),
+            points,
+            const SizedBox(height: AppSpacing.xl),
+            start,
+          ],
         ],
       ),
     );

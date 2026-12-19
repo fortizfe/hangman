@@ -8,6 +8,7 @@ import 'package:hangman/ui/core/widgets/block_hangman.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/ui/home/widgets/mode_buttons.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
+import 'package:hangman/ui/core/widgets/block_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/safe_area_matchers.dart';
@@ -62,7 +63,7 @@ void main() {
       await tester.pumpWidget(home());
 
       final sound = tester.getRect(find.byType(SoundToggleButton));
-      final language = tester.getRect(find.byType(SegmentedButton<Locale>));
+      final language = tester.getRect(find.byType(BlockChoice<Locale>));
       expect(sound.left, greaterThanOrEqualTo(language.right));
       expect(sound.center.dy, closeTo(language.center.dy, 4));
     });
@@ -144,7 +145,7 @@ void main() {
         ?.key;
     bool focusInLanguage() =>
         FocusManager.instance.primaryFocus?.context
-            ?.findAncestorWidgetOfExactType<SegmentedButton<Locale>>() !=
+            ?.findAncestorWidgetOfExactType<BlockChoice<Locale>>() !=
         null;
 
     final order = <String>[];

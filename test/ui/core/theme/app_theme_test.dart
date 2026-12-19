@@ -73,27 +73,10 @@ void main() {
     }
   });
 
-  test('the language selector marks the choice with the accent', () {
-    for (final (theme, palette) in themes) {
-      final style = theme.segmentedButtonTheme.style!;
-      expect(
-        style.backgroundColor!.resolve({WidgetState.selected}),
-        palette.accent,
-      );
-      expect(
-        style.foregroundColor!.resolve({WidgetState.selected}),
-        palette.onAccent,
-      );
-      expect(style.backgroundColor!.resolve({}), palette.surface);
-      // The group resolves one border for all its options, selected or not.
-      expect(
-        style.side!.resolve({WidgetState.selected}),
-        BorderSide(color: palette.outline, width: AppSpacing.outlineWidth),
-      );
-      expect(
-        style.side!.resolve({WidgetState.selected, WidgetState.focused}),
-        BorderSide(color: palette.focusRing, width: AppSpacing.outlineWidth),
-      );
+  test('dialogs leave the block to BlockPanel: no fill, no elevation', () {
+    for (final (theme, _) in themes) {
+      expect(theme.dialogTheme.backgroundColor, Colors.transparent);
+      expect(theme.dialogTheme.elevation, 0);
     }
   });
 

@@ -1,5 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/motion_tokens.dart';
+import 'package:hangman/ui/two_players/widgets/confetti_painter.dart';
 import 'package:hangman/ui/two_players/widgets/confetti.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -35,5 +38,28 @@ void main() {
 
     expect(find.byType(ExcludeSemantics), findsWidgets);
     handle.dispose();
+  });
+
+  testWidgets('uses the five piece colours', (tester) async {
+    await tester.pumpWidget(testApp(const Confetti()));
+
+    final palette = AppTheme.light().extension<AppPalette>()!;
+    final painter =
+        tester
+                .widget<CustomPaint>(
+                  find.descendant(
+                    of: find.byType(Confetti),
+                    matching: find.byType(CustomPaint),
+                  ),
+                )
+                .painter!
+            as ConfettiPainter;
+    expect(painter.colors, {
+      palette.tomato,
+      palette.sunflower,
+      palette.mint,
+      palette.lilac,
+      palette.cobalt,
+    });
   });
 }

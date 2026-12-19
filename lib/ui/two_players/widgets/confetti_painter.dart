@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/motion_tokens.dart';
 
-/// Pastel confetti that falls from the top and settles scattered over the
+/// Confetti in the piece colours that falls from the top and settles scattered over the
 /// area as [progress] goes from 0 to 1.
 class ConfettiPainter extends CustomPainter {
   ConfettiPainter({required this.progress, required this.colors});

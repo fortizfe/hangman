@@ -15,6 +15,7 @@ class BlockButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.focusNode,
+    this.autofocus = false,
   });
 
   /// Surface with the outline, for the action that should not compete.
@@ -24,6 +25,7 @@ class BlockButton extends StatelessWidget {
     required this.label,
     required this.onPressed,
     this.focusNode,
+    this.autofocus = false,
   }) : color = null;
 
   /// Fill colour; null for the secondary style.
@@ -32,6 +34,9 @@ class BlockButton extends StatelessWidget {
   final Widget label;
   final VoidCallback onPressed;
   final FocusNode? focusNode;
+
+  /// Takes the focus when it appears, as the main choice of a dialog.
+  final bool autofocus;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +51,7 @@ class BlockButton extends StatelessWidget {
       child: FilledButton.icon(
         onPressed: onPressed,
         focusNode: focusNode,
+        autofocus: autofocus,
         style: ButtonStyle(
           backgroundColor: WidgetStatePropertyAll(background),
           foregroundColor: WidgetStatePropertyAll(foreground),

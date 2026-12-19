@@ -108,21 +108,6 @@ abstract final class AppTheme {
           side: controlSide(p),
         ),
       ),
-      segmentedButtonTheme: SegmentedButtonThemeData(
-        style: ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
-          backgroundColor: WidgetStateProperty.resolveWith(
-            (states) =>
-                states.contains(WidgetState.selected) ? p.accent : p.surface,
-          ),
-          foregroundColor: WidgetStateProperty.resolveWith(
-            (states) =>
-                states.contains(WidgetState.selected) ? p.onAccent : p.ink,
-          ),
-          textStyle: WidgetStatePropertyAll(textTheme.labelLarge),
-          side: controlSide(p),
-        ),
-      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: p.surface,
@@ -138,6 +123,11 @@ abstract final class AppTheme {
         focusedErrorBorder: _inputBorder(p.error, AppSpacing.outlineWidth),
       ),
       focusColor: p.focusRing.withValues(alpha: 0.24),
+      // Dialogs draw their own block (BlockPanel) with its outline and shadow.
+      dialogTheme: const DialogThemeData(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+      ),
     );
   }
 }

@@ -41,9 +41,10 @@ class _ConfettiState extends State<Confetti>
     final palette = Theme.of(context).extension<AppPalette>()!;
     final colors = [
       palette.tomato,
+      palette.sunflower,
       palette.mint,
       palette.lilac,
-      palette.sunflower,
+      palette.cobalt,
     ];
     return ExcludeSemantics(
       child: IgnorePointer(

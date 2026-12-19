@@ -26,7 +26,6 @@ void expectControlsInside(WidgetTester tester, Size size, EdgeInsets padding) {
     (widget) =>
         widget is ButtonStyleButton ||
         widget is IconButton ||
-        widget is SegmentedButton ||
         widget is TextField,
   );
   expect(controls, findsWidgets);

@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/l10n/generated/app_localizations.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/widgets/language_selector.dart';
+import 'package:hangman/ui/core/widgets/block_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/test_app.dart';
@@ -27,10 +28,10 @@ void main() {
   ) async {
     await tester.pumpWidget(selectorApp(LocaleViewModel()));
 
-    final selector = tester.widget<SegmentedButton<Locale>>(
-      find.byType(SegmentedButton<Locale>),
+    final selector = tester.widget<BlockChoice<Locale>>(
+      find.byType(BlockChoice<Locale>),
     );
-    expect(selector.selected, {const Locale('es')});
+    expect(selector.selected, const Locale('es'));
     expect(find.text('Español'), findsOneWidget);
     expect(find.text('English'), findsOneWidget);
   });
@@ -66,9 +67,9 @@ void main() {
     Finder checkIn(String label) => find.descendant(
       of: find.ancestor(
         of: find.text(label),
-        matching: find.byType(TextButton),
+        matching: find.byType(FilledButton),
       ),
-      matching: find.byIcon(Icons.check),
+      matching: find.byIcon(Icons.check_rounded),
     );
     expect(checkIn('Español'), findsOneWidget);
     expect(checkIn('English'), findsNothing);

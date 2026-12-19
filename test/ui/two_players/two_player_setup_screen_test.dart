@@ -3,6 +3,8 @@ import 'package:hangman/domain/models/player_slot.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_setup_screen.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/widgets/block_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/safe_area_matchers.dart';
@@ -15,12 +17,14 @@ void main() {
   Widget setup({
     Locale locale = const Locale('es'),
     TextScaler textScaler = TextScaler.noScaling,
+    ThemeData? theme,
   }) {
     started = [];
     backs = 0;
     return testApp(
       locale: locale,
       textScaler: textScaler,
+      theme: theme,
       TwoPlayerSetupScreen(onStart: started.add, onBack: () => backs++),
     );
   }
@@ -36,10 +40,10 @@ void main() {
     expect(find.text('Preparad la partida'), findsOneWidget);
     expect(field(1), findsOneWidget);
     expect(field(2), findsOneWidget);
-    final target = tester.widget<SegmentedButton<int>>(
-      find.byType(SegmentedButton<int>),
+    final target = tester.widget<BlockChoice<int>>(
+      find.byType(BlockChoice<int>),
     );
-    expect(target.selected, {5});
+    expect(target.selected, 5);
     expect(find.text('3 puntos'), findsOneWidget);
     expect(find.text('7 puntos'), findsOneWidget);
     expect(find.text('Empezar'), findsOneWidget);
@@ -53,9 +57,9 @@ void main() {
     Finder checkIn(String label) => find.descendant(
       of: find.ancestor(
         of: find.text(label),
-        matching: find.byType(TextButton),
+        matching: find.byType(FilledButton),
       ),
-      matching: find.byIcon(Icons.check),
+      matching: find.byIcon(Icons.check_rounded),
     );
     expect(checkIn('5 puntos'), findsOneWidget);
     expect(checkIn('3 puntos'), findsNothing);
@@ -182,4 +186,99 @@ void main() {
       expectControlsInside(tester, phone.$1, phone.$2);
     });
   }
+
+  group('on an iPhone 16', () {
+    for (final (name, phone) in [
+      ('portrait', iPhonePortrait),
+      ('landscape', iPhoneLandscape),
+    ]) {
+      for (final (themeName, theme) in [
+        ('light', AppTheme.light()),
+        ('dark', AppTheme.dark()),
+      ]) {
+        testWidgets('$name $themeName: fits without scrolling', (tester) async {
+          setPhone(tester, phone.$1, phone.$2);
+          await tester.pumpWidget(setup(theme: theme));
+          await tester.pumpAndSettle();
+
+          expect(tester.takeException(), isNull);
+          expectNoScroll(tester);
+          expectControlsInside(tester, phone.$1, phone.$2);
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+        });
+      }
+    }
+
+    testWidgets('portrait: Start sits in the thumb zone', (tester) async {
+      setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+      await tester.pumpWidget(setup());
+
+      expect(
+        tester.getRect(find.text('Empezar')).center.dy,
+        greaterThan(iPhonePortrait.$1.height / 2),
+      );
+    });
+
+    testWidgets('landscape: names side by side, points beside Start', (
+      tester,
+    ) async {
+      setPhone(tester, iPhoneLandscape.$1, iPhoneLandscape.$2);
+      await tester.pumpWidget(setup());
+
+      final first = tester.getRect(field(1));
+      final second = tester.getRect(field(2));
+      expect(second.top, first.top);
+      expect(second.left, greaterThan(first.right));
+      final points = tester.getRect(find.byType(BlockChoice<int>));
+      final start = tester.getRect(find.text('Empezar'));
+      expect(start.left, greaterThan(points.left));
+      expect(start.top, lessThan(points.bottom));
+    });
+
+    testWidgets('with the system keyboard open the field stays visible', (
+      tester,
+    ) async {
+      setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+      tester.view.viewInsets = FakeViewPadding(
+        bottom: 336 * tester.view.devicePixelRatio,
+      );
+      addTearDown(tester.view.resetViewInsets);
+      await tester.pumpWidget(setup());
+      await tester.tap(field(2));
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      final visible = iPhonePortrait.$1.height - 336;
+      expect(tester.getRect(field(2)).bottom, lessThanOrEqualTo(visible));
+    });
+
+    for (final size in [const Size(852, 393), const Size(667, 375)]) {
+      testWidgets('landscape ${size.width.toInt()}×${size.height.toInt()} '
+          'at 200 %: Start keeps its word on one line', (tester) async {
+        setPhone(tester, size, iPhoneLandscape.$2);
+        await tester.pumpWidget(setup(textScaler: const TextScaler.linear(2)));
+
+        expect(tester.takeException(), isNull);
+        await tester.ensureVisible(find.text('Empezar'));
+        final text = tester.getSize(find.text('Empezar'));
+        final style = tester.widget<Text>(find.text('Empezar'));
+        expect(style.data, 'Empezar');
+        // One line: no taller than the line height of its font at 200 %.
+        expect(text.height, lessThan(80));
+        expect(text.width, greaterThan(text.height));
+      });
+    }
+
+    testWidgets('text at 200 % scrolls without overflowing', (tester) async {
+      setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+      await tester.pumpWidget(setup(textScaler: const TextScaler.linear(2)));
+
+      expect(tester.takeException(), isNull);
+      await tester.ensureVisible(find.text('Empezar'));
+      expect(find.text('Empezar').hitTestable(), findsOneWidget);
+    });
+  });
 }
