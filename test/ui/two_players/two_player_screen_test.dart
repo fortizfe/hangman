@@ -2,7 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/domain/models/sound_effect.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/block_panel.dart';
+import 'package:hangman/ui/two_players/widgets/exit_match_dialog.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/two_players/widgets/score_card.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
@@ -374,12 +377,86 @@ void main() {
       await tester.tap(find.text('Salir'));
       await tester.pumpAndSettle();
       await tester.tap(
-        find.descendant(of: find.byType(Dialog), matching: find.text('Salir')),
+        find.descendant(
+          of: find.byType(ExitMatchDialog),
+          matching: find.text('Salir'),
+        ),
       );
       await tester.pumpAndSettle();
 
       expect(events, ['exit']);
     });
+
+    testWidgets('a Bloques dialog on every platform', (tester) async {
+      await start(tester, screen());
+
+      await tester.tap(find.text('Salir'));
+      await tester.pumpAndSettle();
+
+      final dialog = find.byType(ExitMatchDialog);
+      expect(
+        find.descendant(of: dialog, matching: find.byType(BlockPanel)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: dialog, matching: find.byType(BlockButton)),
+        findsNWidgets(2),
+      );
+      expect(
+        find.byWidgetPredicate(
+          (w) => w.runtimeType.toString() == 'CupertinoAlertDialog',
+        ),
+        findsNothing,
+      );
+    }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('closing it gives the focus back to Exit', (tester) async {
+      await start(tester, screen());
+      final exit = find.ancestor(
+        of: find.text('Salir'),
+        matching: find.byType(TextButton),
+      );
+      Focus.of(tester.element(find.text('Salir'))).requestFocus();
+      await tester.pump();
+
+      await tester.tap(exit);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Seguir jugando'));
+      await tester.pumpAndSettle();
+
+      expect(hasFocus(tester, 'Salir'), isTrue);
+    });
+
+    for (final (name, theme) in [
+      ('light', AppTheme.light()),
+      ('dark', AppTheme.dark()),
+    ]) {
+      testWidgets('$name: the dialog meets the a11y guidelines', (
+        tester,
+      ) async {
+        setWindowSize(tester, compact);
+        await tester.pumpWidget(
+          testApp(
+            theme: theme,
+            Builder(
+              builder: (context) => Center(
+                child: TextButton(
+                  onPressed: () => ExitMatchDialog.show(context),
+                  child: const Text('abrir'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.tap(find.text('abrir'));
+        await tester.pumpAndSettle();
+
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+      });
+    }
   });
 
   testWidgets('changing language keeps the word keyboard until next word', (
