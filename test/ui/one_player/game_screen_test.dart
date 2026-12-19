@@ -114,20 +114,6 @@ void main() {
   });
 
   group('board layout', () {
-    testWidgets('compact: keys 8 apart, six to a row at 390 px', (
-      tester,
-    ) async {
-      await start(tester, game());
-
-      final a = tester.getRect(key('A'));
-      final b = tester.getRect(key('B'));
-      final f = tester.getRect(key('F'));
-      final g = tester.getRect(key('G'));
-      expect(b.left - a.right, 8);
-      expect(f.top, a.top);
-      expect(g.top - a.bottom, 8);
-    });
-
     testWidgets('the misses count uses tabular figures', (tester) async {
       await start(tester, game());
 

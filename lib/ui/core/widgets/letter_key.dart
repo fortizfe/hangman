@@ -4,20 +4,23 @@ import '../../../domain/models/letter_state.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
-import '../theme/app_theme.dart';
-import 'pressable.dart';
+import 'block_pressable.dart';
 
-/// One keyboard letter. Once tried it is disabled and wears a ✓ or ✗ badge in
-/// its corner (never colour alone), and screen readers hear its state.
+/// One keyboard letter, a toy block that sinks when pressed. Once tried it is
+/// disabled: a hit turns sunflower with a ✓, a miss grey and crossed out with
+/// a ✗ (never colour alone), and screen readers hear its state.
 class LetterKey extends StatelessWidget {
   const LetterKey({
     super.key,
     required this.letter,
     required this.state,
     required this.onPressed,
+    this.size = maxSize,
   });
 
-  static const double size = 52;
+  /// Smallest and largest side of a key; the keyboard picks one in between.
+  static const double minSize = 48;
+  static const double maxSize = 56;
   static const double _badgeSize = 20;
   static const double _badgeIconSize = 14;
   static const double _badgeOffset = 5;
@@ -25,6 +28,7 @@ class LetterKey extends StatelessWidget {
   final String letter;
   final LetterState state;
   final VoidCallback onPressed;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +37,7 @@ class LetterKey extends StatelessWidget {
     final (background, foreground, mark, stateLabel) = switch (state) {
       LetterState.untried => (palette.surface, palette.ink, null, null),
       LetterState.hit => (
-        palette.mint,
+        palette.sunflower,
         palette.onPiece,
         Icons.check_rounded,
         l10n.keyHit,
@@ -45,55 +49,70 @@ class LetterKey extends StatelessWidget {
         l10n.keyMiss,
       ),
     };
+    const radius = BorderRadius.all(Radius.circular(AppSpacing.radiusControl));
 
     final button = SizedBox.square(
       dimension: size,
       child: FilledButton(
         onPressed: state == LetterState.untried ? onPressed : null,
         style: ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(Size.square(size)),
+          minimumSize: WidgetStatePropertyAll(Size.square(size)),
           padding: const WidgetStatePropertyAll(EdgeInsets.zero),
           backgroundColor: WidgetStatePropertyAll(background),
           foregroundColor: WidgetStatePropertyAll(foreground),
+          splashFactory: NoSplash.splashFactory,
           shape: const WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(
-                Radius.circular(AppSpacing.radiusControl),
-              ),
-            ),
+            RoundedRectangleBorder(borderRadius: radius),
           ),
-          side: AppTheme.controlSide(palette),
+          // Always the outline: focus shows as BlockPressable's ring.
+          side: WidgetStatePropertyAll(
+            BorderSide(color: palette.outline, width: AppSpacing.outlineWidth),
+          ),
         ),
-        child: Text(letter),
+        child: Text(
+          letter,
+          style: state == LetterState.miss
+              ? TextStyle(
+                  decoration: TextDecoration.lineThrough,
+                  decorationColor: foreground,
+                  decorationThickness: 2,
+                )
+              : null,
+        ),
       ),
     );
 
-    if (mark == null) {
-      return MergeSemantics(child: Pressable(child: button));
-    }
-    return MergeSemantics(
-      child: Semantics(
-        value: stateLabel,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            button,
-            Positioned(
-              top: -_badgeOffset,
-              right: -_badgeOffset,
-              child: Container(
-                width: _badgeSize,
-                height: _badgeSize,
-                decoration: BoxDecoration(
-                  color: palette.ink,
-                  shape: BoxShape.circle,
+    final block = BlockPressable(
+      borderRadius: radius,
+      enabled: state == LetterState.untried,
+      child: mark == null
+          ? button
+          : Stack(
+              clipBehavior: Clip.none,
+              children: [
+                button,
+                Positioned(
+                  top: -_badgeOffset,
+                  right: -_badgeOffset,
+                  child: Container(
+                    width: _badgeSize,
+                    height: _badgeSize,
+                    decoration: BoxDecoration(
+                      color: palette.ink,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      mark,
+                      size: _badgeIconSize,
+                      color: palette.surface,
+                    ),
+                  ),
                 ),
-                child: Icon(mark, size: _badgeIconSize, color: palette.surface),
-              ),
+              ],
             ),
-          ],
-        ),
-      ),
+    );
+    return MergeSemantics(
+      child: Semantics(value: stateLabel, child: block),
     );
   }
 }
