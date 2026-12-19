@@ -3,20 +3,30 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
+import 'hangman_mood.dart';
 
 /// Paints the kawaii hangman up to [stage] (0 = empty, [stages] = complete).
 /// Order: base, post, beam, brace, rope, head, face, body, arms, legs.
 class KawaiiHangmanPainter extends CustomPainter {
-  KawaiiHangmanPainter({required this.stage, required this.palette})
-    : assert(stage >= 0 && stage <= stages, 'stage must be 0-$stages');
+  KawaiiHangmanPainter({
+    required this.stage,
+    required this.palette,
+    this.mood = HangmanMood.happy,
+  }) : assert(stage >= 0 && stage <= stages, 'stage must be 0-$stages');
 
   static const int stages = 12;
+
+  /// Stage to draw after [misses] of [maxMisses]: every miss adds at least one
+  /// part and the last allowed miss completes the figure.
+  static int stageFor({required int misses, required int maxMisses}) =>
+      (misses * stages / maxMisses).ceil();
 
   /// Design canvas; the drawing is scaled to fit the available size.
   static const Size designSize = Size(200, 240);
 
   final int stage;
   final AppPalette palette;
+  final HangmanMood mood;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -118,10 +128,6 @@ class KawaiiHangmanPainter extends CustomPainter {
         Rect.fromCenter(center: const Offset(144, 95), width: 9, height: 5),
         blush,
       )
-      ..drawCircle(const Offset(121, 84), 3.5, eye)
-      ..drawCircle(const Offset(139, 84), 3.5, eye)
-      ..drawCircle(const Offset(122.2, 82.8), 1.2, sparkle)
-      ..drawCircle(const Offset(140.2, 82.8), 1.2, sparkle)
       ..drawArc(
         Rect.fromCenter(center: const Offset(130, 92), width: 12, height: 9),
         0.2,
@@ -129,9 +135,29 @@ class KawaiiHangmanPainter extends CustomPainter {
         false,
         smile,
       );
+    if (mood == HangmanMood.sleepy) {
+      // Closed eyes: two little downward arcs, a calm "zzz" face.
+      for (final x in [121.0, 139.0]) {
+        canvas.drawArc(
+          Rect.fromCenter(center: Offset(x, 83), width: 8, height: 6),
+          0.3,
+          2.54,
+          false,
+          smile,
+        );
+      }
+      return;
+    }
+    canvas
+      ..drawCircle(const Offset(121, 84), 3.5, eye)
+      ..drawCircle(const Offset(139, 84), 3.5, eye)
+      ..drawCircle(const Offset(122.2, 82.8), 1.2, sparkle)
+      ..drawCircle(const Offset(140.2, 82.8), 1.2, sparkle);
   }
 
   @override
   bool shouldRepaint(KawaiiHangmanPainter oldDelegate) =>
-      oldDelegate.stage != stage || oldDelegate.palette != palette;
+      oldDelegate.stage != stage ||
+      oldDelegate.palette != palette ||
+      oldDelegate.mood != mood;
 }

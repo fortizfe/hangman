@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/repositories/word_repository.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../ui/core/theme/app_theme.dart';
 import '../ui/core/view_models/locale_view_model.dart';
@@ -8,16 +9,24 @@ import 'locale_resolver.dart';
 import 'router.dart';
 
 class App extends StatefulWidget {
-  const App({super.key, required this.localeViewModel});
+  const App({
+    super.key,
+    required this.localeViewModel,
+    required this.wordRepository,
+  });
 
   final LocaleViewModel localeViewModel;
+  final WordRepository wordRepository;
 
   @override
   State<App> createState() => _AppState();
 }
 
 class _AppState extends State<App> {
-  late final GoRouter _router = buildRouter(widget.localeViewModel);
+  late final GoRouter _router = buildRouter(
+    widget.localeViewModel,
+    widget.wordRepository,
+  );
 
   @override
   void dispose() {

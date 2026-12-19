@@ -13,6 +13,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.lavender,
     required this.butter,
     required this.face,
+    required this.muted,
     required this.focusRing,
     required this.error,
     required this.onError,
@@ -28,6 +29,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     lavender: Color(0xFFCDB4FF),
     butter: Color(0xFFFFE08A),
     face: Color(0xFFFFFFFF),
+    muted: Color(0xFFE9E1EF),
     focusRing: Color(0xFF7B4FD6),
     error: Color(0xFFB3261E),
     onError: Color(0xFFFFFFFF),
@@ -43,6 +45,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     lavender: Color(0xFFCDB4FF),
     butter: Color(0xFFFFE08A),
     face: Color(0xFFFFF6EC),
+    muted: Color(0xFF4A3F57),
     focusRing: Color(0xFFCDB4FF),
     error: Color(0xFFFFB4AB),
     onError: Color(0xFF690005),
@@ -59,6 +62,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// Fill of the hangman's head; light in both themes so the face shows.
   final Color face;
+
+  /// Quiet fill for things already used, like a missed keyboard letter.
+  final Color muted;
   final Color focusRing;
   final Color error;
   final Color onError;
@@ -74,6 +80,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? lavender,
     Color? butter,
     Color? face,
+    Color? muted,
     Color? focusRing,
     Color? error,
     Color? onError,
@@ -88,6 +95,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       lavender: lavender ?? this.lavender,
       butter: butter ?? this.butter,
       face: face ?? this.face,
+      muted: muted ?? this.muted,
       focusRing: focusRing ?? this.focusRing,
       error: error ?? this.error,
       onError: onError ?? this.onError,
@@ -107,6 +115,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
       lavender: Color.lerp(lavender, other.lavender, t)!,
       butter: Color.lerp(butter, other.butter, t)!,
       face: Color.lerp(face, other.face, t)!,
+      muted: Color.lerp(muted, other.muted, t)!,
       focusRing: Color.lerp(focusRing, other.focusRing, t)!,
       error: Color.lerp(error, other.error, t)!,
       onError: Color.lerp(onError, other.onError, t)!,

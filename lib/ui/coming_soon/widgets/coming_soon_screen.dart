@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/pressable.dart';
+import '../../core/widgets/kawaii_button.dart';
 
 /// Temporary page for modes that are not built yet.
 class ComingSoonScreen extends StatelessWidget {
@@ -44,15 +44,11 @@ class ComingSoonScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: AppSpacing.xl),
-                Pressable(
-                  child: FilledButton.icon(
-                    onPressed: onBack,
-                    style: ButtonStyle(
-                      backgroundColor: WidgetStatePropertyAll(palette.butter),
-                    ),
-                    icon: const Icon(Icons.arrow_back_rounded),
-                    label: Text(l10n.back),
-                  ),
+                KawaiiButton(
+                  color: palette.butter,
+                  icon: Icons.arrow_back_rounded,
+                  label: Text(l10n.back),
+                  onPressed: onBack,
                 ),
               ],
             ),

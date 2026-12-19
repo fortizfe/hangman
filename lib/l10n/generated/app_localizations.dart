@@ -145,6 +145,144 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Un muñeco del ahorcado sonriente, dibujado en estilo kawaii'**
   String get hangmanIllustration;
+
+  /// Title of the difficulty picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Elige la dificultad'**
+  String get chooseDifficulty;
+
+  /// Easy difficulty.
+  ///
+  /// In es, this message translates to:
+  /// **'Fácil'**
+  String get easy;
+
+  /// Medium difficulty.
+  ///
+  /// In es, this message translates to:
+  /// **'Medio'**
+  String get medium;
+
+  /// Hard difficulty.
+  ///
+  /// In es, this message translates to:
+  /// **'Difícil'**
+  String get hard;
+
+  /// Word length and allowed misses of a difficulty.
+  ///
+  /// In es, this message translates to:
+  /// **'{minLetters}-{maxLetters} letras · {misses} fallos'**
+  String difficultyDetails(int minLetters, int maxLetters, int misses);
+
+  /// Category of the word shown as a hint.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista: {category}'**
+  String hint(String category);
+
+  /// Misses the player can still make.
+  ///
+  /// In es, this message translates to:
+  /// **'{remaining, plural, =1{Te queda 1 fallo} other{Te quedan {remaining} fallos}}'**
+  String missesLeft(int remaining);
+
+  /// Screen-reader announcement after a correct letter.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{¡Bien! La {letter} está una vez} other{¡Bien! La {letter} está {count} veces}}'**
+  String letterHit(String letter, int count);
+
+  /// Screen-reader announcement after a wrong letter.
+  ///
+  /// In es, this message translates to:
+  /// **'{remaining, plural, =1{La {letter} no está. Te queda 1 fallo} other{La {letter} no está. Te quedan {remaining} fallos}}'**
+  String letterMiss(String letter, int remaining);
+
+  /// Screen-reader reading of the word slots.
+  ///
+  /// In es, this message translates to:
+  /// **'Palabra de {count} letras: {letters}'**
+  String wordProgress(int count, String letters);
+
+  /// Screen-reader name of a hidden letter.
+  ///
+  /// In es, this message translates to:
+  /// **'hueco'**
+  String get blank;
+
+  /// Screen-reader state of a correct key.
+  ///
+  /// In es, this message translates to:
+  /// **'acierto'**
+  String get keyHit;
+
+  /// Screen-reader state of a wrong key.
+  ///
+  /// In es, this message translates to:
+  /// **'fallo'**
+  String get keyMiss;
+
+  /// Screen-reader description of the game drawing.
+  ///
+  /// In es, this message translates to:
+  /// **'Dibujo del ahorcado: {stage} de {total} partes'**
+  String drawingProgress(int stage, int total);
+
+  /// Title when the word is guessed.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Muy bien!'**
+  String get youWon;
+
+  /// Kind title when the misses run out.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Casi!'**
+  String get youLost;
+
+  /// Shows the word at the end of a game.
+  ///
+  /// In es, this message translates to:
+  /// **'La palabra era {word}'**
+  String theWordWas(String word);
+
+  /// Starts a new word.
+  ///
+  /// In es, this message translates to:
+  /// **'Otra palabra'**
+  String get anotherWord;
+
+  /// Goes back to the home page.
+  ///
+  /// In es, this message translates to:
+  /// **'Menú'**
+  String get menu;
+
+  /// Leaves the game for the difficulty picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Salir'**
+  String get exit;
+
+  /// Friendly message when the word list cannot load.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Uy! No hemos podido traer las palabras.'**
+  String get loadError;
+
+  /// Tries loading again.
+  ///
+  /// In es, this message translates to:
+  /// **'Reintentar'**
+  String get retry;
+
+  /// Shown while a word loads.
+  ///
+  /// In es, this message translates to:
+  /// **'Buscando una palabra…'**
+  String get loading;
 }
 
 class _AppLocalizationsDelegate

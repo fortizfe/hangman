@@ -34,16 +34,41 @@ flutter analyze
 flutter test
 ```
 
+Prueba de una partida completa en un simulador o dispositivo (no corre en CI):
+
+```bash
+flutter test integration_test -d <id del simulador de iOS o Android>
+```
+
+## Añadir palabras
+
+Las listas están en `assets/words/es.json` y `assets/words/en.json`, agrupadas
+por categoría (el nombre de la categoría es la pista que ve el niño):
+
+```json
+{ "categories": [ { "name": "Animales", "words": ["gato", "ratón"] } ] }
+```
+
+- Solo letras, en minúscula, de 3 a 12 letras; las tildes y la ñ se escriben tal cual.
+- La dificultad sale de la longitud: fácil 3-5, medio 6-8, difícil 9-12.
+- Que sean palabras aptas para niños.
+
+`test/data/word_lists_test.dart` comprueba estas reglas, que no haya
+repetidas y que cada dificultad tenga al menos 20 palabras por idioma.
+
 ## Estructura
 
 ```
 lib/
   main.dart            arranque (URLs sin #)
   app/                 App, router (go_router) y resolución de idioma
+  domain/models/       reglas del juego (Dart puro): dificultad, partida, letras
+  data/                lectura de las listas de palabras y repositorio
   l10n/                textos ES/EN (ARB) y código generado
   ui/core/             tema kawaii, estado de idioma y widgets compartidos
-  ui/<pantalla>/       una carpeta por pantalla
+  ui/<pantalla>/       una carpeta por pantalla (view_models/ + widgets/)
 assets/fonts/          Fredoka (licencia SIL OFL 1.1, ver OFL.txt)
+assets/words/          palabras por idioma y categoría
 web/vercel.json        rewrite de cualquier ruta a index.html
 ```
 

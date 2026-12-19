@@ -6,4 +6,7 @@ abstract final class MotionTokens {
   static const Curve pressCurve = Curves.easeOut;
   static const double pressedScale = 0.97;
   static const double pressedOpacity = 0.7;
+
+  /// Cross-fade for state changes (letters revealed, drawing stages).
+  static const Duration fade = Duration(milliseconds: 200);
 }

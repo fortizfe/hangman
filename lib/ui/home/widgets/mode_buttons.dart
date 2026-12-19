@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/pressable.dart';
+import '../../core/widgets/kawaii_button.dart';
 
 /// The two big "1 player" / "2 players" buttons, stacked and stretched.
 class ModeButtons extends StatelessWidget {
@@ -26,25 +26,20 @@ class ModeButtons extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Pressable(
-          child: FilledButton.icon(
-            key: onePlayerKey,
-            onPressed: onOnePlayer,
-            icon: const Icon(Icons.person_rounded),
-            label: Text(l10n.onePlayer),
-          ),
+        KawaiiButton(
+          key: onePlayerKey,
+          color: palette.pink,
+          icon: Icons.person_rounded,
+          label: Text(l10n.onePlayer),
+          onPressed: onOnePlayer,
         ),
         const SizedBox(height: AppSpacing.m),
-        Pressable(
-          child: FilledButton.icon(
-            key: twoPlayersKey,
-            onPressed: onTwoPlayers,
-            style: ButtonStyle(
-              backgroundColor: WidgetStatePropertyAll(palette.mint),
-            ),
-            icon: const Icon(Icons.people_rounded),
-            label: Text(l10n.twoPlayers),
-          ),
+        KawaiiButton(
+          key: twoPlayersKey,
+          color: palette.mint,
+          icon: Icons.people_rounded,
+          label: Text(l10n.twoPlayers),
+          onPressed: onTwoPlayers,
         ),
       ],
     );
