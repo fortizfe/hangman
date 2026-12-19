@@ -171,4 +171,14 @@ void main() {
     expect(hard.top, greaterThan(easy.bottom));
     expect(easy.width, greaterThan(300));
   });
+
+  testWidgets('iPhone 16 portrait: Back stays at the top, not centred', (
+    tester,
+  ) async {
+    setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+    await tester.pumpWidget(screen());
+
+    final back = tester.getRect(find.text('Volver'));
+    expect(back.top, lessThan(iPhonePortrait.$2.top + 48));
+  });
 }

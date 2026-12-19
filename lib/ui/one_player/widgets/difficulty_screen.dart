@@ -78,54 +78,63 @@ class DifficultyScreen extends StatelessWidget {
         ),
     ];
 
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(
+          header: true,
+          child: Text(
+            l10n.chooseDifficulty,
+            style: sideBySide
+                ? theme.textTheme.headlineMedium
+                : theme.textTheme.displaySmall,
+            textAlign: TextAlign.center,
+          ),
+        ),
+        SizedBox(height: sideBySide ? AppSpacing.m : AppSpacing.xl),
+        if (sideBySide)
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: AppSpacing.m,
+              children: [for (final block in blocks) Expanded(child: block)],
+            ),
+          )
+        else
+          for (final block in blocks) ...[
+            block,
+            const SizedBox(height: AppSpacing.m),
+          ],
+      ],
+    );
+
+    // The bar stays at the top; the title and blocks centre in the rest.
     return Scaffold(
       body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.all(sideBySide ? AppSpacing.s : AppSpacing.l),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxWidth: sideBySide ? AppSpacing.maxContentWidth : _maxWidth,
+        child: Padding(
+          padding: EdgeInsets.all(sideBySide ? AppSpacing.s : AppSpacing.l),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              AppTopBar(
+                leading: BackTextButton(label: l10n.back, onPressed: onBack),
               ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  AppTopBar(
-                    leading: BackTextButton(
-                      label: l10n.back,
-                      onPressed: onBack,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.m),
-                  Semantics(
-                    header: true,
-                    child: Text(
-                      l10n.chooseDifficulty,
-                      style: sideBySide
-                          ? theme.textTheme.headlineMedium
-                          : theme.textTheme.displaySmall,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  SizedBox(height: sideBySide ? AppSpacing.m : AppSpacing.xl),
-                  if (sideBySide)
-                    IntrinsicHeight(
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: AppSpacing.m,
-                        children: [
-                          for (final block in blocks) Expanded(child: block),
-                        ],
+              Expanded(
+                child: Center(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.s),
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: sideBySide
+                            ? AppSpacing.maxContentWidth
+                            : _maxWidth,
                       ),
-                    )
-                  else
-                    for (final block in blocks) ...[
-                      block,
-                      const SizedBox(height: AppSpacing.m),
-                    ],
-                ],
+                      child: content,
+                    ),
+                  ),
+                ),
               ),
-            ),
+            ],
           ),
         ),
       ),
