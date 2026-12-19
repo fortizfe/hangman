@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/block_panel.dart';
 
 /// One player's name and points; the one guessing now wears a badge (icon
 /// and word, never colour alone).
@@ -27,16 +28,8 @@ class ScoreCard extends StatelessWidget {
     return Semantics(
       label: guessing ? '$label, ${l10n.guessingNow}' : label,
       excludeSemantics: true,
-      child: Container(
-        padding: const EdgeInsets.all(AppSpacing.s),
-        decoration: BoxDecoration(
-          color: guessing ? palette.sunflower : palette.surface,
-          borderRadius: BorderRadius.circular(AppSpacing.radiusControl),
-          border: Border.all(
-            color: palette.outline,
-            width: AppSpacing.outlineWidth,
-          ),
-        ),
+      child: BlockPanel(
+        color: guessing ? palette.sunflower : palette.surface,
         child: Column(
           children: [
             Text(

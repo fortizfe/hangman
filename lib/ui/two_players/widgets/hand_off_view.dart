@@ -4,6 +4,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/block_button.dart';
+import '../../core/widgets/block_panel.dart';
 import 'centered_phase.dart';
 
 /// "Pass the device to Leo" between writing and guessing; the word is not
@@ -50,7 +51,18 @@ class _HandOffViewState extends State<HandOffView> {
       topBar: widget.topBar,
       children: [
         ExcludeSemantics(
-          child: Icon(Icons.swap_horiz_rounded, size: 72, color: palette.ink),
+          child: Center(
+            child: BlockPanel(
+              color: palette.lilac,
+              radius: AppSpacing.radiusButton,
+              padding: const EdgeInsets.all(AppSpacing.m),
+              child: Icon(
+                Icons.swap_horiz_rounded,
+                size: 56,
+                color: palette.onPiece,
+              ),
+            ),
+          ),
         ),
         const SizedBox(height: AppSpacing.m),
         Semantics(

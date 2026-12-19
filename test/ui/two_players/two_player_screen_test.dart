@@ -2,7 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/domain/models/sound_effect.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
+import 'package:hangman/ui/core/widgets/block_panel.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
+import 'package:hangman/ui/two_players/widgets/score_card.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
@@ -471,5 +473,32 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.ensureVisible(key('Z'));
     expect(key('Z').hitTestable(), findsOneWidget);
+  });
+
+  testWidgets('score cards and the hand-off icon are still pieces', (
+    tester,
+  ) async {
+    await start(tester, screen());
+    await write(tester, 'oso');
+
+    expect(
+      find.ancestor(
+        of: find.byIcon(Icons.swap_horiz_rounded),
+        matching: find.byType(BlockPanel),
+      ),
+      findsOneWidget,
+    );
+
+    await ready(tester);
+    for (final card in find.byType(ScoreCard).evaluate()) {
+      expect(
+        find.descendant(
+          of: find.byElementPredicate((e) => e == card),
+          matching: find.byType(BlockPanel),
+        ),
+        findsOneWidget,
+      );
+    }
+    expect(find.byType(ScoreCard), findsNWidgets(2));
   });
 }
