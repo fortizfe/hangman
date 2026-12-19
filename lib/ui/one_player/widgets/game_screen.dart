@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../data/repositories/word_repository.dart';
+import '../../../domain/models/alphabet.dart';
 import '../../../domain/models/difficulty.dart';
 import '../../../domain/models/guess_outcome.dart';
 import '../../../domain/models/hangman_game.dart';
@@ -97,7 +98,7 @@ class _GameScreenState extends State<GameScreen> {
     final vm = _viewModel!;
     final letter = normalizeLetter(character);
     if (vm.status != GameStatus.playing ||
-        !LetterKeyboard.lettersFor(vm.languageCode).contains(letter)) {
+        !alphabetFor(vm.languageCode).contains(letter)) {
       return KeyEventResult.ignored;
     }
     _guess(letter);
