@@ -128,12 +128,6 @@ abstract class AppLocalizations {
   /// **'Idioma'**
   String get language;
 
-  /// Placeholder message for modes not built yet.
-  ///
-  /// In es, this message translates to:
-  /// **'¡Próximamente!'**
-  String get comingSoon;
-
   /// Button that returns to the home screen.
   ///
   /// In es, this message translates to:
@@ -283,6 +277,197 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Buscando una palabra…'**
   String get loading;
+
+  /// Title of the two-player setup.
+  ///
+  /// In es, this message translates to:
+  /// **'Preparad la partida'**
+  String get setupTitle;
+
+  /// Label of a name field.
+  ///
+  /// In es, this message translates to:
+  /// **'Nombre del jugador {number}'**
+  String playerNameLabel(int number);
+
+  /// Name used when a player leaves it blank.
+  ///
+  /// In es, this message translates to:
+  /// **'Jugador {number}'**
+  String defaultPlayerName(int number);
+
+  /// Label of the target picker.
+  ///
+  /// In es, this message translates to:
+  /// **'¿A cuántos puntos?'**
+  String get playTo;
+
+  /// A number of points.
+  ///
+  /// In es, this message translates to:
+  /// **'{count, plural, =1{1 punto} other{{count} puntos}}'**
+  String points(int count);
+
+  /// Starts the two-player game.
+  ///
+  /// In es, this message translates to:
+  /// **'Empezar'**
+  String get start;
+
+  /// Title when a player writes the word.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}, escribe una palabra secreta'**
+  String writeSecretWord(String name);
+
+  /// Label of the hidden word field.
+  ///
+  /// In es, this message translates to:
+  /// **'Palabra secreta'**
+  String get secretWordLabel;
+
+  /// Shows the hidden word.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar palabra'**
+  String get showWord;
+
+  /// Hides the word again.
+  ///
+  /// In es, this message translates to:
+  /// **'Ocultar palabra'**
+  String get hideWord;
+
+  /// Confirms the written word.
+  ///
+  /// In es, this message translates to:
+  /// **'Listo'**
+  String get done;
+
+  /// Error: the word is empty.
+  ///
+  /// In es, this message translates to:
+  /// **'Escribe una palabra.'**
+  String get wordErrorEmpty;
+
+  /// Error: characters that cannot be guessed.
+  ///
+  /// In es, this message translates to:
+  /// **'Usa solo letras del teclado, sin espacios, números ni símbolos.'**
+  String get wordErrorInvalid;
+
+  /// Error: fewer than 3 letters.
+  ///
+  /// In es, this message translates to:
+  /// **'Tiene que tener al menos 3 letras.'**
+  String get wordErrorTooShort;
+
+  /// Error: more than 12 letters.
+  ///
+  /// In es, this message translates to:
+  /// **'Puede tener 12 letras como mucho.'**
+  String get wordErrorTooLong;
+
+  /// Hand-off title.
+  ///
+  /// In es, this message translates to:
+  /// **'Pasa el dispositivo a {name}'**
+  String passDevice(String name);
+
+  /// Hand-off reminder.
+  ///
+  /// In es, this message translates to:
+  /// **'¡Sin mirar la palabra!'**
+  String get noPeeking;
+
+  /// The guesser is ready to play.
+  ///
+  /// In es, this message translates to:
+  /// **'Estoy listo/a'**
+  String get imReady;
+
+  /// Badge on the player who guesses now.
+  ///
+  /// In es, this message translates to:
+  /// **'adivina'**
+  String get guessingNow;
+
+  /// Target of the match.
+  ///
+  /// In es, this message translates to:
+  /// **'A {target} puntos'**
+  String playingTo(int target);
+
+  /// Screen-reader reading of a player's score.
+  ///
+  /// In es, this message translates to:
+  /// **'{name}: {score, plural, =1{1 punto} other{{score} puntos}}'**
+  String scoreOf(String name, int score);
+
+  /// Round result: the guesser got it.
+  ///
+  /// In es, this message translates to:
+  /// **'¡{name} lo ha adivinado!'**
+  String guessedRound(String name);
+
+  /// Round result: the guesser ran out of misses.
+  ///
+  /// In es, this message translates to:
+  /// **'¡{name} no lo ha adivinado!'**
+  String missedRound(String name);
+
+  /// Who scores the round.
+  ///
+  /// In es, this message translates to:
+  /// **'Punto para {name}'**
+  String pointFor(String name);
+
+  /// Score read aloud.
+  ///
+  /// In es, this message translates to:
+  /// **'{first} {firstScore}, {second} {secondScore}'**
+  String scoreLine(
+    String first,
+    int firstScore,
+    String second,
+    int secondScore,
+  );
+
+  /// Starts the next round.
+  ///
+  /// In es, this message translates to:
+  /// **'Siguiente ronda'**
+  String get nextRound;
+
+  /// Winner title.
+  ///
+  /// In es, this message translates to:
+  /// **'¡{name} gana!'**
+  String winner(String name);
+
+  /// Plays again with the same names and target.
+  ///
+  /// In es, this message translates to:
+  /// **'Revancha'**
+  String get rematch;
+
+  /// Exit confirmation title.
+  ///
+  /// In es, this message translates to:
+  /// **'¿Salir de la partida?'**
+  String get exitMatchTitle;
+
+  /// Exit confirmation text.
+  ///
+  /// In es, this message translates to:
+  /// **'Se perderá el marcador.'**
+  String get exitMatchBody;
+
+  /// Cancels leaving the game.
+  ///
+  /// In es, this message translates to:
+  /// **'Seguir jugando'**
+  String get keepPlaying;
 }
 
 class _AppLocalizationsDelegate

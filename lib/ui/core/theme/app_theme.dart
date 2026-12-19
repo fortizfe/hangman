@@ -28,6 +28,12 @@ abstract final class AppTheme {
     );
   }
 
+  static OutlineInputBorder _inputBorder(Color color, double width) =>
+      OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppSpacing.radiusControl),
+        borderSide: BorderSide(color: color, width: width),
+      );
+
   static ThemeData _build(AppPalette p, Brightness brightness) {
     final scheme = ColorScheme(
       brightness: brightness,
@@ -109,6 +115,20 @@ abstract final class AppTheme {
             ),
           ),
         ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: p.surface,
+        labelStyle: textTheme.bodyLarge?.copyWith(color: p.ink),
+        floatingLabelStyle: textTheme.bodyLarge?.copyWith(color: p.ink),
+        helperStyle: textTheme.bodyMedium?.copyWith(color: p.ink),
+        counterStyle: textTheme.bodyMedium?.copyWith(color: p.ink),
+        errorStyle: textTheme.bodyMedium?.copyWith(color: p.error),
+        errorMaxLines: 3,
+        enabledBorder: _inputBorder(p.ink, 1.5),
+        focusedBorder: _inputBorder(p.focusRing, 3),
+        errorBorder: _inputBorder(p.error, 1.5),
+        focusedErrorBorder: _inputBorder(p.error, 3),
       ),
       focusColor: p.focusRing.withValues(alpha: 0.24),
     );

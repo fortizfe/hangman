@@ -25,9 +25,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get language => 'Language';
 
   @override
-  String get comingSoon => 'Coming soon!';
-
-  @override
   String get back => 'Back';
 
   @override
@@ -136,4 +133,139 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loading => 'Finding a word…';
+
+  @override
+  String get setupTitle => 'Set up the game';
+
+  @override
+  String playerNameLabel(int number) {
+    return 'Player $number\'s name';
+  }
+
+  @override
+  String defaultPlayerName(int number) {
+    return 'Player $number';
+  }
+
+  @override
+  String get playTo => 'How many points to win?';
+
+  @override
+  String points(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count points',
+      one: '1 point',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String writeSecretWord(String name) {
+    return '$name, write a secret word';
+  }
+
+  @override
+  String get secretWordLabel => 'Secret word';
+
+  @override
+  String get showWord => 'Show word';
+
+  @override
+  String get hideWord => 'Hide word';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get wordErrorEmpty => 'Write a word.';
+
+  @override
+  String get wordErrorInvalid =>
+      'Use only keyboard letters: no spaces, numbers or symbols.';
+
+  @override
+  String get wordErrorTooShort => 'It needs at least 3 letters.';
+
+  @override
+  String get wordErrorTooLong => 'It can have 12 letters at most.';
+
+  @override
+  String passDevice(String name) {
+    return 'Pass the device to $name';
+  }
+
+  @override
+  String get noPeeking => 'No peeking at the word!';
+
+  @override
+  String get imReady => 'I\'m ready';
+
+  @override
+  String get guessingNow => 'guessing';
+
+  @override
+  String playingTo(int target) {
+    return 'First to $target';
+  }
+
+  @override
+  String scoreOf(String name, int score) {
+    String _temp0 = intl.Intl.pluralLogic(
+      score,
+      locale: localeName,
+      other: '$score points',
+      one: '1 point',
+    );
+    return '$name: $_temp0';
+  }
+
+  @override
+  String guessedRound(String name) {
+    return '$name guessed it!';
+  }
+
+  @override
+  String missedRound(String name) {
+    return '$name didn\'t guess it!';
+  }
+
+  @override
+  String pointFor(String name) {
+    return 'Point for $name';
+  }
+
+  @override
+  String scoreLine(
+    String first,
+    int firstScore,
+    String second,
+    int secondScore,
+  ) {
+    return '$first $firstScore, $second $secondScore';
+  }
+
+  @override
+  String get nextRound => 'Next round';
+
+  @override
+  String winner(String name) {
+    return '$name wins!';
+  }
+
+  @override
+  String get rematch => 'Rematch';
+
+  @override
+  String get exitMatchTitle => 'Leave the game?';
+
+  @override
+  String get exitMatchBody => 'The score will be lost.';
+
+  @override
+  String get keepPlaying => 'Keep playing';
 }
