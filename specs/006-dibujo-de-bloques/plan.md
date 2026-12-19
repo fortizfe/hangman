@@ -15,7 +15,7 @@
 Se renombra como `KawaiiButton` → `BlockButton` en HU-01: el nombre «kawaii» ya no describe el dibujo.
 
 ## Painter (no conoce el juego)
-- Entradas: `stage` (0-12), `mood`, `palette`, `newPieceDrop` (px del lienzo de diseño; negativo = rebote por encima) y `newPieceOpacity` (0-1). Ambos solo afectan a la pieza `stage - 1`.
+- Entradas: `stage` (0-12), `mood`, `palette`, `newPieceDrop` (px del lienzo de diseño por encima de su sitio; negativo = pasa un poco de su sitio al rebotar) y `newPieceOpacity` (0-1). Ambos solo afectan a la pieza `stage - 1`.
 - Piezas en orden, cada una una función que pinta en el lienzo 200×240 (contorno 4 en bloques, 3 en detalles):
   1. base — tomate (+ brillo)
   2. poste — girasol (+ brillo)
@@ -31,7 +31,7 @@ Se renombra como `KawaiiButton` → `BlockButton` en HU-01: el nombre «kawaii»
 
 ## Animación (`BlockHangman`)
 - `AnimationController.unbounded`, valor `t` (1 = en reposo). Inicial = 1: la portada y la vuelta a una partida no animan.
-- Sube la fase: con movimiento, `animateWith(SpringSimulation(MotionTokens.blockSnap, 0, 1, 0))` y `drop = (1 - t) * dropDistance`, opacidad 1. El sub-amortiguamiento lleva `t` un poco por encima de 1: la pieza rebota unos px hacia arriba.
+- Sube la fase: con movimiento, `animateWith(SpringSimulation(MotionTokens.blockSnap, 0, 1, 0))` y `drop = (1 - t) * dropDistance`, opacidad 1. El sub-amortiguamiento lleva `t` un poco por encima de 1: la pieza baja unos px de más y vuelve, como al encajar.
 - Con reducir movimiento: `t` de 0 a 1 lineal en `blockFade`, `drop = 0`, `opacity = t`.
 - Baja o se mantiene la fase (nueva palabra, cambio de humor): `t = 1` sin animar.
 - Dos fallos seguidos: el segundo reinicia el muelle para la nueva pieza; la anterior ya se pinta en su sitio. El teclado nunca espera a la animación (no hay `IgnorePointer` ni esperas).

@@ -14,7 +14,13 @@ class BlockHangmanPainter extends CustomPainter {
     required this.stage,
     required this.palette,
     this.mood = HangmanMood.happy,
-  }) : assert(stage >= 0 && stage <= stages, 'stage must be 0-$stages');
+    this.newPieceDrop = 0,
+    this.newPieceOpacity = 1,
+  }) : assert(stage >= 0 && stage <= stages, 'stage must be 0-$stages'),
+       assert(
+         newPieceOpacity >= 0 && newPieceOpacity <= 1,
+         'newPieceOpacity must be 0-1',
+       );
 
   static const int stages = 12;
 
@@ -26,6 +32,9 @@ class BlockHangmanPainter extends CustomPainter {
   /// Design canvas; the drawing is scaled to fit the available size.
   static const Size designSize = Size(200, 240);
 
+  /// How far above its place a new piece starts its fall, in design units.
+  static const double dropDistance = 14;
+
   // Pure white in both themes, as in the mockup: shine on the blocks, the
   // whites of the eyes, the belly and the tooth.
   static const Color _white = Colors.white;
@@ -33,6 +42,13 @@ class BlockHangmanPainter extends CustomPainter {
   final int stage;
   final AppPalette palette;
   final HangmanMood mood;
+
+  /// How far above its place the newest piece (number [stage]) is drawn, in
+  /// design units; negative while it bounces just past its place.
+  final double newPieceDrop;
+
+  /// Opacity of the newest piece (fading in with reduced motion).
+  final double newPieceOpacity;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -48,9 +64,25 @@ class BlockHangmanPainter extends CustomPainter {
       )
       ..scale(scale);
     final pieces = _pieces(canvas);
-    for (final piece in pieces.take(stage)) {
+    for (final piece in pieces.take(math.max(0, stage - 1))) {
       piece();
     }
+    if (stage > 0) _newPiece(canvas, pieces[stage - 1]);
+    canvas.restore();
+  }
+
+  void _newPiece(Canvas canvas, VoidCallback piece) {
+    final fading = newPieceOpacity < 1;
+    canvas.save();
+    if (fading) {
+      canvas.saveLayer(
+        null,
+        Paint()..color = Color.fromRGBO(0, 0, 0, newPieceOpacity),
+      );
+    }
+    canvas.translate(0, -newPieceDrop);
+    piece();
+    if (fading) canvas.restore();
     canvas.restore();
   }
 
@@ -196,5 +228,7 @@ class BlockHangmanPainter extends CustomPainter {
   bool shouldRepaint(BlockHangmanPainter oldDelegate) =>
       oldDelegate.stage != stage ||
       oldDelegate.palette != palette ||
-      oldDelegate.mood != mood;
+      oldDelegate.mood != mood ||
+      oldDelegate.newPieceDrop != newPieceDrop ||
+      oldDelegate.newPieceOpacity != newPieceOpacity;
 }
