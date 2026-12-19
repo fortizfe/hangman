@@ -29,7 +29,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hangmanIllustration =>
-      'Un muñeco del ahorcado sonriente, dibujado en estilo kawaii';
+      'Un monstruito lila con cuernos y sonriente, junto a una horca de bloques de colores';
 
   @override
   String get chooseDifficulty => 'Elige la dificultad';

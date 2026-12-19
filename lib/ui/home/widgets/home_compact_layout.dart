@@ -4,7 +4,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/view_models/locale_view_model.dart';
 import '../../core/widgets/app_top_bar.dart';
-import '../../core/widgets/kawaii_hangman.dart';
+import '../../core/widgets/block_hangman.dart';
 import '../../core/widgets/language_selector.dart';
 import 'home_title.dart';
 import 'mode_buttons.dart';
@@ -40,7 +40,7 @@ class HomeCompactLayout extends StatelessWidget {
     final drawing = Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.l),
       child: Center(
-        child: KawaiiHangman(
+        child: BlockHangman(
           semanticLabel: AppLocalizations.of(context).hangmanIllustration,
         ),
       ),

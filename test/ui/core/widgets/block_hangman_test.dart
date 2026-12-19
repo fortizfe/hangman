@@ -1,0 +1,275 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/motion_tokens.dart';
+import 'package:hangman/ui/core/widgets/hangman_mood.dart';
+import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/widgets/block_hangman_painter.dart';
+
+import 'dart:ui' as ui;
+
+import 'package:material_ui/material_ui.dart';
+
+import '../../../helpers/test_app.dart';
+
+void main() {
+  testWidgets('draws the complete figure by default with a description', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(
+      testApp(const BlockHangman(semanticLabel: 'Ahorcado sonriente')),
+    );
+
+    final paint = tester.widget<CustomPaint>(
+      find.descendant(
+        of: find.byType(BlockHangman),
+        matching: find.byType(CustomPaint),
+      ),
+    );
+    expect(
+      (paint.painter! as BlockHangmanPainter).stage,
+      BlockHangmanPainter.stages,
+    );
+    expect(find.bySemanticsLabel('Ahorcado sonriente'), findsOneWidget);
+    handle.dispose();
+  });
+
+  test('the last allowed miss completes the drawing; every miss draws', () {
+    expect(BlockHangmanPainter.stages, 12);
+    for (final maxMisses in [12, 10, 8]) {
+      final stages = [
+        for (var misses = 0; misses <= maxMisses; misses++)
+          BlockHangmanPainter.stageFor(misses: misses, maxMisses: maxMisses),
+      ];
+      expect(stages.first, 0, reason: '$maxMisses misses');
+      expect(stages.last, 12, reason: '$maxMisses misses');
+      expect(stages.toSet().length, maxMisses + 1, reason: 'every miss draws');
+      expect(stages, orderedEquals([...stages]..sort()));
+    }
+  });
+
+  test('repaints when the stage changes', () {
+    const palette = AppPalette.light;
+    final a = BlockHangmanPainter(stage: 3, palette: palette);
+    expect(
+      a.shouldRepaint(BlockHangmanPainter(stage: 3, palette: palette)),
+      isFalse,
+    );
+    expect(
+      a.shouldRepaint(BlockHangmanPainter(stage: 4, palette: palette)),
+      isTrue,
+    );
+  });
+
+  test('rejects stages outside 0-12', () {
+    expect(
+      () => BlockHangmanPainter(stage: 13, palette: AppPalette.light),
+      throwsAssertionError,
+    );
+  });
+
+  test('repaints when the mood changes', () {
+    const palette = AppPalette.light;
+    expect(
+      BlockHangmanPainter(stage: 12, palette: palette).shouldRepaint(
+        BlockHangmanPainter(
+          stage: 12,
+          palette: palette,
+          mood: HangmanMood.sleepy,
+        ),
+      ),
+      isTrue,
+    );
+  });
+
+  testWidgets('passes stage and mood to the painter', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        const BlockHangman(
+          semanticLabel: 'x',
+          stage: 4,
+          mood: HangmanMood.sleepy,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final painter = tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<BlockHangmanPainter>()
+        .single;
+    expect((painter.stage, painter.mood), (4, HangmanMood.sleepy));
+  });
+
+  test('paints every stage and mood in both themes', () {
+    for (final palette in [AppPalette.light, AppPalette.dark]) {
+      for (final mood in HangmanMood.values) {
+        for (var stage = 0; stage <= BlockHangmanPainter.stages; stage++) {
+          final recorder = ui.PictureRecorder();
+          BlockHangmanPainter(
+            stage: stage,
+            palette: palette,
+            mood: mood,
+          ).paint(ui.Canvas(recorder), const Size(300, 360));
+          recorder.endRecording().dispose();
+        }
+      }
+    }
+  });
+
+  test('repaints when the palette changes (light ↔ dark)', () {
+    expect(
+      BlockHangmanPainter(
+        stage: 5,
+        palette: AppPalette.light,
+      ).shouldRepaint(BlockHangmanPainter(stage: 5, palette: AppPalette.dark)),
+      isTrue,
+    );
+  });
+
+  group('a new piece snapping into place', () {
+    Widget drawing(int stage, {bool reduceMotion = false, HangmanMood? mood}) {
+      final app = testApp(
+        SizedBox(
+          width: 200,
+          height: 240,
+          child: BlockHangman(
+            semanticLabel: 'Dibujo',
+            stage: stage,
+            mood: mood ?? HangmanMood.happy,
+          ),
+        ),
+      );
+      return reduceMotion
+          ? MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: app,
+            )
+          : app;
+    }
+
+    BlockHangmanPainter painter(WidgetTester tester) =>
+        tester
+                .widget<CustomPaint>(
+                  find.descendant(
+                    of: find.byType(BlockHangman),
+                    matching: find.byType(CustomPaint),
+                  ),
+                )
+                .painter!
+            as BlockHangmanPainter;
+
+    void expectAtRest(WidgetTester tester) {
+      expect(painter(tester).newPieceDrop, closeTo(0, 0.01));
+      expect(painter(tester).newPieceOpacity, 1);
+    }
+
+    testWidgets('a drawing that appears already drawn does not animate', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(4));
+      expectAtRest(tester);
+      expect(tester.hasRunningAnimations, isFalse);
+    });
+
+    testWidgets('a miss drops the new piece, which bounces and settles', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump();
+      expect(painter(tester).stage, 4);
+      expect(
+        painter(tester).newPieceDrop,
+        closeTo(BlockHangmanPainter.dropDistance, 0.5),
+      );
+      expect(painter(tester).newPieceOpacity, 1);
+
+      final drops = <double>[];
+      for (var i = 0; i < 40; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        drops.add(painter(tester).newPieceDrop);
+      }
+      // It goes a little past its place (the bounce) and comes back.
+      expect(drops.reduce((a, b) => a < b ? a : b), lessThan(-0.1));
+      await tester.pumpAndSettle();
+      expectAtRest(tester);
+    });
+
+    testWidgets('with reduced motion the new piece only fades in', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3, reduceMotion: true));
+      await tester.pumpWidget(drawing(4, reduceMotion: true));
+      await tester.pump();
+      expect(painter(tester).newPieceOpacity, lessThan(0.1));
+
+      await tester.pump(MotionTokens.fade ~/ 2);
+      expect(painter(tester).newPieceDrop, 0);
+      expect(painter(tester).newPieceOpacity, closeTo(0.5, 0.1));
+
+      await tester.pumpAndSettle();
+      expectAtRest(tester);
+    });
+
+    testWidgets('two quick misses both end up in place', (tester) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pumpWidget(drawing(5));
+      await tester.pumpAndSettle();
+
+      expect(painter(tester).stage, 5);
+      expectAtRest(tester);
+    });
+
+    testWidgets('a new word (fewer pieces) shows at once', (tester) async {
+      await tester.pumpWidget(drawing(7));
+      await tester.pumpWidget(drawing(0));
+      await tester.pump();
+      expect(painter(tester).stage, 0);
+      expectAtRest(tester);
+      await tester.pump(const Duration(milliseconds: 100));
+      expectAtRest(tester);
+    });
+
+    testWidgets('the end of the game changes the face without moving pieces', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(12));
+      await tester.pumpWidget(drawing(12, mood: HangmanMood.sleepy));
+      await tester.pump();
+      expect(painter(tester).mood, HangmanMood.sleepy);
+      expectAtRest(tester);
+    });
+  });
+
+  test('repaints while the new piece moves or fades', () {
+    const palette = AppPalette.light;
+    final rest = BlockHangmanPainter(stage: 4, palette: palette);
+    expect(
+      rest.shouldRepaint(
+        BlockHangmanPainter(stage: 4, palette: palette, newPieceDrop: 3),
+      ),
+      isTrue,
+    );
+    expect(
+      rest.shouldRepaint(
+        BlockHangmanPainter(stage: 4, palette: palette, newPieceOpacity: .5),
+      ),
+      isTrue,
+    );
+  });
+
+  test('rejects an opacity outside 0-1', () {
+    expect(
+      () => BlockHangmanPainter(
+        stage: 4,
+        palette: AppPalette.light,
+        newPieceOpacity: 1.5,
+      ),
+      throwsAssertionError,
+    );
+  });
+}

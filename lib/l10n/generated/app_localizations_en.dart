@@ -29,7 +29,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hangmanIllustration =>
-      'A smiling hangman figure drawn in kawaii style';
+      'A smiling purple monster with horns, next to a gallows made of colourful blocks';
 
   @override
   String get chooseDifficulty => 'Choose the difficulty';

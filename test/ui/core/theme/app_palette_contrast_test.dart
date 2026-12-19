@@ -51,6 +51,21 @@ void main() {
         expect(_contrast(palette.accent, palette.background), greaterThan(3));
       });
 
+      test('the monster\'s face (onPiece) reads on its lilac head (3:1)', () {
+        expect(_contrast(palette.onPiece, palette.lilac), greaterThan(3));
+      });
+
+      test(
+        'the monster\'s pupils (onPiece) read on the whites of its eyes',
+        () {
+          expect(_contrast(palette.onPiece, palette.shine), greaterThan(4.5));
+        },
+      );
+
+      test('the cobalt piece (gallows beam) stands out on the background', () {
+        expect(_contrast(palette.cobalt, palette.background), greaterThan(3));
+      });
+
       test('errors are readable (4.5:1)', () {
         expect(_contrast(palette.error, palette.background), greaterThan(4.5));
         expect(_contrast(palette.error, palette.surface), greaterThan(4.5));
@@ -66,6 +81,10 @@ void main() {
     expect(
       AppPalette.dark.lilac.computeLuminance(),
       greaterThan(AppPalette.light.lilac.computeLuminance()),
+    );
+    expect(
+      AppPalette.dark.cobalt.computeLuminance(),
+      greaterThan(AppPalette.light.cobalt.computeLuminance()),
     );
   });
 }
