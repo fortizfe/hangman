@@ -6,6 +6,7 @@ import 'package:hangman/ui/one_player/view_models/game_status.dart';
 import 'package:hangman/ui/one_player/view_models/game_view_model.dart';
 
 import '../../../fakes/fake_word_repository.dart';
+import '../../../helpers/guess_matchers.dart';
 
 const oso = Word(text: 'oso', category: 'Animales');
 const pan = Word(text: 'pan', category: 'Comida');
@@ -49,14 +50,14 @@ void main() {
     var notified = 0;
     vm.addListener(() => notified++);
 
-    expect(vm.guess('O'), const Hit(2));
+    expect(vm.guess('O'), isHit(2));
     expect(notified, 1);
   });
 
   test('guessing while not playing is ignored', () {
     final vm = viewModel(FakeWordRepository([oso]));
 
-    expect(vm.guess('O'), const Ignored());
+    expect(vm.guess('O'), isA<Ignored>());
   });
 
   test('reports won and lost', () async {

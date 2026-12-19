@@ -11,6 +11,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/hangman_mood.dart';
 import '../../core/widgets/kawaii_hangman.dart';
+import '../../core/widgets/kawaii_hangman_painter.dart';
 import '../view_models/game_status.dart';
 import '../view_models/game_view_model.dart';
 import 'game_compact_layout.dart';
@@ -158,9 +159,14 @@ class _GameScreenState extends State<GameScreen> {
 
   Widget _drawing(HangmanGame? game, GameStatus status) {
     final l10n = AppLocalizations.of(context);
-    final stage = game?.drawingStage ?? 0;
+    final stage = game == null
+        ? 0
+        : KawaiiHangmanPainter.stageFor(
+            misses: game.misses,
+            maxMisses: game.maxMisses,
+          );
     return KawaiiHangman(
-      semanticLabel: l10n.drawingProgress(stage, HangmanGame.drawingStages),
+      semanticLabel: l10n.drawingProgress(stage, KawaiiHangmanPainter.stages),
       stage: stage,
       mood: status == GameStatus.lost ? HangmanMood.sleepy : HangmanMood.happy,
     );

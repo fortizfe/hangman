@@ -16,6 +16,11 @@ class KawaiiHangmanPainter extends CustomPainter {
 
   static const int stages = 12;
 
+  /// Stage to draw after [misses] of [maxMisses]: every miss adds at least one
+  /// part and the last allowed miss completes the figure.
+  static int stageFor({required int misses, required int maxMisses}) =>
+      (misses * stages / maxMisses).ceil();
+
   /// Design canvas; the drawing is scaled to fit the available size.
   static const Size designSize = Size(200, 240);
 

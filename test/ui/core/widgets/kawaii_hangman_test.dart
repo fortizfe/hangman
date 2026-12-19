@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:hangman/domain/models/hangman_game.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/motion_tokens.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
@@ -32,8 +31,21 @@ void main() {
     handle.dispose();
   });
 
-  test('has as many stages as the game engine and repaints on change', () {
-    expect(KawaiiHangmanPainter.stages, HangmanGame.drawingStages);
+  test('the last allowed miss completes the drawing; every miss draws', () {
+    expect(KawaiiHangmanPainter.stages, 12);
+    for (final maxMisses in [12, 10, 8]) {
+      final stages = [
+        for (var misses = 0; misses <= maxMisses; misses++)
+          KawaiiHangmanPainter.stageFor(misses: misses, maxMisses: maxMisses),
+      ];
+      expect(stages.first, 0, reason: '$maxMisses misses');
+      expect(stages.last, 12, reason: '$maxMisses misses');
+      expect(stages.toSet().length, maxMisses + 1, reason: 'every miss draws');
+      expect(stages, orderedEquals([...stages]..sort()));
+    }
+  });
+
+  test('repaints when the stage changes', () {
     const palette = AppPalette.light;
     final a = KawaiiHangmanPainter(stage: 3, palette: palette);
     expect(

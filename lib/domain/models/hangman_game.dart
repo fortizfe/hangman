@@ -10,9 +10,6 @@ class HangmanGame {
       _letters = word.text.split(''),
       _baseLetters = word.text.split('').map(normalizeLetter).toList();
 
-  /// Stages of the hangman drawing; the last allowed miss reaches the last one.
-  static const int drawingStages = 12;
-
   final Word word;
   final int maxMisses;
   final List<String> _letters;
@@ -36,8 +33,6 @@ class HangmanGame {
     for (var i = 0; i < _letters.length; i++)
       _tried[_baseLetters[i]] == LetterState.hit ? _letters[i] : null,
   ];
-
-  int get drawingStage => (misses * drawingStages / maxMisses).ceil();
 
   LetterState letterState(String letter) =>
       _tried[normalizeLetter(letter)] ?? LetterState.untried;

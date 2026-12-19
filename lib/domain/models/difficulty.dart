@@ -20,10 +20,5 @@ enum Difficulty {
   bool matches(String word) =>
       word.length >= minLetters && word.length <= maxLetters;
 
-  static Difficulty? fromName(String name) {
-    for (final difficulty in values) {
-      if (difficulty.name == name) return difficulty;
-    }
-    return null;
-  }
+  static Difficulty? fromName(String name) => values.asNameMap()[name];
 }
