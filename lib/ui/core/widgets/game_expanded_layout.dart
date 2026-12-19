@@ -1,14 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/theme/app_spacing.dart';
+import '../theme/app_spacing.dart';
 
-/// Wide windows: drawing on the left, the board on the right.
+/// Wide windows: scoreboard (if any) and drawing on the left, the board on
+/// the right.
 class GameExpandedLayout extends StatelessWidget {
   const GameExpandedLayout({
     super.key,
     required this.topBar,
     required this.drawing,
     required this.board,
+    this.scoreboard,
   });
 
   static const double _maxWidth = 1100;
@@ -17,6 +19,7 @@ class GameExpandedLayout extends StatelessWidget {
   final Widget topBar;
   final Widget drawing;
   final Widget board;
+  final Widget? scoreboard;
 
   @override
   Widget build(BuildContext context) {
@@ -33,13 +36,23 @@ class GameExpandedLayout extends StatelessWidget {
                 child: Row(
                   children: [
                     Expanded(
-                      child: Center(
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            maxHeight: _drawingMaxHeight,
+                      child: Column(
+                        children: [
+                          if (scoreboard != null) ...[
+                            scoreboard!,
+                            const SizedBox(height: AppSpacing.l),
+                          ],
+                          Expanded(
+                            child: Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxHeight: _drawingMaxHeight,
+                                ),
+                                child: drawing,
+                              ),
+                            ),
                           ),
-                          child: drawing,
-                        ),
+                        ],
                       ),
                     ),
                     const SizedBox(width: AppSpacing.xl),

@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/letter_state.dart';
 import '../../../l10n/generated/app_localizations.dart';
-import '../../core/theme/app_palette.dart';
-import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/pressable.dart';
+import '../theme/app_palette.dart';
+import '../theme/app_spacing.dart';
+import 'pressable.dart';
 
 /// One keyboard letter. Once tried it is disabled and wears a ✓ or ✗ badge in
 /// its corner (never colour alone), and screen readers hear its state.

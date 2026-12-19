@@ -3,8 +3,8 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
-import '../../core/theme/app_palette.dart';
-import '../../core/theme/motion_tokens.dart';
+import '../theme/app_palette.dart';
+import '../theme/motion_tokens.dart';
 
 /// One underlined slot per letter; revealed letters fade in. Screen readers
 /// hear the whole word at once ("O, blank, O").

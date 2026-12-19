@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/alphabet.dart';
 import '../../../domain/models/letter_state.dart';
-import '../../core/theme/app_spacing.dart';
+import '../theme/app_spacing.dart';
 import 'letter_key.dart';
 
 /// Alphabetical on-screen keyboard; rows wrap to the available width.
