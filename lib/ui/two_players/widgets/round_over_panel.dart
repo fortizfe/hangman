@@ -48,7 +48,7 @@ class RoundOverPanel extends StatelessWidget {
           textAlign: TextAlign.center,
         ),
         Text(
-          l10n.theWordWas(word.toUpperCase()),
+          l10n.theWordWas(word),
           style: theme.textTheme.titleMedium,
           textAlign: TextAlign.center,
         ),

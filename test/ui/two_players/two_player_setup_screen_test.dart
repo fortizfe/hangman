@@ -79,6 +79,16 @@ void main() {
     expect(find.text('12/12'), findsOneWidget);
   });
 
+  testWidgets('the browser does not remember or suggest names', (tester) async {
+    await tester.pumpWidget(setup());
+
+    for (final editable in tester.widgetList<EditableText>(
+      find.byType(EditableText),
+    )) {
+      expect(editable.autofillHints, isNull);
+    }
+  });
+
   testWidgets('Back', (tester) async {
     await tester.pumpWidget(setup());
 
