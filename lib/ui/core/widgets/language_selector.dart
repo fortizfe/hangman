@@ -18,7 +18,6 @@ class LanguageSelector extends StatelessWidget {
       label: AppLocalizations.of(context).language,
       container: true,
       child: SegmentedButton<Locale>(
-        showSelectedIcon: false,
         segments: const [
           ButtonSegment(value: spanish, label: Text('Español')),
           ButtonSegment(value: english, label: Text('English')),

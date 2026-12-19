@@ -4,6 +4,7 @@ import '../../../domain/models/letter_state.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_spacing.dart';
+import '../theme/app_theme.dart';
 import 'pressable.dart';
 
 /// One keyboard letter. Once tried it is disabled and wears a ✓ or ✗ badge in
@@ -61,11 +62,7 @@ class LetterKey extends StatelessWidget {
               ),
             ),
           ),
-          side: WidgetStateProperty.resolveWith(
-            (states) => states.contains(WidgetState.focused)
-                ? BorderSide(color: palette.focusRing, width: 3)
-                : BorderSide(color: palette.ink, width: 1.5),
-          ),
+          side: AppTheme.controlSide(palette),
         ),
         child: Text(letter),
       ),

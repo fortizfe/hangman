@@ -1,7 +1,7 @@
 {
   "@@locale": "en",
   "appTitle": "Hangman",
-  "tagline": "Guess the word letter by letter!",
+  "tagline": "Guess the word letter by letter",
   "onePlayer": "1 player",
   "twoPlayers": "2 players",
   "language": "Language",

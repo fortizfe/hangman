@@ -21,6 +21,7 @@ Actions (`vercel deploy --prebuilt`).
 | [HU-02](HU-02-partida-un-jugador.md) | Partida de un jugador | P1 | web | HU-01 | [HANGMAN-3](https://fortizfe.atlassian.net/browse/HANGMAN-3) |
 | [HU-03](HU-03-partida-dos-jugadores.md) | Partida de dos jugadores | P1 | web | HU-02 | [HANGMAN-4](https://fortizfe.atlassian.net/browse/HANGMAN-4) |
 | [HU-04](HU-04-efectos-de-sonido.md) | Efectos de sonido con botón de silencio | P2 | web | HU-02 | [HANGMAN-5](https://fortizfe.atlassian.net/browse/HANGMAN-5) |
+| [HU-05](HU-05-pulido-visual.md) | Pulido visual de inicio y partida | P3 | web | HU-02 | [HANGMAN-6](https://fortizfe.atlassian.net/browse/HANGMAN-6) |
 
 ## Orden de ejecución
 HU-01 → HU-02 → (HU-03, HU-04 en cualquier orden; se harán en secuencia, una

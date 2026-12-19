@@ -88,7 +88,6 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
           Semantics(
             label: l10n.playTo,
             child: SegmentedButton<int>(
-              showSelectedIcon: false,
               segments: [
                 for (final target in TwoPlayerMatch.targets)
                   ButtonSegment(

@@ -58,7 +58,10 @@ class HomeExpandedLayout extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const HomeTitle(textAlign: TextAlign.start),
+                              const HomeTitle(
+                                textAlign: TextAlign.start,
+                                large: true,
+                              ),
                               const SizedBox(height: AppSpacing.xl),
                               ConstrainedBox(
                                 constraints: const BoxConstraints(

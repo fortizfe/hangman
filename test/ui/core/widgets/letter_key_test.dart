@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/letter_state.dart';
+import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
@@ -47,5 +48,26 @@ void main() {
                 .resolve({})!
             as RoundedRectangleBorder;
     expect(shape.borderRadius, BorderRadius.circular(AppSpacing.radiusControl));
+  });
+
+  testWidgets('keys have a hairline border and a 3 px focus ring', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      testApp(
+        LetterKey(letter: 'M', state: LetterState.untried, onPressed: () {}),
+      ),
+    );
+
+    final side = tester
+        .widget<FilledButton>(find.byType(FilledButton))
+        .style!
+        .side!;
+    const palette = AppPalette.light;
+    expect(side.resolve({}), BorderSide(color: palette.hairline));
+    expect(
+      side.resolve({WidgetState.focused}),
+      const BorderSide(color: Color(0xFF7B4FD6), width: 3),
+    );
   });
 }

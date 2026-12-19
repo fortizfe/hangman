@@ -69,6 +69,9 @@ class AppPalette extends ThemeExtension<AppPalette> {
   final Color error;
   final Color onError;
 
+  /// Quiet border for controls: the ink at 16 %.
+  Color get hairline => ink.withValues(alpha: 0.16);
+
   @override
   AppPalette copyWith({
     Color? background,

@@ -13,7 +13,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'Ahorcado';
 
   @override
-  String get tagline => '¡Adivina la palabra letra a letra!';
+  String get tagline => 'Adivina la palabra letra a letra';
 
   @override
   String get onePlayer => '1 jugador';

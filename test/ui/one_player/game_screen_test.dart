@@ -2,6 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/domain/models/word.dart';
+import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/widgets/kawaii_button.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/kawaii_hangman.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
@@ -107,6 +109,41 @@ void main() {
       final size = tester.getSize(key('A'));
       expect(size.width, greaterThanOrEqualTo(48));
       expect(size.height, greaterThanOrEqualTo(48));
+    });
+  });
+
+  group('board layout', () {
+    testWidgets('compact: keys 8 apart, six to a row at 390 px', (
+      tester,
+    ) async {
+      await start(tester, game());
+
+      final a = tester.getRect(key('A'));
+      final b = tester.getRect(key('B'));
+      final f = tester.getRect(key('F'));
+      final g = tester.getRect(key('G'));
+      expect(b.left - a.right, 8);
+      expect(f.top, a.top);
+      expect(g.top - a.bottom, 8);
+    });
+
+    testWidgets('the misses count uses tabular figures', (tester) async {
+      await start(tester, game());
+
+      final count = tester.widget<Text>(find.text('Te quedan 12 fallos'));
+      expect(count.style!.fontFeatures, [const FontFeature.tabularFigures()]);
+    });
+
+    testWidgets('expanded: 32 px page margin inside the 1100 cap', (
+      tester,
+    ) async {
+      await start(tester, game(), size: expanded);
+
+      final exit = tester.getRect(find.text('Salir'));
+      final arrow = tester.getRect(find.byIcon(Icons.arrow_back_rounded));
+      expect(arrow.left, lessThan(exit.left));
+      final button = tester.getRect(find.byType(TextButton));
+      expect(button.left, (expanded.width - 1100) / 2 + 32);
     });
   });
 
@@ -268,6 +305,23 @@ void main() {
       expect(find.text('La palabra era OSO'), findsOneWidget);
       final drawing = tester.widget<KawaiiHangman>(find.byType(KawaiiHangman));
       expect((drawing.stage, drawing.mood), (12, HangmanMood.sleepy));
+    });
+
+    testWidgets('Another word leads in pink; Menu is the quiet one', (
+      tester,
+    ) async {
+      await start(tester, game());
+      await tapKey(tester, 'O');
+      await tapKey(tester, 'S');
+
+      KawaiiButton button(String label) => tester.widget<KawaiiButton>(
+        find.ancestor(
+          of: find.text(label),
+          matching: find.byType(KawaiiButton),
+        ),
+      );
+      expect(button('Otra palabra').color, AppPalette.light.pink);
+      expect(button('Menú').color, isNull);
     });
 
     testWidgets('Menu leaves the game', (tester) async {
