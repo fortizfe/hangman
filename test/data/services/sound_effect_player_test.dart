@@ -1,0 +1,79 @@
+import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/data/services/sound_effect_player.dart';
+import 'package:hangman/domain/models/sound_effect.dart';
+
+/// An AudioPlayer that records what it was asked to do, and can fail.
+class _RecordingAudioPlayer extends Fake implements AudioPlayer {
+  _RecordingAudioPlayer({this.failOn});
+
+  final String? failOn;
+  final calls = <String>[];
+
+  Future<void> _record(String call) async {
+    calls.add(call);
+    if (call == failOn) throw Exception('NotAllowedError');
+  }
+
+  @override
+  Future<void> setSource(Source source) =>
+      _record('source ${(source as AssetSource).path}');
+
+  @override
+  Future<void> stop() => _record('stop');
+
+  @override
+  Future<void> resume() => _record('resume');
+}
+
+void main() {
+  test('loads each effect once and restarts it on every play', () async {
+    final created = <_RecordingAudioPlayer>[];
+    final sounds = SoundEffectPlayer(
+      createPlayer: () {
+        final player = _RecordingAudioPlayer();
+        created.add(player);
+        return player;
+      },
+    );
+
+    await sounds.play(SoundEffect.hit);
+    await sounds.play(SoundEffect.hit);
+    await sounds.play(SoundEffect.miss);
+
+    expect(created, hasLength(2), reason: 'one player per effect');
+    expect(created.first.calls, [
+      'source sounds/hit.wav',
+      'stop',
+      'resume',
+      'stop',
+      'resume',
+    ]);
+    expect(created.last.calls, ['source sounds/miss.wav', 'stop', 'resume']);
+  });
+
+  test('a sound that cannot play is ignored, never thrown', () async {
+    final sounds = SoundEffectPlayer(
+      createPlayer: () => _RecordingAudioPlayer(failOn: 'resume'),
+    );
+
+    await expectLater(sounds.play(SoundEffect.win), completes);
+  });
+
+  test('a sound that cannot load is ignored and tried again later', () async {
+    var attempts = 0;
+    final sounds = SoundEffectPlayer(
+      createPlayer: () {
+        attempts++;
+        return _RecordingAudioPlayer(
+          failOn: attempts == 1 ? 'source sounds/lose.wav' : null,
+        );
+      },
+    );
+
+    await expectLater(sounds.play(SoundEffect.lose), completes);
+    await sounds.play(SoundEffect.lose);
+
+    expect(attempts, 2);
+  });
+}
