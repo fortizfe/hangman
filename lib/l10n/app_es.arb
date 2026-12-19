@@ -4,7 +4,7 @@
   "@appTitle": {
     "description": "Game title on the home screen and browser tab."
   },
-  "tagline": "¡Adivina la palabra letra a letra!",
+  "tagline": "Adivina la palabra letra a letra",
   "@tagline": {
     "description": "Short subtitle under the title."
   },

@@ -6,6 +6,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/kawaii_button.dart';
 
 /// The two big "1 player" / "2 players" buttons, stacked and stretched.
+/// Both wear the accent: they are equal choices.
 class ModeButtons extends StatelessWidget {
   const ModeButtons({
     super.key,
@@ -36,7 +37,7 @@ class ModeButtons extends StatelessWidget {
         const SizedBox(height: AppSpacing.m),
         KawaiiButton(
           key: twoPlayersKey,
-          color: palette.mint,
+          color: palette.pink,
           icon: Icons.people_rounded,
           label: Text(l10n.twoPlayers),
           onPressed: onTwoPlayers,

@@ -13,7 +13,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appTitle => 'Hangman';
 
   @override
-  String get tagline => 'Guess the word letter by letter!';
+  String get tagline => 'Guess the word letter by letter';
 
   @override
   String get onePlayer => '1 player';
