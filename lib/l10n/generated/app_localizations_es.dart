@@ -44,8 +44,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hard => 'Difícil';
 
   @override
-  String difficultyDetails(int minLetters, int maxLetters, int misses) {
-    return '$minLetters-$maxLetters letras · $misses fallos';
+  String difficultyDetails(int misses, String difficulty) {
+    String _temp0 = intl.Intl.selectLogic(difficulty, {
+      'easy': 'con pista',
+      'medium': 'pista por 1 fallo',
+      'other': 'sin pista',
+    });
+    return '$misses fallos · $_temp0';
   }
 
   @override
@@ -189,7 +194,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Usa solo letras del teclado, sin espacios, números ni símbolos.';
 
   @override
-  String get wordErrorTooShort => 'Tiene que tener al menos 3 letras.';
+  String get wordErrorTooShort => 'Tiene que tener al menos 4 letras.';
 
   @override
   String get wordErrorTooLong => 'Puede tener 12 letras como mucho.';

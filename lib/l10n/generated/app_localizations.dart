@@ -164,11 +164,11 @@ abstract class AppLocalizations {
   /// **'Difícil'**
   String get hard;
 
-  /// Word length and allowed misses of a difficulty.
+  /// Allowed misses and hint of a difficulty; difficulty is easy, medium or hard.
   ///
   /// In es, this message translates to:
-  /// **'{minLetters}-{maxLetters} letras · {misses} fallos'**
-  String difficultyDetails(int minLetters, int maxLetters, int misses);
+  /// **'{misses} fallos · {difficulty, select, easy{con pista} medium{pista por 1 fallo} other{sin pista}}'**
+  String difficultyDetails(int misses, String difficulty);
 
   /// Category of the word shown as a hint.
   ///
@@ -359,7 +359,7 @@ abstract class AppLocalizations {
   /// Error: fewer than 3 letters.
   ///
   /// In es, this message translates to:
-  /// **'Tiene que tener al menos 3 letras.'**
+  /// **'Tiene que tener al menos 4 letras.'**
   String get wordErrorTooShort;
 
   /// Error: more than 12 letters.

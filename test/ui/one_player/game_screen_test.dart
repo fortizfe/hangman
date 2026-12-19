@@ -107,7 +107,7 @@ void main() {
       await start(tester, game(difficulty: Difficulty.hard));
 
       expect(find.textContaining('Pista'), findsNothing);
-      expect(find.text('Te quedan 8 fallos'), findsOneWidget);
+      expect(find.text('Te quedan 6 fallos'), findsOneWidget);
     });
 
     testWidgets('keys are at least 48×48', (tester) async {
@@ -266,7 +266,7 @@ void main() {
 
       await tester.tap(find.text('Otra palabra'));
       await tester.pumpAndSettle();
-      for (final letter in 'BCDEFGHI'.split('')) {
+      for (final letter in 'BCDEFG'.split('')) {
         await tapKey(tester, letter);
       }
       expect(announcements.last, '¡Casi! La palabra era PAN');
@@ -290,7 +290,7 @@ void main() {
     testWidgets('losing is kind: sleepy face and the word', (tester) async {
       await start(tester, game(difficulty: Difficulty.hard));
 
-      for (final letter in 'ABCDEFGH'.split('')) {
+      for (final letter in 'ABCDEF'.split('')) {
         await tapKey(tester, letter);
       }
 

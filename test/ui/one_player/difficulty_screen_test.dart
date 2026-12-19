@@ -32,11 +32,11 @@ void main() {
 
     expect(find.text('Elige la dificultad'), findsOneWidget);
     expect(find.text('Fácil'), findsOneWidget);
-    expect(find.text('3-5 letras · 12 fallos'), findsOneWidget);
+    expect(find.text('12 fallos · con pista'), findsOneWidget);
     expect(find.text('Medio'), findsOneWidget);
-    expect(find.text('6-8 letras · 10 fallos'), findsOneWidget);
+    expect(find.text('9 fallos · pista por 1 fallo'), findsOneWidget);
     expect(find.text('Difícil'), findsOneWidget);
-    expect(find.text('9-12 letras · 8 fallos'), findsOneWidget);
+    expect(find.text('6 fallos · sin pista'), findsOneWidget);
   });
 
   testWidgets('the sound button is in the top bar', (tester) async {
@@ -63,7 +63,9 @@ void main() {
     );
 
     expect(find.text('Choose the difficulty'), findsOneWidget);
-    expect(find.text('9-12 letters · 8 misses'), findsOneWidget);
+    expect(find.text('12 misses · with hint'), findsOneWidget);
+    expect(find.text('9 misses · hint costs 1 miss'), findsOneWidget);
+    expect(find.text('6 misses · no hint'), findsOneWidget);
   });
 
   for (final (name, size) in [

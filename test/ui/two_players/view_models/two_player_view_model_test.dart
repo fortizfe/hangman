@@ -54,7 +54,7 @@ void main() {
   });
 
   test('guesses only count while guessing', () {
-    final vm = viewModel()..submitWord('oso', 'es');
+    final vm = viewModel()..submitWord('osos', 'es');
     expect(vm.guess('O'), isA<Ignored>());
 
     vm.startGuessing();
@@ -63,7 +63,7 @@ void main() {
 
   test('a guessed word scores for the guesser and ends the round', () {
     final vm = viewModel()
-      ..submitWord('oso', 'es')
+      ..submitWord('osos', 'es')
       ..startGuessing();
 
     guessAll(vm, 'OS');
@@ -75,7 +75,7 @@ void main() {
 
   test('a failed word scores for the writer', () {
     final vm = viewModel()
-      ..submitWord('oso', 'es')
+      ..submitWord('osos', 'es')
       ..startGuessing();
 
     guessAll(vm, 'ABCDEFGHIJ');
@@ -86,7 +86,7 @@ void main() {
 
   test('next round swaps roles and keeps the language of each word', () {
     final vm = viewModel()
-      ..submitWord('oso', 'es')
+      ..submitWord('osos', 'es')
       ..startGuessing();
     guessAll(vm, 'OS');
 
@@ -95,7 +95,7 @@ void main() {
     expect(vm.match.writer, PlayerSlot.second);
     expect(vm.game, isNull);
 
-    vm.submitWord('cat', 'en');
+    vm.submitWord('frog', 'en');
     expect(vm.languageCode, 'en');
   });
 
@@ -103,7 +103,7 @@ void main() {
     final vm = viewModel(target: 3);
     for (var round = 0; round < 3; round++) {
       vm
-        ..submitWord('oso', 'es')
+        ..submitWord('osos', 'es')
         ..startGuessing();
       // Leo guesses his words, Ana fails hers: Leo scores every round.
       guessAll(vm, vm.match.guesser == PlayerSlot.second ? 'OS' : 'ABCDEFGHIJ');

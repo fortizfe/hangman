@@ -1,3 +1,6 @@
+/// Fewest letters a word to guess can have, in one and two players.
+const minWordLetters = 4;
+
 /// A word to guess, as written in the word list (accents kept), and the
 /// name of its category in the word's own language.
 class Word {

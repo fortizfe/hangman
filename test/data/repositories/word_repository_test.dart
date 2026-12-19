@@ -12,21 +12,36 @@ List<Word> words(String category, String texts) => [
 ];
 
 void main() {
-  final es = words('Animales', 'oso gato ratón elefante cocodrilo');
-  final en = words('Animals', 'cat dog crocodile');
+  // Misses in Spanish: eeee 0, aaaa 1, oooo 2, ssss 3, rrrr 4, nnnn 5.
+  final es = words('Cosas', 'sol nnnn rrrr eeee ssss aaaa oooo');
+  // Misses in English: eeee 0, tttt 1, aaaa 2.
+  final en = words('Things', 'cat aaaa tttt eeee');
 
   WordRepository repository(FakeWordListAsset asset) =>
       WordRepository(asset, random: Random(7));
 
   test(
-    'returns a word of the difficulty length in the asked language',
+    'returns a word of the difficulty third in the asked language',
     () async {
       final repo = repository(FakeWordListAsset({'es': es, 'en': en}));
 
-      expect((await repo.nextWord('es', Difficulty.medium)).text, 'elefante');
-      expect((await repo.nextWord('en', Difficulty.hard)).text, 'crocodile');
+      expect(
+        (await repo.nextWord('es', Difficulty.medium)).text,
+        isIn(['oooo', 'ssss']),
+      );
+      expect((await repo.nextWord('en', Difficulty.hard)).text, 'aaaa');
     },
   );
+
+  test('never hands out a word under 4 letters', () async {
+    final repo = repository(FakeWordListAsset({'es': es}));
+
+    final easy = {
+      for (var i = 0; i < 6; i++)
+        (await repo.nextWord('es', Difficulty.easy)).text,
+    };
+    expect(easy, {'eeee', 'aaaa'});
+  });
 
   test(
     'does not repeat until every word of that difficulty came out',
@@ -34,12 +49,12 @@ void main() {
       final repo = repository(FakeWordListAsset({'es': es}));
 
       final firstRound = {
-        for (var i = 0; i < 3; i++)
-          (await repo.nextWord('es', Difficulty.easy)).text,
+        for (var i = 0; i < 2; i++)
+          (await repo.nextWord('es', Difficulty.hard)).text,
       };
-      expect(firstRound, {'oso', 'gato', 'ratón'});
+      expect(firstRound, {'rrrr', 'nnnn'});
 
-      final afterExhausting = await repo.nextWord('es', Difficulty.easy);
+      final afterExhausting = await repo.nextWord('es', Difficulty.hard);
       expect(firstRound, contains(afterExhausting.text));
     },
   );
@@ -68,7 +83,9 @@ void main() {
   });
 
   test('a language without words for the difficulty is a StateError', () async {
-    final repo = repository(FakeWordListAsset({'en': en}));
+    final repo = repository(
+      FakeWordListAsset({'en': words('Things', 'cat eeee')}),
+    );
 
     expect(repo.nextWord('en', Difficulty.medium), throwsStateError);
   });

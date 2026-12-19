@@ -1,4 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/domain/models/difficulty.dart';
+import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/motion_tokens.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
@@ -36,7 +38,11 @@ void main() {
 
   test('the last allowed miss completes the drawing; every miss draws', () {
     expect(BlockHangmanPainter.stages, 12);
-    for (final maxMisses in [12, 10, 8]) {
+    // Every mode's misses: one player per difficulty, and two players.
+    for (final maxMisses in [
+      for (final difficulty in Difficulty.values) difficulty.maxMisses,
+      TwoPlayerMatch.maxMisses,
+    ]) {
       final stages = [
         for (var misses = 0; misses <= maxMisses; misses++)
           BlockHangmanPainter.stageFor(misses: misses, maxMisses: maxMisses),

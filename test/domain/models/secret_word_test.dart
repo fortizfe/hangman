@@ -7,7 +7,7 @@ void main() {
     expect(validateSecretWord('ratón', 'es'), isNull);
     expect(validateSecretWord('niño', 'es'), isNull);
     expect(validateSecretWord('Pingüino', 'es'), isNull);
-    expect(validateSecretWord('cat', 'en'), isNull);
+    expect(validateSecretWord('frog', 'en'), isNull);
   });
 
   test('ignores spaces around the word', () {
@@ -30,9 +30,10 @@ void main() {
     expect(validateSecretWord('niño', 'en'), SecretWordError.invalidCharacters);
   });
 
-  test('3 to 12 letters', () {
+  test('4 to 12 letters', () {
     expect(validateSecretWord('so', 'es'), SecretWordError.tooShort);
-    expect(validateSecretWord('sol', 'es'), isNull);
+    expect(validateSecretWord('sol', 'es'), SecretWordError.tooShort);
+    expect(validateSecretWord('gato', 'es'), isNull);
     expect(validateSecretWord('rompecabezas', 'es'), isNull);
     expect(validateSecretWord('rompecabezass', 'es'), SecretWordError.tooLong);
   });
