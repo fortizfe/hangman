@@ -109,7 +109,7 @@ void main() {
     );
     expect(
       style.side!.resolve({WidgetState.focused}),
-      BorderSide(color: palette.focusRing, width: AppSpacing.outlineWidth),
+      BorderSide(color: palette.outline, width: AppSpacing.outlineWidth),
     );
     await tester.tap(find.text('Menú'));
     expect(taps, 1);
@@ -149,5 +149,51 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pump();
     expect(taps, 1);
+  });
+
+  testWidgets('focus given by code under a finger keeps the outline, no ring', (
+    tester,
+  ) async {
+    // Like «Otra palabra» or «Revancha», focused when they appear.
+    final focus = FocusNode();
+    addTearDown(focus.dispose);
+    await tester.pumpWidget(
+      testApp(
+        BlockButton(
+          color: palette.accent,
+          icon: Icons.refresh_rounded,
+          label: const Text('Otra palabra'),
+          onPressed: () {},
+          focusNode: focus,
+        ),
+      ),
+    );
+    await tester.tap(find.text('Otra palabra'));
+    focus.requestFocus();
+    await tester.pumpAndSettle();
+    expect(FocusManager.instance.highlightMode, FocusHighlightMode.touch);
+
+    final button = find.byType(FilledButton);
+    final side = tester.widget<FilledButton>(button).style!.side!.resolve({
+      WidgetState.focused,
+    });
+    expect(side!.color, palette.outline);
+    expect(find.byKey(BlockPressable.focusRingKey), findsNothing);
+  });
+
+  testWidgets('keyboard focus shows the ring around the block', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        BlockButton(
+          color: palette.accent,
+          icon: Icons.star_rounded,
+          label: const Text('Hola'),
+          onPressed: () {},
+        ),
+      ),
+    );
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+    expect(find.byKey(BlockPressable.focusRingKey), findsOneWidget);
   });
 }
