@@ -61,12 +61,14 @@ void main() {
       );
     });
 
-    test('as a home-screen app, the background runs under the status bar', () {
+    test('as a home-screen app, the status bar stays readable', () {
+      // black-translucent forces white status text, unreadable on the light
+      // background; default keeps the system's dark-on-light / light-on-dark.
       expect(
         html,
         contains(
           '<meta name="apple-mobile-web-app-status-bar-style" '
-          'content="black-translucent">',
+          'content="default">',
         ),
       );
       expect(
