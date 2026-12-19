@@ -31,7 +31,9 @@ class SoundEffectPlayer {
   });
 
   Future<AudioPlayer> _load(SoundEffect effect) async {
-    final player = _createPlayer();
+    // No position stream: nobody reads it, and its default updater requests
+    // a frame on every tick while a sound plays.
+    final player = _createPlayer()..positionUpdater = null;
     try {
       await player.setSource(AssetSource('sounds/${effect.name}.wav'));
       return player;

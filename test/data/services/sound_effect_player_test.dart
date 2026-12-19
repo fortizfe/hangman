@@ -16,6 +16,10 @@ class _RecordingAudioPlayer extends Fake implements AudioPlayer {
   }
 
   @override
+  set positionUpdater(PositionUpdater? updater) =>
+      calls.add(updater == null ? 'no position updates' : 'position updates');
+
+  @override
   Future<void> setSource(Source source) =>
       _record('source ${(source as AssetSource).path}');
 
@@ -43,13 +47,19 @@ void main() {
 
     expect(created, hasLength(2), reason: 'one player per effect');
     expect(created.first.calls, [
+      'no position updates',
       'source sounds/hit.wav',
       'stop',
       'resume',
       'stop',
       'resume',
     ]);
-    expect(created.last.calls, ['source sounds/miss.wav', 'stop', 'resume']);
+    expect(created.last.calls, [
+      'no position updates',
+      'source sounds/miss.wav',
+      'stop',
+      'resume',
+    ]);
   });
 
   test('a sound that cannot play is ignored, never thrown', () async {
