@@ -38,4 +38,36 @@ void main() {
       );
     }
   });
+
+  test('hairline is the ink at 16 %, for quiet borders', () {
+    for (final palette in [AppPalette.light, AppPalette.dark]) {
+      expect(palette.hairline, palette.ink.withValues(alpha: 0.16));
+    }
+  });
+
+  test('type scale has a 32 headline for the word and a 56 display', () {
+    final text = AppTheme.light().textTheme;
+    expect(text.headlineMedium!.fontSize, 32);
+    expect(text.displayMedium!.fontSize, 56);
+    expect(text.displayMedium!.fontWeight, FontWeight.w600);
+  });
+
+  test('the language selector marks the choice in pink with a hairline', () {
+    for (final (theme, palette) in [
+      (AppTheme.light(), AppPalette.light),
+      (AppTheme.dark(), AppPalette.dark),
+    ]) {
+      final style = theme.segmentedButtonTheme.style!;
+      expect(
+        style.backgroundColor!.resolve({WidgetState.selected}),
+        palette.pink,
+      );
+      expect(style.backgroundColor!.resolve({}), palette.surface);
+      expect(style.side!.resolve({}), BorderSide(color: palette.hairline));
+      expect(
+        style.side!.resolve({WidgetState.focused}),
+        BorderSide(color: palette.focusRing, width: 3),
+      );
+    }
+  });
 }
