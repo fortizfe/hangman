@@ -44,14 +44,14 @@
   "@hard": {
     "description": "Hard difficulty."
   },
-  "difficultyDetails": "{misses} fallos · {difficulty, select, easy{con pista} medium{pista por 1 fallo} other{sin pista}}",
+  "difficultyDetails": "{misses} fallos · {hint, select, shown{con pista} onRequest{pista por 1 fallo} other{sin pista}}",
   "@difficultyDetails": {
-    "description": "Allowed misses and hint of a difficulty; difficulty is easy, medium or hard.",
+    "description": "Allowed misses and hint of a difficulty; hint is shown, onRequest or none.",
     "placeholders": {
       "misses": {
         "type": "int"
       },
-      "difficulty": {
+      "hint": {
         "type": "String"
       }
     }

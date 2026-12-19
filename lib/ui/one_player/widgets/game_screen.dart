@@ -78,7 +78,7 @@ class _GameScreenState extends State<GameScreen> {
               actions: [
                 if (vm.status == GameStatus.playing &&
                     game != null &&
-                    vm.difficulty.showsHint)
+                    vm.showsCategory)
                   HintChip(category: game.word.category),
               ],
             ),

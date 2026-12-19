@@ -1,11 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/difficulty.dart';
+import 'package:hangman/domain/models/hint_rule.dart';
 
 void main() {
   test('misses and hint per difficulty', () {
     expect(
-      [for (final d in Difficulty.values) (d.maxMisses, d.showsHint)],
-      [(12, true), (9, true), (6, false)],
+      [for (final d in Difficulty.values) (d.maxMisses, d.hint)],
+      [(12, HintRule.shown), (9, HintRule.onRequest), (6, HintRule.none)],
     );
   });
 

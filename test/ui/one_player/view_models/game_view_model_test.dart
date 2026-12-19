@@ -12,9 +12,12 @@ const oso = Word(text: 'oso', category: 'Animales');
 const pan = Word(text: 'pan', category: 'Comida');
 
 void main() {
-  GameViewModel viewModel(FakeWordRepository repository) => GameViewModel(
+  GameViewModel viewModel(
+    FakeWordRepository repository, {
+    Difficulty difficulty = Difficulty.easy,
+  }) => GameViewModel(
     repository: repository,
-    difficulty: Difficulty.easy,
+    difficulty: difficulty,
     languageCode: 'es',
   );
 
@@ -94,5 +97,69 @@ void main() {
     vm.dispose();
 
     await expectLater(loading, completes);
+  });
+
+  group('hint', () {
+    test('easy shows the category and offers nothing', () async {
+      final vm = viewModel(FakeWordRepository([oso]));
+      await vm.start();
+
+      expect((vm.showsCategory, vm.offersHint), (true, false));
+    });
+
+    test('hard shows nothing and offers nothing', () async {
+      final vm = viewModel(
+        FakeWordRepository([oso]),
+        difficulty: Difficulty.hard,
+      );
+      await vm.start();
+
+      expect((vm.showsCategory, vm.offersHint), (false, false));
+      expect(vm.takeHint(), isFalse);
+    });
+
+    test('medium offers it; taking it shows the category for a miss', () async {
+      final vm = viewModel(
+        FakeWordRepository([oso, pan]),
+        difficulty: Difficulty.medium,
+      );
+      await vm.start();
+      expect((vm.showsCategory, vm.offersHint), (false, true));
+      var notified = 0;
+      vm.addListener(() => notified++);
+
+      expect(vm.takeHint(), isTrue);
+
+      expect((vm.showsCategory, vm.offersHint), (true, false));
+      expect(vm.game!.remainingMisses, Difficulty.medium.maxMisses - 1);
+      expect(notified, 1);
+    });
+
+    test('the next word, in another language, offers it again', () async {
+      final vm = viewModel(
+        FakeWordRepository([oso, pan]),
+        difficulty: Difficulty.medium,
+      );
+      await vm.start();
+      vm.takeHint();
+
+      await vm.nextWord(languageCode: 'en');
+
+      expect((vm.showsCategory, vm.offersHint), (false, true));
+    });
+
+    test('no hint once the word is over', () async {
+      final vm = viewModel(
+        FakeWordRepository([oso]),
+        difficulty: Difficulty.medium,
+      );
+      await vm.start();
+      vm
+        ..guess('O')
+        ..guess('S');
+
+      expect(vm.offersHint, isFalse);
+      expect(vm.takeHint(), isFalse);
+    });
   });
 }

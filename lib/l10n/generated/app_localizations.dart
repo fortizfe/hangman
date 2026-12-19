@@ -164,11 +164,11 @@ abstract class AppLocalizations {
   /// **'Difícil'**
   String get hard;
 
-  /// Allowed misses and hint of a difficulty; difficulty is easy, medium or hard.
+  /// Allowed misses and hint of a difficulty; hint is shown, onRequest or none.
   ///
   /// In es, this message translates to:
-  /// **'{misses} fallos · {difficulty, select, easy{con pista} medium{pista por 1 fallo} other{sin pista}}'**
-  String difficultyDetails(int misses, String difficulty);
+  /// **'{misses} fallos · {hint, select, shown{con pista} onRequest{pista por 1 fallo} other{sin pista}}'**
+  String difficultyDetails(int misses, String hint);
 
   /// Category of the word shown as a hint.
   ///
