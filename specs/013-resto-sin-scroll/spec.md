@@ -26,8 +26,8 @@ Dificultad y escribir palabra no hacen scroll en ningún viewport del rango.
   tres botones de puntos caben en una fila.
 - **Turno en horizontal bajo** (< 500 px de alto): sin el icono decorativo
   ⇄, como ya pasa con el trofeo del fin de partida.
-- **Fin de partida 2J en pantallas bajas**: el marcador en una fila (la
-  variante de la HU-01) y los huecos más pequeños.
+- **Fin de partida 2J**: le bastan los márgenes de 8 px; mantiene las
+  tarjetas del marcador.
 - **Diálogo de salir en horizontal bajo**: «Seguir jugando» y «Salir» uno
   junto al otro, como «Revancha» y «Menú».
 - **Inicio en horizontal bajo**: márgenes y huecos de 8 px en lugar de 16.

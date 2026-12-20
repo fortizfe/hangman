@@ -8,7 +8,7 @@
 | `lib/ui/two_players/widgets/centered_phase.dart` | Relleno de `AppSpacing.s` en lugar de `m` si `isTightWindow`. Sirve para la configuración, escribir, el turno y el fin de partida. |
 | `lib/ui/two_players/widgets/two_player_setup_screen.dart` | Con `isTightWindow` y sin `wide`: título `headlineMedium` (como en `wide`); huecos de `m` tras el título y antes de «Empezar» (hoy `xl`). `wide` (horizontal) no cambia. |
 | `lib/ui/two_players/widgets/hand_off_view.dart` | `short` (alto < `shortHeight`): sin el panel del icono ⇄ (`ExcludeSemantics`, decorativo) y hueco `m` antes del botón (hoy `xl`). |
-| `lib/ui/two_players/widgets/match_over_view.dart` | `Scoreboard(oneRow: isTightWindow(context))`; con `isTightWindow`, los huecos de `short`. El trofeo sigue oculto solo en `short`. |
+| `lib/ui/two_players/widgets/match_over_view.dart` | Sin cambios. Al implementar se vio que con los márgenes de 8 px de `CenteredPhase` ya cabe en todo el rango, así que conserva las tarjetas del marcador (más vistosas en la celebración). |
 | `lib/ui/two_players/widgets/exit_match_dialog.dart` | `short`: los dos botones en una `Row` (`Expanded`), como en `MatchOverView`. |
 | `lib/ui/home/widgets/home_expanded_layout.dart` | `short`: `gap` de `s` en lugar de `m`. |
 | `CLAUDE.md` | En el perfil: el rango sin scroll (vertical ≥ 360×540, horizontal ≥ 640×320, tablets; texto al 100 %), los umbrales (`tallHeight`, `shortHeight`) y el helper `test/helpers/devices.dart`. |
