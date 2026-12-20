@@ -744,6 +744,29 @@ void main() {
       }
     }
 
+    for (final device in supportedLandscape) {
+      testWidgets('${device.$1}, long names, text at 200 %: no overflow', (
+        tester,
+      ) async {
+        setPhone(tester, device.$2, device.$3);
+        await tester.pumpWidget(
+          screen(
+            first: 'Maximilianos',
+            second: 'Wwwwwwwwwwww',
+            target: 3,
+            textScaler: const TextScaler.linear(2),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await write(tester, 'rompecabezas');
+        await ready(tester);
+        expect(tester.takeException(), isNull, reason: 'guessing');
+
+        await guess(tester, 'ROMPECABZS');
+        expect(tester.takeException(), isNull, reason: 'round over');
+      });
+    }
+
     for (final device in belowRange) {
       testWidgets('${device.$1}, below the range: no overflow', (tester) async {
         await guessOn(tester, device);

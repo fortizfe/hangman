@@ -33,6 +33,14 @@ abstract final class AppSpacing {
   /// up: phones in the browser and phones shorter than an iPhone 16.
   static const double tallHeight = 740;
 
+  /// The game drawing never gets shorter than this: below it, the column
+  /// scrolls instead.
+  static const double minDrawingHeight = 112;
+
+  /// Beside the board (a phone in landscape) the drawing may get a bit
+  /// smaller: at 640×320 the scoreboard cards leave it 100 px.
+  static const double minSideDrawingHeight = 96;
+
   /// Maximum width of the expanded home content.
   static const double maxContentWidth = 960;
 }

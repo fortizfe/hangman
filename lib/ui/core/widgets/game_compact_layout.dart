@@ -21,8 +21,6 @@ class GameCompactLayout extends StatelessWidget {
     this.status,
   });
 
-  static const double _minDrawingHeight = 112;
-
   /// Side margin: 12 px, so 7 keys of 48 px fit across an iPhone 16.
   static const double _sideMargin = AppSpacing.s + AppSpacing.xs;
 
@@ -65,7 +63,7 @@ class GameCompactLayout extends StatelessWidget {
             padding: padding,
             child: FillColumn(
               fillIndex: before.length,
-              minFillHeight: _minDrawingHeight,
+              minFillHeight: AppSpacing.minDrawingHeight,
               height: constraints.maxHeight - padding.vertical,
               children: [
                 ...before,

@@ -1,16 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_spacing.dart';
+import 'fill_column.dart';
 import 'letter_key.dart';
 import 'letter_keyboard.dart';
 
 /// Wide windows: scoreboard (if any) and drawing on the left third, [status]
-/// and the board on the right two thirds. Short windows (a phone in
+/// and the board on the right two thirds. [short] windows (a phone in
 /// landscape) tighten margins and gaps so it all fits, and widen the board to
-/// at least [_minShortBoardWidth] so the keys fit in 3 rows.
+/// at least [_minShortBoardWidth] so the keys fit in 3 rows. When the side
+/// doesn't fit (enlarged text) the drawing keeps a minimum height and the
+/// side scrolls, like the compact column.
 class GameExpandedLayout extends StatelessWidget {
   const GameExpandedLayout({
     super.key,
+    required this.short,
     required this.topBar,
     required this.drawing,
     required this.board,
@@ -25,6 +29,9 @@ class GameExpandedLayout extends StatelessWidget {
   static const double _minShortBoardWidth =
       9 * LetterKey.minSize + 8 * LetterKeyboard.minGap;
 
+  /// A phone in landscape: decided by the round view, which also moves the
+  /// misses left into the bar and keeps the keys at 48 px.
+  final bool short;
   final Widget topBar;
   final Widget drawing;
   final Widget board;
@@ -33,7 +40,6 @@ class GameExpandedLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
     final gap = short ? AppSpacing.s : AppSpacing.xl;
     return Semantics(
       explicitChildNodes: true,
@@ -73,21 +79,27 @@ class GameExpandedLayout extends StatelessWidget {
   }
 
   Widget _side(double gap) {
-    return Column(
-      children: [
-        if (scoreboard case final scoreboard?) ...[
-          scoreboard,
-          SizedBox(height: gap),
-        ],
-        Expanded(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxHeight: _drawingMaxHeight),
-              child: drawing,
-            ),
-          ),
-        ),
+    final children = [
+      if (scoreboard case final scoreboard?) ...[
+        scoreboard,
+        SizedBox(height: gap),
       ],
+      Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: _drawingMaxHeight),
+          child: drawing,
+        ),
+      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) => SingleChildScrollView(
+        child: FillColumn(
+          fillIndex: children.length - 1,
+          minFillHeight: AppSpacing.minSideDrawingHeight,
+          height: constraints.maxHeight,
+          children: children,
+        ),
+      ),
     );
   }
 

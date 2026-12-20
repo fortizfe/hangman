@@ -156,16 +156,14 @@ class _HangmanRoundViewState extends State<HangmanRoundView> {
         : _board(game, short: short);
     final status = game == null || game.isOver
         ? null
-        : MissesLeft(remaining: game.remainingMisses, total: game.maxMisses);
+        : MissesLeft(
+            remaining: game.remainingMisses,
+            total: game.maxMisses,
+            stacked: short,
+          );
     final topBar = AppTopBar(
       leading: widget.leading,
-      center: short && game != null && !game.isOver
-          ? MissesLeft(
-              remaining: game.remainingMisses,
-              total: game.maxMisses,
-              stacked: true,
-            )
-          : null,
+      center: short ? status : null,
       actions: widget.actions,
     );
     return SafeArea(
@@ -182,6 +180,7 @@ class _HangmanRoundViewState extends State<HangmanRoundView> {
                 board: board,
               )
             : GameExpandedLayout(
+                short: short,
                 topBar: topBar,
                 scoreboard: widget.scoreboard?.call(false),
                 status: short ? null : status,
