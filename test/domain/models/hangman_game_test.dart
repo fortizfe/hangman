@@ -77,4 +77,52 @@ void main() {
     expect(g.isLost, isTrue);
     expect(g.guess('O'), isA<Ignored>());
   });
+
+  group('hint', () {
+    test('taking it costs one miss, like a wrong letter', () {
+      final g = game('gato', maxMisses: 9);
+      expect(g.canTakeHint, isTrue);
+
+      expect(g.takeHint(), isTrue);
+
+      expect(g.hintTaken, isTrue);
+      expect((g.misses, g.remainingMisses), (1, 8));
+    });
+
+    test('only once per word', () {
+      final g = game('gato', maxMisses: 9)..takeHint();
+
+      expect(g.canTakeHint, isFalse);
+      expect(g.takeHint(), isFalse);
+      expect(g.misses, 1);
+    });
+
+    test('never with one miss left, so it cannot lose the word', () {
+      final g = game('gato', maxMisses: 2)..guess('B');
+      expect(g.remainingMisses, 1);
+
+      expect(g.canTakeHint, isFalse);
+      expect(g.takeHint(), isFalse);
+      expect(g.isLost, isFalse);
+    });
+
+    test('not once the word is over', () {
+      final g = game('oso', maxMisses: 9)
+        ..guess('O')
+        ..guess('S');
+      expect(g.isWon, isTrue);
+
+      expect(g.canTakeHint, isFalse);
+      expect(g.takeHint(), isFalse);
+    });
+
+    test('with the hint, the last allowed miss still loses', () {
+      final g = game('gato', maxMisses: 3)..takeHint();
+      g
+        ..guess('B')
+        ..guess('C');
+
+      expect(g.isLost, isTrue);
+    });
+  });
 }

@@ -44,14 +44,14 @@
   "@hard": {
     "description": "Hard difficulty."
   },
-  "difficultyDetails": "{misses} fallos · {difficulty, select, easy{con pista} medium{pista por 1 fallo} other{sin pista}}",
+  "difficultyDetails": "{misses} fallos · {hint, select, shown{con pista} onRequest{pista por 1 fallo} other{sin pista}}",
   "@difficultyDetails": {
-    "description": "Allowed misses and hint of a difficulty; difficulty is easy, medium or hard.",
+    "description": "Allowed misses and hint of a difficulty; hint is shown, onRequest or none.",
     "placeholders": {
       "misses": {
         "type": "int"
       },
-      "difficulty": {
+      "hint": {
         "type": "String"
       }
     }
@@ -64,6 +64,14 @@
         "type": "String"
       }
     }
+  },
+  "hintButton": "Pista (−1 fallo)",
+  "@hintButton": {
+    "description": "Medium mode: asks for the category hint, which costs one miss."
+  },
+  "hintUnavailable": "Te queda solo 1 fallo",
+  "@hintUnavailable": {
+    "description": "Medium mode: the hint button, disabled because the hint would lose the word."
   },
   "missesLeft": "{remaining, plural, =1{Te queda 1 fallo} other{Te quedan {remaining} fallos}}",
   "@missesLeft": {

@@ -14,6 +14,9 @@ incluye Android e iOS para más adelante.
   por 1 fallo) o difícil (6 fallos, sin pista) y se adivinan palabras al azar.
   Cada modo tiene sus palabras: fácil, las de letras comunes; difícil, las de
   letras raras (ver abajo).
+- **Pista en medio**: el botón «Pista (−1 fallo)» enseña la categoría y cuenta
+  como un fallo. Se puede pedir una vez por palabra y nunca hace perder: con
+  1 fallo restante se desactiva y dice «Te queda solo 1 fallo».
 - **2 jugadores**: nombres opcionales y meta de 3, 5 o 7 puntos. Uno escribe una
   palabra secreta de 4 a 12 letras, pasa el dispositivo y el otro la adivina
   (10 fallos, sin pista). Si la acierta, el punto es suyo; si no, de quien la escribió. Los

@@ -3,7 +3,7 @@
 ## Project profile
 
 - **Product**: hangman game for kids, «Bloques» style (chunky toy blocks). 1 player (easy/medium/hard, ES/EN) and 2 players (one writes, the other guesses, scoreboard).
-- **Difficulty** (plan `.hu/003-modos-de-dificultad/`): never by word length. Each language's words (4-12 letters) are scored by `guessingMisses` (misses of a frequency-order guesser) and split in thirds easy/medium/hard; misses 12/9/6; hint: easy shows the category, medium on request for 1 miss (HU-02), hard none. Words need ≥ 4 letters in 1 and 2 players.
+- **Difficulty** (plan `.hu/003-modos-de-dificultad/`): never by word length. Each language's words (4-12 letters) are scored by `guessingMisses` (misses of a frequency-order guesser) and split in thirds easy/medium/hard; misses 12/9/6; hint (`HintRule`): easy shows the category, medium asks for it with `HintButton` (costs 1 miss, once per word, disabled with 1 miss left), hard none. Words need ≥ 4 letters in 1 and 2 players.
 - **Stack**: Flutter 3.50 / Dart 3.14. App at the repo root (`pubspec.yaml`), package `hangman`, application id `com.fortizfe.hangman`.
 - **Clients**: web (published). `android/` and `ios/` exist but are not built in CI yet; never add web-only code outside a service in `lib/data/services/`.
 - **Architecture**: `flutter-architecture` (View / ViewModel / Repository / Service), `flutter-design`, one class per file, Test-First (`test-first`).

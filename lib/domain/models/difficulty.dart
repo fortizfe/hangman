@@ -1,14 +1,16 @@
+import 'hint_rule.dart';
+
 /// Single-player difficulty: allowed misses and category hint. Which words
 /// each one gets comes from `splitByDifficulty`, by their letters.
 enum Difficulty {
-  easy(maxMisses: 12, showsHint: true),
-  medium(maxMisses: 9, showsHint: true),
-  hard(maxMisses: 6, showsHint: false);
+  easy(maxMisses: 12, hint: HintRule.shown),
+  medium(maxMisses: 9, hint: HintRule.onRequest),
+  hard(maxMisses: 6, hint: HintRule.none);
 
-  const Difficulty({required this.maxMisses, required this.showsHint});
+  const Difficulty({required this.maxMisses, required this.hint});
 
   final int maxMisses;
-  final bool showsHint;
+  final HintRule hint;
 
   static Difficulty? fromName(String name) => values.asNameMap()[name];
 }

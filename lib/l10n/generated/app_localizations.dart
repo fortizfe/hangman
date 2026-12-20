@@ -164,17 +164,29 @@ abstract class AppLocalizations {
   /// **'Difícil'**
   String get hard;
 
-  /// Allowed misses and hint of a difficulty; difficulty is easy, medium or hard.
+  /// Allowed misses and hint of a difficulty; hint is shown, onRequest or none.
   ///
   /// In es, this message translates to:
-  /// **'{misses} fallos · {difficulty, select, easy{con pista} medium{pista por 1 fallo} other{sin pista}}'**
-  String difficultyDetails(int misses, String difficulty);
+  /// **'{misses} fallos · {hint, select, shown{con pista} onRequest{pista por 1 fallo} other{sin pista}}'**
+  String difficultyDetails(int misses, String hint);
 
   /// Category of the word shown as a hint.
   ///
   /// In es, this message translates to:
   /// **'Pista: {category}'**
   String hint(String category);
+
+  /// Medium mode: asks for the category hint, which costs one miss.
+  ///
+  /// In es, this message translates to:
+  /// **'Pista (−1 fallo)'**
+  String get hintButton;
+
+  /// Medium mode: the hint button, disabled because the hint would lose the word.
+  ///
+  /// In es, this message translates to:
+  /// **'Te queda solo 1 fallo'**
+  String get hintUnavailable;
 
   /// Misses the player can still make.
   ///

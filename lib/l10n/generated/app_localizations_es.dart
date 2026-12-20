@@ -44,10 +44,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get hard => 'Difícil';
 
   @override
-  String difficultyDetails(int misses, String difficulty) {
-    String _temp0 = intl.Intl.selectLogic(difficulty, {
-      'easy': 'con pista',
-      'medium': 'pista por 1 fallo',
+  String difficultyDetails(int misses, String hint) {
+    String _temp0 = intl.Intl.selectLogic(hint, {
+      'shown': 'con pista',
+      'onRequest': 'pista por 1 fallo',
       'other': 'sin pista',
     });
     return '$misses fallos · $_temp0';
@@ -57,6 +57,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String hint(String category) {
     return 'Pista: $category';
   }
+
+  @override
+  String get hintButton => 'Pista (−1 fallo)';
+
+  @override
+  String get hintUnavailable => 'Te queda solo 1 fallo';
 
   @override
   String missesLeft(int remaining) {

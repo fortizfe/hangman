@@ -4,6 +4,7 @@ import '../../../data/repositories/word_repository.dart';
 import '../../../domain/models/difficulty.dart';
 import '../../../domain/models/guess_outcome.dart';
 import '../../../domain/models/hangman_game.dart';
+import '../../../domain/models/hint_rule.dart';
 import 'game_status.dart';
 
 /// State of one single-player session: loads words and forwards guesses.
@@ -36,6 +37,19 @@ class GameViewModel extends ChangeNotifier {
     return GameStatus.playing;
   }
 
+  /// Whether the category shows: always in easy, once taken in medium.
+  bool get showsCategory => switch (difficulty.hint) {
+    HintRule.shown => _game != null,
+    HintRule.onRequest => _game?.hintTaken ?? false,
+    HintRule.none => false,
+  };
+
+  /// Whether the hint can still be asked for in this word (medium).
+  bool get offersHint =>
+      difficulty.hint == HintRule.onRequest &&
+      status == GameStatus.playing &&
+      !_game!.hintTaken;
+
   Future<void> start() => _load();
 
   Future<void> retry() => _load();
@@ -50,6 +64,13 @@ class GameViewModel extends ChangeNotifier {
     final outcome = _game!.guess(letter);
     if (outcome is Hit || outcome is Miss) notifyListeners();
     return outcome;
+  }
+
+  /// Takes the hint for one miss; false if this word can't have it now.
+  bool takeHint() {
+    if (!offersHint || !_game!.takeHint()) return false;
+    notifyListeners();
+    return true;
   }
 
   Future<void> _load() async {

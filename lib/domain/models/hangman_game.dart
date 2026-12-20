@@ -15,9 +15,12 @@ class HangmanGame {
   final List<String> _letters;
   final List<String> _baseLetters;
   final Map<String, LetterState> _tried = {};
+  bool _hintTaken = false;
 
+  /// Wrong letters, plus one if the hint was taken.
   int get misses =>
-      _tried.values.where((state) => state == LetterState.miss).length;
+      _tried.values.where((state) => state == LetterState.miss).length +
+      (_hintTaken ? 1 : 0);
 
   int get remainingMisses => maxMisses - misses;
 
@@ -27,6 +30,19 @@ class HangmanGame {
   bool get isLost => misses >= maxMisses;
 
   bool get isOver => isWon || isLost;
+
+  bool get hintTaken => _hintTaken;
+
+  /// The hint costs a miss, so it is only offered once per word and while
+  /// it cannot lose the word.
+  bool get canTakeHint => !isOver && !_hintTaken && remainingMisses > 1;
+
+  /// Takes the hint for one miss; false if [canTakeHint] says no.
+  bool takeHint() {
+    if (!canTakeHint) return false;
+    _hintTaken = true;
+    return true;
+  }
 
   /// The word's letters as written once revealed (accents kept), null if hidden.
   List<String?> get slots => [
