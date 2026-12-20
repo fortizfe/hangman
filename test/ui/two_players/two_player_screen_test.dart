@@ -775,4 +775,165 @@ void main() {
       });
     }
   });
+
+  group('the other phases in the supported range', () {
+    Future<void> open(
+      WidgetTester tester,
+      Device device, {
+      ThemeData? theme,
+    }) async {
+      setPhone(tester, device.$2, device.$3);
+      await tester.pumpWidget(screen(target: 3, theme: theme));
+      await tester.pumpAndSettle();
+    }
+
+    void expectFits(WidgetTester tester, Device device, String phase) {
+      expect(tester.takeException(), isNull, reason: phase);
+      expectNoScroll(tester);
+      expectControlsInside(tester, device.$2, device.$3);
+    }
+
+    Future<void> playMatch(WidgetTester tester) async {
+      for (final leoGuesses in [true, false, true]) {
+        await leoScores(tester, leoGuesses: leoGuesses);
+        if (find.text('Siguiente ronda').evaluate().isNotEmpty) {
+          await tester.ensureVisible(find.text('Siguiente ronda'));
+          await tester.tap(find.text('Siguiente ronda'));
+          await tester.pumpAndSettle();
+        }
+      }
+      expect(find.text('¡Leo gana!'), findsOneWidget);
+    }
+
+    Future<void> openExit(WidgetTester tester) async {
+      await tester.tap(find.text('Salir'));
+      await tester.pumpAndSettle();
+    }
+
+    Finder dialogButton(String text) => find.descendant(
+      of: find.byType(ExitMatchDialog),
+      matching: find.text(text),
+    );
+
+    for (final device in supportedDevices) {
+      testWidgets('${device.$1}: writing and hand-off fit', (tester) async {
+        await open(tester, device);
+        expectFits(tester, device, 'writing');
+
+        await write(tester, 'osos');
+        expect(find.text('Estoy listo/a'), findsOneWidget);
+        expectFits(tester, device, 'hand-off');
+      });
+
+      testWidgets('${device.$1}: the match over fits', (tester) async {
+        await open(tester, device);
+        await playMatch(tester);
+
+        expectFits(tester, device, 'match over');
+      });
+
+      testWidgets('${device.$1}: the exit dialog fits', (tester) async {
+        await open(tester, device);
+        await openExit(tester);
+
+        expect(tester.takeException(), isNull);
+        expectNoScroll(tester);
+        final window = Offset.zero & device.$2;
+        for (final text in ['Seguir jugando', 'Salir']) {
+          final rect = tester.getRect(dialogButton(text));
+          expect(
+            window.contains(rect.topLeft) && window.contains(rect.bottomRight),
+            isTrue,
+            reason: text,
+          );
+        }
+      });
+    }
+
+    testWidgets('640×320: the hand-off drops its icon', (tester) async {
+      await open(tester, supportedLandscape.first);
+      await write(tester, 'osos');
+
+      expect(find.byIcon(Icons.swap_horiz_rounded), findsNothing);
+    });
+
+    testWidgets('iPhone 16: the hand-off keeps its icon', (tester) async {
+      setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+      await tester.pumpWidget(screen(target: 3));
+      await tester.pumpAndSettle();
+      await write(tester, 'osos');
+
+      expect(find.byIcon(Icons.swap_horiz_rounded), findsOneWidget);
+    });
+
+    testWidgets('640×320: the dialog buttons side by side', (tester) async {
+      await open(tester, supportedLandscape.first);
+      await openExit(tester);
+
+      final keep = tester.getRect(dialogButton('Seguir jugando'));
+      final exit = tester.getRect(dialogButton('Salir'));
+      expect(exit.center.dy, closeTo(keep.center.dy, 1));
+      expect(hasFocus(tester, 'Seguir jugando'), isTrue);
+    });
+
+    testWidgets('640×320 at 200 %: the dialog does not overflow', (
+      tester,
+    ) async {
+      setPhone(tester, supportedLandscape.first.$2, EdgeInsets.zero);
+      await tester.pumpWidget(
+        screen(target: 3, textScaler: const TextScaler.linear(2)),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Salir'));
+      await openExit(tester);
+
+      expect(tester.takeException(), isNull);
+      expect(dialogButton('Seguir jugando'), findsOneWidget);
+    });
+
+    testWidgets('iPhone 16: the dialog buttons stacked', (tester) async {
+      setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+      await tester.pumpWidget(screen(target: 3));
+      await tester.pumpAndSettle();
+      await openExit(tester);
+
+      final keep = tester.getRect(dialogButton('Seguir jugando'));
+      final exit = tester.getRect(dialogButton('Salir'));
+      expect(exit.top, greaterThan(keep.bottom));
+    });
+
+    for (final device in [supportedPortrait.first, supportedLandscape.first]) {
+      for (final (themeName, theme) in [
+        ('light', AppTheme.light()),
+        ('dark', AppTheme.dark()),
+      ]) {
+        testWidgets('${device.$1} $themeName: hand-off and dialog meet the '
+            'a11y guidelines', (tester) async {
+          await open(tester, device, theme: theme);
+          await write(tester, 'osos');
+          await expectAccessibleScreen(tester);
+
+          await openExit(tester);
+          await expectAccessibleScreen(tester);
+        });
+      }
+    }
+
+    for (final device in belowRange) {
+      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
+        await open(tester, device);
+        await write(tester, 'osos');
+        await openExit(tester);
+
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
+}
+
+Future<void> expectAccessibleScreen(WidgetTester tester) async {
+  await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+  await expectLater(tester, meetsGuideline(textContrastGuideline));
 }

@@ -14,6 +14,9 @@ class ExitMatchDialog extends StatelessWidget {
 
   static const double _maxWidth = 400;
 
+  /// Room for both buttons side by side.
+  static const double _maxShortWidth = 520;
+
   /// True when the players confirm they want to leave.
   static Future<bool> show(BuildContext context) async =>
       await showDialog<bool>(
@@ -27,9 +30,26 @@ class ExitMatchDialog extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
+    // A phone in landscape: the two buttons side by side, as in the match
+    // over, so the dialog fits without scrolling.
+    final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
+    final keepPlaying = BlockButton(
+      color: palette.accent,
+      icon: Icons.play_arrow_rounded,
+      label: Text(l10n.keepPlaying),
+      onPressed: () => Navigator.of(context).pop(false),
+      autofocus: true,
+    );
+    final exit = BlockButton.secondary(
+      icon: Icons.logout_rounded,
+      label: Text(l10n.exit),
+      onPressed: () => Navigator.of(context).pop(true),
+    );
     return Dialog(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _maxWidth),
+        constraints: BoxConstraints(
+          maxWidth: short ? _maxShortWidth : _maxWidth,
+        ),
         child: BlockPanel(
           color: palette.surface,
           radius: AppSpacing.radiusButton,
@@ -54,19 +74,19 @@ class ExitMatchDialog extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: AppSpacing.l),
-                BlockButton(
-                  color: palette.accent,
-                  icon: Icons.play_arrow_rounded,
-                  label: Text(l10n.keepPlaying),
-                  onPressed: () => Navigator.of(context).pop(false),
-                  autofocus: true,
-                ),
-                const SizedBox(height: AppSpacing.m),
-                BlockButton.secondary(
-                  icon: Icons.logout_rounded,
-                  label: Text(l10n.exit),
-                  onPressed: () => Navigator.of(context).pop(true),
-                ),
+                if (short)
+                  Row(
+                    spacing: AppSpacing.m,
+                    children: [
+                      Expanded(child: keepPlaying),
+                      Expanded(child: exit),
+                    ],
+                  )
+                else ...[
+                  keepPlaying,
+                  const SizedBox(height: AppSpacing.m),
+                  exit,
+                ],
               ],
             ),
           ),
