@@ -7,7 +7,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../helpers/test_app.dart';
 
 void main() {
-  Widget keyboard(double width, {String languageCode = 'es'}) => testApp(
+  Widget keyboard(
+    double width, {
+    String languageCode = 'es',
+    double maxKeySize = LetterKey.maxSize,
+  }) => testApp(
     Align(
       alignment: Alignment.topCenter,
       child: SizedBox(
@@ -16,6 +20,7 @@ void main() {
           languageCode: languageCode,
           stateOf: (_) => LetterState.untried,
           onLetter: (_) {},
+          maxKeySize: maxKeySize,
         ),
       ),
     ),
@@ -49,14 +54,66 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('narrower phones drop to 6 columns, never below 48 px', (
+  for (final (name, width) in [('360 px', 348.0), ('375 px', 363.0)]) {
+    testWidgets('a $name phone: 7 columns of ≥ 48 px, 2 px apart or more', (
+      tester,
+    ) async {
+      await tester.pumpWidget(keyboard(width));
+
+      expect(columns(tester), 7);
+      final a = face(tester, 'A');
+      expect(a.width, greaterThanOrEqualTo(LetterKey.minSize));
+      expect(
+        face(tester, 'B').left - a.right,
+        greaterThanOrEqualTo(LetterKeyboard.minGap),
+      );
+      expect(
+        tester.getSize(find.byType(LetterKeyboard)).width,
+        lessThanOrEqualTo(width),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final languageCode in ['es', 'en']) {
+    testWidgets('$languageCode at 348 px: 4 rows', (tester) async {
+      await tester.pumpWidget(keyboard(348, languageCode: languageCode));
+
+      final rowHeight = face(tester, 'H').top - face(tester, 'A').top;
+      expect(face(tester, 'Z').top - face(tester, 'A').top, rowHeight * 3);
+    });
+  }
+
+  testWidgets('narrower than 7 keys: fewer columns, never below 48 px', (
     tester,
   ) async {
-    await tester.pumpWidget(keyboard(351));
+    await tester.pumpWidget(keyboard(330));
 
     expect(columns(tester), 6);
     expect(face(tester, 'A').width, greaterThanOrEqualTo(LetterKey.minSize));
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Pro Max (416 px): 8 columns, as before', (tester) async {
+    await tester.pumpWidget(keyboard(416));
+
+    expect(columns(tester), 8);
+  });
+
+  testWidgets('a 448 px board fits 9 columns', (tester) async {
+    await tester.pumpWidget(keyboard(448));
+
+    expect(columns(tester), 9);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('maxKeySize caps the keys even with room to spare', (
+    tester,
+  ) async {
+    await tester.pumpWidget(keyboard(700, maxKeySize: LetterKey.minSize));
+
+    expect(columns(tester), 9);
+    expect(face(tester, 'A').width, LetterKey.minSize);
   });
 
   testWidgets('wide boards fit up to 9 columns of keys at most 56 px', (

@@ -6,6 +6,7 @@ import 'package:hangman/domain/models/sound_effect.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/widgets/app_top_bar.dart';
+import 'package:hangman/ui/core/widgets/letter_keyboard.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/hangman_round_view.dart';
 import 'package:hangman/ui/core/widgets/misses_left.dart';
@@ -33,7 +34,7 @@ class _Host extends StatefulWidget {
 
   final String word;
   final String languageCode;
-  final Widget? scoreboard;
+  final Widget Function(bool oneRow)? scoreboard;
   final SoundEffect? Function(HangmanGame game)? endSound;
 
   @override
@@ -64,7 +65,6 @@ class _HostState extends State<_Host> {
           setState(() {});
           return outcome;
         },
-        topBar: const AppTopBar(),
         scoreboard: widget.scoreboard,
         endAnnouncement: (game) =>
             game.isWon ? 'won ${game.word.text}' : 'lost',
@@ -253,7 +253,10 @@ void main() {
   });
 
   testWidgets('compact: the scoreboard sits above the board', (tester) async {
-    await start(tester, const _Host(word: 'oso', scoreboard: Text('score')));
+    await start(
+      tester,
+      _Host(word: 'oso', scoreboard: (_) => const Text('score')),
+    );
 
     expect(
       tester.getRect(find.text('score')).bottom,
@@ -264,7 +267,7 @@ void main() {
   testWidgets('expanded: the scoreboard sits beside the board', (tester) async {
     await start(
       tester,
-      const _Host(word: 'oso', scoreboard: Text('score')),
+      _Host(word: 'oso', scoreboard: (_) => const Text('score')),
       size: expanded,
     );
 
@@ -308,5 +311,111 @@ void main() {
     expect(find.byType(MissesLeft), findsNothing);
     expect(find.byKey(WordSlots.missedKey(1)), findsOneWidget);
     expect(find.byKey(WordSlots.missedKey(0)), findsNothing);
+  });
+
+  Widget scoreboardHost() => _Host(
+    word: 'oso',
+    scoreboard: (oneRow) => Text(oneRow ? 'one row' : 'cards'),
+  );
+
+  testWidgets('a short phone in portrait gets the scoreboard in one row', (
+    tester,
+  ) async {
+    await start(tester, scoreboardHost(), size: const Size(360, 540));
+
+    expect(find.text('one row'), findsOneWidget);
+  });
+
+  testWidgets('a tall phone keeps the scoreboard cards', (tester) async {
+    setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+    await tester.pumpWidget(testApp(scoreboardHost(), sounds: sounds));
+    await tester.pumpAndSettle();
+
+    expect(find.text('cards'), findsOneWidget);
+  });
+
+  testWidgets('landscape keeps the scoreboard cards', (tester) async {
+    await start(tester, scoreboardHost(), size: const Size(640, 320));
+
+    expect(find.text('cards'), findsOneWidget);
+  });
+
+  testWidgets('the bar is the screen\'s own: leading and actions', (
+    tester,
+  ) async {
+    setWindowSize(tester, compact);
+    await tester.pumpWidget(
+      testApp(
+        Scaffold(
+          body: HangmanRoundView(
+            game: HangmanGame(
+              word: const Word(text: 'oso', category: ''),
+              maxMisses: 3,
+            ),
+            languageCode: 'es',
+            onGuess: (_) => throw UnimplementedError(),
+            leading: const Text('leading'),
+            actions: const [Text('action')],
+            endAnnouncement: (_) => '',
+          ),
+        ),
+        sounds: sounds,
+      ),
+    );
+
+    final bar = find.byType(AppTopBar);
+    for (final text in ['leading', 'action']) {
+      expect(
+        find.descendant(of: bar, matching: find.text(text)),
+        findsOneWidget,
+      );
+    }
+  });
+
+  group('a short phone in landscape (640×320)', () {
+    testWidgets('the misses left move into the bar, once', (tester) async {
+      await start(tester, const _Host(word: 'oso'), size: const Size(640, 320));
+
+      expect(find.byType(MissesLeft), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(AppTopBar),
+          matching: find.byType(MissesLeft),
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('keys are 48 px and 9 fit in a row', (tester) async {
+      await start(tester, const _Host(word: 'oso'), size: const Size(640, 320));
+
+      final a = tester.getRect(
+        find.descendant(of: key('A'), matching: find.byType(FilledButton)),
+      );
+      final i = tester.getRect(
+        find.descendant(of: key('I'), matching: find.byType(FilledButton)),
+      );
+      expect(a.width, LetterKey.minSize);
+      expect(i.top, a.top);
+      expect(tester.takeException(), isNull);
+      expect(
+        tester.widget<LetterKeyboard>(find.byType(LetterKeyboard)).maxKeySize,
+        LetterKey.minSize,
+      );
+    });
+  });
+
+  testWidgets('a roomy landscape (tablet) keeps the misses under the bar', (
+    tester,
+  ) async {
+    await start(tester, const _Host(word: 'oso'), size: expanded);
+
+    expect(
+      find.descendant(
+        of: find.byType(AppTopBar),
+        matching: find.byType(MissesLeft),
+      ),
+      findsNothing,
+    );
   });
 }

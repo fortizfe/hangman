@@ -8,12 +8,15 @@ import 'package:hangman/ui/core/widgets/block_panel.dart';
 import 'package:hangman/ui/two_players/widgets/exit_match_dialog.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/two_players/widgets/score_card.dart';
+import 'package:hangman/ui/two_players/widgets/scoreboard.dart';
+import 'package:hangman/ui/core/widgets/block_hangman.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/announcements.dart';
+import '../../helpers/devices.dart';
 import '../../helpers/fake_sound_effect_player.dart';
 import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/test_app.dart';
@@ -31,12 +34,14 @@ void main() {
     int target = 3,
     Locale locale = const Locale('es'),
     TextScaler textScaler = TextScaler.noScaling,
+    ThemeData? theme,
   }) {
     events = [];
     player = FakeSoundEffectPlayer();
     return testApp(
       locale: locale,
       textScaler: textScaler,
+      theme: theme,
       sounds: SoundViewModel(SoundRepository(player)),
       TwoPlayerScreen(
         match: TwoPlayerMatch(
@@ -662,5 +667,112 @@ void main() {
         expect(finder.hitTestable(), findsWidgets);
       }
     });
+  });
+
+  group('guessing in the supported range', () {
+    Future<void> guessOn(
+      WidgetTester tester,
+      Device device, {
+      ThemeData? theme,
+    }) async {
+      setPhone(tester, device.$2, device.$3);
+      await tester.pumpWidget(screen(target: 3, theme: theme));
+      await tester.pumpAndSettle();
+      await write(tester, 'rompecabezas');
+      await ready(tester);
+    }
+
+    void expectFits(WidgetTester tester, Device device) {
+      expect(tester.takeException(), isNull);
+      expectNoScroll(tester);
+      expectControlsInside(tester, device.$2, device.$3);
+    }
+
+    for (final device in supportedDevices) {
+      testWidgets('${device.$1}: a 12-letter word and the round over fit', (
+        tester,
+      ) async {
+        await guessOn(tester, device);
+        expectFits(tester, device);
+
+        await guess(tester, 'ROMPECABZS');
+        expect(find.text('Siguiente ronda'), findsOneWidget);
+        expectFits(tester, device);
+      });
+    }
+
+    testWidgets('360×540: the scoreboard in one row, the drawing ≥ 112 px', (
+      tester,
+    ) async {
+      await guessOn(tester, supportedPortrait.first);
+
+      expect(tester.widget<Scoreboard>(find.byType(Scoreboard)).oneRow, isTrue);
+      expect(
+        tester.getSize(find.byType(BlockHangman)).height,
+        greaterThanOrEqualTo(112),
+      );
+    });
+
+    testWidgets('iPhone 16: the scoreboard cards, as before', (tester) async {
+      final iPhone = supportedPortrait.firstWhere(
+        (d) => d.$1 == 'iPhone 16 393×852',
+      );
+      await guessOn(tester, iPhone);
+
+      expect(
+        tester.widget<Scoreboard>(find.byType(Scoreboard)).oneRow,
+        isFalse,
+      );
+      expect(find.text('adivina'), findsOneWidget);
+    });
+
+    for (final device in [supportedPortrait.first, supportedLandscape.first]) {
+      for (final (themeName, theme) in [
+        ('light', AppTheme.light()),
+        ('dark', AppTheme.dark()),
+      ]) {
+        testWidgets('${device.$1} $themeName: meets the a11y guidelines', (
+          tester,
+        ) async {
+          await guessOn(tester, device, theme: theme);
+
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+        });
+      }
+    }
+
+    for (final device in supportedLandscape) {
+      testWidgets('${device.$1}, long names, text at 200 %: no overflow', (
+        tester,
+      ) async {
+        setPhone(tester, device.$2, device.$3);
+        await tester.pumpWidget(
+          screen(
+            first: 'Maximilianos',
+            second: 'Wwwwwwwwwwww',
+            target: 3,
+            textScaler: const TextScaler.linear(2),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await write(tester, 'rompecabezas');
+        await ready(tester);
+        expect(tester.takeException(), isNull, reason: 'guessing');
+
+        await guess(tester, 'ROMPECABZS');
+        expect(tester.takeException(), isNull, reason: 'round over');
+      });
+    }
+
+    for (final device in belowRange) {
+      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
+        await guessOn(tester, device);
+
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

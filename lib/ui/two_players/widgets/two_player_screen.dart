@@ -126,8 +126,12 @@ class _TwoPlayerScreenState extends State<TwoPlayerScreen> {
           game: game,
           languageCode: vm.languageCode,
           onGuess: vm.guess,
-          topBar: topBar,
-          scoreboard: Scoreboard(match: match, showGuesser: !game.isOver),
+          leading: exit,
+          scoreboard: (oneRow) => Scoreboard(
+            match: match,
+            showGuesser: !game.isOver,
+            oneRow: oneRow,
+          ),
           // The word that wins the match celebrates instead.
           endSound: (_) =>
               match.winner != null ? SoundEffect.celebration : null,
