@@ -8,6 +8,7 @@ import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/block_button.dart';
 import '../../core/widgets/block_choice.dart';
+import '../../core/widgets/window_height.dart';
 import 'centered_phase.dart';
 
 /// Optional names and the points to win, before a two-player game.
@@ -76,6 +77,9 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
         size.width >= AppSpacing.compactBreakpoint &&
         size.height < AppSpacing.shortHeight &&
         MediaQuery.textScalerOf(context).scale(1) <= _maxRowTextScale;
+    // A short phone in portrait: a smaller title and gaps, so it all fits.
+    final small = wide || isTightWindow(context);
+    final gap = small ? AppSpacing.m : AppSpacing.xl;
     final points = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -112,13 +116,13 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
             header: true,
             child: Text(
               l10n.setupTitle,
-              style: wide
+              style: small
                   ? theme.textTheme.headlineMedium
                   : theme.textTheme.displaySmall,
               textAlign: TextAlign.center,
             ),
           ),
-          SizedBox(height: wide ? AppSpacing.m : AppSpacing.xl),
+          SizedBox(height: gap),
           if (wide) ...[
             Row(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -143,7 +147,7 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
             nameField(2, _secondName),
             const SizedBox(height: AppSpacing.l),
             points,
-            const SizedBox(height: AppSpacing.xl),
+            SizedBox(height: gap),
             start,
           ],
         ],
