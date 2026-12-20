@@ -554,6 +554,29 @@ void main() {
     expect(repository.requests, [('es', Difficulty.easy)]);
   });
 
+  testWidgets('medium: a hint already paid for survives a language change', (
+    tester,
+  ) async {
+    await start(tester, game(difficulty: Difficulty.medium));
+    await tester.tap(find.byType(HintButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Te quedan 8 fallos'), findsOneWidget);
+
+    await tester.pumpWidget(
+      game(
+        difficulty: Difficulty.medium,
+        locale: const Locale('en'),
+        keepRepository: true,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Hint: Animales'), findsOneWidget);
+    expect(find.byType(HintButton), findsNothing);
+    expect(find.text('8 misses left'), findsOneWidget);
+    expect(repository.requests, [('es', Difficulty.medium)]);
+  });
+
   for (final (name, size) in [('compact', compact), ('expanded', expanded)]) {
     testWidgets('$name: meets the a11y guidelines', (tester) async {
       await start(tester, game(), size: size);

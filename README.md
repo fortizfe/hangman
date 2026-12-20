@@ -70,8 +70,9 @@ por categoría (el nombre de la categoría es la pista que ve el niño):
 { "categories": [ { "name": "Animales", "words": ["gato", "ratón"] } ] }
 ```
 
-- Solo letras, en minúscula, de 3 a 12 letras; las tildes y la ñ se escriben tal cual.
-- El juego solo usa las de 4 letras o más.
+- Solo letras, en minúscula, de 4 a 12 letras; las tildes y la ñ se escriben tal cual.
+- Unas 300 por idioma, en las 7 categorías de siempre (de 35 a 50 cada una).
+  Las listas de ES y EN son independientes, no traducciones.
 - La dificultad no sale de la longitud (en español, una palabra corta cuesta
   más), sino de las letras: cada palabra se puntúa con los fallos de alguien
   que prueba las letras del idioma de la más a la menos frecuente
@@ -82,8 +83,9 @@ por categoría (el nombre de la categoría es la pista que ve el niño):
 - Que sean palabras aptas para niños.
 
 `test/data/word_lists_test.dart` comprueba estas reglas, que no haya
-repetidas y que cada dificultad tenga al menos 40 palabras por idioma y cueste
-más de media que la anterior.
+repetidas, que haya al menos 270 por idioma y 25 por categoría, y que cada
+dificultad tenga al menos 90 palabras por idioma y cueste más de media que la
+anterior.
 
 ## Sonidos
 

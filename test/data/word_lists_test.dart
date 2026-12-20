@@ -7,6 +7,27 @@ import 'package:hangman/domain/models/letter_normalizer.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/domain/models/word_difficulty.dart';
 
+const categoryNames = {
+  'es': [
+    'Animales',
+    'Frutas y verduras',
+    'Comida',
+    'Juguetes y juegos',
+    'Naturaleza',
+    'Cosas de casa',
+    'Transportes',
+  ],
+  'en': [
+    'Animals',
+    'Fruit and vegetables',
+    'Food',
+    'Toys and games',
+    'Nature',
+    'Home',
+    'Transport',
+  ],
+};
+
 /// Guards the real word lists: whatever a child gets must be playable.
 void main() {
   for (final language in ['es', 'en']) {
@@ -21,21 +42,27 @@ void main() {
           ...(category['words'] as List).cast<String>(),
       ];
 
-      test('every category has a name and words', () {
-        expect(categories, isNotEmpty);
+      test('the 7 categories, each with 25+ words', () {
+        expect([
+          for (final category in categories) category['name'],
+        ], categoryNames[language]);
         for (final category in categories) {
           expect(
-            category['name'],
-            isA<String>().having((n) => n, 'name', isNotEmpty),
+            (category['words'] as List).length,
+            greaterThanOrEqualTo(25),
+            reason: category['name'] as String,
           );
-          expect(category['words'], isNotEmpty);
         }
       });
 
-      test('words are lower-case letters only, 3 to 12 long', () {
+      test('words are lower-case letters only, 4 to 12 long', () {
         for (final word in words) {
           expect(word, word.toLowerCase(), reason: word);
-          expect(word.length, inInclusiveRange(3, 12), reason: word);
+          expect(
+            word.length,
+            inInclusiveRange(minWordLetters, 12),
+            reason: word,
+          );
           expect(
             word.split('').every((c) => isGuessableLetter(normalizeLetter(c))),
             isTrue,
@@ -48,7 +75,7 @@ void main() {
         expect(words.toSet().length, words.length);
       });
 
-      test('each difficulty has 40+ words and is harder than the last', () {
+      test('each difficulty has 90+ words and is harder than the last', () {
         final split = splitByDifficulty([
           for (final text in words) Word(text: text, category: ''),
         ], language);
@@ -57,8 +84,8 @@ void main() {
           final texts = [for (final w in split[difficulty]!) w.text];
           expect(
             texts.length,
-            greaterThanOrEqualTo(40),
-            reason: difficulty.name,
+            greaterThanOrEqualTo(90),
+            reason: '${difficulty.name}: 3 × 90 keeps the bank at 270+ words',
           );
           final mean =
               texts
