@@ -13,24 +13,29 @@ import 'game_compact_layout.dart';
 import 'game_expanded_layout.dart';
 import 'hangman_mood.dart';
 import 'block_hangman.dart';
+import 'app_top_bar.dart';
 import 'block_hangman_painter.dart';
+import 'letter_key.dart';
 import 'letter_keyboard.dart';
 import 'misses_left.dart';
 import 'sound_scope.dart';
 import 'word_slots.dart';
 
-/// One word of hangman, as both modes play it: misses left, drawing, slots
-/// and keyboard (on-screen and physical), each result announced and heard,
-/// and at the end the whole word and the mode's [endPanel] with focus on
-/// [endFocusNode]. With no [game] yet it shows [placeholder] (loading,
-/// errors).
+/// One word of hangman, as both modes play it: the top bar ([leading],
+/// [actions]), misses left, drawing, slots and keyboard (on-screen and
+/// physical), each result announced and heard, and at the end the whole word
+/// and the mode's [endPanel] with focus on [endFocusNode]. With no [game] yet
+/// it shows [placeholder] (loading, errors). In a short wide window (a phone
+/// in landscape) the misses left go to the middle of the bar and the keys
+/// stay at 48 px, so it all fits.
 class HangmanRoundView extends StatefulWidget {
   const HangmanRoundView({
     super.key,
     required this.game,
     required this.languageCode,
     required this.onGuess,
-    required this.topBar,
+    this.leading,
+    this.actions = const [],
     required this.endAnnouncement,
     this.endSound,
     this.endPanel,
@@ -42,14 +47,17 @@ class HangmanRoundView extends StatefulWidget {
   final HangmanGame? game;
   final String languageCode;
   final GuessOutcome Function(String letter) onGuess;
-  final Widget topBar;
+  final Widget? leading;
+  final List<Widget> actions;
   final String Function(HangmanGame game) endAnnouncement;
 
   /// Sound of the finished word; null (or no function) plays win or lose.
   final SoundEffect? Function(HangmanGame game)? endSound;
   final Widget? endPanel;
   final FocusNode? endFocusNode;
-  final Widget? scoreboard;
+
+  /// Built in one row when a narrow window is short.
+  final Widget Function(bool oneRow)? scoreboard;
   final Widget? placeholder;
 
   @override
@@ -139,15 +147,27 @@ class _HangmanRoundViewState extends State<HangmanRoundView> {
   Widget build(BuildContext context) {
     final game = widget.game;
     _moveFocus(game);
+    final size = MediaQuery.sizeOf(context);
+    final compact = size.width < AppSpacing.compactBreakpoint;
+    final short = !compact && size.height < AppSpacing.shortHeight;
     final drawing = _drawing(game);
     final board = game == null
         ? (widget.placeholder ?? const SizedBox.shrink())
-        : _board(game);
+        : _board(game, short: short);
     final status = game == null || game.isOver
         ? null
         : MissesLeft(remaining: game.remainingMisses, total: game.maxMisses);
-    final compact =
-        MediaQuery.sizeOf(context).width < AppSpacing.compactBreakpoint;
+    final topBar = AppTopBar(
+      leading: widget.leading,
+      center: short && game != null && !game.isOver
+          ? MissesLeft(
+              remaining: game.remainingMisses,
+              total: game.maxMisses,
+              stacked: true,
+            )
+          : null,
+      actions: widget.actions,
+    );
     return SafeArea(
       child: Focus(
         focusNode: _keyboardFocus,
@@ -155,16 +175,16 @@ class _HangmanRoundViewState extends State<HangmanRoundView> {
         onKeyEvent: _onKey,
         child: compact
             ? GameCompactLayout(
-                topBar: widget.topBar,
+                topBar: topBar,
                 scoreboard: widget.scoreboard,
                 status: status,
                 drawing: drawing,
                 board: board,
               )
             : GameExpandedLayout(
-                topBar: widget.topBar,
-                scoreboard: widget.scoreboard,
-                status: status,
+                topBar: topBar,
+                scoreboard: widget.scoreboard?.call(false),
+                status: short ? null : status,
                 drawing: drawing,
                 board: board,
               ),
@@ -187,7 +207,7 @@ class _HangmanRoundViewState extends State<HangmanRoundView> {
     );
   }
 
-  Widget _board(HangmanGame game) {
+  Widget _board(HangmanGame game, {required bool short}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: game.isOver
@@ -203,6 +223,7 @@ class _HangmanRoundViewState extends State<HangmanRoundView> {
                 languageCode: widget.languageCode,
                 stateOf: game.letterState,
                 onLetter: _guess,
+                maxKeySize: short ? LetterKey.minSize : LetterKey.maxSize,
               ),
             ],
     );

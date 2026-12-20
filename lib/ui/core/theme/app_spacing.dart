@@ -29,6 +29,10 @@ abstract final class AppSpacing {
   /// Window height below which wide layouts tighten up (phone in landscape).
   static const double shortHeight = 500;
 
+  /// Usable height (inside the safe area) below which narrow layouts tighten
+  /// up: phones in the browser and phones shorter than an iPhone 16.
+  static const double tallHeight = 740;
+
   /// Maximum width of the expanded home content.
   static const double maxContentWidth = 960;
 }

@@ -86,4 +86,22 @@ void main() {
       contains(const FontFeature.tabularFigures()),
     );
   });
+
+  testWidgets('stacked: the dots above the text, under 48 px, as narrow as '
+      'the dots', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        const Center(
+          child: MissesLeft(remaining: 12, total: 12, stacked: true),
+        ),
+      ),
+    );
+
+    final text = tester.getRect(find.text('Te quedan 12 fallos'));
+    final dot = tester.getRect(dots(full: true).first);
+    expect(dot.bottom, lessThanOrEqualTo(text.top));
+    final size = tester.getSize(find.byType(MissesLeft));
+    expect(size.height, lessThan(48));
+    expect(size.width, lessThan(200));
+  });
 }

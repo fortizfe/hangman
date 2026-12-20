@@ -6,7 +6,6 @@ import '../../../domain/models/difficulty.dart';
 import '../../../domain/models/sound_effect.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/hangman_round_view.dart';
 import '../../core/widgets/sound_scope.dart';
@@ -91,20 +90,15 @@ class _GameScreenState extends State<GameScreen> {
             game: game,
             languageCode: vm.languageCode,
             onGuess: vm.guess,
-            topBar: AppTopBar(
-              leading: BackTextButton(
-                label: l10n.exit,
-                onPressed: widget.onExit,
-              ),
-              actions: [
-                if (vm.status == GameStatus.playing &&
-                    game != null &&
-                    vm.showsCategory)
-                  HintChip(category: game.word.category),
-                if (vm.offersHint)
-                  HintButton(enabled: game!.canTakeHint, onPressed: _takeHint),
-              ],
-            ),
+            leading: BackTextButton(label: l10n.exit, onPressed: widget.onExit),
+            actions: [
+              if (vm.status == GameStatus.playing &&
+                  game != null &&
+                  vm.showsCategory)
+                HintChip(category: game.word.category),
+              if (vm.offersHint)
+                HintButton(enabled: game!.canTakeHint, onPressed: _takeHint),
+            ],
             endAnnouncement: (game) {
               final word = l10n.theWordWas(game.word.text.toUpperCase());
               return '${game.isWon ? l10n.youWon : l10n.youLost} $word';
