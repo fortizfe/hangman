@@ -1,13 +1,19 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/domain/models/difficulty.dart';
+import 'package:hangman/domain/models/letter_state.dart';
+import 'package:hangman/domain/models/sound_effect.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
+import 'package:hangman/ui/one_player/widgets/hint_button.dart';
+import 'package:hangman/ui/one_player/widgets/hint_chip.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/core/widgets/letter_keyboard.dart';
 import 'package:hangman/ui/core/widgets/misses_left.dart';
@@ -16,6 +22,7 @@ import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../fakes/fake_word_repository.dart';
+import '../../helpers/fake_sound_effect_player.dart';
 import '../../helpers/announcements.dart';
 import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/test_app.dart';
@@ -38,6 +45,7 @@ void main() {
     int failuresLeft = 0,
     bool keepRepository = false,
     ThemeData? theme,
+    SoundViewModel? sounds,
   }) {
     events = keepRepository ? events : [];
     if (!keepRepository) {
@@ -47,6 +55,7 @@ void main() {
       locale: locale,
       textScaler: textScaler,
       theme: theme,
+      sounds: sounds,
       GameScreen(
         repository: repository,
         difficulty: difficulty,
@@ -116,6 +125,187 @@ void main() {
       final size = tester.getSize(key('A'));
       expect(size.width, greaterThanOrEqualTo(48));
       expect(size.height, greaterThanOrEqualTo(48));
+    });
+  });
+
+  group('medium: the hint on request', () {
+    Widget medium({
+      List<Word> words = const [oso, pan],
+      SoundViewModel? sounds,
+    }) => game(words: words, difficulty: Difficulty.medium, sounds: sounds);
+
+    testWidgets('starts without the category, offering the hint', (
+      tester,
+    ) async {
+      await start(tester, medium());
+
+      expect(find.textContaining('Pista:'), findsNothing);
+      expect(find.text('Pista (−1 fallo)'), findsOneWidget);
+      expect(find.text('Te quedan 9 fallos'), findsOneWidget);
+    });
+
+    testWidgets('taking it shows the category for a miss, heard and said', (
+      tester,
+    ) async {
+      final player = FakeSoundEffectPlayer();
+      final announcements = recordAnnouncements(tester);
+      await start(
+        tester,
+        medium(sounds: SoundViewModel(SoundRepository(player))),
+      );
+
+      await tester.tap(find.byType(HintButton));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Pista: Animales'), findsOneWidget);
+      expect(find.byType(HintButton), findsNothing);
+      expect(find.text('Te quedan 8 fallos'), findsOneWidget);
+      final drawing = tester.widget<BlockHangman>(find.byType(BlockHangman));
+      expect(drawing.stage, greaterThan(0));
+      expect(player.played, [SoundEffect.miss]);
+      expect(announcements, ['Pista: Animales. Te quedan 8 fallos']);
+    });
+
+    testWidgets('with one miss left it is disabled and says why', (
+      tester,
+    ) async {
+      await start(tester, medium());
+      for (final letter in 'ABCDEFGH'.split('')) {
+        await tapKey(tester, letter);
+      }
+      expect(find.text('Te queda 1 fallo'), findsOneWidget);
+
+      expect(find.text('Te queda solo 1 fallo'), findsOneWidget);
+      await tester.tap(find.byType(HintButton), warnIfMissed: false);
+      await tester.pumpAndSettle();
+      expect(find.byType(HintChip), findsNothing);
+      expect(find.text('Te queda 1 fallo'), findsOneWidget);
+    });
+
+    testWidgets('gone once the word is over; the next word offers it again', (
+      tester,
+    ) async {
+      await start(tester, medium());
+      await tester.tap(find.byType(HintButton));
+      await tester.pumpAndSettle();
+      await tapKey(tester, 'O');
+      await tapKey(tester, 'S');
+      expect(find.byType(HintButton), findsNothing);
+      expect(find.byType(HintChip), findsNothing);
+
+      await tester.tap(find.text('Otra palabra'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(HintButton), findsOneWidget);
+      expect(find.byType(HintChip), findsNothing);
+    });
+
+    testWidgets('from the keyboard: Tab, Enter, then letters still play', (
+      tester,
+    ) async {
+      await start(tester, medium());
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+      final focused = FocusManager.instance.primaryFocus!.context!;
+      expect(
+        find.ancestor(
+          of: find.byWidgetPredicate((w) => identical(w, focused.widget)),
+          matching: find.byType(HintButton),
+        ),
+        findsOneWidget,
+        reason: 'the hint button has the focus',
+      );
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(find.text('Pista: Animales'), findsOneWidget);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyO);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<LetterKey>(key('O')).state,
+        isNot(LetterState.untried),
+      );
+    });
+
+    testWidgets('easy shows the category and no button', (tester) async {
+      await start(tester, game());
+
+      expect(find.text('Pista: Animales'), findsOneWidget);
+      expect(find.byType(HintButton), findsNothing);
+    });
+
+    testWidgets('hard shows neither', (tester) async {
+      await start(tester, game(difficulty: Difficulty.hard));
+
+      expect(find.byType(HintChip), findsNothing);
+      expect(find.byType(HintButton), findsNothing);
+    });
+
+    for (final (name, phone) in [
+      ('portrait', iPhonePortrait),
+      ('landscape', iPhoneLandscape),
+    ]) {
+      const twelve = Word(text: 'rompecabezas', category: 'Frutas y verduras');
+
+      testWidgets('iPhone 16 $name: fits with the button and with the chip', (
+        tester,
+      ) async {
+        setPhone(tester, phone.$1, phone.$2);
+        await tester.pumpWidget(medium(words: const [twelve]));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        expectNoScroll(tester);
+        expectControlsInside(tester, phone.$1, phone.$2);
+
+        await tester.tap(find.byType(HintButton));
+        await tester.pumpAndSettle();
+        expect(find.text('Pista: Frutas y verduras'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+        expectNoScroll(tester);
+        expectControlsInside(tester, phone.$1, phone.$2);
+      });
+
+      for (final (themeName, theme) in [
+        ('light', AppTheme.light()),
+        ('dark', AppTheme.dark()),
+      ]) {
+        testWidgets('iPhone 16 $name $themeName: meets the a11y guidelines', (
+          tester,
+        ) async {
+          setPhone(tester, phone.$1, phone.$2);
+          await tester.pumpWidget(
+            game(difficulty: Difficulty.medium, theme: theme),
+          );
+          await tester.pumpAndSettle();
+
+          await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+          await expectLater(tester, meetsGuideline(textContrastGuideline));
+        });
+      }
+    }
+
+    testWidgets('text at 200% does not overflow, button or chip', (
+      tester,
+    ) async {
+      setWindowSize(tester, compact);
+      await tester.pumpWidget(
+        game(
+          difficulty: Difficulty.medium,
+          textScaler: const TextScaler.linear(2),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+
+      await tester.ensureVisible(find.byType(HintButton));
+      await tester.tap(find.byType(HintButton));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
     });
   });
 

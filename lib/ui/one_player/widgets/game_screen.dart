@@ -1,20 +1,25 @@
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../data/repositories/word_repository.dart';
 import '../../../domain/models/difficulty.dart';
+import '../../../domain/models/sound_effect.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/hangman_round_view.dart';
+import '../../core/widgets/sound_scope.dart';
 import '../view_models/game_status.dart';
 import '../view_models/game_view_model.dart';
 import 'game_over_panel.dart';
+import 'hint_button.dart';
 import 'hint_chip.dart';
 import 'load_error_panel.dart';
 
 /// One single-player game: owns its [GameViewModel] and plays its words on
-/// [HangmanRoundView], with the hint and the end-of-game panel of this mode.
+/// [HangmanRoundView], with the hint (shown, or asked for in medium) and the
+/// end-of-game panel of this mode.
 class GameScreen extends StatefulWidget {
   const GameScreen({
     super.key,
@@ -54,6 +59,22 @@ class _GameScreenState extends State<GameScreen> {
     super.dispose();
   }
 
+  /// Medium's hint: costs a miss, so it sounds like one and says what is
+  /// left along with the category.
+  void _takeHint() {
+    final vm = _viewModel!;
+    if (!vm.takeHint()) return;
+    final l10n = AppLocalizations.of(context);
+    final game = vm.game!;
+    SemanticsService.sendAnnouncement(
+      View.of(context),
+      '${l10n.hint(game.word.category)}. '
+      '${l10n.missesLeft(game.remainingMisses)}',
+      Directionality.of(context),
+    );
+    SoundScope.of(context).play(SoundEffect.miss);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -80,6 +101,8 @@ class _GameScreenState extends State<GameScreen> {
                     game != null &&
                     vm.showsCategory)
                   HintChip(category: game.word.category),
+                if (vm.offersHint)
+                  HintButton(enabled: game!.canTakeHint, onPressed: _takeHint),
               ],
             ),
             endAnnouncement: (game) {
