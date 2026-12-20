@@ -1,9 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_spacing.dart';
+import '../../core/widgets/window_height.dart';
 
 /// Layout of the steps without a board (write, hand-off, winner): the top
-/// bar, then a centred column that scrolls when the text grows.
+/// bar, then a centred column that scrolls when the text grows. Short windows
+/// ([isTightWindow]) get 8 px margins instead of 16.
 class CenteredPhase extends StatelessWidget {
   const CenteredPhase({
     super.key,
@@ -24,7 +26,9 @@ class CenteredPhase extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.m),
+        padding: EdgeInsets.all(
+          isTightWindow(context) ? AppSpacing.s : AppSpacing.m,
+        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

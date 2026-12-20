@@ -7,6 +7,7 @@ import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/safe_area_matchers.dart';
+import '../../helpers/devices.dart';
 import '../../helpers/test_app.dart';
 
 void main() {
@@ -182,5 +183,28 @@ void main() {
 
     final back = tester.getRect(find.text('Volver'));
     expect(back.top, lessThan(iPhonePortrait.$2.top + 48));
+  });
+
+  group('in the supported range', () {
+    for (final device in supportedDevices) {
+      testWidgets('${device.$1}: fits without scrolling', (tester) async {
+        setPhone(tester, device.$2, device.$3);
+        await tester.pumpWidget(screen());
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expectNoScroll(tester);
+        expectControlsInside(tester, device.$2, device.$3);
+      });
+    }
+
+    for (final device in belowRange) {
+      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
+        setPhone(tester, device.$2, device.$3);
+        await tester.pumpWidget(screen());
+
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

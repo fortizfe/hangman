@@ -28,7 +28,7 @@ class HomeExpandedLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
-    final gap = short ? AppSpacing.m : AppSpacing.xl;
+    final gap = short ? AppSpacing.s : AppSpacing.xl;
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),

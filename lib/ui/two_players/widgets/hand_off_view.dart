@@ -47,24 +47,28 @@ class _HandOffViewState extends State<HandOffView> {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
+    // A phone in landscape drops the decorative icon so it all fits.
+    final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
     return CenteredPhase(
       topBar: widget.topBar,
       children: [
-        ExcludeSemantics(
-          child: Center(
-            child: BlockPanel(
-              color: palette.lilac,
-              radius: AppSpacing.radiusButton,
-              padding: const EdgeInsets.all(AppSpacing.m),
-              child: Icon(
-                Icons.swap_horiz_rounded,
-                size: 56,
-                color: palette.onPiece,
+        if (!short) ...[
+          ExcludeSemantics(
+            child: Center(
+              child: BlockPanel(
+                color: palette.lilac,
+                radius: AppSpacing.radiusButton,
+                padding: const EdgeInsets.all(AppSpacing.m),
+                child: Icon(
+                  Icons.swap_horiz_rounded,
+                  size: 56,
+                  color: palette.onPiece,
+                ),
               ),
             ),
           ),
-        ),
-        const SizedBox(height: AppSpacing.m),
+          const SizedBox(height: AppSpacing.m),
+        ],
         Semantics(
           header: true,
           child: Text(
@@ -79,7 +83,7 @@ class _HandOffViewState extends State<HandOffView> {
           style: theme.textTheme.titleMedium,
           textAlign: TextAlign.center,
         ),
-        const SizedBox(height: AppSpacing.xl),
+        SizedBox(height: short ? AppSpacing.m : AppSpacing.xl),
         BlockButton(
           color: palette.sunflower,
           icon: Icons.thumb_up_rounded,

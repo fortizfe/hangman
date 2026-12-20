@@ -8,6 +8,7 @@ import 'package:hangman/ui/core/widgets/block_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/safe_area_matchers.dart';
+import '../../helpers/devices.dart';
 import '../../helpers/test_app.dart';
 
 void main() {
@@ -280,5 +281,69 @@ void main() {
       await tester.ensureVisible(find.text('Empezar'));
       expect(find.text('Empezar').hitTestable(), findsOneWidget);
     });
+  });
+
+  group('in the supported range', () {
+    for (final device in supportedDevices) {
+      testWidgets('${device.$1}: fits without scrolling', (tester) async {
+        setPhone(tester, device.$2, device.$3);
+        await tester.pumpWidget(setup());
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expectNoScroll(tester);
+        expectControlsInside(tester, device.$2, device.$3);
+      });
+    }
+
+    testWidgets('360×540: the title on one line, the points in one row', (
+      tester,
+    ) async {
+      setWindowSize(tester, const Size(360, 540));
+      await tester.pumpWidget(setup());
+
+      final title = tester.getSize(find.text('Preparad la partida'));
+      expect(title.height, lessThan(48));
+      final three = tester.getRect(find.text('3 puntos'));
+      final seven = tester.getRect(find.text('7 puntos'));
+      expect(seven.center.dy, closeTo(three.center.dy, 1));
+    });
+
+    testWidgets('iPhone 16: the big title, as before', (tester) async {
+      setPhone(tester, iPhonePortrait.$1, iPhonePortrait.$2);
+      await tester.pumpWidget(setup());
+
+      final title = tester.widget<Text>(find.text('Preparad la partida'));
+      expect(
+        title.style!.fontSize,
+        AppTheme.light().textTheme.displaySmall!.fontSize,
+      );
+    });
+
+    for (final (themeName, theme) in [
+      ('light', AppTheme.light()),
+      ('dark', AppTheme.dark()),
+    ]) {
+      testWidgets('360×540 $themeName: meets the a11y guidelines', (
+        tester,
+      ) async {
+        setWindowSize(tester, const Size(360, 540));
+        await tester.pumpWidget(setup(theme: theme));
+
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+      });
+    }
+
+    for (final device in belowRange) {
+      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
+        setPhone(tester, device.$2, device.$3);
+        await tester.pumpWidget(setup());
+
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

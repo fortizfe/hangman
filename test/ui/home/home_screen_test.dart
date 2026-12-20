@@ -12,6 +12,7 @@ import 'package:hangman/ui/core/widgets/block_choice.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/safe_area_matchers.dart';
+import '../../helpers/devices.dart';
 import '../../helpers/test_app.dart';
 
 const compact = Size(390, 844);
@@ -346,4 +347,38 @@ void main() {
       },
     );
   }
+
+  group('in the supported range', () {
+    for (final device in supportedDevices) {
+      testWidgets('${device.$1}: fits without scrolling', (tester) async {
+        setPhone(tester, device.$2, device.$3);
+        await tester.pumpWidget(home());
+        await tester.pumpAndSettle();
+
+        expect(tester.takeException(), isNull);
+        expectNoScroll(tester);
+        expectControlsInside(tester, device.$2, device.$3);
+      });
+    }
+
+    testWidgets('640×320: the title still above the buttons, a bit closer', (
+      tester,
+    ) async {
+      setWindowSize(tester, const Size(640, 320));
+      await tester.pumpWidget(home());
+
+      final title = tester.getRect(find.text('Ahorcado'));
+      final one = tester.getRect(find.text('1 jugador'));
+      expect(one.top, greaterThan(title.bottom));
+    });
+
+    for (final device in belowRange) {
+      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
+        setPhone(tester, device.$2, device.$3);
+        await tester.pumpWidget(home());
+
+        expect(tester.takeException(), isNull);
+      });
+    }
+  });
 }
