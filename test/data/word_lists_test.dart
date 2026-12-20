@@ -55,10 +55,6 @@ void main() {
         }
       });
 
-      test('270+ words', () {
-        expect(words.length, greaterThanOrEqualTo(270));
-      });
-
       test('words are lower-case letters only, 4 to 12 long', () {
         for (final word in words) {
           expect(word, word.toLowerCase(), reason: word);
@@ -89,7 +85,7 @@ void main() {
           expect(
             texts.length,
             greaterThanOrEqualTo(90),
-            reason: difficulty.name,
+            reason: '${difficulty.name}: 3 × 90 keeps the bank at 270+ words',
           );
           final mean =
               texts
