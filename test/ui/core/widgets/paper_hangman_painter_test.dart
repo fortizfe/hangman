@@ -51,22 +51,22 @@ void main() {
       ..path(color: p.rope, strokeWidth: 5)
       // 6. Head and its hair (no shadow for the hair).
       ..circle(color: p.shadow, x: 134, y: 86, radius: 24)
-      ..circle(color: p.face, x: 134, y: 86, radius: 24)
-      ..path(color: p.hair)
+      ..circle(color: PaperDrawingPalette.face, x: 134, y: 86, radius: 24)
+      ..path(color: PaperDrawingPalette.hair)
       // 7. Cheeks, smile and eyes.
-      ..rrect(color: p.cheek)
-      ..rrect(color: p.cheek)
-      ..path(color: p.ink, strokeWidth: 3);
+      ..rrect(color: PaperDrawingPalette.cheek)
+      ..rrect(color: PaperDrawingPalette.cheek)
+      ..path(color: PaperDrawingPalette.ink, strokeWidth: 3);
     if (sleepy) {
       pattern
-        ..path(color: p.ink, strokeWidth: 3)
-        ..path(color: p.ink, strokeWidth: 3);
+        ..path(color: PaperDrawingPalette.ink, strokeWidth: 3)
+        ..path(color: PaperDrawingPalette.ink, strokeWidth: 3);
     } else {
       pattern
-        ..circle(color: p.ink, x: 126, y: 86, radius: 3.4)
-        ..circle(color: p.highlight, radius: 1.1)
-        ..circle(color: p.ink, x: 142, y: 86, radius: 3.4)
-        ..circle(color: p.highlight, radius: 1.1);
+        ..circle(color: PaperDrawingPalette.ink, x: 126, y: 86, radius: 3.4)
+        ..circle(color: PaperDrawingPalette.highlight, radius: 1.1)
+        ..circle(color: PaperDrawingPalette.ink, x: 142, y: 86, radius: 3.4)
+        ..circle(color: PaperDrawingPalette.highlight, radius: 1.1);
     }
     return pattern
       // 8. Body, with nothing around the neck.
@@ -123,7 +123,7 @@ void main() {
     );
 
     expect(asleep, figure(light, sleepy: true));
-    expect(asleep, isNot(paints..circle(color: light.highlight)));
+    expect(asleep, isNot(paints..circle(color: PaperDrawingPalette.highlight)));
   });
 
   testWidgets('the dark figure takes the dark colours', (tester) async {

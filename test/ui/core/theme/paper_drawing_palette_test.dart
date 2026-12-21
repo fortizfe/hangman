@@ -11,16 +11,16 @@ void main() {
     expect(PaperDrawingPalette.dark.body, const Color(0xFFFF8A73));
   });
 
-  test('the sparks in the eyes are white in both themes', () {
-    expect(PaperDrawingPalette.light.highlight, const Color(0xFFFFFFFF));
-    expect(PaperDrawingPalette.dark.highlight, const Color(0xFFFFFFFF));
-  });
-
-  test('the child keeps their face and hair in both themes', () {
-    expect(PaperDrawingPalette.dark.face, PaperDrawingPalette.light.face);
-    expect(PaperDrawingPalette.dark.hair, PaperDrawingPalette.light.hair);
-    expect(PaperDrawingPalette.dark.ink, PaperDrawingPalette.light.ink);
-  });
+  test(
+    'the child\'s face, hair, cheeks and ink are the same in both themes',
+    () {
+      expect(PaperDrawingPalette.face, const Color(0xFFFFD7B8));
+      expect(PaperDrawingPalette.hair, const Color(0xFF6B3E2E));
+      expect(PaperDrawingPalette.cheek, const Color(0xFFF59A8B));
+      expect(PaperDrawingPalette.ink, const Color(0xFF233130));
+      expect(PaperDrawingPalette.highlight, const Color(0xFFFFFFFF));
+    },
+  );
 
   test('copyWith changes one colour and keeps the rest', () {
     const red = Color(0xFFFF0000);

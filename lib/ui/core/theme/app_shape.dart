@@ -1,3 +1,5 @@
+import 'dart:ui' show lerpDouble;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app_spacing.dart';
@@ -73,13 +75,12 @@ class AppShape extends ThemeExtension<AppShape> {
   @override
   AppShape lerp(AppShape? other, double t) {
     if (other == null) return this;
-    double mix(double a, double b) => a + (b - a) * t;
     return AppShape(
-      outlineWidth: mix(outlineWidth, other.outlineWidth),
-      pieceDepth: mix(pieceDepth, other.pieceDepth),
-      buttonDepth: mix(buttonDepth, other.buttonDepth),
-      radiusControl: mix(radiusControl, other.radiusControl),
-      radiusButton: mix(radiusButton, other.radiusButton),
+      outlineWidth: lerpDouble(outlineWidth, other.outlineWidth, t)!,
+      pieceDepth: lerpDouble(pieceDepth, other.pieceDepth, t)!,
+      buttonDepth: lerpDouble(buttonDepth, other.buttonDepth, t)!,
+      radiusControl: lerpDouble(radiusControl, other.radiusControl, t)!,
+      radiusButton: lerpDouble(radiusButton, other.radiusButton, t)!,
     );
   }
 }

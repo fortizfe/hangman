@@ -10,13 +10,8 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     required this.wood,
     required this.woodDark,
     required this.rope,
-    required this.face,
-    required this.hair,
     required this.body,
     required this.legs,
-    required this.cheek,
-    required this.ink,
-    required this.highlight,
     required this.shadow,
   });
 
@@ -25,13 +20,8 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     wood: Color(0xFF2F8F7A),
     woodDark: Color(0xFF226B5B),
     rope: Color(0xFFE2A22E),
-    face: Color(0xFFFFD7B8),
-    hair: Color(0xFF6B3E2E),
     body: Color(0xFFE8553E),
     legs: Color(0xFF2E4A5C),
-    cheek: Color(0xFFF59A8B),
-    ink: Color(0xFF233130),
-    highlight: Color(0xFFFFFFFF),
     shadow: Color(0x29233130),
   );
 
@@ -40,13 +30,8 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     wood: Color(0xFF5CC7AE),
     woodDark: Color(0xFF3E9C86),
     rope: Color(0xFFF4B63F),
-    face: Color(0xFFFFD7B8),
-    hair: Color(0xFF6B3E2E),
     body: Color(0xFFFF8A73),
     legs: Color(0xFF9FC3D6),
-    cheek: Color(0xFFF59A8B),
-    ink: Color(0xFF233130),
-    highlight: Color(0xFFFFFFFF),
     shadow: Color(0x66000000),
   );
 
@@ -60,17 +45,19 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
   /// Rope.
   final Color rope;
 
-  /// The child: skin, hair, body, legs, cheeks and the ink of the
-  /// features.
-  final Color face;
-  final Color hair;
+  /// The child's body and legs.
   final Color body;
   final Color legs;
-  final Color cheek;
-  final Color ink;
 
   /// The sparks in the eyes.
-  final Color highlight;
+
+  /// What does not change with the mode: the child's skin, hair, cheeks, the
+  /// ink of the features and the sparks in the eyes.
+  static const face = Color(0xFFFFD7B8);
+  static const hair = Color(0xFF6B3E2E);
+  static const cheek = Color(0xFFF59A8B);
+  static const ink = Color(0xFF233130);
+  static const highlight = Color(0xFFFFFFFF);
 
   /// Soft shadow every paper piece casts down and to the right.
   final Color shadow;
@@ -81,13 +68,8 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     Color? wood,
     Color? woodDark,
     Color? rope,
-    Color? face,
-    Color? hair,
     Color? body,
     Color? legs,
-    Color? cheek,
-    Color? ink,
-    Color? highlight,
     Color? shadow,
   }) {
     return PaperDrawingPalette(
@@ -95,13 +77,8 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
       wood: wood ?? this.wood,
       woodDark: woodDark ?? this.woodDark,
       rope: rope ?? this.rope,
-      face: face ?? this.face,
-      hair: hair ?? this.hair,
       body: body ?? this.body,
       legs: legs ?? this.legs,
-      cheek: cheek ?? this.cheek,
-      ink: ink ?? this.ink,
-      highlight: highlight ?? this.highlight,
       shadow: shadow ?? this.shadow,
     );
   }
@@ -114,13 +91,8 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
       wood: Color.lerp(wood, other.wood, t)!,
       woodDark: Color.lerp(woodDark, other.woodDark, t)!,
       rope: Color.lerp(rope, other.rope, t)!,
-      face: Color.lerp(face, other.face, t)!,
-      hair: Color.lerp(hair, other.hair, t)!,
       body: Color.lerp(body, other.body, t)!,
       legs: Color.lerp(legs, other.legs, t)!,
-      cheek: Color.lerp(cheek, other.cheek, t)!,
-      ink: Color.lerp(ink, other.ink, t)!,
-      highlight: Color.lerp(highlight, other.highlight, t)!,
       shadow: Color.lerp(shadow, other.shadow, t)!,
     );
   }

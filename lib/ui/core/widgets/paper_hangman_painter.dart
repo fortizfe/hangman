@@ -93,18 +93,14 @@ class PaperHangmanPainter extends StagedHangmanPainter {
       // 4. Diagonal brace in the darker strip.
       () => strip(rect(58, 45, 46, 11, 5), -45, 81, 50, palette.woodDark),
       // 5. Rope.
-      () => cast(
-        (c) =>
-            canvas.drawPath(rope, stroke(c, 5)..style = PaintingStyle.stroke),
-        palette.rope,
-      ),
+      () => cast((c) => canvas.drawPath(rope, stroke(c, 5)), palette.rope),
       // 6. Head, then the hair on top (the hair casts no shadow).
       () {
         cast(
           (c) => canvas.drawCircle(const Offset(134, 86), 24, fill(c)),
-          palette.face,
+          PaperDrawingPalette.face,
         );
-        canvas.drawPath(hair, fill(palette.hair));
+        canvas.drawPath(hair, fill(PaperDrawingPalette.hair));
       },
       // 7. Face: cheeks, smile and eyes.
       _face(canvas, fill, stroke),
@@ -135,7 +131,7 @@ class PaperHangmanPainter extends StagedHangmanPainter {
           5,
           3,
         ),
-        fill(palette.cheek),
+        fill(PaperDrawingPalette.cheek),
       );
     }
     // Smile, the same awake or asleep.
@@ -143,7 +139,7 @@ class PaperHangmanPainter extends StagedHangmanPainter {
       Path()
         ..moveTo(128, 96)
         ..quadraticBezierTo(134, 102, 140, 96),
-      stroke(palette.ink, 3),
+      stroke(PaperDrawingPalette.ink, 3),
     );
     if (mood == HangmanMood.sleepy) {
       // Asleep: two calm downward curves. Never scared.
@@ -152,15 +148,19 @@ class PaperHangmanPainter extends StagedHangmanPainter {
           Path()
             ..moveTo(x, 86)
             ..quadraticBezierTo(x + 4, 90, x + 8, 86),
-          stroke(palette.ink, 3),
+          stroke(PaperDrawingPalette.ink, 3),
         );
       }
       return;
     }
     for (final x in [126.0, 142.0]) {
       canvas
-        ..drawCircle(Offset(x, 86), 3.4, fill(palette.ink))
-        ..drawCircle(Offset(x + 1.2, 84.8), 1.1, fill(palette.highlight));
+        ..drawCircle(Offset(x, 86), 3.4, fill(PaperDrawingPalette.ink))
+        ..drawCircle(
+          Offset(x + 1.2, 84.8),
+          1.1,
+          fill(PaperDrawingPalette.highlight),
+        );
     }
   };
 
