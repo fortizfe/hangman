@@ -4,8 +4,9 @@ import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/motion_tokens.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
-import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/core/widgets/block_hangman_painter.dart';
+import 'package:hangman/ui/core/widgets/staged_hangman_painter.dart';
 
 import 'dart:ui' as ui;
 
@@ -19,25 +20,41 @@ void main() {
   ) async {
     final handle = tester.ensureSemantics();
     await tester.pumpWidget(
-      testApp(const BlockHangman(semanticLabel: 'Ahorcado sonriente')),
+      testApp(const HangmanDrawing(semanticLabel: 'Ahorcado sonriente')),
     );
 
     final paint = tester.widget<CustomPaint>(
       find.descendant(
-        of: find.byType(BlockHangman),
+        of: find.byType(HangmanDrawing),
         matching: find.byType(CustomPaint),
       ),
     );
     expect(
       (paint.painter! as BlockHangmanPainter).stage,
-      BlockHangmanPainter.stages,
+      StagedHangmanPainter.stages,
     );
     expect(find.bySemanticsLabel('Ahorcado sonriente'), findsOneWidget);
     handle.dispose();
   });
 
+  testWidgets('without a label it describes the character of the theme', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await tester.pumpWidget(testApp(const HangmanDrawing()));
+
+    expect(
+      find.bySemanticsLabel(
+        'Un monstruito lila con cuernos y sonriente, junto a una horca de '
+        'bloques de colores',
+      ),
+      findsOneWidget,
+    );
+    handle.dispose();
+  });
+
   test('the last allowed miss completes the drawing; every miss draws', () {
-    expect(BlockHangmanPainter.stages, 12);
+    expect(StagedHangmanPainter.stages, 12);
     // Every mode's misses: one player per difficulty, and two players.
     for (final maxMisses in [
       for (final difficulty in Difficulty.values) difficulty.maxMisses,
@@ -45,7 +62,7 @@ void main() {
     ]) {
       final stages = [
         for (var misses = 0; misses <= maxMisses; misses++)
-          BlockHangmanPainter.stageFor(misses: misses, maxMisses: maxMisses),
+          StagedHangmanPainter.stageFor(misses: misses, maxMisses: maxMisses),
       ];
       expect(stages.first, 0, reason: '$maxMisses misses');
       expect(stages.last, 12, reason: '$maxMisses misses');
@@ -91,7 +108,7 @@ void main() {
   testWidgets('passes stage and mood to the painter', (tester) async {
     await tester.pumpWidget(
       testApp(
-        const BlockHangman(
+        const HangmanDrawing(
           semanticLabel: 'x',
           stage: 4,
           mood: HangmanMood.sleepy,
@@ -111,7 +128,7 @@ void main() {
   test('paints every stage and mood in both themes', () {
     for (final palette in [AppPalette.light, AppPalette.dark]) {
       for (final mood in HangmanMood.values) {
-        for (var stage = 0; stage <= BlockHangmanPainter.stages; stage++) {
+        for (var stage = 0; stage <= StagedHangmanPainter.stages; stage++) {
           final recorder = ui.PictureRecorder();
           BlockHangmanPainter(
             stage: stage,
@@ -140,7 +157,7 @@ void main() {
         SizedBox(
           width: 200,
           height: 240,
-          child: BlockHangman(
+          child: HangmanDrawing(
             semanticLabel: 'Dibujo',
             stage: stage,
             mood: mood ?? HangmanMood.happy,
@@ -159,7 +176,7 @@ void main() {
         tester
                 .widget<CustomPaint>(
                   find.descendant(
-                    of: find.byType(BlockHangman),
+                    of: find.byType(HangmanDrawing),
                     matching: find.byType(CustomPaint),
                   ),
                 )
@@ -188,7 +205,7 @@ void main() {
       expect(painter(tester).stage, 4);
       expect(
         painter(tester).newPieceDrop,
-        closeTo(BlockHangmanPainter.dropDistance, 0.5),
+        closeTo(StagedHangmanPainter.dropDistance, 0.5),
       );
       expect(painter(tester).newPieceOpacity, 1);
 

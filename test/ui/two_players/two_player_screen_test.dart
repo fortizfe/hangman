@@ -9,7 +9,7 @@ import 'package:hangman/ui/two_players/widgets/exit_match_dialog.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/two_players/widgets/score_card.dart';
 import 'package:hangman/ui/two_players/widgets/scoreboard.dart';
-import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
@@ -708,7 +708,7 @@ void main() {
 
       expect(tester.widget<Scoreboard>(find.byType(Scoreboard)).oneRow, isTrue);
       expect(
-        tester.getSize(find.byType(BlockHangman)).height,
+        tester.getSize(find.byType(HangmanDrawing)).height,
         greaterThanOrEqualTo(112),
       );
     });

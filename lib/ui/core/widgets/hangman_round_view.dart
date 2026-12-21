@@ -12,9 +12,9 @@ import '../theme/app_spacing.dart';
 import 'game_compact_layout.dart';
 import 'game_expanded_layout.dart';
 import 'hangman_mood.dart';
-import 'block_hangman.dart';
+import 'hangman_drawing.dart';
 import 'app_top_bar.dart';
-import 'block_hangman_painter.dart';
+import 'staged_hangman_painter.dart';
 import 'letter_key.dart';
 import 'letter_keyboard.dart';
 import 'misses_left.dart';
@@ -195,12 +195,12 @@ class _HangmanRoundViewState extends State<HangmanRoundView> {
     final l10n = AppLocalizations.of(context);
     final stage = game == null
         ? 0
-        : BlockHangmanPainter.stageFor(
+        : StagedHangmanPainter.stageFor(
             misses: game.misses,
             maxMisses: game.maxMisses,
           );
-    return BlockHangman(
-      semanticLabel: l10n.drawingProgress(stage, BlockHangmanPainter.stages),
+    return HangmanDrawing(
+      semanticLabel: l10n.drawingProgress(stage, StagedHangmanPainter.stages),
       stage: stage,
       mood: game?.isLost ?? false ? HangmanMood.sleepy : HangmanMood.happy,
     );

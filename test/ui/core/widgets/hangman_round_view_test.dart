@@ -12,7 +12,7 @@ import 'package:hangman/ui/core/widgets/hangman_round_view.dart';
 import 'package:hangman/ui/core/widgets/misses_left.dart';
 import 'package:hangman/ui/core/widgets/word_slots.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
-import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -248,7 +248,7 @@ void main() {
       await press(tester, k, c);
     }
 
-    final drawing = tester.widget<BlockHangman>(find.byType(BlockHangman));
+    final drawing = tester.widget<HangmanDrawing>(find.byType(HangmanDrawing));
     expect((drawing.stage, drawing.mood), (12, HangmanMood.sleepy));
   });
 
@@ -260,7 +260,7 @@ void main() {
 
     expect(
       tester.getRect(find.text('score')).bottom,
-      lessThanOrEqualTo(tester.getRect(find.byType(BlockHangman)).top),
+      lessThanOrEqualTo(tester.getRect(find.byType(HangmanDrawing)).top),
     );
   });
 
@@ -291,7 +291,7 @@ void main() {
     );
     expect(
       tester.getRect(find.byType(MissesLeft)).bottom,
-      lessThanOrEqualTo(tester.getRect(find.byType(BlockHangman)).top),
+      lessThanOrEqualTo(tester.getRect(find.byType(HangmanDrawing)).top),
     );
   });
 

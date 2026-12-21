@@ -7,7 +7,7 @@ import 'package:hangman/ui/core/view_models/theme_view_model.dart';
 import 'package:hangman/ui/core/widgets/theme_button.dart';
 import 'package:hangman/ui/core/widgets/theme_panel.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
-import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/ui/home/widgets/mode_buttons.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
@@ -55,7 +55,7 @@ void main() {
     await tester.pumpWidget(home());
 
     expect(find.text('Ahorcado'), findsOneWidget);
-    expect(find.byType(BlockHangman), findsOneWidget);
+    expect(find.byType(HangmanDrawing), findsOneWidget);
     expect(find.text('1 jugador'), findsOneWidget);
     expect(find.text('2 jugadores'), findsOneWidget);
   });
@@ -109,7 +109,7 @@ void main() {
     setWindowSize(tester, expanded);
     await tester.pumpWidget(home());
 
-    final illustration = tester.getRect(find.byType(BlockHangman));
+    final illustration = tester.getRect(find.byType(HangmanDrawing));
     final title = tester.getRect(find.text('Ahorcado'));
     expect(illustration.right, lessThanOrEqualTo(title.left));
     final one = tester.getRect(find.byKey(ModeButtons.onePlayerKey));
@@ -231,7 +231,7 @@ void main() {
       for (final text in ['Ahorcado', '1 jugador', '2 jugadores']) {
         expect(find.text(text).hitTestable(), findsOneWidget);
       }
-      expect(find.byType(BlockHangman), findsOneWidget);
+      expect(find.byType(HangmanDrawing), findsOneWidget);
     });
 
     testWidgets('iPhone 16 $name: no control under the island or indicator', (
@@ -249,7 +249,7 @@ void main() {
       setPhone(tester, size, padding);
       await tester.pumpWidget(home());
 
-      final drawing = tester.getSize(find.byType(BlockHangman));
+      final drawing = tester.getSize(find.byType(HangmanDrawing));
       expect(drawing.height, greaterThan(size.height * 0.3));
     });
   }
@@ -263,7 +263,7 @@ void main() {
 
     final two = tester.getRect(find.byKey(ModeButtons.twoPlayersKey));
     expect(two.bottom, greaterThan(size.height * 0.85));
-    final drawing = tester.getRect(find.byType(BlockHangman));
+    final drawing = tester.getRect(find.byType(HangmanDrawing));
     expect(
       drawing.bottom,
       lessThan(tester.getRect(find.byKey(ModeButtons.onePlayerKey)).top),
@@ -277,7 +277,7 @@ void main() {
       setPhone(tester, size, padding);
       await tester.pumpWidget(home());
 
-      final drawing = tester.getRect(find.byType(BlockHangman));
+      final drawing = tester.getRect(find.byType(HangmanDrawing));
       final one = tester.getRect(find.byKey(ModeButtons.onePlayerKey));
       expect(drawing.right, lessThanOrEqualTo(one.left));
     },
