@@ -140,6 +140,12 @@ abstract class AppLocalizations {
   /// **'Un monstruito lila con cuernos y sonriente, junto a una horca de bloques de colores'**
   String get hangmanIllustration;
 
+  /// Screen-reader description of the home illustration with the Papel theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un niño sonriente, junto a una horca de tiras de papel sobre la hierba'**
+  String get hangmanIllustrationPaper;
+
   /// Title of the difficulty picker.
   ///
   /// In es, this message translates to:
@@ -510,6 +516,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Bloques'**
   String get themeBlocks;
+
+  /// Name of the Papel theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Papel'**
+  String get themePaper;
 
   /// Label of the theme button and title of its panel.
   ///

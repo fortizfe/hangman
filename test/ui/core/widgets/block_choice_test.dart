@@ -7,6 +7,7 @@ import 'package:hangman/ui/core/widgets/block_pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/test_app.dart';
+import '../../../helpers/themes.dart';
 
 void main() {
   late List<int> chosen;
@@ -136,10 +137,7 @@ void main() {
     expect(chosen, [5]);
   });
 
-  for (final (name, theme) in [
-    ('light', AppTheme.light()),
-    ('dark', AppTheme.dark()),
-  ]) {
+  for (final (name, theme) in [...allThemes]) {
     testWidgets('$name: meets the a11y guidelines', (tester) async {
       await tester.pumpWidget(choice(theme: theme));
 

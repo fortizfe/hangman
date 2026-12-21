@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
+import '../theme/app_shape.dart';
 import '../theme/app_spacing.dart';
 import 'block_pressable.dart';
 
@@ -28,7 +29,8 @@ class BlockChoice<T> extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
-    const radius = BorderRadius.all(Radius.circular(AppSpacing.radiusControl));
+    final shape = AppShape.of(context);
+    final radius = BorderRadius.circular(shape.radiusControl);
 
     Widget option(T value, String text) {
       final chosen = value == selected;
@@ -52,12 +54,9 @@ class BlockChoice<T> extends StatelessWidget {
                 foregroundColor: WidgetStatePropertyAll(foreground),
                 textStyle: WidgetStatePropertyAll(theme.textTheme.labelLarge),
                 side: WidgetStatePropertyAll(
-                  BorderSide(
-                    color: palette.outline,
-                    width: AppSpacing.outlineWidth,
-                  ),
+                  BorderSide(color: palette.outline, width: shape.outlineWidth),
                 ),
-                shape: const WidgetStatePropertyAll(
+                shape: WidgetStatePropertyAll(
                   RoundedRectangleBorder(borderRadius: radius),
                 ),
                 splashFactory: NoSplash.splashFactory,

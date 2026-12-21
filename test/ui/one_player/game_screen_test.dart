@@ -6,10 +6,9 @@ import 'package:hangman/domain/models/letter_state.dart';
 import 'package:hangman/domain/models/sound_effect.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
-import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
-import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
 import 'package:hangman/ui/one_player/widgets/hint_button.dart';
@@ -27,6 +26,7 @@ import '../../helpers/announcements.dart';
 import '../../helpers/devices.dart';
 import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/test_app.dart';
+import '../../helpers/themes.dart';
 
 const oso = Word(text: 'oso', category: 'Animales');
 const pan = Word(text: 'pan', category: 'Comida');
@@ -96,7 +96,10 @@ void main() {
       expect(find.text('Te quedan 12 fallos'), findsOneWidget);
       expect(find.byType(LetterKey), findsNWidgets(27));
       expect(key('Ñ'), findsOneWidget);
-      expect(tester.widget<BlockHangman>(find.byType(BlockHangman)).stage, 0);
+      expect(
+        tester.widget<HangmanDrawing>(find.byType(HangmanDrawing)).stage,
+        0,
+      );
       expect(repository.requests, [('es', Difficulty.easy)]);
     });
 
@@ -162,7 +165,9 @@ void main() {
       expect(find.text('Pista: Animales'), findsOneWidget);
       expect(find.byType(HintButton), findsNothing);
       expect(find.text('Te quedan 8 fallos'), findsOneWidget);
-      final drawing = tester.widget<BlockHangman>(find.byType(BlockHangman));
+      final drawing = tester.widget<HangmanDrawing>(
+        find.byType(HangmanDrawing),
+      );
       expect(drawing.stage, greaterThan(0));
       expect(player.played, [SoundEffect.miss]);
       expect(announcements, ['Pista: Animales. Te quedan 8 fallos']);
@@ -270,10 +275,7 @@ void main() {
         expectControlsInside(tester, phone.$1, phone.$2);
       });
 
-      for (final (themeName, theme) in [
-        ('light', AppTheme.light()),
-        ('dark', AppTheme.dark()),
-      ]) {
+      for (final (themeName, theme) in [...allThemes]) {
         testWidgets('iPhone 16 $name $themeName: meets the a11y guidelines', (
           tester,
         ) async {
@@ -357,7 +359,10 @@ void main() {
       await tapKey(tester, 'Z');
 
       expect(find.text('Te quedan 11 fallos'), findsOneWidget);
-      expect(tester.widget<BlockHangman>(find.byType(BlockHangman)).stage, 1);
+      expect(
+        tester.widget<HangmanDrawing>(find.byType(HangmanDrawing)).stage,
+        1,
+      );
       expect(tester.getSemantics(key('Z')).value, 'fallo');
     });
 
@@ -488,7 +493,9 @@ void main() {
 
       expect(find.text('¡Casi!'), findsOneWidget);
       expect(find.text('La palabra era OSO'), findsOneWidget);
-      final drawing = tester.widget<BlockHangman>(find.byType(BlockHangman));
+      final drawing = tester.widget<HangmanDrawing>(
+        find.byType(HangmanDrawing),
+      );
       expect((drawing.stage, drawing.mood), (12, HangmanMood.sleepy));
     });
 
@@ -614,7 +621,7 @@ void main() {
     final misses = tester.getRect(find.byType(MissesLeft));
     expect(
       misses.left,
-      greaterThanOrEqualTo(tester.getRect(find.byType(BlockHangman)).right),
+      greaterThanOrEqualTo(tester.getRect(find.byType(HangmanDrawing)).right),
     );
     expect(
       misses.bottom,
@@ -625,7 +632,7 @@ void main() {
   testWidgets('expanded: drawing beside the game', (tester) async {
     await start(tester, game(), size: expanded);
 
-    final drawing = tester.getRect(find.byType(BlockHangman));
+    final drawing = tester.getRect(find.byType(HangmanDrawing));
     final keyboardKey = tester.getRect(key('A'));
     expect(drawing.right, lessThanOrEqualTo(keyboardKey.left));
   });
@@ -699,7 +706,7 @@ void main() {
         for (final finder in [
           find.text('Salir'),
           find.byType(MissesLeft),
-          find.byType(BlockHangman),
+          find.byType(HangmanDrawing),
           find.byType(WordSlots),
           key('A'),
           key('Z'),
@@ -714,10 +721,7 @@ void main() {
         expectControlsInside(tester, phone.$1, phone.$2);
       });
 
-      for (final (themeName, theme) in [
-        ('light', AppTheme.light()),
-        ('dark', AppTheme.dark()),
-      ]) {
+      for (final (themeName, theme) in [...allThemes]) {
         testWidgets('$name $themeName: meets the a11y guidelines', (
           tester,
         ) async {
@@ -740,7 +744,7 @@ void main() {
 
       final bar = tester.getRect(find.byType(SoundToggleButton));
       final misses = rectOf(tester, MissesLeft);
-      final drawing = rectOf(tester, BlockHangman);
+      final drawing = rectOf(tester, HangmanDrawing);
       final word = rectOf(tester, WordSlots);
       final keyboard = rectOf(tester, LetterKeyboard);
       expect(misses.top, greaterThanOrEqualTo(bar.bottom));
@@ -772,7 +776,7 @@ void main() {
     ) async {
       await startPhone(tester, iPhoneLandscape);
 
-      final drawing = rectOf(tester, BlockHangman);
+      final drawing = rectOf(tester, HangmanDrawing);
       expect(
         drawing.right,
         lessThanOrEqualTo(rectOf(tester, LetterKeyboard).left),
@@ -856,65 +860,87 @@ void main() {
       expectControlsInside(tester, device.$2, device.$3);
     }
 
-    for (final device in supportedDevices) {
-      final name = device.$1;
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in supportedDevices) {
+        final name = '$layoutName ${device.$1}';
 
-      testWidgets('$name: easy, a 12-letter word, fits', (tester) async {
-        await open(tester, device, game(words: const [rompecabezas]));
-        expect(find.text('Pista: Juguetes'), findsOneWidget);
-        expectFits(tester, device);
-      });
+        testWidgets('$name: easy, a 12-letter word, fits', (tester) async {
+          await open(
+            tester,
+            device,
+            game(theme: layoutTheme, words: const [rompecabezas]),
+          );
+          expect(find.text('Pista: Juguetes'), findsOneWidget);
+          expectFits(tester, device);
+        });
 
-      testWidgets('$name: medium fits before and after the hint', (
-        tester,
-      ) async {
-        await open(
+        testWidgets('$name: medium fits before and after the hint', (
           tester,
-          device,
-          game(words: const [rompecabezas], difficulty: Difficulty.medium),
-        );
-        expectFits(tester, device);
+        ) async {
+          await open(
+            tester,
+            device,
+            game(
+              theme: layoutTheme,
+              words: const [rompecabezas],
+              difficulty: Difficulty.medium,
+            ),
+          );
+          expectFits(tester, device);
 
-        await tester.tap(find.byType(HintButton));
-        await tester.pumpAndSettle();
-        expect(find.text('Pista: Juguetes'), findsOneWidget);
-        expectFits(tester, device);
-      });
+          await tester.tap(find.byType(HintButton));
+          await tester.pumpAndSettle();
+          expect(find.text('Pista: Juguetes'), findsOneWidget);
+          expectFits(tester, device);
+        });
 
-      testWidgets('$name: hard, lost, the end panel fits', (tester) async {
-        await open(
-          tester,
-          device,
-          game(words: const [rompecabezas], difficulty: Difficulty.hard),
-        );
-        expectFits(tester, device);
-        for (final letter in 'DFGHIJ'.split('')) {
-          await tapKey(tester, letter);
-        }
+        testWidgets('$name: hard, lost, the end panel fits', (tester) async {
+          await open(
+            tester,
+            device,
+            game(
+              theme: layoutTheme,
+              words: const [rompecabezas],
+              difficulty: Difficulty.hard,
+            ),
+          );
+          expectFits(tester, device);
+          for (final letter in 'DFGHIJ'.split('')) {
+            await tapKey(tester, letter);
+          }
 
-        expect(find.byType(LetterKeyboard), findsNothing);
-        expectFits(tester, device);
-      });
+          expect(find.byType(LetterKeyboard), findsNothing);
+          expectFits(tester, device);
+        });
 
-      testWidgets('$name: won, the end panel fits', (tester) async {
-        await open(tester, device, game(words: const [rompecabezas]));
-        for (final letter in 'ROMPECABZS'.split('')) {
-          await tapKey(tester, letter);
-        }
+        testWidgets('$name: won, the end panel fits', (tester) async {
+          await open(
+            tester,
+            device,
+            game(theme: layoutTheme, words: const [rompecabezas]),
+          );
+          for (final letter in 'ROMPECABZS'.split('')) {
+            await tapKey(tester, letter);
+          }
 
-        expect(find.byType(LetterKeyboard), findsNothing);
-        expectFits(tester, device);
-      });
+          expect(find.byType(LetterKeyboard), findsNothing);
+          expectFits(tester, device);
+        });
 
-      testWidgets('$name: in English, fits', (tester) async {
-        await open(
-          tester,
-          device,
-          game(words: const [rompecabezas], locale: const Locale('en')),
-        );
-        expect(find.byType(LetterKey), findsNWidgets(26));
-        expectFits(tester, device);
-      });
+        testWidgets('$name: in English, fits', (tester) async {
+          await open(
+            tester,
+            device,
+            game(
+              theme: layoutTheme,
+              words: const [rompecabezas],
+              locale: const Locale('en'),
+            ),
+          );
+          expect(find.byType(LetterKey), findsNWidgets(26));
+          expectFits(tester, device);
+        });
+      }
     }
 
     testWidgets('iPhone 16: keys and misses left as before', (tester) async {
@@ -945,16 +971,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester.getSize(find.byType(BlockHangman)).height,
+        tester.getSize(find.byType(HangmanDrawing)).height,
         greaterThanOrEqualTo(112),
       );
     });
 
     for (final device in [supportedPortrait.first, supportedLandscape.first]) {
-      for (final (themeName, theme) in [
-        ('light', AppTheme.light()),
-        ('dark', AppTheme.dark()),
-      ]) {
+      for (final (themeName, theme) in [...allThemes]) {
         testWidgets('${device.$1} $themeName: meets the a11y guidelines', (
           tester,
         ) async {
@@ -990,12 +1013,20 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    for (final device in belowRange) {
-      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
-        await open(tester, device, game(words: const [rompecabezas]));
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in belowRange) {
+        testWidgets('$layoutName ${device.$1}, below the range: no overflow', (
+          tester,
+        ) async {
+          await open(
+            tester,
+            device,
+            game(theme: layoutTheme, words: const [rompecabezas]),
+          );
 
-        expect(tester.takeException(), isNull);
-      });
+          expect(tester.takeException(), isNull);
+        });
+      }
     }
   });
 }

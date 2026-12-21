@@ -28,6 +28,10 @@
   "@hangmanIllustration": {
     "description": "Screen-reader description of the home illustration."
   },
+  "hangmanIllustrationPaper": "Un niño sonriente, junto a una horca de tiras de papel sobre la hierba",
+  "@hangmanIllustrationPaper": {
+    "description": "Screen-reader description of the home illustration with the Papel theme."
+  },
   "chooseDifficulty": "Elige la dificultad",
   "@chooseDifficulty": {
     "description": "Title of the difficulty picker."
@@ -398,6 +402,10 @@
   "themeBlocks": "Bloques",
   "@themeBlocks": {
     "description": "Name of the Bloques theme in the theme picker."
+  },
+  "themePaper": "Papel",
+  "@themePaper": {
+    "description": "Name of the Papel theme in the theme picker."
   },
   "theme": "Tema",
   "@theme": {

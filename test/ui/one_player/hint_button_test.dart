@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
-import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/widgets/block_pressable.dart';
 import 'package:hangman/ui/one_player/widgets/hint_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/test_app.dart';
+import '../../helpers/themes.dart';
 
 void main() {
   Widget button({required bool enabled, VoidCallback? onPressed}) => Center(
@@ -88,10 +88,7 @@ void main() {
     expect(find.text('Only 1 miss left'), findsOneWidget);
   });
 
-  for (final (name, theme) in [
-    ('light', AppTheme.light()),
-    ('dark', AppTheme.dark()),
-  ]) {
+  for (final (name, theme) in [...allThemes]) {
     for (final enabled in [true, false]) {
       testWidgets('$name, enabled: $enabled: meets the a11y guidelines', (
         tester,

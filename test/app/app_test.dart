@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hangman/app/app.dart';
 import 'package:hangman/data/repositories/sound_repository.dart';
+import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_theme_style.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/view_models/theme_view_model.dart';
@@ -82,6 +84,37 @@ void main() {
         );
       },
     );
+
+    testWidgets('picking Papel changes the whole app: palette, font, screens', (
+      tester,
+    ) async {
+      final themeViewModel = ThemeViewModel();
+      await pumpApp(tester, const [
+        Locale('es'),
+      ], themeViewModel: themeViewModel);
+      ThemeData theme(Type screen) =>
+          Theme.of(tester.element(find.byType(screen)));
+      expect(theme(HomeScreen).extension<AppPalette>(), AppPalette.light);
+
+      themeViewModel.selectStyle(AppThemeStyle.paper);
+      await tester.pumpAndSettle();
+      expect(theme(HomeScreen).extension<AppPalette>(), AppPalette.paperLight);
+      expect(theme(HomeScreen).textTheme.bodyLarge!.fontFamily, 'Baloo 2');
+
+      await tester.tap(find.text('1 jugador'));
+      await tester.pumpAndSettle();
+      expect(
+        theme(DifficultyScreen).extension<AppPalette>(),
+        AppPalette.paperLight,
+      );
+
+      themeViewModel.selectMode(ThemeMode.dark);
+      await tester.pumpAndSettle();
+      expect(
+        theme(DifficultyScreen).extension<AppPalette>(),
+        AppPalette.paperDark,
+      );
+    });
 
     testWidgets('Auto follows the system again', (tester) async {
       final themeViewModel = ThemeViewModel()..selectMode(ThemeMode.dark);

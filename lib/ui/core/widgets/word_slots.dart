@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
-import '../theme/app_spacing.dart';
+import '../theme/app_shape.dart';
 import '../theme/motion_tokens.dart';
 
 /// One slot per letter, underlined with the drawing's round marker stroke;
@@ -85,6 +85,7 @@ class WordSlots extends StatelessWidget {
     required AppPalette palette,
     required Duration fade,
   }) {
+    final shape = AppShape.of(context);
     final text = Center(
       child: AnimatedSwitcher(
         duration: fade,
@@ -102,11 +103,8 @@ class WordSlots extends StatelessWidget {
         key: missedKey(index),
         decoration: BoxDecoration(
           color: palette.muted,
-          border: Border.all(
-            color: palette.outline,
-            width: AppSpacing.outlineWidth,
-          ),
-          borderRadius: BorderRadius.circular(AppSpacing.radiusControl / 2),
+          border: Border.all(color: palette.outline, width: shape.outlineWidth),
+          borderRadius: BorderRadius.circular(shape.radiusControl / 2),
         ),
         child: Padding(padding: const EdgeInsets.all(2), child: text),
       );

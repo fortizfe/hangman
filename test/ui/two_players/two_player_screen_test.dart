@@ -2,14 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/domain/models/sound_effect.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
-import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/block_panel.dart';
 import 'package:hangman/ui/two_players/widgets/exit_match_dialog.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/two_players/widgets/score_card.dart';
 import 'package:hangman/ui/two_players/widgets/scoreboard.dart';
-import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
@@ -20,6 +19,7 @@ import '../../helpers/devices.dart';
 import '../../helpers/fake_sound_effect_player.dart';
 import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/test_app.dart';
+import '../../helpers/themes.dart';
 
 const compact = Size(390, 844);
 const expanded = Size(1280, 800);
@@ -432,10 +432,7 @@ void main() {
       expect(hasFocus(tester, 'Salir'), isTrue);
     });
 
-    for (final (name, theme) in [
-      ('light', AppTheme.light()),
-      ('dark', AppTheme.dark()),
-    ]) {
+    for (final (name, theme) in [...allThemes]) {
       testWidgets('$name: the dialog meets the a11y guidelines', (
         tester,
       ) async {
@@ -688,17 +685,20 @@ void main() {
       expectControlsInside(tester, device.$2, device.$3);
     }
 
-    for (final device in supportedDevices) {
-      testWidgets('${device.$1}: a 12-letter word and the round over fit', (
-        tester,
-      ) async {
-        await guessOn(tester, device);
-        expectFits(tester, device);
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in supportedDevices) {
+        testWidgets(
+          '$layoutName ${device.$1}: a 12-letter word and the round over fit',
+          (tester) async {
+            await guessOn(tester, device, theme: layoutTheme);
+            expectFits(tester, device);
 
-        await guess(tester, 'ROMPECABZS');
-        expect(find.text('Siguiente ronda'), findsOneWidget);
-        expectFits(tester, device);
-      });
+            await guess(tester, 'ROMPECABZS');
+            expect(find.text('Siguiente ronda'), findsOneWidget);
+            expectFits(tester, device);
+          },
+        );
+      }
     }
 
     testWidgets('360×540: the scoreboard in one row, the drawing ≥ 112 px', (
@@ -708,7 +708,7 @@ void main() {
 
       expect(tester.widget<Scoreboard>(find.byType(Scoreboard)).oneRow, isTrue);
       expect(
-        tester.getSize(find.byType(BlockHangman)).height,
+        tester.getSize(find.byType(HangmanDrawing)).height,
         greaterThanOrEqualTo(112),
       );
     });
@@ -727,10 +727,7 @@ void main() {
     });
 
     for (final device in [supportedPortrait.first, supportedLandscape.first]) {
-      for (final (themeName, theme) in [
-        ('light', AppTheme.light()),
-        ('dark', AppTheme.dark()),
-      ]) {
+      for (final (themeName, theme) in [...allThemes]) {
         testWidgets('${device.$1} $themeName: meets the a11y guidelines', (
           tester,
         ) async {
@@ -767,12 +764,16 @@ void main() {
       });
     }
 
-    for (final device in belowRange) {
-      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
-        await guessOn(tester, device);
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in belowRange) {
+        testWidgets('$layoutName ${device.$1}, below the range: no overflow', (
+          tester,
+        ) async {
+          await guessOn(tester, device, theme: layoutTheme);
 
-        expect(tester.takeException(), isNull);
-      });
+          expect(tester.takeException(), isNull);
+        });
+      }
     }
   });
 
@@ -815,39 +816,48 @@ void main() {
       matching: find.text(text),
     );
 
-    for (final device in supportedDevices) {
-      testWidgets('${device.$1}: writing and hand-off fit', (tester) async {
-        await open(tester, device);
-        expectFits(tester, device, 'writing');
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in supportedDevices) {
+        testWidgets('$layoutName ${device.$1}: writing and hand-off fit', (
+          tester,
+        ) async {
+          await open(tester, device, theme: layoutTheme);
+          expectFits(tester, device, 'writing');
 
-        await write(tester, 'osos');
-        expect(find.text('Estoy listo/a'), findsOneWidget);
-        expectFits(tester, device, 'hand-off');
-      });
+          await write(tester, 'osos');
+          expect(find.text('Estoy listo/a'), findsOneWidget);
+          expectFits(tester, device, 'hand-off');
+        });
 
-      testWidgets('${device.$1}: the match over fits', (tester) async {
-        await open(tester, device);
-        await playMatch(tester);
+        testWidgets('$layoutName ${device.$1}: the match over fits', (
+          tester,
+        ) async {
+          await open(tester, device, theme: layoutTheme);
+          await playMatch(tester);
 
-        expectFits(tester, device, 'match over');
-      });
+          expectFits(tester, device, 'match over');
+        });
 
-      testWidgets('${device.$1}: the exit dialog fits', (tester) async {
-        await open(tester, device);
-        await openExit(tester);
+        testWidgets('$layoutName ${device.$1}: the exit dialog fits', (
+          tester,
+        ) async {
+          await open(tester, device, theme: layoutTheme);
+          await openExit(tester);
 
-        expect(tester.takeException(), isNull);
-        expectNoScroll(tester);
-        final window = Offset.zero & device.$2;
-        for (final text in ['Seguir jugando', 'Salir']) {
-          final rect = tester.getRect(dialogButton(text));
-          expect(
-            window.contains(rect.topLeft) && window.contains(rect.bottomRight),
-            isTrue,
-            reason: text,
-          );
-        }
-      });
+          expect(tester.takeException(), isNull);
+          expectNoScroll(tester);
+          final window = Offset.zero & device.$2;
+          for (final text in ['Seguir jugando', 'Salir']) {
+            final rect = tester.getRect(dialogButton(text));
+            expect(
+              window.contains(rect.topLeft) &&
+                  window.contains(rect.bottomRight),
+              isTrue,
+              reason: text,
+            );
+          }
+        });
+      }
     }
 
     testWidgets('640×320: the hand-off drops its icon', (tester) async {
@@ -903,10 +913,7 @@ void main() {
     });
 
     for (final device in [supportedPortrait.first, supportedLandscape.first]) {
-      for (final (themeName, theme) in [
-        ('light', AppTheme.light()),
-        ('dark', AppTheme.dark()),
-      ]) {
+      for (final (themeName, theme) in [...allThemes]) {
         testWidgets('${device.$1} $themeName: hand-off and dialog meet the '
             'a11y guidelines', (tester) async {
           await open(tester, device, theme: theme);
@@ -919,14 +926,18 @@ void main() {
       }
     }
 
-    for (final device in belowRange) {
-      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
-        await open(tester, device);
-        await write(tester, 'osos');
-        await openExit(tester);
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in belowRange) {
+        testWidgets('$layoutName ${device.$1}, below the range: no overflow', (
+          tester,
+        ) async {
+          await open(tester, device, theme: layoutTheme);
+          await write(tester, 'osos');
+          await openExit(tester);
 
-        expect(tester.takeException(), isNull);
-      });
+          expect(tester.takeException(), isNull);
+        });
+      }
     }
   });
 }

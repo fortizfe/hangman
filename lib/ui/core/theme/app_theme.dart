@@ -1,27 +1,62 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_palette.dart';
+import 'app_shape.dart';
 import 'app_spacing.dart';
+import 'paper_drawing_palette.dart';
 
-/// Builds the Bloques light and dark [ThemeData].
+/// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks)
+/// and of Papel (Baloo 2, thin cut-paper pieces).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
+  static const paperFontFamily = 'Baloo 2';
 
-  static ThemeData light() => _build(AppPalette.light, Brightness.light);
+  static ThemeData light() => _build(
+    AppPalette.light,
+    Brightness.light,
+    shape: AppShape.blocks,
+    family: fontFamily,
+    titleWeight: FontWeight.w700,
+  );
 
-  static ThemeData dark() => _build(AppPalette.dark, Brightness.dark);
+  static ThemeData dark() => _build(
+    AppPalette.dark,
+    Brightness.dark,
+    shape: AppShape.blocks,
+    family: fontFamily,
+    titleWeight: FontWeight.w700,
+  );
 
-  static TextStyle _fredoka(
+  static ThemeData paperLight() => _build(
+    AppPalette.paperLight,
+    Brightness.light,
+    shape: AppShape.paper,
+    family: paperFontFamily,
+    titleWeight: FontWeight.w800,
+    drawing: PaperDrawingPalette.light,
+  );
+
+  static ThemeData paperDark() => _build(
+    AppPalette.paperDark,
+    Brightness.dark,
+    shape: AppShape.paper,
+    family: paperFontFamily,
+    titleWeight: FontWeight.w800,
+    drawing: PaperDrawingPalette.dark,
+  );
+
+  static TextStyle _text(
+    String family,
     double size,
     FontWeight weight, {
     double? height,
     double letterSpacing = 0,
   }) {
     return TextStyle(
-      fontFamily: fontFamily,
+      fontFamily: family,
       fontSize: size,
       fontWeight: weight,
-      // Fredoka ships as a variable font: drive its weight axis explicitly.
+      // Both fonts ship as variable fonts: drive the weight axis explicitly.
       fontVariations: [FontVariation.weight(weight.value.toDouble())],
       height: height,
       letterSpacing: letterSpacing,
@@ -31,21 +66,42 @@ abstract final class AppTheme {
   /// Contour of blocks and controls (buttons, pickers, keys): 3 px of
   /// outline, or of the focus ring while focused. A picker resolves it once for
   /// the whole group, so its chosen option is marked with a check icon.
-  static WidgetStateProperty<BorderSide> controlSide(AppPalette p) =>
-      WidgetStateProperty.resolveWith(
-        (states) => BorderSide(
-          color: states.contains(WidgetState.focused) ? p.focusRing : p.outline,
-          width: AppSpacing.outlineWidth,
-        ),
-      );
+  static WidgetStateProperty<BorderSide> controlSide(
+    AppPalette p,
+    AppShape shape,
+  ) => WidgetStateProperty.resolveWith(
+    (states) => BorderSide(
+      color: states.contains(WidgetState.focused) ? p.focusRing : p.outline,
+      width: shape.outlineWidth,
+    ),
+  );
 
-  static OutlineInputBorder _inputBorder(Color color, double width) =>
+  static OutlineInputBorder _inputBorder(Color color, AppShape shape) =>
       OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusControl),
-        borderSide: BorderSide(color: color, width: width),
+        borderRadius: BorderRadius.circular(shape.radiusControl),
+        borderSide: BorderSide(color: color, width: shape.outlineWidth),
       );
 
-  static ThemeData _build(AppPalette p, Brightness brightness) {
+  static ThemeData _build(
+    AppPalette p,
+    Brightness brightness, {
+    required AppShape shape,
+    required String family,
+    required FontWeight titleWeight,
+    PaperDrawingPalette? drawing,
+  }) {
+    TextStyle text(
+      double size,
+      FontWeight weight, {
+      double? height,
+      double letterSpacing = 0,
+    }) => _text(
+      family,
+      size,
+      weight,
+      height: height,
+      letterSpacing: letterSpacing,
+    );
     final scheme = ColorScheme(
       brightness: brightness,
       primary: p.accent,
@@ -61,34 +117,24 @@ abstract final class AppTheme {
     );
 
     final textTheme = TextTheme(
-      displaySmall: _fredoka(
-        44,
-        FontWeight.w700,
-        height: 1.1,
-        letterSpacing: -0.4,
-      ),
-      displayMedium: _fredoka(
-        56,
-        FontWeight.w700,
-        height: 1.05,
-        letterSpacing: -0.5,
-      ),
-      headlineMedium: _fredoka(32, FontWeight.w600, height: 1.2),
-      headlineSmall: _fredoka(24, FontWeight.w600, height: 1.2),
-      titleLarge: _fredoka(22, FontWeight.w600, height: 1.2),
-      titleMedium: _fredoka(17, FontWeight.w500, height: 1.3),
-      bodyLarge: _fredoka(17, FontWeight.w400, height: 1.4),
-      bodyMedium: _fredoka(15, FontWeight.w400, height: 1.4),
-      labelLarge: _fredoka(17, FontWeight.w600),
+      displaySmall: text(44, titleWeight, height: 1.1, letterSpacing: -0.4),
+      displayMedium: text(56, titleWeight, height: 1.05, letterSpacing: -0.5),
+      headlineMedium: text(32, FontWeight.w600, height: 1.2),
+      headlineSmall: text(24, FontWeight.w600, height: 1.2),
+      titleLarge: text(22, FontWeight.w600, height: 1.2),
+      titleMedium: text(17, FontWeight.w500, height: 1.3),
+      bodyLarge: text(17, FontWeight.w400, height: 1.4),
+      bodyMedium: text(15, FontWeight.w400, height: 1.4),
+      labelLarge: text(17, FontWeight.w600),
     ).apply(bodyColor: p.ink, displayColor: p.ink);
 
     return ThemeData(
       brightness: brightness,
       colorScheme: scheme,
-      fontFamily: fontFamily,
+      fontFamily: family,
       textTheme: textTheme,
       scaffoldBackgroundColor: p.background,
-      extensions: [p],
+      extensions: [p, shape, ?drawing],
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
           minimumSize: const WidgetStatePropertyAll(
@@ -98,14 +144,12 @@ abstract final class AppTheme {
           foregroundColor: WidgetStatePropertyAll(p.onAccent),
           textStyle: WidgetStatePropertyAll(textTheme.titleLarge),
           elevation: const WidgetStatePropertyAll(0),
-          shape: const WidgetStatePropertyAll(
+          shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(
-                Radius.circular(AppSpacing.radiusButton),
-              ),
+              borderRadius: BorderRadius.circular(shape.radiusButton),
             ),
           ),
-          side: controlSide(p),
+          side: controlSide(p, shape),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -117,10 +161,10 @@ abstract final class AppTheme {
         counterStyle: textTheme.bodyMedium?.copyWith(color: p.ink),
         errorStyle: textTheme.bodyMedium?.copyWith(color: p.error),
         errorMaxLines: 3,
-        enabledBorder: _inputBorder(p.outline, AppSpacing.outlineWidth),
-        focusedBorder: _inputBorder(p.focusRing, AppSpacing.outlineWidth),
-        errorBorder: _inputBorder(p.error, AppSpacing.outlineWidth),
-        focusedErrorBorder: _inputBorder(p.error, AppSpacing.outlineWidth),
+        enabledBorder: _inputBorder(p.outline, shape),
+        focusedBorder: _inputBorder(p.focusRing, shape),
+        errorBorder: _inputBorder(p.error, shape),
+        focusedErrorBorder: _inputBorder(p.error, shape),
       ),
       focusColor: p.focusRing.withValues(alpha: 0.24),
       // Dialogs draw their own block (BlockPanel) with its outline and shadow.

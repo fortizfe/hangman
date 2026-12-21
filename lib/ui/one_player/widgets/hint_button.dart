@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
+import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/block_pressable.dart';
 
@@ -18,7 +19,8 @@ class HintButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final palette = Theme.of(context).extension<AppPalette>()!;
-    const radius = BorderRadius.all(Radius.circular(AppSpacing.radiusControl));
+    final shape = AppShape.of(context);
+    final radius = BorderRadius.circular(shape.radiusControl);
     final (background, foreground) = enabled
         ? (palette.sunflower, palette.onPiece)
         : (palette.muted, palette.ink);
@@ -38,12 +40,12 @@ class HintButton extends StatelessWidget {
             Theme.of(context).textTheme.titleMedium,
           ),
           splashFactory: NoSplash.splashFactory,
-          shape: const WidgetStatePropertyAll(
+          shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(borderRadius: radius),
           ),
           // Always the outline: focus shows as BlockPressable's ring.
           side: WidgetStatePropertyAll(
-            BorderSide(color: palette.outline, width: AppSpacing.outlineWidth),
+            BorderSide(color: palette.outline, width: shape.outlineWidth),
           ),
         ),
         icon: Icon(enabled ? Icons.lightbulb_rounded : Icons.block_rounded),

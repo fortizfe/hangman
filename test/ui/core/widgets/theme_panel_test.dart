@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/safe_area_matchers.dart';
 import '../../../helpers/test_app.dart';
+import '../../../helpers/themes.dart';
 
 const _otherStyle = AppThemeStyle(
   label: _otherLabel,
@@ -152,13 +153,16 @@ void main() {
   ) async {
     await open(tester, theme: AppTheme.dark());
 
-    final sample = tester.element(find.byType(LetterKey));
-    expect(Theme.of(sample).extension<AppPalette>(), AppPalette.dark);
+    final samples = find.byType(LetterKey).evaluate().toList();
+    expect(Theme.of(samples[0]).extension<AppPalette>(), AppPalette.dark);
+    expect(Theme.of(samples[1]).extension<AppPalette>(), AppPalette.paperDark);
     expect(find.bySemanticsLabel('A'), findsNothing);
-    final keyButton = find.descendant(
-      of: find.byType(LetterKey),
-      matching: find.byType(FilledButton),
-    );
+    final keyButton = find
+        .descendant(
+          of: find.byType(LetterKey),
+          matching: find.byType(FilledButton),
+        )
+        .first;
     await tester.tap(keyButton, warnIfMissed: false);
     expect(tester.takeException(), isNull);
     expect(find.byType(ThemePanel), findsOneWidget);
@@ -252,10 +256,7 @@ void main() {
   });
 
   group('accessibility', () {
-    for (final (name, theme) in [
-      ('light', AppTheme.light()),
-      ('dark', AppTheme.dark()),
-    ]) {
+    for (final (name, theme) in [...allThemes]) {
       testWidgets('$name: targets, labels and contrast', (tester) async {
         setWindowSize(tester, const Size(390, 844));
         await open(tester, theme: theme);
@@ -330,15 +331,37 @@ void main() {
       expectControlsInside(tester, const Size(360, 540), EdgeInsets.zero);
     });
 
-    testWidgets('a phone in landscape puts the groups side by side', (
+    testWidgets('a tall window keeps each title above its options', (
+      tester,
+    ) async {
+      setWindowSize(tester, const Size(820, 1180));
+      await open(tester);
+
+      expect(
+        tester.getBottomLeft(find.text('Estilo')).dy,
+        lessThanOrEqualTo(
+          tester.getTopLeft(find.byType(BlockChoice<AppThemeStyle>)).dy,
+        ),
+      );
+      expectNoScroll(tester);
+    });
+
+    testWidgets('a phone in landscape puts each title beside its options', (
       tester,
     ) async {
       setWindowSize(tester, const Size(640, 320));
       await open(tester);
 
       expect(
-        tester.getTopLeft(find.byType(BlockChoice<ThemeMode>)).dy,
-        tester.getTopLeft(find.byType(BlockChoice<AppThemeStyle>)).dy,
+        tester.getCenter(find.text('Estilo')).dy,
+        closeTo(
+          tester.getCenter(find.byType(BlockChoice<AppThemeStyle>)).dy,
+          1,
+        ),
+      );
+      expect(
+        tester.getCenter(find.text('Modo')).dy,
+        closeTo(tester.getCenter(find.byType(BlockChoice<ThemeMode>)).dy, 1),
       );
       expectNoScroll(tester);
       expectControlsInside(tester, const Size(640, 320), EdgeInsets.zero);

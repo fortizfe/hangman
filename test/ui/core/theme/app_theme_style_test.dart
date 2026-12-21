@@ -5,8 +5,8 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 
 void main() {
-  test('Bloques is the only style for now', () {
-    expect(AppThemeStyle.all, [AppThemeStyle.blocks]);
+  test('the styles to pick from: Bloques first, then Papel', () {
+    expect(AppThemeStyle.all, [AppThemeStyle.blocks, AppThemeStyle.paper]);
   });
 
   test('Bloques builds the light and dark Bloques themes', () {
@@ -23,5 +23,21 @@ void main() {
   test('Bloques is named in both languages', () {
     expect(AppThemeStyle.blocks.label(AppLocalizationsEs()), 'Bloques');
     expect(AppThemeStyle.blocks.label(AppLocalizationsEn()), 'Blocks');
+  });
+
+  test('Papel builds the light and dark Papel themes', () {
+    expect(
+      AppThemeStyle.paper.light().extension<AppPalette>(),
+      AppPalette.paperLight,
+    );
+    expect(
+      AppThemeStyle.paper.dark().extension<AppPalette>(),
+      AppPalette.paperDark,
+    );
+  });
+
+  test('Papel is named in both languages', () {
+    expect(AppThemeStyle.paper.label(AppLocalizationsEs()), 'Papel');
+    expect(AppThemeStyle.paper.label(AppLocalizationsEn()), 'Paper');
   });
 }

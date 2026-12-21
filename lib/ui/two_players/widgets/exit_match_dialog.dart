@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
+import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/block_button.dart';
 import '../../core/widgets/block_panel.dart';
@@ -52,7 +53,7 @@ class ExitMatchDialog extends StatelessWidget {
         ),
         child: BlockPanel(
           color: palette.surface,
-          radius: AppSpacing.radiusButton,
+          radius: AppShape.of(context).radiusButton,
           padding: const EdgeInsets.all(AppSpacing.l),
           child: SingleChildScrollView(
             child: Column(

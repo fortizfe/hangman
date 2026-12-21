@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
+import '../theme/app_shape.dart';
 import '../theme/app_spacing.dart';
 
 /// A toy block that is not pressed (a score card, a dialog, a badge): filled
@@ -11,32 +12,32 @@ class BlockPanel extends StatelessWidget {
     super.key,
     required this.color,
     required this.child,
-    this.radius = AppSpacing.radiusControl,
+    this.radius,
     this.padding = const EdgeInsets.all(AppSpacing.s),
   });
 
   final Color color;
   final Widget child;
-  final double radius;
+
+  /// Corner radius; the shape's control radius if null.
+  final double? radius;
   final EdgeInsetsGeometry padding;
 
   @override
   Widget build(BuildContext context) {
     final palette = Theme.of(context).extension<AppPalette>()!;
+    final shape = AppShape.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: AppSpacing.blockDepth),
+      padding: EdgeInsets.only(bottom: shape.pieceDepth),
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: color,
-          borderRadius: BorderRadius.circular(radius),
-          border: Border.all(
-            color: palette.outline,
-            width: AppSpacing.outlineWidth,
-          ),
+          borderRadius: BorderRadius.circular(radius ?? shape.radiusControl),
+          border: Border.all(color: palette.outline, width: shape.outlineWidth),
           boxShadow: [
             BoxShadow(
               color: palette.shadow,
-              offset: const Offset(0, AppSpacing.blockDepth),
+              offset: Offset(0, shape.pieceDepth),
             ),
           ],
         ),

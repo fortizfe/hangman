@@ -1,13 +1,12 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
-import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/view_models/theme_view_model.dart';
 import 'package:hangman/ui/core/widgets/theme_button.dart';
 import 'package:hangman/ui/core/widgets/theme_panel.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
-import 'package:hangman/ui/core/widgets/block_hangman.dart';
+import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/ui/home/widgets/mode_buttons.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
@@ -17,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/devices.dart';
 import '../../helpers/test_app.dart';
+import '../../helpers/themes.dart';
 
 const compact = Size(390, 844);
 const expanded = Size(1280, 800);
@@ -55,7 +55,7 @@ void main() {
     await tester.pumpWidget(home());
 
     expect(find.text('Ahorcado'), findsOneWidget);
-    expect(find.byType(BlockHangman), findsOneWidget);
+    expect(find.byType(HangmanDrawing), findsOneWidget);
     expect(find.text('1 jugador'), findsOneWidget);
     expect(find.text('2 jugadores'), findsOneWidget);
   });
@@ -109,7 +109,7 @@ void main() {
     setWindowSize(tester, expanded);
     await tester.pumpWidget(home());
 
-    final illustration = tester.getRect(find.byType(BlockHangman));
+    final illustration = tester.getRect(find.byType(HangmanDrawing));
     final title = tester.getRect(find.text('Ahorcado'));
     expect(illustration.right, lessThanOrEqualTo(title.left));
     final one = tester.getRect(find.byKey(ModeButtons.onePlayerKey));
@@ -231,7 +231,7 @@ void main() {
       for (final text in ['Ahorcado', '1 jugador', '2 jugadores']) {
         expect(find.text(text).hitTestable(), findsOneWidget);
       }
-      expect(find.byType(BlockHangman), findsOneWidget);
+      expect(find.byType(HangmanDrawing), findsOneWidget);
     });
 
     testWidgets('iPhone 16 $name: no control under the island or indicator', (
@@ -249,7 +249,7 @@ void main() {
       setPhone(tester, size, padding);
       await tester.pumpWidget(home());
 
-      final drawing = tester.getSize(find.byType(BlockHangman));
+      final drawing = tester.getSize(find.byType(HangmanDrawing));
       expect(drawing.height, greaterThan(size.height * 0.3));
     });
   }
@@ -263,7 +263,7 @@ void main() {
 
     final two = tester.getRect(find.byKey(ModeButtons.twoPlayersKey));
     expect(two.bottom, greaterThan(size.height * 0.85));
-    final drawing = tester.getRect(find.byType(BlockHangman));
+    final drawing = tester.getRect(find.byType(HangmanDrawing));
     expect(
       drawing.bottom,
       lessThan(tester.getRect(find.byKey(ModeButtons.onePlayerKey)).top),
@@ -277,16 +277,13 @@ void main() {
       setPhone(tester, size, padding);
       await tester.pumpWidget(home());
 
-      final drawing = tester.getRect(find.byType(BlockHangman));
+      final drawing = tester.getRect(find.byType(HangmanDrawing));
       final one = tester.getRect(find.byKey(ModeButtons.onePlayerKey));
       expect(drawing.right, lessThanOrEqualTo(one.left));
     },
   );
 
-  for (final (name, theme) in [
-    ('light', AppTheme.light()),
-    ('dark', AppTheme.dark()),
-  ]) {
+  for (final (name, theme) in [...allThemes]) {
     for (final (layout, phone) in [
       ('portrait', iPhonePortrait),
       ('landscape', iPhoneLandscape),
@@ -379,10 +376,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    for (final (themeName, theme) in [
-      ('light', AppTheme.light()),
-      ('dark', AppTheme.dark()),
-    ]) {
+    for (final (themeName, theme) in [...allThemes]) {
       for (final device in supportedDevices) {
         testWidgets('$themeName ${device.$1}: fits without scrolling', (
           tester,
@@ -413,16 +407,20 @@ void main() {
   });
 
   group('in the supported range', () {
-    for (final device in supportedDevices) {
-      testWidgets('${device.$1}: fits without scrolling', (tester) async {
-        setPhone(tester, device.$2, device.$3);
-        await tester.pumpWidget(home());
-        await tester.pumpAndSettle();
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in supportedDevices) {
+        testWidgets('$layoutName ${device.$1}: fits without scrolling', (
+          tester,
+        ) async {
+          setPhone(tester, device.$2, device.$3);
+          await tester.pumpWidget(home(theme: layoutTheme));
+          await tester.pumpAndSettle();
 
-        expect(tester.takeException(), isNull);
-        expectNoScroll(tester);
-        expectControlsInside(tester, device.$2, device.$3);
-      });
+          expect(tester.takeException(), isNull);
+          expectNoScroll(tester);
+          expectControlsInside(tester, device.$2, device.$3);
+        });
+      }
     }
 
     testWidgets('640×320: the title still above the buttons, a bit closer', (
@@ -436,13 +434,17 @@ void main() {
       expect(one.top, greaterThan(title.bottom));
     });
 
-    for (final device in belowRange) {
-      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
-        setPhone(tester, device.$2, device.$3);
-        await tester.pumpWidget(home());
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in belowRange) {
+        testWidgets('$layoutName ${device.$1}, below the range: no overflow', (
+          tester,
+        ) async {
+          setPhone(tester, device.$2, device.$3);
+          await tester.pumpWidget(home(theme: layoutTheme));
 
-        expect(tester.takeException(), isNull);
-      });
+          expect(tester.takeException(), isNull);
+        });
+      }
     }
   });
 }

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
+import '../theme/app_shape.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme_style.dart';
 import '../view_models/theme_view_model.dart';
@@ -38,17 +39,26 @@ class ThemePanel extends StatelessWidget {
     final palette = theme.extension<AppPalette>()!;
     final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
 
-    Widget group(String title, Widget choice) => Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      spacing: AppSpacing.xs,
-      children: [
-        ExcludeSemantics(
-          child: Text(title, style: theme.textTheme.titleMedium),
-        ),
-        choice,
-      ],
-    );
+    // A short window (a phone in landscape) saves height by putting each title
+    // beside its options; if they do not fit side by side, the title goes above.
+    Widget group(String title, Widget choice) {
+      final heading = ExcludeSemantics(
+        child: Text(title, style: theme.textTheme.titleMedium),
+      );
+      return short
+          ? Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacing.m,
+              runSpacing: AppSpacing.xs,
+              children: [heading, choice],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.xs,
+              children: [heading, choice],
+            );
+    }
 
     return Dialog(
       insetPadding: EdgeInsets.symmetric(
@@ -59,7 +69,7 @@ class ThemePanel extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: _maxWidth),
         child: BlockPanel(
           color: palette.surface,
-          radius: AppSpacing.radiusButton,
+          radius: AppShape.of(context).radiusButton,
           padding: EdgeInsets.all(short ? AppSpacing.m : AppSpacing.l),
           child: SingleChildScrollView(
             child: ListenableBuilder(

@@ -37,3 +37,6 @@ flutter:
     - family: Fredoka
       fonts:
         - asset: assets/fonts/Fredoka-Variable.ttf
+    - family: Baloo 2
+      fonts:
+        - asset: assets/fonts/Baloo2-Variable.ttf

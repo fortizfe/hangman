@@ -32,6 +32,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A smiling purple monster with horns, next to a gallows made of colourful blocks';
 
   @override
+  String get hangmanIllustrationPaper =>
+      'A smiling child, next to a gallows made of paper strips on the grass';
+
+  @override
   String get chooseDifficulty => 'Choose the difficulty';
 
   @override
@@ -294,6 +298,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeBlocks => 'Blocks';
+
+  @override
+  String get themePaper => 'Paper';
 
   @override
   String get theme => 'Theme';

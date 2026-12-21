@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
+import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
 
 /// The word's category, shown as a hint in easy and medium.
@@ -13,6 +14,7 @@ class HintChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = Theme.of(context).extension<AppPalette>()!;
+    final shape = AppShape.of(context);
     return Container(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.m,
@@ -20,11 +22,8 @@ class HintChip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: palette.surface,
-        border: Border.all(
-          color: palette.outline,
-          width: AppSpacing.outlineWidth,
-        ),
-        borderRadius: BorderRadius.circular(AppSpacing.radiusControl),
+        border: Border.all(color: palette.outline, width: shape.outlineWidth),
+        borderRadius: BorderRadius.circular(shape.radiusControl),
       ),
       child: Text(
         AppLocalizations.of(context).hint(category),

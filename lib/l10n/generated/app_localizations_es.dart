@@ -32,6 +32,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un monstruito lila con cuernos y sonriente, junto a una horca de bloques de colores';
 
   @override
+  String get hangmanIllustrationPaper =>
+      'Un niño sonriente, junto a una horca de tiras de papel sobre la hierba';
+
+  @override
   String get chooseDifficulty => 'Elige la dificultad';
 
   @override
@@ -294,6 +298,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themeBlocks => 'Bloques';
+
+  @override
+  String get themePaper => 'Papel';
 
   @override
   String get theme => 'Tema';

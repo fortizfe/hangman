@@ -3,7 +3,9 @@
 En diciembre de 2026 se exploraron cuatro rediseños completos para iPhone 16
 (portada, partida jugable, fin de partida y las 12 fases del dibujo, en claro y
 oscuro). Se eligió **D · Bloques** para desarrollar (plan
-`.hu/002-rediseno-bloques/`). Las otras tres quedan aquí como posibles temas
+`.hu/002-rediseno-bloques/`) y después **B · Papel**, ya seleccionable como
+segundo tema (plan `.hu/005-temas/`, diseño en `specs/015-tema-papel/`). Las
+otras dos (A · Cristal y C · Constelación) quedan aquí como posibles temas
 seleccionables en el futuro.
 
 - Maquetas interactivas: [Ahorcado — 4 propuestas de rediseño](https://claude.ai/artifact/Ek6vz4PDnzmivSbiVgnC26)
@@ -41,7 +43,10 @@ Inspirada en el iOS actual: cielo con nubes, superficies de cristal translúcido
 | Tecla acertada | `#CFF2DD` / texto `#0B5530` | `#174A31` / texto `#A6F2C9` |
 | Dibujo: trazo · cuerda · cuerpo | `#10233F` · `#F0604F` · `#0A62E8` | `#EEF4FF` · `#FF8F82` · `#7DB2FF` |
 
-## B · Papel
+## B · Papel — implementado
+
+Ya es un tema de la app (HANGMAN-19). Lo que sigue es la propuesta original; la
+paleta final, con los colores derivados, está en `specs/015-tema-papel/plan.md`.
 
 Cuento de papel recortado: capas de cartulina con sombra corta (desplazada
 3,4 px), colinas al fondo y teclas que se hunden al pulsarlas. Es cálida y

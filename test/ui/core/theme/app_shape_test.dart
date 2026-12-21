@@ -1,0 +1,62 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/ui/core/theme/app_shape.dart';
+import 'package:hangman/ui/core/theme/app_spacing.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../helpers/test_app.dart';
+
+void main() {
+  test('Bloques keeps the measures of AppSpacing', () {
+    expect(AppShape.blocks.outlineWidth, AppSpacing.outlineWidth);
+    expect(AppShape.blocks.pieceDepth, AppSpacing.blockDepth);
+    expect(AppShape.blocks.buttonDepth, AppSpacing.blockDepth);
+    expect(AppShape.blocks.radiusControl, AppSpacing.radiusControl);
+    expect(AppShape.blocks.radiusButton, AppSpacing.radiusButton);
+  });
+
+  test('Papel: 2 px outline, shadows of 3 and 5, radii 12 and 20', () {
+    expect(AppShape.paper.outlineWidth, 2);
+    expect(AppShape.paper.pieceDepth, 3);
+    expect(AppShape.paper.buttonDepth, 5);
+    expect(AppShape.paper.radiusControl, 12);
+    expect(AppShape.paper.radiusButton, 20);
+  });
+
+  test('the Bloques themes carry the Bloques shape', () {
+    expect(AppTheme.light().extension<AppShape>(), AppShape.blocks);
+    expect(AppTheme.dark().extension<AppShape>(), AppShape.blocks);
+  });
+
+  test('copyWith changes one measure and keeps the rest', () {
+    final shape = AppShape.blocks.copyWith(outlineWidth: 5);
+
+    expect(shape.outlineWidth, 5);
+    expect(shape.pieceDepth, AppShape.blocks.pieceDepth);
+    expect(shape.radiusButton, AppShape.blocks.radiusButton);
+  });
+
+  test('lerp goes from one shape to the other', () {
+    final middle = AppShape.blocks.lerp(AppShape.paper, 0.5);
+
+    expect(middle.outlineWidth, 2.5);
+    expect(middle.buttonDepth, 5.5);
+    expect(AppShape.blocks.lerp(null, 0.5), AppShape.blocks);
+  });
+
+  testWidgets('of(context) reads the shape of the theme', (tester) async {
+    late AppShape found;
+    await tester.pumpWidget(
+      testApp(
+        Builder(
+          builder: (context) {
+            found = AppShape.of(context);
+            return const SizedBox();
+          },
+        ),
+      ),
+    );
+
+    expect(found, AppShape.blocks);
+  });
+}

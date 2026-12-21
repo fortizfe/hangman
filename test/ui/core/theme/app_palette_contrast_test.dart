@@ -12,9 +12,25 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
+  test('Papel hit keys are their own green, with the text on it', () {
+    expect(AppPalette.paperLight.hit, const Color(0xFF23786A));
+    expect(AppPalette.paperLight.onHit, const Color(0xFFFFFFFF));
+    expect(AppPalette.paperDark.hit, const Color(0xFF5CC7AE));
+    expect(AppPalette.paperDark.onHit, const Color(0xFF0B2420));
+  });
+
+  test('in Bloques a hit key is sunflower with its onPiece text', () {
+    for (final palette in [AppPalette.light, AppPalette.dark]) {
+      expect(palette.hit, palette.sunflower);
+      expect(palette.onHit, palette.onPiece);
+    }
+  });
+
   for (final (name, palette) in [
     ('light', AppPalette.light),
     ('dark', AppPalette.dark),
+    ('paper light', AppPalette.paperLight),
+    ('paper dark', AppPalette.paperDark),
   ]) {
     group('$name palette meets WCAG AA', () {
       test('ink and inkSoft on background, surface and muted (4.5:1)', () {
@@ -27,6 +43,10 @@ void main() {
             expect(_contrast(text, fill), greaterThan(4.5));
           }
         }
+      });
+
+      test('onHit on the hit key colour (4.5:1)', () {
+        expect(_contrast(palette.onHit, palette.hit), greaterThan(4.5));
       });
 
       test('onAccent on the accent (4.5:1)', () {
@@ -45,6 +65,10 @@ void main() {
           expect(_contrast(line, palette.background), greaterThan(3));
           expect(_contrast(line, palette.surface), greaterThan(3));
         }
+      });
+
+      test('the outline also stands out from the muted missed key (3:1)', () {
+        expect(_contrast(palette.outline, palette.muted), greaterThan(3));
       });
 
       test('the accent is a visible control fill on the background (3:1)', () {
