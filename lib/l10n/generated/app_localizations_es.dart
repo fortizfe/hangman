@@ -296,6 +296,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get themeBlocks => 'Bloques';
 
   @override
+  String get themePaper => 'Papel';
+
+  @override
   String get theme => 'Tema';
 
   @override

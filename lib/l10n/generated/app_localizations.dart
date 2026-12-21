@@ -511,6 +511,12 @@ abstract class AppLocalizations {
   /// **'Bloques'**
   String get themeBlocks;
 
+  /// Name of the Papel theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Papel'**
+  String get themePaper;
+
   /// Label of the theme button and title of its panel.
   ///
   /// In es, this message translates to:

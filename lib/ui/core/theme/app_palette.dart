@@ -76,6 +76,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Papel, light: cut cardboard on a pale mint board.
+  static const paperLight = AppPalette(
+    background: Color(0xFFE4F2EA),
+    surface: Color(0xFFFFFFFF),
+    ink: Color(0xFF233130),
+    inkSoft: Color(0xFF4C5F5C),
+    accent: Color(0xFFC8432E),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF4C5F5C),
+    shadow: Color(0x29233130),
+    tomato: Color(0xFFF0705A),
+    sunflower: Color(0xFFF4B63F),
+    mint: Color(0xFF8CCB9E),
+    lilac: Color(0xFFF59A8B),
+    cobalt: Color(0xFF2E4A5C),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF233130),
+    hit: Color(0xFF23786A),
+    onHit: Color(0xFFFFFFFF),
+    muted: Color(0xFFCFE2D7),
+    focusRing: Color(0xFFC8432E),
+    error: Color(0xFFB3261E),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Papel, dark: the same board by night.
+  static const paperDark = AppPalette(
+    background: Color(0xFF17221F),
+    surface: Color(0xFF2B3B37),
+    ink: Color(0xFFF1F7F4),
+    inkSoft: Color(0xFFB5C6C1),
+    accent: Color(0xFFFF8A73),
+    onAccent: Color(0xFF2A0E07),
+    outline: Color(0xFF7F948E),
+    shadow: Color(0x73000000),
+    tomato: Color(0xFFFF8A73),
+    sunflower: Color(0xFFF4B63F),
+    mint: Color(0xFF5CC7AE),
+    lilac: Color(0xFFF59A8B),
+    cobalt: Color(0xFF9FC3D6),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF233130),
+    hit: Color(0xFF5CC7AE),
+    onHit: Color(0xFF0B2420),
+    muted: Color(0xFF1E2B28),
+    focusRing: Color(0xFFFF8A73),
+    error: Color(0xFFFFB4AB),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 

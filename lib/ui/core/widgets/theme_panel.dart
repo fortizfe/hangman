@@ -39,17 +39,26 @@ class ThemePanel extends StatelessWidget {
     final palette = theme.extension<AppPalette>()!;
     final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
 
-    Widget group(String title, Widget choice) => Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      mainAxisSize: MainAxisSize.min,
-      spacing: AppSpacing.xs,
-      children: [
-        ExcludeSemantics(
-          child: Text(title, style: theme.textTheme.titleMedium),
-        ),
-        choice,
-      ],
-    );
+    // A short window (a phone in landscape) saves height by putting each title
+    // beside its options; if they do not fit side by side, the title goes above.
+    Widget group(String title, Widget choice) {
+      final heading = ExcludeSemantics(
+        child: Text(title, style: theme.textTheme.titleMedium),
+      );
+      return short
+          ? Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: AppSpacing.m,
+              runSpacing: AppSpacing.xs,
+              children: [heading, choice],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              spacing: AppSpacing.xs,
+              children: [heading, choice],
+            );
+    }
 
     return Dialog(
       insetPadding: EdgeInsets.symmetric(

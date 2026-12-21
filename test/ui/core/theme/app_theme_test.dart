@@ -3,6 +3,7 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/paper_drawing_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
@@ -98,5 +99,68 @@ void main() {
         BorderRadius.circular(AppSpacing.radiusControl),
       );
     }
+  });
+
+  group('Papel', () {
+    final paper = [
+      (AppTheme.paperLight(), AppPalette.paperLight, Brightness.light),
+      (AppTheme.paperDark(), AppPalette.paperDark, Brightness.dark),
+    ];
+
+    test('carry their palette, shape, drawing colours and Baloo 2', () {
+      final light = AppTheme.paperLight();
+      final dark = AppTheme.paperDark();
+
+      for (final (theme, palette, brightness) in paper) {
+        expect(theme.brightness, brightness);
+        expect(theme.extension<AppPalette>(), palette);
+        expect(theme.extension<AppShape>(), AppShape.paper);
+        expect(theme.textTheme.bodyLarge!.fontFamily, 'Baloo 2');
+        expect(theme.scaffoldBackgroundColor, palette.background);
+        expect(theme.colorScheme.primary, palette.accent);
+      }
+      expect(light.extension<PaperDrawingPalette>(), PaperDrawingPalette.light);
+      expect(dark.extension<PaperDrawingPalette>(), PaperDrawingPalette.dark);
+    });
+
+    test('Bloques themes carry no paper drawing colours', () {
+      expect(AppTheme.light().extension<PaperDrawingPalette>(), isNull);
+      expect(AppTheme.dark().extension<PaperDrawingPalette>(), isNull);
+    });
+
+    test('same sizes as Bloques, titles one weight heavier', () {
+      final text = AppTheme.paperLight().textTheme;
+      final blocks = AppTheme.light().textTheme;
+
+      expect(text.displayMedium!.fontSize, blocks.displayMedium!.fontSize);
+      expect(text.displaySmall!.fontSize, blocks.displaySmall!.fontSize);
+      expect(text.headlineMedium!.fontSize, blocks.headlineMedium!.fontSize);
+      expect(text.displayMedium!.fontWeight, FontWeight.w800);
+      expect(text.displaySmall!.fontWeight, FontWeight.w800);
+      expect(text.bodyLarge!.fontWeight, FontWeight.w400);
+    });
+
+    test('buttons: 2 px outline, radius 20, still 64 tall', () {
+      for (final (theme, palette, _) in paper) {
+        final style = theme.filledButtonTheme.style!;
+        expect(style.minimumSize!.resolve({})!.height, AppSpacing.buttonHeight);
+        expect(
+          style.side!.resolve({}),
+          BorderSide(color: palette.outline, width: 2),
+        );
+        final shape = style.shape!.resolve({})! as RoundedRectangleBorder;
+        expect(shape.borderRadius, BorderRadius.circular(20));
+      }
+    });
+
+    test('text fields: 2 px outline and radius 12', () {
+      for (final (theme, palette, _) in paper) {
+        final enabled =
+            theme.inputDecorationTheme.enabledBorder! as OutlineInputBorder;
+        expect(enabled.borderSide.color, palette.outline);
+        expect(enabled.borderSide.width, 2);
+        expect(enabled.borderRadius, BorderRadius.circular(12));
+      }
+    });
   });
 }

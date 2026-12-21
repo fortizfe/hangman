@@ -67,7 +67,7 @@ Fuente: maqueta B salvo lo marcado como *derivado* (decisión del usuario:
 | muted (tecla fallada) | `#CFE2D7` | `#1E2B28` | maqueta; el texto es `ink` (10,0 y 13,5), más legible que `--missInk` |
 | sunflower (opción marcada, piezas) | `#F4B63F` | `#F4B63F` | *derivado* (bufanda); onPiece encima 7,5 |
 | mint | `#8CCB9E` | `#5CC7AE` | *derivado* (hierba / madera); onPiece encima ≥ 6,6 |
-| tomato | `#E8553E` | `#FF8A73` | *derivado* (cuerpo) |
+| tomato | `#F0705A` | `#FF8A73` | *derivado*; lleva texto (dificultad difícil), así que más claro que el cuerpo del dibujo `#E8553E`: onPiece encima 4,6 y 5,9 |
 | lilac | `#F59A8B` | `#F59A8B` | *derivado* (mejillas); nunca lleva texto |
 | cobalt | `#2E4A5C` | `#9FC3D6` | *derivado* (piernas); nunca lleva texto |
 | shine | `#FFFFFF` | `#FFFFFF` | — |

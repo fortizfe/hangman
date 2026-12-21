@@ -399,6 +399,10 @@
   "@themeBlocks": {
     "description": "Name of the Bloques theme in the theme picker."
   },
+  "themePaper": "Papel",
+  "@themePaper": {
+    "description": "Name of the Papel theme in the theme picker."
+  },
   "theme": "Tema",
   "@theme": {
     "description": "Label of the theme button and title of its panel."
