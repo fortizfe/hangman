@@ -8,19 +8,16 @@ import 'app_theme.dart';
 /// another constant here and putting it in [all].
 class AppThemeStyle {
   const AppThemeStyle({
-    required this.id,
     required this.label,
     required this.light,
     required this.dark,
   });
 
-  final String id;
   final String Function(AppLocalizations l10n) label;
   final ThemeData Function() light;
   final ThemeData Function() dark;
 
   static const blocks = AppThemeStyle(
-    id: 'blocks',
     label: _blocksLabel,
     light: AppTheme.light,
     dark: AppTheme.dark,

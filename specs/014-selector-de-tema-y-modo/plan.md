@@ -6,7 +6,7 @@
 
 | Fichero | Qué es | Por qué existe |
 |---|---|---|
-| `lib/ui/core/theme/app_theme_style.dart` | `AppThemeStyle`: un tema elegible = `id`, `label` (`String Function(AppLocalizations)`), `light` y `dark` (`ThemeData Function()`). Estático: `blocks` y `all = [blocks]`. | La «lista de temas»: añadir uno (HU-02) es declarar otra constante y ponerla en `all`. |
+| `lib/ui/core/theme/app_theme_style.dart` | `AppThemeStyle`: un tema elegible = `label` (`String Function(AppLocalizations)`), `light` y `dark` (`ThemeData Function()`). Estático: `blocks` y `all = [blocks]`. | La «lista de temas»: añadir uno (HU-02) es declarar otra constante y ponerla en `all`. |
 | `lib/ui/core/view_models/theme_view_model.dart` | `ThemeViewModel extends ChangeNotifier`: `styles` (por constructor, por defecto `AppThemeStyle.all`), `style` (la primera), `mode` (`ThemeMode.system`), `selectStyle`, `selectMode` (no notifican si no cambia). | Estado en memoria como `LocaleViewModel`; el test inyecta una lista con un tema de prueba. |
 | `lib/ui/core/widgets/theme_button.dart` | `ThemeButton(viewModel)`: icono de paleta de 48 px, `tooltip` + `Semantics` («Tema»), abre el panel. | Control de la barra, como `SoundToggleButton`. |
 | `lib/ui/core/widgets/theme_panel.dart` | `ThemePanel(viewModel)` + `static show(context, viewModel)`: `Dialog` + `BlockPanel`, grupos Estilo y Modo, botón «Listo». | El panel. Sigue el patrón de `ExitMatchDialog`. |

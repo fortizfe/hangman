@@ -14,7 +14,6 @@ import '../../../helpers/safe_area_matchers.dart';
 import '../../../helpers/test_app.dart';
 
 const _otherStyle = AppThemeStyle(
-  id: 'other',
   label: _otherLabel,
   light: AppTheme.light,
   dark: AppTheme.dark,

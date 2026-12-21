@@ -7,7 +7,6 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   const other = AppThemeStyle(
-    id: 'other',
     label: _otherLabel,
     light: AppTheme.light,
     dark: AppTheme.dark,
