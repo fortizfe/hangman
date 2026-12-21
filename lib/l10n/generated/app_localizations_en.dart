@@ -291,4 +291,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unmute => 'Turn sound on';
+
+  @override
+  String get themeBlocks => 'Blocks';
 }

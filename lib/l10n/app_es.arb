@@ -394,5 +394,9 @@
   "unmute": "Activar sonido",
   "@unmute": {
     "description": "Action of the sound button when sound is off (tooltip and hint)."
+  },
+  "themeBlocks": "Bloques",
+  "@themeBlocks": {
+    "description": "Name of the Bloques theme in the theme picker."
   }
 }

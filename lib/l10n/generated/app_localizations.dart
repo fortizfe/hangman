@@ -504,6 +504,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Activar sonido'**
   String get unmute;
+
+  /// Name of the Bloques theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloques'**
+  String get themeBlocks;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:hangman/app/app.dart';
 import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
+import 'package:hangman/ui/core/view_models/theme_view_model.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/domain/models/word.dart';
@@ -18,13 +19,18 @@ import '../helpers/fake_sound_effect_player.dart';
 import '../helpers/test_app.dart';
 
 void main() {
-  Future<void> pumpApp(WidgetTester tester, List<Locale> deviceLocales) async {
+  Future<void> pumpApp(
+    WidgetTester tester,
+    List<Locale> deviceLocales, {
+    ThemeViewModel? themeViewModel,
+  }) async {
     setWindowSize(tester, const Size(390, 844));
     tester.platformDispatcher.localesTestValue = deviceLocales;
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
     await tester.pumpWidget(
       App(
         localeViewModel: LocaleViewModel(),
+        themeViewModel: themeViewModel ?? ThemeViewModel(),
         soundViewModel: SoundViewModel(
           SoundRepository(FakeSoundEffectPlayer()),
         ),
@@ -49,6 +55,46 @@ void main() {
 
     expect(find.byType(DifficultyScreen), findsOneWidget);
     expect(find.byIcon(Icons.volume_off_rounded), findsOneWidget);
+  });
+
+  group('theme', () {
+    Brightness brightness(WidgetTester tester) =>
+        Theme.of(tester.element(find.byType(HomeScreen))).brightness;
+
+    testWidgets(
+      'the mode picked overrides the system and lasts across screens',
+      (tester) async {
+        final themeViewModel = ThemeViewModel();
+        await pumpApp(tester, const [
+          Locale('es'),
+        ], themeViewModel: themeViewModel);
+        expect(brightness(tester), Brightness.light);
+
+        themeViewModel.selectMode(ThemeMode.dark);
+        await tester.pumpAndSettle();
+        expect(brightness(tester), Brightness.dark);
+
+        await tester.tap(find.text('1 jugador'));
+        await tester.pumpAndSettle();
+        expect(
+          Theme.of(tester.element(find.byType(DifficultyScreen))).brightness,
+          Brightness.dark,
+        );
+      },
+    );
+
+    testWidgets('Auto follows the system again', (tester) async {
+      final themeViewModel = ThemeViewModel()..selectMode(ThemeMode.dark);
+      await pumpApp(tester, const [
+        Locale('es'),
+      ], themeViewModel: themeViewModel);
+      expect(brightness(tester), Brightness.dark);
+
+      themeViewModel.selectMode(ThemeMode.system);
+      await tester.pumpAndSettle();
+
+      expect(brightness(tester), Brightness.light);
+    });
   });
 
   group('starting language', () {
