@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
-import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/two_players/widgets/score_card.dart';
 import 'package:hangman/ui/two_players/widgets/scoreboard.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/test_app.dart';
+import '../../helpers/themes.dart';
 
 void main() {
   Widget board({
@@ -88,10 +88,7 @@ void main() {
       expect(find.bySemanticsLabel('$long: 0 puntos, adivina'), findsOneWidget);
     });
 
-    for (final (name, theme) in [
-      ('light', AppTheme.light()),
-      ('dark', AppTheme.dark()),
-    ]) {
+    for (final (name, theme) in [...allThemes]) {
       testWidgets('$name: text contrast', (tester) async {
         setWindowSize(tester, const Size(360, 540));
         await tester.pumpWidget(board(oneRow: true, theme: theme));

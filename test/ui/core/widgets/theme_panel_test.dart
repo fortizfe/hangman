@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/safe_area_matchers.dart';
 import '../../../helpers/test_app.dart';
+import '../../../helpers/themes.dart';
 
 const _otherStyle = AppThemeStyle(
   label: _otherLabel,
@@ -255,10 +256,7 @@ void main() {
   });
 
   group('accessibility', () {
-    for (final (name, theme) in [
-      ('light', AppTheme.light()),
-      ('dark', AppTheme.dark()),
-    ]) {
+    for (final (name, theme) in [...allThemes]) {
       testWidgets('$name: targets, labels and contrast', (tester) async {
         setWindowSize(tester, const Size(390, 844));
         await open(tester, theme: theme);

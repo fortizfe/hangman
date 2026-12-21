@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
-import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/view_models/theme_view_model.dart';
 import 'package:hangman/ui/core/widgets/theme_button.dart';
@@ -17,6 +16,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../helpers/safe_area_matchers.dart';
 import '../../helpers/devices.dart';
 import '../../helpers/test_app.dart';
+import '../../helpers/themes.dart';
 
 const compact = Size(390, 844);
 const expanded = Size(1280, 800);
@@ -283,10 +283,7 @@ void main() {
     },
   );
 
-  for (final (name, theme) in [
-    ('light', AppTheme.light()),
-    ('dark', AppTheme.dark()),
-  ]) {
+  for (final (name, theme) in [...allThemes]) {
     for (final (layout, phone) in [
       ('portrait', iPhonePortrait),
       ('landscape', iPhoneLandscape),
@@ -379,10 +376,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    for (final (themeName, theme) in [
-      ('light', AppTheme.light()),
-      ('dark', AppTheme.dark()),
-    ]) {
+    for (final (themeName, theme) in [...allThemes]) {
       for (final device in supportedDevices) {
         testWidgets('$themeName ${device.$1}: fits without scrolling', (
           tester,
@@ -413,16 +407,20 @@ void main() {
   });
 
   group('in the supported range', () {
-    for (final device in supportedDevices) {
-      testWidgets('${device.$1}: fits without scrolling', (tester) async {
-        setPhone(tester, device.$2, device.$3);
-        await tester.pumpWidget(home());
-        await tester.pumpAndSettle();
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in supportedDevices) {
+        testWidgets('$layoutName ${device.$1}: fits without scrolling', (
+          tester,
+        ) async {
+          setPhone(tester, device.$2, device.$3);
+          await tester.pumpWidget(home(theme: layoutTheme));
+          await tester.pumpAndSettle();
 
-        expect(tester.takeException(), isNull);
-        expectNoScroll(tester);
-        expectControlsInside(tester, device.$2, device.$3);
-      });
+          expect(tester.takeException(), isNull);
+          expectNoScroll(tester);
+          expectControlsInside(tester, device.$2, device.$3);
+        });
+      }
     }
 
     testWidgets('640×320: the title still above the buttons, a bit closer', (
@@ -436,13 +434,17 @@ void main() {
       expect(one.top, greaterThan(title.bottom));
     });
 
-    for (final device in belowRange) {
-      testWidgets('${device.$1}, below the range: no overflow', (tester) async {
-        setPhone(tester, device.$2, device.$3);
-        await tester.pumpWidget(home());
+    for (final (layoutName, layoutTheme) in layoutThemes) {
+      for (final device in belowRange) {
+        testWidgets('$layoutName ${device.$1}, below the range: no overflow', (
+          tester,
+        ) async {
+          setPhone(tester, device.$2, device.$3);
+          await tester.pumpWidget(home(theme: layoutTheme));
 
-        expect(tester.takeException(), isNull);
-      });
+          expect(tester.takeException(), isNull);
+        });
+      }
     }
   });
 }
