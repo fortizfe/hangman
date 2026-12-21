@@ -11,6 +11,11 @@ void main() {
     expect(PaperDrawingPalette.dark.body, const Color(0xFFFF8A73));
   });
 
+  test('the sparks in the eyes are white in both themes', () {
+    expect(PaperDrawingPalette.light.highlight, const Color(0xFFFFFFFF));
+    expect(PaperDrawingPalette.dark.highlight, const Color(0xFFFFFFFF));
+  });
+
   test('the child keeps their face and hair in both themes', () {
     expect(PaperDrawingPalette.dark.face, PaperDrawingPalette.light.face);
     expect(PaperDrawingPalette.dark.hair, PaperDrawingPalette.light.hair);

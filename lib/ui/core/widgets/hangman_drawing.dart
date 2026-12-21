@@ -4,12 +4,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
 import '../theme/motion_tokens.dart';
+import '../theme/paper_drawing_palette.dart';
 import 'block_hangman_painter.dart';
 import 'hangman_mood.dart';
+import 'paper_hangman_painter.dart';
 import 'staged_hangman_painter.dart';
 
-/// The hangman drawing of the current theme with its screen-reader description. When the
-/// stage goes up (a miss), the new piece drops into place on a short spring;
+/// The hangman drawing of the current theme with its screen-reader
+/// description. When the stage goes up (a miss), the new piece drops into place on a short spring;
 /// with reduced motion it fades in instead. Anything else (first build, a new
 /// word, the end-of-game face) shows at once. Input never waits for it.
 class HangmanDrawing extends StatefulWidget {
@@ -63,11 +65,18 @@ class _HangmanDrawingState extends State<HangmanDrawing>
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    final palette = Theme.of(context).extension<AppPalette>()!;
+    final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context);
+    // shortcut: the Papel colours in the theme choose the Papel drawing; with a
+    // third theme with its own art, make the drawing a field of the theme.
+    final paper = theme.extension<PaperDrawingPalette>();
+    final palette = theme.extension<AppPalette>()!;
     return Semantics(
       label:
           widget.semanticLabel ??
-          AppLocalizations.of(context).hangmanIllustration,
+          (paper == null
+              ? l10n.hangmanIllustration
+              : l10n.hangmanIllustrationPaper),
       image: true,
       child: AspectRatio(
         aspectRatio:
@@ -77,17 +86,27 @@ class _HangmanDrawingState extends State<HangmanDrawing>
           animation: _settle,
           builder: (context, _) {
             final t = _settle.value;
+            final drop = reduceMotion
+                ? 0.0
+                : (1 - t) * StagedHangmanPainter.dropDistance;
+            final opacity = reduceMotion ? t.clamp(0.0, 1.0) : 1.0;
             return CustomPaint(
               size: Size.infinite,
-              painter: BlockHangmanPainter(
-                stage: widget.stage,
-                mood: widget.mood,
-                palette: palette,
-                newPieceDrop: reduceMotion
-                    ? 0
-                    : (1 - t) * StagedHangmanPainter.dropDistance,
-                newPieceOpacity: reduceMotion ? t.clamp(0, 1) : 1,
-              ),
+              painter: paper == null
+                  ? BlockHangmanPainter(
+                      stage: widget.stage,
+                      mood: widget.mood,
+                      palette: palette,
+                      newPieceDrop: drop,
+                      newPieceOpacity: opacity,
+                    )
+                  : PaperHangmanPainter(
+                      stage: widget.stage,
+                      mood: widget.mood,
+                      palette: paper,
+                      newPieceDrop: drop,
+                      newPieceOpacity: opacity,
+                    ),
             );
           },
         ),

@@ -17,6 +17,7 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     required this.legs,
     required this.cheek,
     required this.ink,
+    required this.highlight,
     required this.shadow,
   });
 
@@ -32,6 +33,7 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     legs: Color(0xFF2E4A5C),
     cheek: Color(0xFFF59A8B),
     ink: Color(0xFF233130),
+    highlight: Color(0xFFFFFFFF),
     shadow: Color(0x29233130),
   );
 
@@ -47,6 +49,7 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     legs: Color(0xFF9FC3D6),
     cheek: Color(0xFFF59A8B),
     ink: Color(0xFF233130),
+    highlight: Color(0xFFFFFFFF),
     shadow: Color(0x66000000),
   );
 
@@ -70,6 +73,9 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
   final Color cheek;
   final Color ink;
 
+  /// The sparks in the eyes.
+  final Color highlight;
+
   /// Soft shadow every paper piece casts down and to the right.
   final Color shadow;
 
@@ -86,6 +92,7 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     Color? legs,
     Color? cheek,
     Color? ink,
+    Color? highlight,
     Color? shadow,
   }) {
     return PaperDrawingPalette(
@@ -100,6 +107,7 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
       legs: legs ?? this.legs,
       cheek: cheek ?? this.cheek,
       ink: ink ?? this.ink,
+      highlight: highlight ?? this.highlight,
       shadow: shadow ?? this.shadow,
     );
   }
@@ -119,6 +127,7 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
       legs: Color.lerp(legs, other.legs, t)!,
       cheek: Color.lerp(cheek, other.cheek, t)!,
       ink: Color.lerp(ink, other.ink, t)!,
+      highlight: Color.lerp(highlight, other.highlight, t)!,
       shadow: Color.lerp(shadow, other.shadow, t)!,
     );
   }

@@ -140,6 +140,12 @@ abstract class AppLocalizations {
   /// **'Un monstruito lila con cuernos y sonriente, junto a una horca de bloques de colores'**
   String get hangmanIllustration;
 
+  /// Screen-reader description of the home illustration with the Papel theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un niño sonriente con bufanda mostaza, junto a una horca de tiras de papel sobre la hierba'**
+  String get hangmanIllustrationPaper;
+
   /// Title of the difficulty picker.
   ///
   /// In es, this message translates to:

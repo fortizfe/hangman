@@ -2,6 +2,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/paper_drawing_palette.dart';
+import 'package:hangman/ui/core/widgets/paper_hangman_painter.dart';
 import 'package:hangman/ui/core/theme/motion_tokens.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
@@ -51,6 +54,78 @@ void main() {
       findsOneWidget,
     );
     handle.dispose();
+  });
+
+  group('with the Papel theme', () {
+    testWidgets('draws the paper figure, not the blocks', (tester) async {
+      await tester.pumpWidget(
+        testApp(const HangmanDrawing(stage: 5), theme: AppTheme.paperLight()),
+      );
+
+      final painters = tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((p) => p.painter);
+      expect(painters.whereType<PaperHangmanPainter>(), hasLength(1));
+      expect(painters.whereType<BlockHangmanPainter>(), isEmpty);
+    });
+
+    testWidgets('the dark paper figure takes the dark colours', (tester) async {
+      await tester.pumpWidget(
+        testApp(const HangmanDrawing(stage: 5), theme: AppTheme.paperDark()),
+      );
+
+      final painter = tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((p) => p.painter)
+          .whereType<PaperHangmanPainter>()
+          .single;
+      expect(painter.palette, PaperDrawingPalette.dark);
+    });
+
+    testWidgets('describes the child, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        testApp(const HangmanDrawing(), theme: AppTheme.paperLight()),
+      );
+      expect(
+        find.bySemanticsLabel(
+          'Un niño sonriente con bufanda mostaza, junto a una horca de tiras '
+          'de papel sobre la hierba',
+        ),
+        findsOneWidget,
+      );
+
+      await tester.pumpWidget(
+        testApp(
+          const HangmanDrawing(),
+          theme: AppTheme.paperLight(),
+          locale: const Locale('en'),
+        ),
+      );
+      expect(
+        find.bySemanticsLabel(
+          'A smiling child with a mustard scarf, next to a gallows made of '
+          'paper strips on the grass',
+        ),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+
+    testWidgets('a given label still wins over the description', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        testApp(
+          const HangmanDrawing(semanticLabel: 'Fallo 3 de 12'),
+          theme: AppTheme.paperLight(),
+        ),
+      );
+
+      expect(find.bySemanticsLabel('Fallo 3 de 12'), findsOneWidget);
+      handle.dispose();
+    });
   });
 
   test('the last allowed miss completes the drawing; every miss draws', () {

@@ -28,6 +28,10 @@
   "@hangmanIllustration": {
     "description": "Screen-reader description of the home illustration."
   },
+  "hangmanIllustrationPaper": "Un niño sonriente con bufanda mostaza, junto a una horca de tiras de papel sobre la hierba",
+  "@hangmanIllustrationPaper": {
+    "description": "Screen-reader description of the home illustration with the Papel theme."
+  },
   "chooseDifficulty": "Elige la dificultad",
   "@chooseDifficulty": {
     "description": "Title of the difficulty picker."
