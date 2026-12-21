@@ -9,6 +9,7 @@ import 'data/services/sound_effect_player.dart';
 import 'data/services/word_list_asset.dart';
 import 'ui/core/view_models/locale_view_model.dart';
 import 'ui/core/view_models/sound_view_model.dart';
+import 'ui/core/view_models/theme_view_model.dart';
 
 void main() {
   usePathUrlStrategy();
@@ -17,6 +18,7 @@ void main() {
   runApp(
     App(
       localeViewModel: LocaleViewModel(),
+      themeViewModel: ThemeViewModel(),
       soundViewModel: SoundViewModel(SoundRepository(SoundEffectPlayer())),
       wordRepository: WordRepository(WordListAsset(rootBundle)),
     ),

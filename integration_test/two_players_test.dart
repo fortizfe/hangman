@@ -7,6 +7,7 @@ import 'package:hangman/data/services/sound_effect_player.dart';
 import 'package:hangman/data/services/word_list_asset.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
+import 'package:hangman/ui/core/view_models/theme_view_model.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,6 +22,7 @@ void main() {
     await tester.pumpWidget(
       App(
         localeViewModel: LocaleViewModel()..select(const Locale('es')),
+        themeViewModel: ThemeViewModel(),
         soundViewModel: SoundViewModel(SoundRepository(SoundEffectPlayer())),
         wordRepository: WordRepository(WordListAsset(rootBundle)),
       ),

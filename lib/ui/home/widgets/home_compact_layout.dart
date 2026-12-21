@@ -3,9 +3,11 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/view_models/locale_view_model.dart';
+import '../../core/view_models/theme_view_model.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/block_hangman.dart';
 import '../../core/widgets/language_selector.dart';
+import '../../core/widgets/theme_button.dart';
 import 'home_title.dart';
 import 'mode_buttons.dart';
 
@@ -17,6 +19,7 @@ class HomeCompactLayout extends StatelessWidget {
   const HomeCompactLayout({
     super.key,
     required this.localeViewModel,
+    required this.themeViewModel,
     required this.onOnePlayer,
     required this.onTwoPlayers,
   });
@@ -29,6 +32,7 @@ class HomeCompactLayout extends StatelessWidget {
   static const double _scrollingDrawingHeight = 240;
 
   final LocaleViewModel localeViewModel;
+  final ThemeViewModel themeViewModel;
   final VoidCallback onOnePlayer;
   final VoidCallback onTwoPlayers;
 
@@ -48,7 +52,12 @@ class HomeCompactLayout extends StatelessWidget {
     final column = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        AppTopBar(actions: [LanguageSelector(viewModel: localeViewModel)]),
+        AppTopBar(
+          actions: [
+            ThemeButton(viewModel: themeViewModel),
+            LanguageSelector(viewModel: localeViewModel),
+          ],
+        ),
         const SizedBox(height: AppSpacing.m),
         const HomeTitle(large: true),
         if (fills)

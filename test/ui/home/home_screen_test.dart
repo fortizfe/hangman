@@ -3,6 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
+import 'package:hangman/ui/core/view_models/theme_view_model.dart';
+import 'package:hangman/ui/core/widgets/theme_button.dart';
+import 'package:hangman/ui/core/widgets/theme_panel.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/block_hangman.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
@@ -31,6 +34,7 @@ void main() {
       theme: theme,
       HomeScreen(
         localeViewModel: LocaleViewModel(),
+        themeViewModel: ThemeViewModel(),
         onOnePlayer: () => taps.add('one'),
         onTwoPlayers: () => taps.add('two'),
       ),
@@ -135,42 +139,49 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('keyboard focus goes language, sound, 1 player, 2 players', (
-    tester,
-  ) async {
-    setWindowSize(tester, compact);
-    await tester.pumpWidget(home());
+  testWidgets(
+    'keyboard focus goes theme, language, sound, 1 player, 2 players',
+    (tester) async {
+      setWindowSize(tester, compact);
+      await tester.pumpWidget(home());
 
-    Key? focusedButton() => FocusManager.instance.primaryFocus?.context
-        ?.findAncestorWidgetOfExactType<BlockButton>()
-        ?.key;
-    bool focusInLanguage() =>
-        FocusManager.instance.primaryFocus?.context
-            ?.findAncestorWidgetOfExactType<BlockChoice<Locale>>() !=
-        null;
+      Key? focusedButton() => FocusManager.instance.primaryFocus?.context
+          ?.findAncestorWidgetOfExactType<BlockButton>()
+          ?.key;
+      bool focusInLanguage() =>
+          FocusManager.instance.primaryFocus?.context
+              ?.findAncestorWidgetOfExactType<BlockChoice<Locale>>() !=
+          null;
 
-    final order = <String>[];
-    bool focusInSound() =>
-        FocusManager.instance.primaryFocus?.context
-            ?.findAncestorWidgetOfExactType<SoundToggleButton>() !=
-        null;
+      final order = <String>[];
+      bool focusInTheme() =>
+          FocusManager.instance.primaryFocus?.context
+              ?.findAncestorWidgetOfExactType<ThemeButton>() !=
+          null;
+      bool focusInSound() =>
+          FocusManager.instance.primaryFocus?.context
+              ?.findAncestorWidgetOfExactType<SoundToggleButton>() !=
+          null;
 
-    for (var i = 0; i < 5; i++) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.pump();
-      if (focusInLanguage()) {
-        order.add('language');
-      } else if (focusInSound()) {
-        order.add('sound');
-      } else if (focusedButton() == ModeButtons.onePlayerKey) {
-        order.add('one');
-      } else if (focusedButton() == ModeButtons.twoPlayersKey) {
-        order.add('two');
+      for (var i = 0; i < 6; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        if (focusInTheme()) {
+          order.add('theme');
+        } else if (focusInLanguage()) {
+          order.add('language');
+        } else if (focusInSound()) {
+          order.add('sound');
+        } else if (focusedButton() == ModeButtons.onePlayerKey) {
+          order.add('one');
+        } else if (focusedButton() == ModeButtons.twoPlayersKey) {
+          order.add('two');
+        }
       }
-    }
 
-    expect(order, ['language', 'language', 'sound', 'one', 'two']);
-  });
+      expect(order, ['theme', 'language', 'language', 'sound', 'one', 'two']);
+    },
+  );
 
   testWidgets('both mode buttons share the accent', (tester) async {
     setWindowSize(tester, compact);
@@ -336,6 +347,7 @@ void main() {
             locale: locale,
             HomeScreen(
               localeViewModel: LocaleViewModel(),
+              themeViewModel: ThemeViewModel(),
               onOnePlayer: () {},
               onTwoPlayers: () {},
             ),
@@ -347,6 +359,58 @@ void main() {
       },
     );
   }
+
+  for (final (name, size) in [('compact', compact), ('expanded', expanded)]) {
+    testWidgets('$name: the theme button opens the panel', (tester) async {
+      setWindowSize(tester, size);
+      await tester.pumpWidget(home());
+
+      expect(find.byType(ThemeButton), findsOneWidget);
+      await tester.tap(find.byType(ThemeButton));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ThemePanel), findsOneWidget);
+    });
+  }
+
+  group('with the theme panel open', () {
+    Future<void> openPanel(WidgetTester tester) async {
+      await tester.tap(find.byType(ThemeButton));
+      await tester.pumpAndSettle();
+    }
+
+    for (final (themeName, theme) in [
+      ('light', AppTheme.light()),
+      ('dark', AppTheme.dark()),
+    ]) {
+      for (final device in supportedDevices) {
+        testWidgets('$themeName ${device.$1}: fits without scrolling', (
+          tester,
+        ) async {
+          setPhone(tester, device.$2, device.$3);
+          await tester.pumpWidget(home(theme: theme));
+          await openPanel(tester);
+
+          expect(tester.takeException(), isNull);
+          expect(find.byType(ThemePanel), findsOneWidget);
+          expectNoScroll(tester);
+          expectControlsInside(tester, device.$2, device.$3);
+        });
+      }
+
+      for (final device in belowRange) {
+        testWidgets('$themeName ${device.$1}, below the range: no overflow', (
+          tester,
+        ) async {
+          setPhone(tester, device.$2, device.$3);
+          await tester.pumpWidget(home(theme: theme));
+          await openPanel(tester);
+
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  });
 
   group('in the supported range', () {
     for (final device in supportedDevices) {

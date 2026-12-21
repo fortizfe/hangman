@@ -291,4 +291,25 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get unmute => 'Activar sonido';
+
+  @override
+  String get themeBlocks => 'Bloques';
+
+  @override
+  String get theme => 'Tema';
+
+  @override
+  String get themeStyle => 'Estilo';
+
+  @override
+  String get themeMode => 'Modo';
+
+  @override
+  String get modeAuto => 'Auto';
+
+  @override
+  String get modeLight => 'Claro';
+
+  @override
+  String get modeDark => 'Oscuro';
 }

@@ -5,6 +5,7 @@ import '../data/repositories/word_repository.dart';
 import '../domain/models/difficulty.dart';
 import '../domain/models/two_player_match.dart';
 import '../ui/core/view_models/locale_view_model.dart';
+import '../ui/core/view_models/theme_view_model.dart';
 import '../ui/home/widgets/home_screen.dart';
 import '../ui/one_player/widgets/difficulty_screen.dart';
 import '../ui/one_player/widgets/game_screen.dart';
@@ -20,6 +21,7 @@ abstract final class Routes {
 
 GoRouter buildRouter(
   LocaleViewModel localeViewModel,
+  ThemeViewModel themeViewModel,
   WordRepository wordRepository,
 ) {
   return GoRouter(
@@ -28,6 +30,7 @@ GoRouter buildRouter(
         path: Routes.home,
         builder: (context, state) => HomeScreen(
           localeViewModel: localeViewModel,
+          themeViewModel: themeViewModel,
           onOnePlayer: () => context.go(Routes.onePlayer),
           onTwoPlayers: () => context.go(Routes.twoPlayers),
         ),

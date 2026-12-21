@@ -504,6 +504,48 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Activar sonido'**
   String get unmute;
+
+  /// Name of the Bloques theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Bloques'**
+  String get themeBlocks;
+
+  /// Label of the theme button and title of its panel.
+  ///
+  /// In es, this message translates to:
+  /// **'Tema'**
+  String get theme;
+
+  /// Name of the theme group (Bloques…) in the theme panel.
+  ///
+  /// In es, this message translates to:
+  /// **'Estilo'**
+  String get themeStyle;
+
+  /// Name of the light/dark group in the theme panel.
+  ///
+  /// In es, this message translates to:
+  /// **'Modo'**
+  String get themeMode;
+
+  /// Mode that follows the system light or dark setting.
+  ///
+  /// In es, this message translates to:
+  /// **'Auto'**
+  String get modeAuto;
+
+  /// Light mode.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro'**
+  String get modeLight;
+
+  /// Dark mode.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get modeDark;
 }
 
 class _AppLocalizationsDelegate
