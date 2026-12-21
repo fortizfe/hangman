@@ -1,0 +1,27 @@
+<!-- Dibujo «Papel» copiado de la maqueta OpcionB-Papel (artifact «Ahorcado — 4 propuestas de rediseño»). Lienzo 200×240; cada <g> es una fase (o1…o12); eo = ojos abiertos, es = dormido. Colores: tabla de plan.md. -->
+<svg viewBox="0 0 200 240" role="img" aria-label="Dibujo del ahorcado" style="height:100%;width:auto;max-width:100%;display:block">
+<g style="opacity:{{o1}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><path d="M8 230 C40 204 132 204 170 230 Z" style="fill:var(--fshadow);"></path></g><path d="M8 230 C40 204 132 204 170 230 Z" style="fill:var(--fgrass);"></path></g>
+<g style="opacity:{{o2}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><rect x="44" y="28" width="16" height="192" rx="6" transform="rotate(-1 52 120)" style="fill:var(--fshadow);"></rect></g><rect x="44" y="28" width="16" height="192" rx="6" transform="rotate(-1 52 120)" style="fill:var(--fwood);"></rect></g>
+<g style="opacity:{{o3}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><rect x="40" y="22" width="108" height="16" rx="6" transform="rotate(1 94 30)" style="fill:var(--fshadow);"></rect></g><rect x="40" y="22" width="108" height="16" rx="6" transform="rotate(1 94 30)" style="fill:var(--fwood);"></rect></g>
+<g style="opacity:{{o4}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><rect x="58" y="45" width="46" height="11" rx="5" transform="rotate(-45 81 50)" style="fill:var(--fshadow);"></rect></g><rect x="58" y="45" width="46" height="11" rx="5" transform="rotate(-45 81 50)" style="fill:var(--fwood2);"></rect></g>
+<g style="opacity:{{o5}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><path d="M134 36 Q138 48 134 60" style="fill:none;stroke:var(--fshadow);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"></path></g><path d="M134 36 Q138 48 134 60" style="fill:none;stroke:var(--frope);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;"></path></g>
+<g style="opacity:{{o6}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><circle cx="134" cy="86" r="24" style="fill:var(--fshadow);"></circle></g><circle cx="134" cy="86" r="24" style="fill:var(--fface);"></circle><path d="M114 76 Q118 58 134 60 Q150 58 156 74 Q146 66 136 70 Q124 64 114 76 Z" style="fill:var(--fhair);"></path></g>
+<g style="opacity:{{o7}};transition:opacity .35s ease"><ellipse cx="120" cy="95" rx="5" ry="3" style="fill:var(--fcheek)"></ellipse><ellipse cx="148" cy="95" rx="5" ry="3" style="fill:var(--fcheek)"></ellipse><path d="M128 96 Q134 102 140 96" style="fill:none;stroke:var(--fink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"></path>
+<g style="opacity:{{eo}}"><circle cx="126" cy="86" r="3.4" style="fill:var(--fink);"></circle><circle cx="142" cy="86" r="3.4" style="fill:var(--fink);"></circle><circle cx="127.2" cy="84.8" r="1.1" style="fill:#fff"></circle><circle cx="143.2" cy="84.8" r="1.1" style="fill:#fff"></circle></g>
+<g style="opacity:{{es}}"><path d="M122 86 Q126 90 130 86" style="fill:none;stroke:var(--fink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"></path><path d="M138 86 Q142 90 146 86" style="fill:none;stroke:var(--fink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;"></path></g></g>
+<g style="opacity:{{o8}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><rect x="116" y="112" width="36" height="48" rx="14" style="fill:var(--fshadow);"></rect><rect x="113" y="106" width="42" height="11" rx="5.5" style="fill:var(--fshadow);"></rect><rect x="143" y="110" width="10" height="22" rx="5" style="fill:var(--fshadow);"></rect></g><rect x="116" y="112" width="36" height="48" rx="14" style="fill:var(--fbody);"></rect><rect x="113" y="106" width="42" height="11" rx="5.5" style="fill:var(--fscarf);"></rect><rect x="143" y="110" width="10" height="22" rx="5" style="fill:var(--fscarf);"></rect></g>
+<g style="opacity:{{o9}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><line x1="121" y1="124" x2="100" y2="148" style="stroke:var(--fshadow);stroke-width:10;stroke-linecap:round;"></line></g><line x1="121" y1="124" x2="100" y2="148" style="stroke:var(--fbody);stroke-width:10;stroke-linecap:round;"></line></g>
+<g style="opacity:{{o10}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><line x1="147" y1="124" x2="168" y2="148" style="stroke:var(--fshadow);stroke-width:10;stroke-linecap:round;"></line></g><line x1="147" y1="124" x2="168" y2="148" style="stroke:var(--fbody);stroke-width:10;stroke-linecap:round;"></line></g>
+<g style="opacity:{{o11}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><line x1="127" y1="160" x2="119" y2="198" style="stroke:var(--fshadow);stroke-width:10;stroke-linecap:round;"></line></g><line x1="127" y1="160" x2="119" y2="198" style="stroke:var(--fleg);stroke-width:10;stroke-linecap:round;"></line></g>
+<g style="opacity:{{o12}};transition:opacity .35s ease">
+<g transform="translate(3 4)"><line x1="141" y1="160" x2="149" y2="198" style="stroke:var(--fshadow);stroke-width:10;stroke-linecap:round;"></line></g><line x1="141" y1="160" x2="149" y2="198" style="stroke:var(--fleg);stroke-width:10;stroke-linecap:round;"></line></g></svg>
