@@ -10,7 +10,7 @@
 | `lib/ui/core/view_models/theme_view_model.dart` | `ThemeViewModel extends ChangeNotifier`: `styles` (por constructor, por defecto `AppThemeStyle.all`), `style` (la primera), `mode` (`ThemeMode.system`), `selectStyle`, `selectMode` (no notifican si no cambia). | Estado en memoria como `LocaleViewModel`; el test inyecta una lista con un tema de prueba. |
 | `lib/ui/core/widgets/theme_button.dart` | `ThemeButton(viewModel)`: icono de paleta de 48 px, `tooltip` + `Semantics` («Tema»), abre el panel. | Control de la barra, como `SoundToggleButton`. |
 | `lib/ui/core/widgets/theme_panel.dart` | `ThemePanel(viewModel)` + `static show(context, viewModel)`: `Dialog` + `BlockPanel`, grupos Estilo y Modo, botón «Listo». | El panel. Sigue el patrón de `ExitMatchDialog`. |
-| `specs/…`, tests | Ver tareas. | |
+| `lib/ui/core/widgets/theme_style_sample.dart` | `ThemeStyleSample(style)`: la tecla de muestra (`LetterKey` pequeña dentro del `Theme` del estilo, decorativa). | Un widget privado de ayuda va a su propio fichero. |
 
 **Cambian:**
 - `lib/ui/core/widgets/block_choice.dart`: parámetro opcional
@@ -52,16 +52,17 @@
 - **Modo**: `BlockChoice<ThemeMode>` con tres opciones; **estilo**:
   `BlockChoice<AppThemeStyle>` con `sample`. Cada uno es un grupo con su
   `Semantics` (etiquetas «Estilo» y «Modo»).
-- **Layout del panel**: ancho máx. 400 en vertical (grupos apilados) y 520 en
-  pantalla baja (< `AppSpacing.shortHeight`), con los dos grupos en fila y
-  márgenes de `AppSpacing.m`. `SingleChildScrollView` como red bajo el rango o
-  con el texto ampliado.
+- **Layout del panel** (como quedó): ancho máx. 560 y los dos grupos en un
+  `Wrap`, así van lado a lado cuando caben (horizontal) y apilados cuando no
+  (vertical), sin ramas por orientación; en pantalla baja (< `AppSpacing.shortHeight`)
+  solo se estrechan márgenes y huecos. `SingleChildScrollView` como red bajo el
+  rango o con el texto ampliado.
 - **Barra de la portada**: `ThemeButton` va en las `actions`, antes del idioma.
-  Riesgo medido en la tarea 3: a 360 px el `Wrap` puede pasar el botón de sonido
-  o el idioma a una segunda línea (≈ 56 px). En la portada compacta el dibujo es
-  `Expanded` y absorbe esa altura; la matriz con `expectNoScroll` lo vigila. Si
-  no cupiera en 360×540, el ajuste es de márgenes/título de la portada baja, no
-  quitar el botón.
+  Medido en la tarea 3: a
+  360 px el `Wrap` de la barra pasa algún botón a una segunda línea, pero el
+  dibujo de la portada compacta es `Expanded` y absorbe esa altura: toda la matriz
+  (con la portada cerrada y con el panel abierto) pasa sin scroll sin tocar nada
+  más.
 - **Colores de `web/`**: sin tocar (`theme-color` y su test siguen con Bloques).
 
 ## Rechazado
