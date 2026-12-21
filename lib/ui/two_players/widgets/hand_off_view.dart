@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
+import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/block_button.dart';
 import '../../core/widgets/block_panel.dart';
@@ -57,7 +58,7 @@ class _HandOffViewState extends State<HandOffView> {
             child: Center(
               child: BlockPanel(
                 color: palette.lilac,
-                radius: AppSpacing.radiusButton,
+                radius: AppShape.of(context).radiusButton,
                 padding: const EdgeInsets.all(AppSpacing.m),
                 child: Icon(
                   Icons.swap_horiz_rounded,

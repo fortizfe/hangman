@@ -12,6 +12,13 @@ double _contrast(Color a, Color b) {
 }
 
 void main() {
+  test('in Bloques a hit key is sunflower with its onPiece text', () {
+    for (final palette in [AppPalette.light, AppPalette.dark]) {
+      expect(palette.hit, palette.sunflower);
+      expect(palette.onHit, palette.onPiece);
+    }
+  });
+
   for (final (name, palette) in [
     ('light', AppPalette.light),
     ('dark', AppPalette.dark),
@@ -27,6 +34,10 @@ void main() {
             expect(_contrast(text, fill), greaterThan(4.5));
           }
         }
+      });
+
+      test('onHit on the hit key colour (4.5:1)', () {
+        expect(_contrast(palette.onHit, palette.hit), greaterThan(4.5));
       });
 
       test('onAccent on the accent (4.5:1)', () {

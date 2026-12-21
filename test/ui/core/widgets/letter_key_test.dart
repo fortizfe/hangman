@@ -2,11 +2,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/domain/models/letter_state.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/widgets/block_pressable.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/shape_theme.dart';
 import '../../../helpers/test_app.dart';
 
 void main() {
@@ -125,5 +127,61 @@ void main() {
       isSemantics(label: 'M', value: 'fallo', isButton: true),
     );
     handle.dispose();
+  });
+
+  testWidgets('a hit takes the hit colours of the palette', (tester) async {
+    const hit = Color(0xFF23786A);
+    const onHit = Color(0xFFFFFFFF);
+    await tester.pumpWidget(
+      testApp(
+        theme: themeWith(
+          AppShape.blocks,
+          palette: palette.copyWith(hit: hit, onHit: onHit),
+        ),
+        Center(
+          child: LetterKey(
+            letter: 'M',
+            state: LetterState.hit,
+            onPressed: () {},
+          ),
+        ),
+      ),
+    );
+
+    expect(styleOf(tester).backgroundColor!.resolve({}), hit);
+    expect(styleOf(tester).foregroundColor!.resolve({}), onHit);
+  });
+
+  testWidgets('with the Papel shape: radius 12, 2 px outline, shadow of 3', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      testApp(
+        theme: themeWith(AppShape.paper),
+        Center(
+          child: LetterKey(
+            letter: 'M',
+            state: LetterState.untried,
+            onPressed: () {},
+          ),
+        ),
+      ),
+    );
+
+    final shape = styleOf(tester).shape!.resolve({})! as RoundedRectangleBorder;
+    expect(shape.borderRadius, BorderRadius.circular(12));
+    expect(
+      styleOf(tester).side!.resolve({}),
+      BorderSide(color: palette.outline, width: 2),
+    );
+    expect(
+      tester.widget<BlockPressable>(find.byType(BlockPressable)).depth,
+      isNull,
+    );
+    expect(
+      tester.getRect(find.byKey(BlockPressable.shadowKey)).top -
+          tester.getRect(find.byType(FilledButton)).top,
+      3,
+    );
   });
 }

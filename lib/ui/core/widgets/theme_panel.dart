@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
+import '../theme/app_shape.dart';
 import '../theme/app_spacing.dart';
 import '../theme/app_theme_style.dart';
 import '../view_models/theme_view_model.dart';
@@ -59,7 +60,7 @@ class ThemePanel extends StatelessWidget {
         constraints: const BoxConstraints(maxWidth: _maxWidth),
         child: BlockPanel(
           color: palette.surface,
-          radius: AppSpacing.radiusButton,
+          radius: AppShape.of(context).radiusButton,
           padding: EdgeInsets.all(short ? AppSpacing.m : AppSpacing.l),
           child: SingleChildScrollView(
             child: ListenableBuilder(

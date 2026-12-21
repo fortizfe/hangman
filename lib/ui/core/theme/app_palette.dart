@@ -20,6 +20,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     required this.cobalt,
     required this.shine,
     required this.onPiece,
+    required this.hit,
+    required this.onHit,
     required this.muted,
     required this.focusRing,
     required this.error,
@@ -42,6 +44,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     cobalt: Color(0xFF2F5BEA),
     shine: Color(0xFFFFFFFF),
     onPiece: Color(0xFF1B1B3A),
+    hit: Color(0xFFFFC83D),
+    onHit: Color(0xFF1B1B3A),
     muted: Color(0xFFE1E4EE),
     focusRing: Color(0xFF2F5BEA),
     error: Color(0xFFB3261E),
@@ -64,6 +68,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     cobalt: Color(0xFF5B7FFF),
     shine: Color(0xFFFFFFFF),
     onPiece: Color(0xFF1B1B3A),
+    hit: Color(0xFFFFC83D),
+    onHit: Color(0xFF1B1B3A),
     muted: Color(0xFF1A1A33),
     focusRing: Color(0xFFFFC83D),
     error: Color(0xFFFFB4AB),
@@ -117,6 +123,11 @@ class AppPalette extends ThemeExtension<AppPalette> {
   /// Text on [tomato], [sunflower] and [mint], in both themes.
   final Color onPiece;
 
+  /// A key that guessed a letter, and the text on it. In Bloques they are
+  /// [sunflower] and [onPiece]; other themes pick their own.
+  final Color hit;
+  final Color onHit;
+
   /// Quiet fill for things already used, like a missed key.
   final Color muted;
 
@@ -146,6 +157,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     Color? cobalt,
     Color? shine,
     Color? onPiece,
+    Color? hit,
+    Color? onHit,
     Color? muted,
     Color? focusRing,
     Color? error,
@@ -167,6 +180,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
       cobalt: cobalt ?? this.cobalt,
       shine: shine ?? this.shine,
       onPiece: onPiece ?? this.onPiece,
+      hit: hit ?? this.hit,
+      onHit: onHit ?? this.onHit,
       muted: muted ?? this.muted,
       focusRing: focusRing ?? this.focusRing,
       error: error ?? this.error,
@@ -193,6 +208,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
       cobalt: Color.lerp(cobalt, other.cobalt, t)!,
       shine: Color.lerp(shine, other.shine, t)!,
       onPiece: Color.lerp(onPiece, other.onPiece, t)!,
+      hit: Color.lerp(hit, other.hit, t)!,
+      onHit: Color.lerp(onHit, other.onHit, t)!,
       muted: Color.lerp(muted, other.muted, t)!,
       focusRing: Color.lerp(focusRing, other.focusRing, t)!,
       error: Color.lerp(error, other.error, t)!,

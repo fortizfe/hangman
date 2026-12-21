@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'app_palette.dart';
+import 'app_shape.dart';
 import 'app_spacing.dart';
 
 /// Builds the Bloques light and dark [ThemeData].
@@ -31,21 +32,24 @@ abstract final class AppTheme {
   /// Contour of blocks and controls (buttons, pickers, keys): 3 px of
   /// outline, or of the focus ring while focused. A picker resolves it once for
   /// the whole group, so its chosen option is marked with a check icon.
-  static WidgetStateProperty<BorderSide> controlSide(AppPalette p) =>
-      WidgetStateProperty.resolveWith(
-        (states) => BorderSide(
-          color: states.contains(WidgetState.focused) ? p.focusRing : p.outline,
-          width: AppSpacing.outlineWidth,
-        ),
-      );
+  static WidgetStateProperty<BorderSide> controlSide(
+    AppPalette p,
+    AppShape shape,
+  ) => WidgetStateProperty.resolveWith(
+    (states) => BorderSide(
+      color: states.contains(WidgetState.focused) ? p.focusRing : p.outline,
+      width: shape.outlineWidth,
+    ),
+  );
 
-  static OutlineInputBorder _inputBorder(Color color, double width) =>
+  static OutlineInputBorder _inputBorder(Color color, AppShape shape) =>
       OutlineInputBorder(
-        borderRadius: BorderRadius.circular(AppSpacing.radiusControl),
-        borderSide: BorderSide(color: color, width: width),
+        borderRadius: BorderRadius.circular(shape.radiusControl),
+        borderSide: BorderSide(color: color, width: shape.outlineWidth),
       );
 
   static ThemeData _build(AppPalette p, Brightness brightness) {
+    const shape = AppShape.blocks;
     final scheme = ColorScheme(
       brightness: brightness,
       primary: p.accent,
@@ -88,7 +92,7 @@ abstract final class AppTheme {
       fontFamily: fontFamily,
       textTheme: textTheme,
       scaffoldBackgroundColor: p.background,
-      extensions: [p],
+      extensions: [p, shape],
       filledButtonTheme: FilledButtonThemeData(
         style: ButtonStyle(
           minimumSize: const WidgetStatePropertyAll(
@@ -98,14 +102,12 @@ abstract final class AppTheme {
           foregroundColor: WidgetStatePropertyAll(p.onAccent),
           textStyle: WidgetStatePropertyAll(textTheme.titleLarge),
           elevation: const WidgetStatePropertyAll(0),
-          shape: const WidgetStatePropertyAll(
+          shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(
-                Radius.circular(AppSpacing.radiusButton),
-              ),
+              borderRadius: BorderRadius.circular(shape.radiusButton),
             ),
           ),
-          side: controlSide(p),
+          side: controlSide(p, shape),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(
@@ -117,10 +119,10 @@ abstract final class AppTheme {
         counterStyle: textTheme.bodyMedium?.copyWith(color: p.ink),
         errorStyle: textTheme.bodyMedium?.copyWith(color: p.error),
         errorMaxLines: 3,
-        enabledBorder: _inputBorder(p.outline, AppSpacing.outlineWidth),
-        focusedBorder: _inputBorder(p.focusRing, AppSpacing.outlineWidth),
-        errorBorder: _inputBorder(p.error, AppSpacing.outlineWidth),
-        focusedErrorBorder: _inputBorder(p.error, AppSpacing.outlineWidth),
+        enabledBorder: _inputBorder(p.outline, shape),
+        focusedBorder: _inputBorder(p.focusRing, shape),
+        errorBorder: _inputBorder(p.error, shape),
+        focusedErrorBorder: _inputBorder(p.error, shape),
       ),
       focusColor: p.focusRing.withValues(alpha: 0.24),
       // Dialogs draw their own block (BlockPanel) with its outline and shadow.

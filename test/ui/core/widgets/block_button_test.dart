@@ -1,11 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/block_pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/shape_theme.dart';
 import '../../../helpers/test_app.dart';
 
 void main() {
@@ -195,5 +197,35 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();
     expect(find.byKey(BlockPressable.focusRingKey), findsOneWidget);
+  });
+
+  testWidgets('with the Papel shape: radius 20, 2 px outline, shadow of 5', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      testApp(
+        theme: themeWith(AppShape.paper),
+        BlockButton(
+          color: palette.accent,
+          icon: Icons.star_rounded,
+          label: const Text('Hola'),
+          onPressed: () {},
+        ),
+      ),
+    );
+
+    expect(
+      styleOf(tester).side!.resolve({}),
+      BorderSide(color: palette.outline, width: 2),
+    );
+    expect(
+      tester.widget<BlockPressable>(find.byType(BlockPressable)).depth,
+      AppShape.paper.buttonDepth,
+    );
+    expect(
+      tester.getRect(find.byKey(BlockPressable.shadowKey)).top -
+          tester.getRect(find.byType(FilledButton)).top,
+      5,
+    );
   });
 }

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
-import '../theme/app_spacing.dart';
+import '../theme/app_shape.dart';
 import 'block_pressable.dart';
 
 /// Big toy-block button that sinks when pressed: filled with [color] (the
@@ -41,13 +41,15 @@ class BlockButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final palette = Theme.of(context).extension<AppPalette>()!;
+    final shape = AppShape.of(context);
     final (background, foreground) = switch (color) {
       final color? when color == palette.accent => (color, palette.onAccent),
       final color? => (color, palette.onPiece),
       null => (palette.surface, palette.ink),
     };
     return BlockPressable(
-      borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
+      borderRadius: BorderRadius.circular(shape.radiusButton),
+      depth: shape.buttonDepth,
       child: FilledButton.icon(
         onPressed: onPressed,
         focusNode: focusNode,
@@ -59,7 +61,7 @@ class BlockButton extends StatelessWidget {
           // only appears for the keyboard. Buttons focused by code (another
           // word, rematch) would otherwise turn their outline blue on touch.
           side: WidgetStatePropertyAll(
-            BorderSide(color: palette.outline, width: AppSpacing.outlineWidth),
+            BorderSide(color: palette.outline, width: shape.outlineWidth),
           ),
           splashFactory: NoSplash.splashFactory,
         ),

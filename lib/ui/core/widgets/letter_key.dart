@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/letter_state.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
-import '../theme/app_spacing.dart';
+import '../theme/app_shape.dart';
 import 'block_pressable.dart';
 
 /// One keyboard letter, a toy block that sinks when pressed. Once tried it is
@@ -34,11 +34,12 @@ class LetterKey extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final palette = Theme.of(context).extension<AppPalette>()!;
+    final shape = AppShape.of(context);
     final (background, foreground, mark, stateLabel) = switch (state) {
       LetterState.untried => (palette.surface, palette.ink, null, null),
       LetterState.hit => (
-        palette.sunflower,
-        palette.onPiece,
+        palette.hit,
+        palette.onHit,
         Icons.check_rounded,
         l10n.keyHit,
       ),
@@ -49,7 +50,7 @@ class LetterKey extends StatelessWidget {
         l10n.keyMiss,
       ),
     };
-    const radius = BorderRadius.all(Radius.circular(AppSpacing.radiusControl));
+    final radius = BorderRadius.circular(shape.radiusControl);
 
     final button = SizedBox.square(
       dimension: size,
@@ -61,12 +62,12 @@ class LetterKey extends StatelessWidget {
           backgroundColor: WidgetStatePropertyAll(background),
           foregroundColor: WidgetStatePropertyAll(foreground),
           splashFactory: NoSplash.splashFactory,
-          shape: const WidgetStatePropertyAll(
+          shape: WidgetStatePropertyAll(
             RoundedRectangleBorder(borderRadius: radius),
           ),
           // Always the outline: focus shows as BlockPressable's ring.
           side: WidgetStatePropertyAll(
-            BorderSide(color: palette.outline, width: AppSpacing.outlineWidth),
+            BorderSide(color: palette.outline, width: shape.outlineWidth),
           ),
         ),
         child: Text(

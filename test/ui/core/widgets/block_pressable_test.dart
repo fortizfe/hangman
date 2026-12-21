@@ -1,11 +1,13 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/motion_tokens.dart';
 import 'package:hangman/ui/core/widgets/block_pressable.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/shape_theme.dart';
 import '../../../helpers/test_app.dart';
 
 void main() {
@@ -51,6 +53,57 @@ void main() {
     expect(
       tester.getSize(find.byType(BlockPressable)).height,
       tester.getSize(find.byKey(childKey)).height + AppSpacing.blockDepth,
+    );
+  });
+
+  testWidgets('the depth of the shadow comes from the theme shape', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      testApp(
+        theme: themeWith(AppShape.paper),
+        Center(
+          child: BlockPressable(
+            borderRadius: BorderRadius.circular(12),
+            child: TextButton(
+              key: childKey,
+              onPressed: () {},
+              child: const Text('Pieza'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      tester.getRect(find.byKey(BlockPressable.shadowKey)).top -
+          childTop(tester),
+      AppShape.paper.pieceDepth,
+    );
+  });
+
+  testWidgets('a given depth beats the one of the shape', (tester) async {
+    await tester.pumpWidget(
+      testApp(
+        theme: themeWith(AppShape.paper),
+        Center(
+          child: BlockPressable(
+            borderRadius: BorderRadius.circular(20),
+            depth: AppShape.paper.buttonDepth,
+            child: TextButton(
+              key: childKey,
+              onPressed: () {},
+              child: const Text('Pieza'),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      tester.getRect(find.byKey(BlockPressable.shadowKey)).top -
+          childTop(tester),
+      5,
     );
   });
 

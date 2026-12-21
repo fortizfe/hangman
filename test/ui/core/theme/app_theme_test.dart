@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -61,7 +62,7 @@ void main() {
 
   test('controls have a 3 px outline that turns into the focus ring', () {
     for (final (_, palette) in themes) {
-      final side = AppTheme.controlSide(palette);
+      final side = AppTheme.controlSide(palette, AppShape.blocks);
       expect(
         side.resolve({}),
         BorderSide(color: palette.outline, width: AppSpacing.outlineWidth),

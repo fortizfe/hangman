@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
+import '../theme/app_shape.dart';
 import '../theme/app_spacing.dart';
 import '../theme/motion_tokens.dart';
 
@@ -14,6 +15,7 @@ class BlockPressable extends StatefulWidget {
     required this.borderRadius,
     required this.child,
     this.enabled = true,
+    this.depth,
   });
 
   static const shadowKey = ValueKey('block-shadow');
@@ -25,6 +27,9 @@ class BlockPressable extends StatefulWidget {
 
   /// A disabled block (a letter already tried) stays up when touched.
   final bool enabled;
+
+  /// How far the block sits above its shadow; the shape's piece depth if null.
+  final double? depth;
 
   @override
   State<BlockPressable> createState() => _BlockPressableState();
@@ -59,8 +64,9 @@ class _BlockPressableState extends State<BlockPressable> {
   Widget build(BuildContext context) {
     final palette = Theme.of(context).extension<AppPalette>()!;
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    const depth = AppSpacing.blockDepth;
-    const ringInset = -(AppSpacing.focusRingGap + AppSpacing.outlineWidth);
+    final shape = AppShape.of(context);
+    final depth = widget.depth ?? shape.pieceDepth;
+    final ringInset = -(AppSpacing.focusRingGap + shape.outlineWidth);
     final showRing =
         _focused && _highlightMode == FocusHighlightMode.traditional;
 
@@ -89,7 +95,7 @@ class _BlockPressableState extends State<BlockPressable> {
           onPointerUp: (_) => _setPressed(false),
           onPointerCancel: (_) => _setPressed(false),
           child: Padding(
-            padding: const EdgeInsets.only(bottom: depth),
+            padding: EdgeInsets.only(bottom: depth),
             child: Stack(
               clipBehavior: Clip.none,
               // The child keeps the size its parent asks for (full width).
@@ -121,7 +127,7 @@ class _BlockPressableState extends State<BlockPressable> {
                         decoration: BoxDecoration(
                           border: Border.all(
                             color: palette.focusRing,
-                            width: AppSpacing.outlineWidth,
+                            width: shape.outlineWidth,
                           ),
                           borderRadius:
                               widget.borderRadius +
