@@ -294,4 +294,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeBlocks => 'Blocks';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get themeStyle => 'Style';
+
+  @override
+  String get themeMode => 'Mode';
+
+  @override
+  String get modeAuto => 'Auto';
+
+  @override
+  String get modeLight => 'Light';
+
+  @override
+  String get modeDark => 'Dark';
 }

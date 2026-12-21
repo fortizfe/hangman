@@ -6,7 +6,8 @@ import 'block_pressable.dart';
 
 /// Pick one of a few [options] (value and text) with toy blocks that sink:
 /// the [selected] one is sunflower with a check (never colour alone). Read as
-/// a group named [label] whose options say whether they are selected.
+/// a group named [label] whose options say whether they are selected. An
+/// optional [sample] draws a small picture before each option's text.
 class BlockChoice<T> extends StatelessWidget {
   const BlockChoice({
     super.key,
@@ -14,12 +15,14 @@ class BlockChoice<T> extends StatelessWidget {
     required this.options,
     required this.selected,
     required this.onSelected,
+    this.sample,
   });
 
   final String label;
   final List<(T, String)> options;
   final T selected;
   final ValueChanged<T> onSelected;
+  final Widget Function(T value)? sample;
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +63,13 @@ class BlockChoice<T> extends StatelessWidget {
                 splashFactory: NoSplash.splashFactory,
               ),
               icon: chosen ? const Icon(Icons.check_rounded) : null,
-              label: Text(text),
+              label: sample == null
+                  ? Text(text)
+                  : Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: AppSpacing.s,
+                      children: [sample!(value), Text(text)],
+                    ),
             ),
           ),
         ),

@@ -67,5 +67,11 @@
   "soundOff": "Sound off",
   "mute": "Mute",
   "unmute": "Turn sound on",
-  "themeBlocks": "Blocks"
+  "themeBlocks": "Blocks",
+  "theme": "Theme",
+  "themeStyle": "Style",
+  "themeMode": "Mode",
+  "modeAuto": "Auto",
+  "modeLight": "Light",
+  "modeDark": "Dark"
 }

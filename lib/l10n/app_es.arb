@@ -398,5 +398,29 @@
   "themeBlocks": "Bloques",
   "@themeBlocks": {
     "description": "Name of the Bloques theme in the theme picker."
+  },
+  "theme": "Tema",
+  "@theme": {
+    "description": "Label of the theme button and title of its panel."
+  },
+  "themeStyle": "Estilo",
+  "@themeStyle": {
+    "description": "Name of the theme group (Bloques\u2026) in the theme panel."
+  },
+  "themeMode": "Modo",
+  "@themeMode": {
+    "description": "Name of the light/dark group in the theme panel."
+  },
+  "modeAuto": "Auto",
+  "@modeAuto": {
+    "description": "Mode that follows the system light or dark setting."
+  },
+  "modeLight": "Claro",
+  "@modeLight": {
+    "description": "Light mode."
+  },
+  "modeDark": "Oscuro",
+  "@modeDark": {
+    "description": "Dark mode."
   }
 }
