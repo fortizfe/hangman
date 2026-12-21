@@ -31,6 +31,7 @@ class App extends StatefulWidget {
 class _AppState extends State<App> {
   late final GoRouter _router = buildRouter(
     widget.localeViewModel,
+    widget.themeViewModel,
     widget.wordRepository,
   );
 
