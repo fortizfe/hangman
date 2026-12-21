@@ -32,12 +32,11 @@ HU: [`.hu/005-temas/HU-02-tema-papel.md`](../../.hu/005-temas/HU-02-tema-papel.m
 - **Tecla acertada verde** (#23786A, texto blanco; en oscuro #5CC7AE) con su ✓;
   la fallada, gris menta tachada con su ✗.
 - **Dibujo de papel**: tiras verde azulado sobre un montículo de hierba, cuerda
-  mostaza y un niño con pelo castaño, bufanda mostaza, cuerpo teja y piernas
+  mostaza y un niño con pelo castaño, cuerpo teja y piernas
   azul tinta; cada pieza con su sombra de papel. Al perder, el niño cierra los
   ojos (dormido). Misma animación de pieza nueva que en Bloques.
-- **Lector de pantalla** en la portada: «Un niño sonriente con bufanda mostaza,
-  junto a una horca de tiras de papel sobre la hierba» / «A smiling child with a
-  mustard scarf, next to a gallows made of paper strips on the grass».
+- **Lector de pantalla** en la portada: «Un niño sonriente,
+  junto a una horca de tiras de papel sobre la hierba» / «A smiling child, next to a gallows made of paper strips on the grass».
 - Fondo de pantalla menta liso: las colinas solo existen dentro del dibujo.
 
 ## Fuera de alcance

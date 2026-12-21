@@ -69,13 +69,9 @@ void main() {
         ..circle(color: p.highlight, radius: 1.1);
     }
     return pattern
-      // 8. Body, scarf and its tail.
-      ..rrect(color: p.shadow)
-      ..rrect(color: p.shadow)
+      // 8. Body, with nothing around the neck.
       ..rrect(color: p.shadow)
       ..rrect(color: p.body)
-      ..rrect(color: p.scarf)
-      ..rrect(color: p.scarf)
       // 9-10. Arms.
       ..line(color: p.shadow, strokeWidth: 10)
       ..line(color: p.body, strokeWidth: 10)

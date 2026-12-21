@@ -14,7 +14,7 @@ Un tema son tres cosas que hoy están fijas a Bloques: **colores** (ya en
 | Fichero | Qué es | Por qué existe |
 |---|---|---|
 | `lib/ui/core/theme/app_shape.dart` | `AppShape extends ThemeExtension`: `outlineWidth`, `pieceDepth` (teclas, fichas, chips, opciones, paneles), `buttonDepth` (botones grandes), `radiusControl`, `radiusButton`. Constantes `blocks` (3, 6, 6, 14, 20, desde `AppSpacing`) y `paper` (2, 3, 5, 12, 20). | La forma de las piezas pasa a depender del tema. |
-| `lib/ui/core/theme/paper_drawing_palette.dart` | `PaperDrawingPalette extends ThemeExtension`: colores del dibujo de papel (hierba, madera, madera 2, cuerda, cara, pelo, cuerpo, bufanda, piernas, mejillas, tinta, sombra), `light` y `dark`. | Los colores del dibujo de Papel no son roles de la interfaz; solo el tema Papel lleva esta extensión. |
+| `lib/ui/core/theme/paper_drawing_palette.dart` | `PaperDrawingPalette extends ThemeExtension`: colores del dibujo de papel (hierba, madera, madera 2, cuerda, cara, pelo, cuerpo, piernas, mejillas, tinta, sombra), `light` y `dark`. | Los colores del dibujo de Papel no son roles de la interfaz; solo el tema Papel lleva esta extensión. |
 | `lib/ui/core/widgets/staged_hangman_painter.dart` | `StagedHangmanPainter extends CustomPainter` (abstracta): `stages`, `designSize`, `stageFor`, `dropDistance`, escala del lienzo, piezas anteriores + pieza nueva con caída/fundido, `shouldRepaint`. Las subclases dan `pieces(canvas)`. | Bloques y Papel revelan igual; así no se duplica. |
 | `lib/ui/core/widgets/paper_hangman_painter.dart` | `PaperHangmanPainter extends StagedHangmanPainter`: las 12 piezas de `papel-dibujo.svg`, cada una con su sombra desplazada (3, 4); `mood` elige ojos abiertos o dormidos. | El dibujo de Papel. |
 | `assets/fonts/Baloo2-Variable.ttf`, `assets/fonts/OFL-Baloo2.txt` | Baloo 2 variable y su licencia, del repo `google/fonts` (`ofl/baloo2`). | Tipografía de Papel, en el bundle. |
@@ -65,7 +65,7 @@ Fuente: maqueta B salvo lo marcado como *derivado* (decisión del usuario:
 | shadow | `rgba(35,49,48,.16)` | `rgba(0,0,0,.45)` | maqueta |
 | hit / onHit | `#23786A` / `#FFFFFF` | `#5CC7AE` / `#0B2420` | maqueta; 5,3 y 8,0 |
 | muted (tecla fallada) | `#CFE2D7` | `#1E2B28` | maqueta; el texto es `ink` (10,0 y 13,5), más legible que `--missInk` |
-| sunflower (opción marcada, piezas) | `#F4B63F` | `#F4B63F` | *derivado* (bufanda); onPiece encima 7,5 |
+| sunflower (opción marcada, piezas) | `#F4B63F` | `#F4B63F` | *derivado* (mostaza de la cuerda); onPiece encima 7,5 |
 | mint | `#8CCB9E` | `#5CC7AE` | *derivado* (hierba / madera); onPiece encima ≥ 6,6 |
 | tomato | `#F0705A` | `#FF8A73` | *derivado*; lleva texto (dificultad difícil), así que más claro que el cuerpo del dibujo `#E8553E`: onPiece encima 4,6 y 5,9 |
 | lilac | `#F59A8B` | `#F59A8B` | *derivado* (mejillas); nunca lleva texto |
@@ -78,7 +78,7 @@ Fuente: maqueta B salvo lo marcado como *derivado* (decisión del usuario:
 `PaperDrawingPalette` (maqueta, claro / oscuro): hierba `#8CCB9E`/`#3B7A5E`,
 madera `#2F8F7A`/`#5CC7AE`, madera 2 `#226B5B`/`#3E9C86`, cuerda
 `#E2A22E`/`#F4B63F`, cara `#FFD7B8`, pelo `#6B3E2E`, cuerpo `#E8553E`/`#FF8A73`,
-bufanda `#F4B63F`, piernas `#2E4A5C`/`#9FC3D6`, mejillas `#F59A8B`, tinta
+piernas `#2E4A5C`/`#9FC3D6`, mejillas `#F59A8B`, tinta
 `#233130`, sombra `rgba(35,49,48,.16)`/`rgba(0,0,0,.4)`.
 
 ## Decisiones

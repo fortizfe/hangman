@@ -13,7 +13,6 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     required this.face,
     required this.hair,
     required this.body,
-    required this.scarf,
     required this.legs,
     required this.cheek,
     required this.ink,
@@ -29,7 +28,6 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     face: Color(0xFFFFD7B8),
     hair: Color(0xFF6B3E2E),
     body: Color(0xFFE8553E),
-    scarf: Color(0xFFF4B63F),
     legs: Color(0xFF2E4A5C),
     cheek: Color(0xFFF59A8B),
     ink: Color(0xFF233130),
@@ -45,7 +43,6 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     face: Color(0xFFFFD7B8),
     hair: Color(0xFF6B3E2E),
     body: Color(0xFFFF8A73),
-    scarf: Color(0xFFF4B63F),
     legs: Color(0xFF9FC3D6),
     cheek: Color(0xFFF59A8B),
     ink: Color(0xFF233130),
@@ -63,12 +60,11 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
   /// Rope.
   final Color rope;
 
-  /// The child: skin, hair, body, scarf, legs, cheeks and the ink of the
+  /// The child: skin, hair, body, legs, cheeks and the ink of the
   /// features.
   final Color face;
   final Color hair;
   final Color body;
-  final Color scarf;
   final Color legs;
   final Color cheek;
   final Color ink;
@@ -88,7 +84,6 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
     Color? face,
     Color? hair,
     Color? body,
-    Color? scarf,
     Color? legs,
     Color? cheek,
     Color? ink,
@@ -103,7 +98,6 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
       face: face ?? this.face,
       hair: hair ?? this.hair,
       body: body ?? this.body,
-      scarf: scarf ?? this.scarf,
       legs: legs ?? this.legs,
       cheek: cheek ?? this.cheek,
       ink: ink ?? this.ink,
@@ -123,7 +117,6 @@ class PaperDrawingPalette extends ThemeExtension<PaperDrawingPalette> {
       face: Color.lerp(face, other.face, t)!,
       hair: Color.lerp(hair, other.hair, t)!,
       body: Color.lerp(body, other.body, t)!,
-      scarf: Color.lerp(scarf, other.scarf, t)!,
       legs: Color.lerp(legs, other.legs, t)!,
       cheek: Color.lerp(cheek, other.cheek, t)!,
       ink: Color.lerp(ink, other.ink, t)!,

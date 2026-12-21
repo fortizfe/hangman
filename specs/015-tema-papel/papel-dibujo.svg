@@ -1,4 +1,4 @@
-<!-- Dibujo «Papel» copiado de la maqueta OpcionB-Papel (artifact «Ahorcado — 4 propuestas de rediseño»). Lienzo 200×240; cada <g> es una fase (o1…o12); eo = ojos abiertos, es = dormido. Colores: tabla de plan.md. -->
+<!-- NOTA: en la app se quitó la bufanda de la fase 8 (el rect fscarf), que con la cuerda parecía una soga al cuello. Dibujo «Papel» copiado de la maqueta OpcionB-Papel (artifact «Ahorcado — 4 propuestas de rediseño»). Lienzo 200×240; cada <g> es una fase (o1…o12); eo = ojos abiertos, es = dormido. Colores: tabla de plan.md. -->
 <svg viewBox="0 0 200 240" role="img" aria-label="Dibujo del ahorcado" style="height:100%;width:auto;max-width:100%;display:block">
 <g style="opacity:{{o1}};transition:opacity .35s ease">
 <g transform="translate(3 4)"><path d="M8 230 C40 204 132 204 170 230 Z" style="fill:var(--fshadow);"></path></g><path d="M8 230 C40 204 132 204 170 230 Z" style="fill:var(--fgrass);"></path></g>

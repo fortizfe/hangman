@@ -33,7 +33,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get hangmanIllustrationPaper =>
-      'Un niño sonriente con bufanda mostaza, junto a una horca de tiras de papel sobre la hierba';
+      'Un niño sonriente, junto a una horca de tiras de papel sobre la hierba';
 
   @override
   String get chooseDifficulty => 'Elige la dificultad';

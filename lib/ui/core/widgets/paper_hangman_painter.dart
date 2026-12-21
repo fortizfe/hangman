@@ -7,8 +7,9 @@ import 'hangman_mood.dart';
 import 'staged_hangman_painter.dart';
 
 /// Paints the «Papel» hangman up to [stage] (0 = empty, [stages] = complete):
-/// a gallows of paper strips on a mound of grass and a child with a mustard
-/// scarf, every piece casting a soft shadow down and to the right. Order:
+/// a gallows of paper strips on a mound of grass and a child, every piece
+/// casting a soft shadow down and to the right. Nothing hugs the child's neck:
+/// the only rope is the one from the beam to the head. Order:
 /// grass, post, beam, brace, rope, head, face, body, arms, legs. Geometry from
 /// the «Opción B · Papel» mockup (`specs/015-tema-papel/papel-dibujo.svg`).
 class PaperHangmanPainter extends StagedHangmanPainter {
@@ -107,22 +108,12 @@ class PaperHangmanPainter extends StagedHangmanPainter {
       },
       // 7. Face: cheeks, smile and eyes.
       _face(canvas, fill, stroke),
-      // 8. Body with its scarf and the scarf's tail.
-      () {
-        final body = rect(116, 112, 36, 48, 14);
-        final scarf = rect(113, 106, 42, 11, 5.5);
-        final tail = rect(143, 110, 10, 22, 5);
-        canvas
-          ..save()
-          ..translate(_shadowOffset.dx, _shadowOffset.dy)
-          ..drawRRect(body, fill(palette.shadow))
-          ..drawRRect(scarf, fill(palette.shadow))
-          ..drawRRect(tail, fill(palette.shadow))
-          ..restore()
-          ..drawRRect(body, fill(palette.body))
-          ..drawRRect(scarf, fill(palette.scarf))
-          ..drawRRect(tail, fill(palette.scarf));
-      },
+      // 8. Body. The mockup's mustard scarf is left out: round the neck it
+      // read as a noose.
+      () => cast(
+        (c) => canvas.drawRRect(rect(116, 112, 36, 48, 14), fill(c)),
+        palette.body,
+      ),
       // 9-12. Arms and legs.
       () => limb(const Offset(121, 124), const Offset(100, 148), palette.body),
       () => limb(const Offset(147, 124), const Offset(168, 148), palette.body),

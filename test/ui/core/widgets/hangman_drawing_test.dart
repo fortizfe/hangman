@@ -89,8 +89,8 @@ void main() {
       );
       expect(
         find.bySemanticsLabel(
-          'Un niño sonriente con bufanda mostaza, junto a una horca de tiras '
-          'de papel sobre la hierba',
+          'Un niño sonriente, junto a una horca de tiras de papel sobre la '
+          'hierba',
         ),
         findsOneWidget,
       );
@@ -104,8 +104,8 @@ void main() {
       );
       expect(
         find.bySemanticsLabel(
-          'A smiling child with a mustard scarf, next to a gallows made of '
-          'paper strips on the grass',
+          'A smiling child, next to a gallows made of paper strips on the '
+          'grass',
         ),
         findsOneWidget,
       );

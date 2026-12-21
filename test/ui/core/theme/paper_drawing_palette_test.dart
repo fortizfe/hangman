@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 void main() {
   test('the paper drawing colours come from the mockup', () {
     expect(PaperDrawingPalette.light.wood, const Color(0xFF2F8F7A));
-    expect(PaperDrawingPalette.light.scarf, const Color(0xFFF4B63F));
+    expect(PaperDrawingPalette.light.rope, const Color(0xFFE2A22E));
     expect(PaperDrawingPalette.light.body, const Color(0xFFE8553E));
     expect(PaperDrawingPalette.dark.wood, const Color(0xFF5CC7AE));
     expect(PaperDrawingPalette.dark.body, const Color(0xFFFF8A73));
@@ -24,9 +24,9 @@ void main() {
 
   test('copyWith changes one colour and keeps the rest', () {
     const red = Color(0xFFFF0000);
-    final changed = PaperDrawingPalette.light.copyWith(scarf: red);
+    final changed = PaperDrawingPalette.light.copyWith(rope: red);
 
-    expect(changed.scarf, red);
+    expect(changed.rope, red);
     expect(changed.body, PaperDrawingPalette.light.body);
   });
 

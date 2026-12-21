@@ -33,7 +33,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hangmanIllustrationPaper =>
-      'A smiling child with a mustard scarf, next to a gallows made of paper strips on the grass';
+      'A smiling child, next to a gallows made of paper strips on the grass';
 
   @override
   String get chooseDifficulty => 'Choose the difficulty';
