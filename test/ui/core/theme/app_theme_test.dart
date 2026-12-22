@@ -297,5 +297,23 @@ void main() {
         expect(theme.textTheme.displayMedium!.fontWeight, FontWeight.w800);
       });
     }
+
+    // OutlineInputBorder only paints circular corners.
+    test('text field corners are round, and still uneven', () {
+      final border =
+          AppTheme.chalkLight().inputDecorationTheme.enabledBorder!
+              as OutlineInputBorder;
+      final corners = border.borderRadius;
+
+      for (final corner in [
+        corners.topLeft,
+        corners.topRight,
+        corners.bottomLeft,
+        corners.bottomRight,
+      ]) {
+        expect(corner.x, corner.y);
+      }
+      expect(corners.topLeft, isNot(corners.bottomRight));
+    });
   });
 }

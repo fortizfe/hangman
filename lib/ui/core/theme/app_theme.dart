@@ -150,12 +150,24 @@ abstract final class AppTheme {
     ),
   );
 
+  /// [OutlineInputBorder] only paints circular corners: each one takes the
+  /// mean of its two radii.
+  static BorderRadius _circular(BorderRadius r) {
+    Radius round(Radius corner) => Radius.circular((corner.x + corner.y) / 2);
+    return BorderRadius.only(
+      topLeft: round(r.topLeft),
+      topRight: round(r.topRight),
+      bottomLeft: round(r.bottomLeft),
+      bottomRight: round(r.bottomRight),
+    );
+  }
+
   static OutlineInputBorder _inputBorder(
     Color color,
     AppShape shape,
     double width,
   ) => OutlineInputBorder(
-    borderRadius: shape.radiusControl,
+    borderRadius: _circular(shape.radiusControl),
     borderSide: BorderSide(color: color, width: width),
   );
 

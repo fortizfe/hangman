@@ -41,7 +41,13 @@ class AppThemeStyle {
     dark: AppTheme.constellationDark,
   );
 
-  static const all = [blocks, paper, glass, constellation];
+  static const chalk = AppThemeStyle(
+    label: _chalkLabel,
+    light: AppTheme.chalkLight,
+    dark: AppTheme.chalkDark,
+  );
+
+  static const all = [blocks, paper, glass, constellation, chalk];
 
   static String _blocksLabel(AppLocalizations l10n) => l10n.themeBlocks;
 
@@ -51,4 +57,6 @@ class AppThemeStyle {
 
   static String _constellationLabel(AppLocalizations l10n) =>
       l10n.themeConstellation;
+
+  static String _chalkLabel(AppLocalizations l10n) => l10n.themeChalk;
 }

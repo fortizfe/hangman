@@ -27,7 +27,7 @@ const _otherStyle = AppThemeStyle(
 
 String _otherLabel(AppLocalizations l10n) => 'Otro tema';
 
-/// The four themes and eight plausible ones to come.
+/// The five themes and seven plausible ones to come.
 final _twelveStyles = [
   ...AppThemeStyle.all,
   for (final name in const [
@@ -35,7 +35,6 @@ final _twelveStyles = [
     'Selva',
     'Dinosaurios',
     'Caramelo',
-    'Pizarra',
     'Volcán',
     'Invierno',
     'Robots',
@@ -496,7 +495,7 @@ void main() {
 
   group('layout', () {
     for (final (name, size, padding) in supportedDevices) {
-      testWidgets('$name: the four themes fit whichever is picked', (
+      testWidgets('$name: every theme fits whichever is picked', (
         tester,
       ) async {
         setPhone(tester, size, padding);
