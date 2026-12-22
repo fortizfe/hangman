@@ -1,6 +1,5 @@
 import 'dart:js_interop';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:web/web.dart' as web;
 
@@ -23,7 +22,7 @@ class WebAudioSoundEffectPlayer implements SoundEffectPlayer {
   }) : _createContext = createContext ?? (() => web.AudioContext()),
        _load = load ?? rootBundle.load {
     for (final effect in SoundEffect.values) {
-      _quietly(effect, () => _buffer(effect));
+      SoundEffectPlayer.quietly(effect.name, () => _buffer(effect));
     }
   }
 
@@ -34,19 +33,22 @@ class WebAudioSoundEffectPlayer implements SoundEffectPlayer {
   final _sources = <SoundEffect, web.AudioBufferSourceNode>{};
 
   @override
-  Future<void> play(SoundEffect effect) => _quietly(effect, () async {
-    // Before any await: Safari only unlocks audio inside the user's gesture.
-    // Not awaited: the source starts as soon as the context runs.
-    if (_context.state != 'running') {
-      (_context as web.AudioContext).resume().toDart.ignore();
-    }
-    final buffer = await _buffer(effect);
-    _sources[effect]?.stop();
-    _sources[effect] = _context.createBufferSource()
-      ..buffer = buffer
-      ..connect(_context.destination)
-      ..start();
-  });
+  Future<void> play(SoundEffect effect) => SoundEffectPlayer.quietly(
+    effect.name,
+    () async {
+      // Before any await: Safari only unlocks audio inside the user's gesture.
+      // Not awaited: the source starts as soon as the context runs.
+      if (_context.state != 'running') {
+        (_context as web.AudioContext).resume().toDart.ignore();
+      }
+      final buffer = await _buffer(effect);
+      _sources[effect]?.stop();
+      _sources[effect] = _context.createBufferSource()
+        ..buffer = buffer
+        ..connect(_context.destination)
+        ..start();
+    },
+  );
 
   Future<web.AudioBuffer> _buffer(SoundEffect effect) =>
       _buffers[effect] ??= _decode(effect);
@@ -63,17 +65,6 @@ class WebAudioSoundEffectPlayer implements SoundEffectPlayer {
       // Forget it, so the next play tries again.
       _buffers.remove(effect);
       rethrow;
-    }
-  }
-
-  static Future<void> _quietly(
-    SoundEffect effect,
-    Future<void> Function() run,
-  ) async {
-    try {
-      await run();
-    } catch (error) {
-      debugPrint('Sound ${effect.name} failed: $error');
     }
   }
 }

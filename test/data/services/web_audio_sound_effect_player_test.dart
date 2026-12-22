@@ -1,6 +1,7 @@
 @TestOn('browser')
 library;
 
+import 'dart:async';
 import 'dart:js_interop';
 import 'dart:typed_data';
 
@@ -87,6 +88,24 @@ void main() {
     await sounds.play(SoundEffect.hit);
 
     expect(await _peak(context), closeTo(0.25, 0.01));
+  });
+
+  test('play unlocks a suspended context without waiting to load', () async {
+    final context = web.AudioContext();
+    addTearDown(() => context.close().toDart);
+    await context.suspend().toDart;
+    // Never loads: a resume() behind an await would never run.
+    final sounds = WebAudioSoundEffectPlayer(
+      createContext: () => context,
+      load: (_) => Completer<ByteData>().future,
+    );
+
+    unawaited(sounds.play(SoundEffect.hit));
+    for (var i = 0; i < 100 && context.state != 'running'; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+
+    expect(context.state, 'running');
   });
 
   test('a sound that cannot load is ignored and tried again later', () async {
