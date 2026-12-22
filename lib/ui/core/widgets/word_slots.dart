@@ -101,10 +101,10 @@ class WordSlots extends StatelessWidget {
     if (missed) {
       return DecoratedBox(
         key: missedKey(index),
-        decoration: BoxDecoration(
+        decoration: shape.decoration(
           color: palette.muted,
-          border: Border.all(color: palette.outline, width: shape.outlineWidth),
-          borderRadius: shape.radiusControl / 2,
+          side: BorderSide(color: palette.outline, width: shape.outlineWidth),
+          radius: shape.radiusControl / 2,
         ),
         child: Padding(padding: const EdgeInsets.all(2), child: text),
       );

@@ -234,9 +234,7 @@ abstract final class AppTheme {
           foregroundColor: WidgetStatePropertyAll(p.onAccent),
           textStyle: WidgetStatePropertyAll(textTheme.titleLarge),
           elevation: const WidgetStatePropertyAll(0),
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: shape.radiusButton),
-          ),
+          shape: WidgetStatePropertyAll(shape.border(shape.radiusButton)),
           side: controlSide(p, shape),
         ),
       ),

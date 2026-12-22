@@ -62,9 +62,7 @@ class LetterKey extends StatelessWidget {
           backgroundColor: WidgetStatePropertyAll(background),
           foregroundColor: WidgetStatePropertyAll(foreground),
           splashFactory: NoSplash.splashFactory,
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: radius),
-          ),
+          shape: WidgetStatePropertyAll(shape.border(radius)),
           // Always the outline: focus shows as BlockPressable's ring.
           side: WidgetStatePropertyAll(
             BorderSide(color: palette.outline, width: shape.outlineWidth),
@@ -98,10 +96,7 @@ class LetterKey extends StatelessWidget {
                   child: Container(
                     width: _badgeSize,
                     height: _badgeSize,
-                    decoration: BoxDecoration(
-                      color: palette.ink,
-                      shape: BoxShape.circle,
-                    ),
+                    decoration: shape.decoration(color: palette.ink),
                     child: Icon(
                       mark,
                       size: _badgeIconSize,

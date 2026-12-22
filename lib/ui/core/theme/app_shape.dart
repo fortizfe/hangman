@@ -4,6 +4,8 @@ import 'dart:ui' show lerpDouble;
 import 'package:material_ui/material_ui.dart';
 
 import 'app_spacing.dart';
+import 'motion_tokens.dart';
+import 'stepped_border.dart';
 
 /// How the pieces of a theme are shaped: the width of their outline, how far
 /// they sit above their shadow (small pieces such as keys, and big buttons)
@@ -19,6 +21,8 @@ class AppShape extends ThemeExtension<AppShape> {
     required this.radiusButton,
     this.pressedScale = 1,
     this.pressedTilt = 0,
+    this.stepped = false,
+    this.pressDuration = MotionTokens.press,
   });
 
   /// Bloques: chunky toy blocks (the measures of [AppSpacing]).
@@ -114,6 +118,37 @@ class AppShape extends ThemeExtension<AppShape> {
   /// How far a pressed piece turns about its centre, in radians.
   final double pressedTilt;
 
+  /// Whether corners are a square notch, as in pixel art, instead of round.
+  final bool stepped;
+
+  /// How long a piece takes to sink; zero snaps it down.
+  final Duration pressDuration;
+
+  /// Outline of a button or key with corners [radius].
+  OutlinedBorder border(BorderRadius radius) => stepped
+      ? const SteppedBorder()
+      : RoundedRectangleBorder(borderRadius: radius);
+
+  /// How a piece is painted: a box with corners [radius], a dot if null.
+  Decoration decoration({
+    Color? color,
+    BorderRadius? radius,
+    BorderSide side = BorderSide.none,
+    List<BoxShadow>? shadows,
+  }) => stepped
+      ? ShapeDecoration(
+          color: color,
+          shape: SteppedBorder(side: side),
+          shadows: shadows,
+        )
+      : BoxDecoration(
+          color: color,
+          shape: radius == null ? BoxShape.circle : BoxShape.rectangle,
+          borderRadius: radius,
+          border: side == BorderSide.none ? null : Border.fromBorderSide(side),
+          boxShadow: shadows,
+        );
+
   @override
   AppShape copyWith({
     double? outlineWidth,
@@ -123,6 +158,8 @@ class AppShape extends ThemeExtension<AppShape> {
     BorderRadius? radiusButton,
     double? pressedScale,
     double? pressedTilt,
+    bool? stepped,
+    Duration? pressDuration,
   }) {
     return AppShape(
       outlineWidth: outlineWidth ?? this.outlineWidth,
@@ -132,6 +169,8 @@ class AppShape extends ThemeExtension<AppShape> {
       radiusButton: radiusButton ?? this.radiusButton,
       pressedScale: pressedScale ?? this.pressedScale,
       pressedTilt: pressedTilt ?? this.pressedTilt,
+      stepped: stepped ?? this.stepped,
+      pressDuration: pressDuration ?? this.pressDuration,
     );
   }
 
@@ -146,6 +185,8 @@ class AppShape extends ThemeExtension<AppShape> {
       radiusButton: BorderRadius.lerp(radiusButton, other.radiusButton, t)!,
       pressedScale: lerpDouble(pressedScale, other.pressedScale, t)!,
       pressedTilt: lerpDouble(pressedTilt, other.pressedTilt, t)!,
+      stepped: t < 0.5 ? stepped : other.stepped,
+      pressDuration: t < 0.5 ? pressDuration : other.pressDuration,
     );
   }
 }

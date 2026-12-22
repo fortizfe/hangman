@@ -20,10 +20,10 @@ class HintChip extends StatelessWidget {
         horizontal: AppSpacing.m,
         vertical: AppSpacing.s,
       ),
-      decoration: BoxDecoration(
+      decoration: shape.decoration(
         color: palette.surface,
-        border: Border.all(color: palette.outline, width: shape.outlineWidth),
-        borderRadius: shape.radiusControl,
+        side: BorderSide(color: palette.outline, width: shape.outlineWidth),
+        radius: shape.radiusControl,
       ),
       child: Text(
         AppLocalizations.of(context).hint(category),

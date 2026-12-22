@@ -308,4 +308,25 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(BlockPressable.focusRingKey), findsNothing);
   });
+
+  testWidgets('with no press duration the piece is down in the first frame', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      block(
+        theme: themeWith(
+          AppShape.blocks.copyWith(pressDuration: Duration.zero),
+        ),
+      ),
+    );
+    final rest = childTop(tester);
+
+    final gesture = await tester.startGesture(
+      tester.getCenter(find.byKey(childKey)),
+    );
+    await tester.pump();
+
+    expect(childTop(tester) - rest, AppSpacing.blockDepth);
+    await gesture.up();
+  });
 }

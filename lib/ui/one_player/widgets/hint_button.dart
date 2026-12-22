@@ -40,9 +40,7 @@ class HintButton extends StatelessWidget {
             Theme.of(context).textTheme.titleMedium,
           ),
           splashFactory: NoSplash.splashFactory,
-          shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(borderRadius: radius),
-          ),
+          shape: WidgetStatePropertyAll(shape.border(radius)),
           // Always the outline: focus shows as BlockPressable's ring.
           side: WidgetStatePropertyAll(
             BorderSide(color: palette.outline, width: shape.outlineWidth),

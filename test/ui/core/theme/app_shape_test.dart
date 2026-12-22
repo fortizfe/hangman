@@ -1,3 +1,6 @@
+import 'package:hangman/ui/core/theme/motion_tokens.dart';
+import 'package:hangman/ui/core/theme/stepped_border.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -155,5 +158,51 @@ void main() {
         bottomLeft: Radius.elliptical(10, 26),
       ),
     );
+  });
+
+  test('rounded themes paint pieces as rounded boxes', () {
+    const shape = AppShape.blocks;
+    final radius = BorderRadius.circular(8);
+    const side = BorderSide(width: 2);
+
+    expect(shape.border(radius), RoundedRectangleBorder(borderRadius: radius));
+    expect(
+      shape.decoration(
+        color: const Color(0xFF000000),
+        radius: radius,
+        side: side,
+      ),
+      BoxDecoration(
+        color: const Color(0xFF000000),
+        borderRadius: radius,
+        border: Border.all(width: 2),
+      ),
+    );
+    expect(
+      shape.decoration(color: const Color(0xFF000000)),
+      const BoxDecoration(color: Color(0xFF000000), shape: BoxShape.circle),
+    );
+  });
+
+  test('a stepped theme paints pieces and dots with notched corners', () {
+    final shape = AppShape.blocks.copyWith(stepped: true);
+    const side = BorderSide(width: 3);
+
+    expect(shape.border(BorderRadius.circular(8)), const SteppedBorder());
+    expect(
+      shape.decoration(side: side),
+      const ShapeDecoration(shape: SteppedBorder(side: side)),
+    );
+  });
+
+  test('pieces take the press motion of their theme', () {
+    expect(AppShape.blocks.pressDuration, MotionTokens.press);
+    final dry = AppShape.blocks.copyWith(
+      stepped: true,
+      pressDuration: Duration.zero,
+    );
+    expect(AppShape.blocks.lerp(dry, 1).stepped, isTrue);
+    expect(AppShape.blocks.lerp(dry, 1).pressDuration, Duration.zero);
+    expect(AppShape.blocks.lerp(dry, 0).stepped, isFalse);
   });
 }

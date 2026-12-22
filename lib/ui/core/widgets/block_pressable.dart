@@ -78,7 +78,7 @@ class _BlockPressableState extends State<BlockPressable> {
             child: widget.child,
           )
         : AnimatedContainer(
-            duration: MotionTokens.press,
+            duration: shape.pressDuration,
             curve: MotionTokens.pressCurve,
             transform: _pressed
                 ? (Matrix4.rotationZ(shape.pressedTilt)
@@ -119,9 +119,9 @@ class _BlockPressableState extends State<BlockPressable> {
                   bottom: -depth,
                   child: DecoratedBox(
                     key: BlockPressable.shadowKey,
-                    decoration: BoxDecoration(
+                    decoration: shape.decoration(
                       color: palette.shadow,
-                      borderRadius: widget.borderRadius,
+                      radius: widget.borderRadius,
                     ),
                   ),
                 ),
@@ -135,12 +135,12 @@ class _BlockPressableState extends State<BlockPressable> {
                     child: IgnorePointer(
                       child: DecoratedBox(
                         key: BlockPressable.focusRingKey,
-                        decoration: BoxDecoration(
-                          border: Border.all(
+                        decoration: shape.decoration(
+                          side: BorderSide(
                             color: palette.focusRing,
                             width: shape.focusWidth,
                           ),
-                          borderRadius:
+                          radius:
                               widget.borderRadius +
                               BorderRadius.circular(-ringInset),
                         ),
