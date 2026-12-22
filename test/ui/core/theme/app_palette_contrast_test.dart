@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
+import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
 
 import '../../../helpers/contrast.dart';
 
@@ -53,6 +54,8 @@ void main() {
     ('constellation dark', AppPalette.constellationDark, null),
     ('chalk light', AppPalette.chalkLight, null),
     ('chalk dark', AppPalette.chalkDark, null),
+    ('pixel light', AppPalette.pixelLight, PixelDrawingPalette.light.hill),
+    ('pixel dark', AppPalette.pixelDark, PixelDrawingPalette.dark.hill),
   ]) {
     final backdrops = [
       palette.background,

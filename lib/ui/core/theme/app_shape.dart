@@ -89,6 +89,17 @@ class AppShape extends ThemeExtension<AppShape> {
     pressedTilt: -2 * math.pi / 180,
   );
 
+  /// Píxel: notched corners on a short edge; a press snaps down.
+  static const pixel = AppShape(
+    outlineWidth: 3,
+    pieceDepth: 3,
+    buttonDepth: 5,
+    radiusControl: BorderRadius.zero,
+    radiusButton: BorderRadius.zero,
+    stepped: true,
+    pressDuration: Duration.zero,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 

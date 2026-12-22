@@ -7,17 +7,19 @@ import 'chalk_drawing_palette.dart';
 import 'constellation_drawing_palette.dart';
 import 'glass_drawing_palette.dart';
 import 'paper_drawing_palette.dart';
+import 'pixel_drawing_palette.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
 /// of Papel (Baloo 2, thin cut-paper pieces), of Cristal (Nunito,
-/// translucent pieces), of Constelación (Lexend, a starry sky) and of Pizarra
-/// (Playpen Sans, hand-drawn pieces).
+/// translucent pieces), of Constelación (Lexend, a starry sky), of Pizarra
+/// (Playpen Sans, hand-drawn pieces) and of Píxel (Jersey 10, notched blocks).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const paperFontFamily = 'Baloo 2';
   static const glassFontFamily = 'Nunito';
   static const constellationFontFamily = 'Lexend';
   static const chalkFontFamily = 'Playpen Sans';
+  static const pixelFontFamily = 'Jersey 10';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -111,6 +113,31 @@ abstract final class AppTheme {
     drawing: ChalkDrawingPalette.dark,
   );
 
+  static ThemeData pixelLight() => _build(
+    AppPalette.pixelLight,
+    Brightness.light,
+    shape: AppShape.pixel,
+    family: pixelFontFamily,
+    titleWeight: FontWeight.w400,
+    fontScale: _pixelFontScale,
+    singleWeight: true,
+    drawing: PixelDrawingPalette.light,
+  );
+
+  static ThemeData pixelDark() => _build(
+    AppPalette.pixelDark,
+    Brightness.dark,
+    shape: AppShape.pixel,
+    family: pixelFontFamily,
+    titleWeight: FontWeight.w400,
+    fontScale: _pixelFontScale,
+    singleWeight: true,
+    drawing: PixelDrawingPalette.dark,
+  );
+
+  /// Jersey 10 is narrow and low: this much bigger it reads like the others.
+  static const _pixelFontScale = 1.32;
+
   /// Handwriting is thin: body text takes a heavier weight.
   static const _chalkBodyWeight = FontWeight.w600;
 
@@ -179,6 +206,9 @@ abstract final class AppTheme {
     required FontWeight titleWeight,
     FontWeight bodyWeight = FontWeight.w400,
     ThemeExtension<dynamic>? drawing,
+    double fontScale = 1,
+    // A font with one weight: asking for more would smear its pixels.
+    bool singleWeight = false,
   }) {
     TextStyle text(
       double size,
@@ -187,9 +217,10 @@ abstract final class AppTheme {
       double letterSpacing = 0,
     }) => _text(
       family,
-      size,
-      weight,
-      height: height,
+      size * fontScale,
+      singleWeight ? FontWeight.w400 : weight,
+      // Bigger letters on the same line height as the other themes.
+      height: height == null ? null : height / fontScale,
       letterSpacing: letterSpacing,
     );
     final scheme = ColorScheme(

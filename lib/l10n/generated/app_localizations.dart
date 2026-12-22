@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'Un niño sonriente dibujado a mano, junto a una horca a trazos'**
   String get hangmanIllustrationChalk;
 
+  /// Screen-reader description of the home illustration with the Pixel theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un robot sonriente hecho de píxeles, junto a una horca de bloques'**
+  String get hangmanIllustrationPixel;
+
   /// Screen-reader description of the home illustration with the Cristal theme.
   ///
   /// In es, this message translates to:
@@ -552,6 +558,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Pizarra'**
   String get themeChalk;
+
+  /// Name of the Pixel theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Píxel'**
+  String get themePixel;
 
   /// Name of the Cristal theme in the theme picker.
   ///
