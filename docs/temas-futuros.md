@@ -3,10 +3,10 @@
 En diciembre de 2026 se exploraron cuatro rediseños completos para iPhone 16
 (portada, partida jugable, fin de partida y las 12 fases del dibujo, en claro y
 oscuro). Se eligió **D · Bloques** para desarrollar (plan
-`.hu/002-rediseno-bloques/`) y después **B · Papel** y **A · Cristal**, ya
-seleccionables (plan `.hu/005-temas/`, diseños en `specs/015-tema-papel/` y
-`specs/017-tema-cristal/`). La que queda (C · Constelación) sigue aquí como
-posible tema seleccionable en el futuro.
+`.hu/002-rediseno-bloques/`) y después **B · Papel**, **A · Cristal** y
+**C · Constelación**, ya seleccionables (plan `.hu/005-temas/`, diseños en
+`specs/015-tema-papel/`, `specs/017-tema-cristal/` y
+`specs/018-tema-constelacion/`).
 
 - Maquetas interactivas: [Ahorcado — 4 propuestas de rediseño](https://claude.ai/artifact/Ek6vz4PDnzmivSbiVgnC26)
 - Las cuatro comparten estructura de pantallas, objetivos táctiles (teclas de
@@ -75,7 +75,11 @@ artesanal, como un libro infantil.
 | Sombra de papel | `rgba(35,49,48,.16)` | `rgba(0,0,0,.4)` |
 | Dibujo: madera · cuerpo · bufanda · cara | `#2F8F7A` · `#E8553E` · `#F4B63F` · `#FFD7B8` | `#5CC7AE` · `#FF8A73` · `#F4B63F` · `#FFD7B8` |
 
-## C · Constelación
+## C · Constelación — implementado
+
+Ya es un tema de la app (HANGMAN-24), sin la luna de la maqueta. Lo que sigue
+es la propuesta original; la paleta final está en
+`specs/018-tema-constelacion/plan.md`.
 
 Cielo nocturno tranquilo: cada fallo enciende una estrella nueva y la une con un
 trazo fino, así que el ahorcado aparece como una constelación. En claro se
