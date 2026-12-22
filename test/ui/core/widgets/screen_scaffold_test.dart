@@ -34,6 +34,10 @@ void main() {
 
       expect(own(Scaffold), findsOneWidget);
       expect(sky(), findsNothing);
+      expect(
+        tester.widget<ColoredBox>(own(ColoredBox).first).color,
+        theme.scaffoldBackgroundColor,
+      );
     });
   }
 

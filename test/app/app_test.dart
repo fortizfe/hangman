@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hangman/app/app.dart';
@@ -146,6 +147,38 @@ void main() {
       await tester.pumpAndSettle();
       expect(sky, findsOneWidget);
     });
+
+    for (final (from, to) in [
+      (AppThemeStyle.blocks, 'Cristal'),
+      (AppThemeStyle.glass, 'Bloques'),
+    ]) {
+      testWidgets('keyboard: picking $to gives the focus back to Tema', (
+        tester,
+      ) async {
+        await pumpApp(tester, const [
+          Locale('es'),
+        ], themeViewModel: ThemeViewModel()..selectStyle(from));
+        bool onThemeButton() {
+          final focused = FocusManager.instance.primaryFocus?.context;
+          return focused != null &&
+              focused.findAncestorWidgetOfExactType<ThemeButton>() != null;
+        }
+
+        for (var i = 0; i < 10 && !onThemeButton(); i++) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+          await tester.pump();
+        }
+        expect(onThemeButton(), isTrue);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(to));
+        await tester.pumpAndSettle();
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+
+        expect(onThemeButton(), isTrue);
+      });
+    }
 
     testWidgets('Auto follows the system again', (tester) async {
       final themeViewModel = ThemeViewModel()..selectMode(ThemeMode.dark);
