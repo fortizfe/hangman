@@ -8,4 +8,7 @@ enum PieceArrival {
 
   /// Is drawn where it is, stroke by stroke.
   draw,
+
+  /// Comes down in a few steps, as in an old video game.
+  hop,
 }

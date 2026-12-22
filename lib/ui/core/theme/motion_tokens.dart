@@ -22,6 +22,10 @@ abstract final class MotionTokens {
   static const Duration draw = Duration(milliseconds: 500);
   static const Curve drawCurve = Curves.fastOutSlowIn;
 
+  /// A new pixel-art piece coming down, one step at a time.
+  static const Duration hop = Duration(milliseconds: 240);
+  static const int hopSteps = 4;
+
   /// One-off celebration (winner confetti).
   static const Duration celebration = Duration(milliseconds: 1500);
   static const Curve celebrationCurve = Curves.easeOut;

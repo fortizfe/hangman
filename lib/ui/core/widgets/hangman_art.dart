@@ -6,6 +6,7 @@ import '../theme/chalk_drawing_palette.dart';
 import '../theme/constellation_drawing_palette.dart';
 import '../theme/glass_drawing_palette.dart';
 import '../theme/paper_drawing_palette.dart';
+import '../theme/pixel_drawing_palette.dart';
 import 'block_hangman_painter.dart';
 import 'chalk_hangman_painter.dart';
 import 'constellation_hangman_painter.dart';
@@ -13,6 +14,7 @@ import 'glass_hangman_painter.dart';
 import 'hangman_mood.dart';
 import 'paper_hangman_painter.dart';
 import 'piece_arrival.dart';
+import 'pixel_hangman_painter.dart';
 
 /// What a theme decides about its hangman drawing, all in one place: what
 /// screen readers hear, who paints it and how a new piece arrives.
@@ -72,6 +74,18 @@ class HangmanArt {
           mood: mood,
           palette: palette,
           newPieceDrawn: drawn,
+        ),
+      );
+    }
+    if (theme.extension<PixelDrawingPalette>() case final palette?) {
+      return HangmanArt._(
+        description: l10n.hangmanIllustrationPixel,
+        arrival: PieceArrival.hop,
+        painter: (stage, mood, drop, opacity, drawn) => PixelHangmanPainter(
+          stage: stage,
+          mood: mood,
+          palette: palette,
+          newPieceDrop: drop,
         ),
       );
     }
