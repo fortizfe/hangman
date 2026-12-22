@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
+import '../theme/app_shape.dart';
 import '../theme/app_spacing.dart';
 
 /// "5 misses left" and a row of [total] dots, one per miss allowed: the
@@ -36,13 +37,9 @@ class MissesLeft extends StatelessWidget {
               SizedBox.square(
                 dimension: _dot,
                 child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
+                  decoration: AppShape.of(context).decoration(
                     color: i < remaining ? palette.tomato : null,
-                    border: Border.all(
-                      color: palette.outline,
-                      width: _dotBorder,
-                    ),
+                    side: BorderSide(color: palette.outline, width: _dotBorder),
                   ),
                 ),
               ),

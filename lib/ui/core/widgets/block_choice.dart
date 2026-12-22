@@ -53,9 +53,7 @@ class BlockChoice<T> extends StatelessWidget {
                 side: WidgetStatePropertyAll(
                   BorderSide(color: palette.outline, width: shape.outlineWidth),
                 ),
-                shape: WidgetStatePropertyAll(
-                  RoundedRectangleBorder(borderRadius: radius),
-                ),
+                shape: WidgetStatePropertyAll(shape.border(radius)),
                 splashFactory: NoSplash.splashFactory,
               ),
               icon: chosen ? const Icon(Icons.check_rounded) : null,

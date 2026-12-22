@@ -6,13 +6,14 @@ import '../theme/motion_tokens.dart';
 import 'hangman_art.dart';
 import 'hangman_mood.dart';
 import 'piece_arrival.dart';
+import 'pixel_hangman_painter.dart';
 import 'staged_hangman_painter.dart';
 
 /// The hangman drawing of the current theme with its screen-reader
 /// description. When the stage goes up (a miss), the new piece arrives as the
-/// theme says ([PieceArrival]): it drops into place on a short spring, fades in
-/// or is drawn stroke by stroke. With reduced motion it fades, or is just there
-/// if it would be drawn. Anything else (first build, a new word, the
+/// theme says ([PieceArrival]): it drops into place on a short spring, fades in,
+/// is drawn stroke by stroke or hops down. With reduced motion it fades, or is
+/// just there if it would be drawn or hop. Anything else (first build, a new word, the
 /// end-of-game face) shows at once. Input never waits for it.
 class HangmanDrawing extends StatefulWidget {
   const HangmanDrawing({
@@ -62,6 +63,10 @@ class _HangmanDrawingState extends State<HangmanDrawing>
             duration: MotionTokens.draw,
             curve: MotionTokens.drawCurve,
           );
+      case PieceArrival.hop:
+        _settle
+          ..value = 0
+          ..animateTo(1, duration: MotionTokens.hop);
       case null:
         _settle.value = 1;
     }
@@ -71,11 +76,13 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       HangmanArt.of(Theme.of(context), AppLocalizations.of(context));
 
   /// How a new piece arrives here and now; null if it is just there. With
-  /// reduced motion nothing drops (it fades) and nothing is drawn.
+  /// reduced motion nothing drops (it fades), and nothing is drawn or hops.
   PieceArrival? _arrival(BuildContext context) {
     final arrival = _art(context).arrival;
     if (!MediaQuery.disableAnimationsOf(context)) return arrival;
-    return arrival == PieceArrival.draw ? null : PieceArrival.lightUp;
+    return arrival == PieceArrival.draw || arrival == PieceArrival.hop
+        ? null
+        : PieceArrival.lightUp;
   }
 
   @override
@@ -99,9 +106,15 @@ class _HangmanDrawingState extends State<HangmanDrawing>
           animation: _settle,
           builder: (context, _) {
             final t = _settle.value;
-            final drop = arrival == PieceArrival.drop
-                ? (1 - t) * StagedHangmanPainter.dropDistance
-                : 0.0;
+            final drop = switch (arrival) {
+              PieceArrival.drop => (1 - t) * StagedHangmanPainter.dropDistance,
+              PieceArrival.hop =>
+                PixelHangmanPainter.hopDistance *
+                    (1 -
+                        (t * MotionTokens.hopSteps).floor() /
+                            MotionTokens.hopSteps),
+              _ => 0.0,
+            };
             final opacity = arrival == PieceArrival.lightUp
                 ? t.clamp(0.0, 1.0)
                 : 1.0;

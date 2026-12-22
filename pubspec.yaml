@@ -50,3 +50,6 @@ flutter:
     - family: Playpen Sans
       fonts:
         - asset: assets/fonts/PlaypenSans-Variable.ttf
+    - family: Jersey 10
+      fonts:
+        - asset: assets/fonts/Jersey10-Regular.ttf

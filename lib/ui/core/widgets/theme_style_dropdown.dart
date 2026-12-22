@@ -55,13 +55,10 @@ class ThemeStyleDropdown extends StatelessWidget {
       child: BlockPressable(
         borderRadius: radius,
         child: DecoratedBox(
-          decoration: BoxDecoration(
+          decoration: shape.decoration(
             color: palette.surface,
-            borderRadius: radius,
-            border: Border.all(
-              color: palette.outline,
-              width: shape.outlineWidth,
-            ),
+            radius: radius,
+            side: BorderSide(color: palette.outline, width: shape.outlineWidth),
           ),
           child: MergeSemantics(
             child: Semantics(

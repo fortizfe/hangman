@@ -27,14 +27,13 @@ const _otherStyle = AppThemeStyle(
 
 String _otherLabel(AppLocalizations l10n) => 'Otro tema';
 
-/// The five themes and seven plausible ones to come.
+/// The six themes and six plausible ones to come.
 final _twelveStyles = [
   ...AppThemeStyle.all,
   for (final name in const [
     'Océano',
     'Selva',
     'Dinosaurios',
-    'Caramelo',
     'Volcán',
     'Invierno',
     'Robots',

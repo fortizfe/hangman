@@ -30,11 +30,11 @@ class BlockPanel extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.only(bottom: shape.pieceDepth),
       child: DecoratedBox(
-        decoration: BoxDecoration(
+        decoration: shape.decoration(
           color: color,
-          borderRadius: radius ?? shape.radiusControl,
-          border: Border.all(color: palette.outline, width: shape.outlineWidth),
-          boxShadow: [
+          radius: radius ?? shape.radiusControl,
+          side: BorderSide(color: palette.outline, width: shape.outlineWidth),
+          shadows: [
             BoxShadow(
               color: palette.shadow,
               offset: Offset(0, shape.pieceDepth),

@@ -276,6 +276,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Píxel, light: a yellow day in an old video game.
+  static const pixelLight = AppPalette(
+    background: Color(0xFFFFE37A),
+    surface: Color(0xFFFFFFFF),
+    ink: Color(0xFF2E1440),
+    inkSoft: Color(0xFF583A6B),
+    accent: Color(0xFFA3216E),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF2E1440),
+    shadow: Color(0xFF2E1440),
+    tomato: Color(0xFFFF7B6B),
+    sunflower: Color(0xFFFFD23F),
+    mint: Color(0xFF7FE08A),
+    lilac: Color(0xFFC9A2EE),
+    cobalt: Color(0xFF7A3FB0),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF2E1440),
+    hit: Color(0xFF5FD66B),
+    onHit: Color(0xFF12331A),
+    muted: Color(0xFFF1C34A),
+    focusRing: Color(0xFFA3216E),
+    error: Color(0xFF9C1D1D),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Píxel, dark: a plum night.
+  static const pixelDark = AppPalette(
+    background: Color(0xFF2C1040),
+    surface: Color(0xFF4A2768),
+    ink: Color(0xFFFFF3FF),
+    inkSoft: Color(0xFFDABFE8),
+    accent: Color(0xFFFFD23F),
+    onAccent: Color(0xFF2C1040),
+    outline: Color(0xFFB184CF),
+    shadow: Color(0xFFB184CF),
+    tomato: Color(0xFFFF7B6B),
+    sunflower: Color(0xFFFFD23F),
+    mint: Color(0xFF7FE08A),
+    lilac: Color(0xFFC9A2EE),
+    cobalt: Color(0xFFC99BF5),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF2E1440),
+    hit: Color(0xFF5FD66B),
+    onHit: Color(0xFF12331A),
+    muted: Color(0xFF231033),
+    focusRing: Color(0xFFFFD23F),
+    error: Color(0xFFFFD6D0),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 

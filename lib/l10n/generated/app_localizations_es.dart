@@ -44,6 +44,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un niño sonriente dibujado a mano, junto a una horca a trazos';
 
   @override
+  String get hangmanIllustrationPixel =>
+      'Un robot sonriente hecho de píxeles, junto a una horca de bloques';
+
+  @override
   String get hangmanIllustrationGlass =>
       'Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado';
 
@@ -319,6 +323,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themeChalk => 'Pizarra';
+
+  @override
+  String get themePixel => 'Píxel';
 
   @override
   String get themeGlass => 'Cristal';
