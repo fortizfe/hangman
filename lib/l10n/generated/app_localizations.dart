@@ -146,6 +146,12 @@ abstract class AppLocalizations {
   /// **'Un niño sonriente, junto a una horca de tiras de papel sobre la hierba'**
   String get hangmanIllustrationPaper;
 
+  /// Screen-reader description of the home illustration with the Constelación theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un personaje sonriente hecho de estrellas, junto a una horca dibujada como una constelación'**
+  String get hangmanIllustrationConstellation;
+
   /// Screen-reader description of the home illustration with the Cristal theme.
   ///
   /// In es, this message translates to:
@@ -528,6 +534,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Papel'**
   String get themePaper;
+
+  /// Name of the Constelación theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Constelación'**
+  String get themeConstellation;
 
   /// Name of the Cristal theme in the theme picker.
   ///

@@ -46,7 +46,7 @@ Maqueta C salvo lo marcado *derivado* o *ajustado*. Contrastes calculados.
 | error / onError | `#B3261E` / `#FFFFFF` | `#FFB4AB` / `#690005` | como Bloques |
 
 `ConstellationDrawingPalette` (claro / oscuro):
-- `sky`: `#4B3FD1` al 14 % / blanco al 20 %. *Ajustado*: con el 18 % y el 35 %
+- `sky`: `#4B3FD1` al 14 % / blanco al 16 %. *Ajustado*: con el 18 % y el 35 %
   de la maqueta, un texto sobre una estrella bajaba a 4,35 y 3,0.
 - `line`: `#6C63D9` (4,2) / `#B9B6FF` (9,8), maqueta.
 - `star`: `#A87200` (3,6; *ajustada*, la maqueta daba 2,6) / `#FFE7A3` (15,1).

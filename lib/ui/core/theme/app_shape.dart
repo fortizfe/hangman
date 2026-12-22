@@ -49,6 +49,16 @@ class AppShape extends ThemeExtension<AppShape> {
     pressedScale: 0.95,
   );
 
+  /// Constelación: like Cristal, with tighter corners.
+  static const constellation = AppShape(
+    outlineWidth: 1.5,
+    pieceDepth: 0,
+    buttonDepth: 0,
+    radiusControl: 12,
+    radiusButton: AppSpacing.buttonHeight / 2,
+    pressedScale: 0.95,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 

@@ -176,6 +176,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Constelación, light: a lilac dawn.
+  static const constellationLight = AppPalette(
+    background: Color(0xFFF1EEFF),
+    surface: Color(0xFFFFFFFF),
+    ink: Color(0xFF1E1B4B),
+    inkSoft: Color(0xFF4F4A80),
+    accent: Color(0xFF4B3FD1),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF6F69A6),
+    shadow: Color(0x00000000),
+    tomato: Color(0xFFFF9C94),
+    sunflower: Color(0xFFFFD66B),
+    mint: Color(0xFF9ADBC0),
+    lilac: Color(0xFFB9B6FF),
+    cobalt: Color(0xFF4B3FD1),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF1E1B4B),
+    hit: Color(0xFFFFE9A8),
+    onHit: Color(0xFF4A3600),
+    muted: Color(0xFFE3DFF7),
+    focusRing: Color(0xFF4B3FD1),
+    error: Color(0xFFB3261E),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Constelación, dark: a quiet night sky.
+  static const constellationDark = AppPalette(
+    background: Color(0xFF0E1033),
+    surface: Color(0x12FFFFFF),
+    ink: Color(0xFFF3F1FF),
+    inkSoft: Color(0xFFB9B6E0),
+    accent: Color(0xFFFFD66B),
+    onAccent: Color(0xFF241A00),
+    outline: Color(0xFF7370A8),
+    shadow: Color(0x00000000),
+    tomato: Color(0xFFFF9C94),
+    sunflower: Color(0xFFFFD66B),
+    mint: Color(0xFF9ADBC0),
+    lilac: Color(0xFFB9B6FF),
+    cobalt: Color(0xFFB9B6FF),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF1E1B4B),
+    hit: Color(0xFFFFD66B),
+    onHit: Color(0xFF241A00),
+    muted: Color(0x08FFFFFF),
+    focusRing: Color(0xFFFFD66B),
+    error: Color(0xFFFFB4AB),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 

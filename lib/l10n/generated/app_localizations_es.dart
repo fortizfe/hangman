@@ -36,6 +36,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un niño sonriente, junto a una horca de tiras de papel sobre la hierba';
 
   @override
+  String get hangmanIllustrationConstellation =>
+      'Un personaje sonriente hecho de estrellas, junto a una horca dibujada como una constelación';
+
+  @override
   String get hangmanIllustrationGlass =>
       'Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado';
 
@@ -305,6 +309,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themePaper => 'Papel';
+
+  @override
+  String get themeConstellation => 'Constelación';
 
   @override
   String get themeGlass => 'Cristal';

@@ -80,4 +80,18 @@ void main() {
 
     expect(found, AppShape.blocks);
   });
+
+  test('Constelación is like Cristal with tighter corners', () {
+    expect(
+      (
+        AppShape.constellation.outlineWidth,
+        AppShape.constellation.pieceDepth,
+        AppShape.constellation.buttonDepth,
+        AppShape.constellation.radiusControl,
+        AppShape.constellation.radiusButton,
+        AppShape.constellation.pressedScale,
+      ),
+      (1.5, 0.0, 0.0, 12.0, AppSpacing.buttonHeight / 2, 0.95),
+    );
+  });
 }

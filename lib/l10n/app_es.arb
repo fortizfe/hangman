@@ -32,6 +32,10 @@
   "@hangmanIllustrationPaper": {
     "description": "Screen-reader description of the home illustration with the Papel theme."
   },
+  "hangmanIllustrationConstellation": "Un personaje sonriente hecho de estrellas, junto a una horca dibujada como una constelación",
+  "@hangmanIllustrationConstellation": {
+    "description": "Screen-reader description of the home illustration with the Constelación theme."
+  },
   "hangmanIllustrationGlass": "Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado",
   "@hangmanIllustrationGlass": {
     "description": "Screen-reader description of the home illustration with the Cristal theme."
@@ -410,6 +414,10 @@
   "themePaper": "Papel",
   "@themePaper": {
     "description": "Name of the Papel theme in the theme picker."
+  },
+  "themeConstellation": "Constelación",
+  "@themeConstellation": {
+    "description": "Name of the Constelación theme in the theme picker."
   },
   "themeGlass": "Cristal",
   "@themeGlass": {
