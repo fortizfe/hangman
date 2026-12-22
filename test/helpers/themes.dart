@@ -1,3 +1,4 @@
+import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/chalk_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
@@ -43,6 +44,12 @@ ThemeData withoutScenery(ThemeData theme) {
   final pixel = theme.extension<PixelDrawingPalette>();
   if (chalk == null && pixel == null) return theme;
   return theme.copyWith(
+    // The yellow sky alone can still outnumber the ink of a label that sits
+    // half on its field; ink on it is measured in
+    // `app_palette_contrast_test.dart`.
+    scaffoldBackgroundColor: pixel == null
+        ? null
+        : theme.extension<AppPalette>()!.surface,
     extensions: [
       ...theme.extensions.values,
       ?chalk?.copyWith(grid: none),
