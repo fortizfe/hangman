@@ -2,14 +2,9 @@ import 'package:flutter/physics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
-import '../theme/app_palette.dart';
-import '../theme/glass_drawing_palette.dart';
 import '../theme/motion_tokens.dart';
-import '../theme/paper_drawing_palette.dart';
-import 'block_hangman_painter.dart';
-import 'glass_hangman_painter.dart';
+import 'hangman_art.dart';
 import 'hangman_mood.dart';
-import 'paper_hangman_painter.dart';
 import 'staged_hangman_painter.dart';
 
 /// The hangman drawing of the current theme with its screen-reader
@@ -67,21 +62,9 @@ class _HangmanDrawingState extends State<HangmanDrawing>
   @override
   Widget build(BuildContext context) {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context);
-    // shortcut: the drawing colours a theme carries choose its drawing; if a
-    // theme also needs its own motion, make the drawing a field of the theme.
-    final paper = theme.extension<PaperDrawingPalette>();
-    final glass = theme.extension<GlassDrawingPalette>();
-    final palette = theme.extension<AppPalette>()!;
+    final art = HangmanArt.of(Theme.of(context), AppLocalizations.of(context));
     return Semantics(
-      label:
-          widget.semanticLabel ??
-          (paper != null
-              ? l10n.hangmanIllustrationPaper
-              : glass != null
-              ? l10n.hangmanIllustrationGlass
-              : l10n.hangmanIllustration),
+      label: widget.semanticLabel ?? art.description,
       image: true,
       child: AspectRatio(
         aspectRatio:
@@ -97,29 +80,7 @@ class _HangmanDrawingState extends State<HangmanDrawing>
             final opacity = reduceMotion ? t.clamp(0.0, 1.0) : 1.0;
             return CustomPaint(
               size: Size.infinite,
-              painter: paper != null
-                  ? PaperHangmanPainter(
-                      stage: widget.stage,
-                      mood: widget.mood,
-                      palette: paper,
-                      newPieceDrop: drop,
-                      newPieceOpacity: opacity,
-                    )
-                  : glass != null
-                  ? GlassHangmanPainter(
-                      stage: widget.stage,
-                      mood: widget.mood,
-                      palette: glass,
-                      newPieceDrop: drop,
-                      newPieceOpacity: opacity,
-                    )
-                  : BlockHangmanPainter(
-                      stage: widget.stage,
-                      mood: widget.mood,
-                      palette: palette,
-                      newPieceDrop: drop,
-                      newPieceOpacity: opacity,
-                    ),
+              painter: art.painter(widget.stage, widget.mood, drop, opacity),
             );
           },
         ),
