@@ -36,11 +36,13 @@ fuente: usuario (2026-12-21, «las mismas buenas prácticas» del plan 004)
 |----|--------|-----------|----------|------------|------|
 | [HU-01](HU-01-selector-de-tema-y-modo.md) | Elegir tema y modo claro/oscuro desde la portada | P1 | web (y android/ios sin build en CI) | — | [HANGMAN-20](https://fortizfe.atlassian.net/browse/HANGMAN-20) |
 | [HU-02](HU-02-tema-papel.md) | Crear el tema «Papel» de cartulina recortada | P2 | web (y android/ios sin build en CI) | HU-01 | [HANGMAN-19](https://fortizfe.atlassian.net/browse/HANGMAN-19) |
+| [HU-03](HU-03-bloques-oscuro-con-relieve.md) | Resaltar los bloques en el tema Bloques oscuro | P2 | web (y android/ios sin build en CI) | — | [HANGMAN-22](https://fortizfe.atlassian.net/browse/HANGMAN-22) |
 
 ## Orden de ejecución
 HU-01 → HU-02, con una rama y una PR por HU. HU-01 deja el control y el
 modo funcionando con un solo tema; HU-02 añade Papel como segunda opción del
-mismo control.
+mismo control. HU-03 (añadida el 2026-12-22) da relieve a Bloques oscuro
+con una sombra del color del contorno.
 
 ## Buenas prácticas del plan
 - Tests: Test-First (`test-first`). Tests de widget con la matriz de
@@ -80,10 +82,11 @@ mismo control.
 - Nada se persiste entre visitas — `CLAUDE.md` (Privacy)
 - Buenas prácticas: las mismas del plan 004 — usuario (2026-12-21)
 - Epic en Jira HANGMAN con las dos historias — usuario (2026-12-21)
+- HU-03 (HANGMAN-22) se añade al plan y al Epic — usuario (2026-12-22)
 - Tema Papel basado en la propuesta B de `docs/temas-futuros.md` — usuario (2026-12-21, HANGMAN-19)
 
 ## Jira
-Epic HANGMAN-21, con HANGMAN-20 (HU-01) y HANGMAN-19 (HU-02) como historias hijas. HANGMAN-20 bloquea a HANGMAN-19. Descripciones de ambas actualizadas el 2026-12-21.
+Epic HANGMAN-21, con HANGMAN-20 (HU-01) y HANGMAN-19 (HU-02) como historias hijas. HANGMAN-20 bloquea a HANGMAN-19. Descripciones de ambas actualizadas el 2026-12-21. HANGMAN-22 (HU-03) cuelga del Epic desde el 2026-12-22.
 
 ## Handoff
-Siguiente paso: `architect` con `.hu/005-temas/HU-01-selector-de-tema-y-modo.md`.
+Siguiente paso: `architect` con `.hu/005-temas/HU-03-bloques-oscuro-con-relieve.md`.
