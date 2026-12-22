@@ -4,6 +4,8 @@ import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/chalk_drawing_palette.dart';
 import 'package:hangman/ui/core/widgets/chalkboard_painter.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
+import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
+import 'package:hangman/ui/core/widgets/pixel_landscape_painter.dart';
 import 'package:hangman/ui/core/widgets/screen_scaffold.dart';
 import 'package:hangman/ui/core/widgets/sky_painter.dart';
 import 'package:hangman/ui/core/widgets/stars_painter.dart';
@@ -53,6 +55,28 @@ void main() {
       expect(
         tester.widget<Scaffold>(own(Scaffold)).backgroundColor,
         Colors.transparent,
+      );
+    }
+  });
+
+  testWidgets('Píxel: the pixel landscape behind the screen', (tester) async {
+    for (final (theme, palette) in [
+      (AppTheme.pixelLight(), PixelDrawingPalette.light),
+      (AppTheme.pixelDark(), PixelDrawingPalette.dark),
+    ]) {
+      await tester.pumpWidget(screen(theme));
+      await tester.pumpAndSettle();
+
+      final landscape = find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is PixelLandscapePainter,
+      );
+      expect(
+        tester.widget<CustomPaint>(landscape).painter,
+        isA<PixelLandscapePainter>().having(
+          (p) => p.palette,
+          'palette',
+          palette,
+        ),
       );
     }
   });

@@ -3,13 +3,15 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/chalk_drawing_palette.dart';
 import '../theme/constellation_drawing_palette.dart';
 import '../theme/glass_drawing_palette.dart';
+import '../theme/pixel_drawing_palette.dart';
 import 'chalkboard_painter.dart';
+import 'pixel_landscape_painter.dart';
 import 'sky_painter.dart';
 import 'stars_painter.dart';
 
 /// The [Scaffold] of every screen, with the scenery behind it in the themes
 /// that have one: clouds in Cristal, stars in Constelación, a notebook or
-/// board in Pizarra. Each screen paints its own, opaque, so route transitions
+/// board in Pizarra, hills in Píxel. Each screen paints its own, opaque, so route transitions
 /// never show two screens through each other.
 ///
 /// The tree is the same in every theme: a different one would rebuild the
@@ -25,6 +27,7 @@ class ScreenScaffold extends StatelessWidget {
     final glass = theme.extension<GlassDrawingPalette>();
     final night = theme.extension<ConstellationDrawingPalette>();
     final board = theme.extension<ChalkDrawingPalette>();
+    final pixel = theme.extension<PixelDrawingPalette>();
     return ColoredBox(
       color: theme.scaffoldBackgroundColor,
       child: CustomPaint(
@@ -34,6 +37,8 @@ class ScreenScaffold extends StatelessWidget {
             ? StarsPainter(night.sky)
             : board != null
             ? ChalkboardPainter(board)
+            : pixel != null
+            ? PixelLandscapePainter(pixel)
             : null,
         child: Scaffold(backgroundColor: Colors.transparent, body: body),
       ),
