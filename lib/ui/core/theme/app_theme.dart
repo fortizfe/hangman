@@ -3,13 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'app_palette.dart';
 import 'app_shape.dart';
 import 'app_spacing.dart';
+import 'glass_drawing_palette.dart';
 import 'paper_drawing_palette.dart';
 
-/// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks)
-/// and of Papel (Baloo 2, thin cut-paper pieces).
+/// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
+/// of Papel (Baloo 2, thin cut-paper pieces) and of Cristal (Nunito,
+/// translucent pieces).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const paperFontFamily = 'Baloo 2';
+  static const glassFontFamily = 'Nunito';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -45,6 +48,29 @@ abstract final class AppTheme {
     drawing: PaperDrawingPalette.dark,
   );
 
+  static ThemeData glassLight() => _build(
+    AppPalette.glassLight,
+    Brightness.light,
+    shape: AppShape.glass,
+    family: glassFontFamily,
+    titleWeight: FontWeight.w900,
+    bodyWeight: _glassBodyWeight,
+    drawing: GlassDrawingPalette.light,
+  );
+
+  static ThemeData glassDark() => _build(
+    AppPalette.glassDark,
+    Brightness.dark,
+    shape: AppShape.glass,
+    family: glassFontFamily,
+    titleWeight: FontWeight.w900,
+    bodyWeight: _glassBodyWeight,
+    drawing: GlassDrawingPalette.dark,
+  );
+
+  /// Nunito is thin: at regular weight a small label washes out.
+  static const _glassBodyWeight = FontWeight.w600;
+
   static TextStyle _text(
     String family,
     double size,
@@ -56,7 +82,7 @@ abstract final class AppTheme {
       fontFamily: family,
       fontSize: size,
       fontWeight: weight,
-      // Both fonts ship as variable fonts: drive the weight axis explicitly.
+      // The fonts ship as variable fonts: drive the weight axis explicitly.
       fontVariations: [FontVariation.weight(weight.value.toDouble())],
       height: height,
       letterSpacing: letterSpacing,
@@ -72,15 +98,20 @@ abstract final class AppTheme {
   ) => WidgetStateProperty.resolveWith(
     (states) => BorderSide(
       color: states.contains(WidgetState.focused) ? p.focusRing : p.outline,
-      width: shape.outlineWidth,
+      width: states.contains(WidgetState.focused)
+          ? shape.focusWidth
+          : shape.outlineWidth,
     ),
   );
 
-  static OutlineInputBorder _inputBorder(Color color, AppShape shape) =>
-      OutlineInputBorder(
-        borderRadius: BorderRadius.circular(shape.radiusControl),
-        borderSide: BorderSide(color: color, width: shape.outlineWidth),
-      );
+  static OutlineInputBorder _inputBorder(
+    Color color,
+    AppShape shape,
+    double width,
+  ) => OutlineInputBorder(
+    borderRadius: BorderRadius.circular(shape.radiusControl),
+    borderSide: BorderSide(color: color, width: width),
+  );
 
   static ThemeData _build(
     AppPalette p,
@@ -88,7 +119,8 @@ abstract final class AppTheme {
     required AppShape shape,
     required String family,
     required FontWeight titleWeight,
-    PaperDrawingPalette? drawing,
+    FontWeight bodyWeight = FontWeight.w400,
+    ThemeExtension<dynamic>? drawing,
   }) {
     TextStyle text(
       double size,
@@ -112,7 +144,7 @@ abstract final class AppTheme {
       onTertiary: p.onPiece,
       error: p.error,
       onError: p.onError,
-      surface: p.surface,
+      surface: p.solidSurface,
       onSurface: p.ink,
     );
 
@@ -123,8 +155,8 @@ abstract final class AppTheme {
       headlineSmall: text(24, FontWeight.w600, height: 1.2),
       titleLarge: text(22, FontWeight.w600, height: 1.2),
       titleMedium: text(17, FontWeight.w500, height: 1.3),
-      bodyLarge: text(17, FontWeight.w400, height: 1.4),
-      bodyMedium: text(15, FontWeight.w400, height: 1.4),
+      bodyLarge: text(17, bodyWeight, height: 1.4),
+      bodyMedium: text(15, bodyWeight, height: 1.4),
       labelLarge: text(17, FontWeight.w600),
     ).apply(bodyColor: p.ink, displayColor: p.ink);
 
@@ -161,10 +193,10 @@ abstract final class AppTheme {
         counterStyle: textTheme.bodyMedium?.copyWith(color: p.ink),
         errorStyle: textTheme.bodyMedium?.copyWith(color: p.error),
         errorMaxLines: 3,
-        enabledBorder: _inputBorder(p.outline, shape),
-        focusedBorder: _inputBorder(p.focusRing, shape),
-        errorBorder: _inputBorder(p.error, shape),
-        focusedErrorBorder: _inputBorder(p.error, shape),
+        enabledBorder: _inputBorder(p.outline, shape, shape.outlineWidth),
+        focusedBorder: _inputBorder(p.focusRing, shape, shape.focusWidth),
+        errorBorder: _inputBorder(p.error, shape, shape.outlineWidth),
+        focusedErrorBorder: _inputBorder(p.error, shape, shape.focusWidth),
       ),
       focusColor: p.focusRing.withValues(alpha: 0.24),
       // Dialogs draw their own block (BlockPanel) with its outline and shadow.

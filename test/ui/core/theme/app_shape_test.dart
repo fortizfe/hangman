@@ -23,6 +23,27 @@ void main() {
     expect(AppShape.paper.radiusButton, 20);
   });
 
+  test('Bloques and Papel pieces sink without shrinking', () {
+    expect(AppShape.blocks.pressedScale, 1);
+    expect(AppShape.paper.pressedScale, 1);
+    expect(AppShape.blocks.copyWith(pressedScale: 0.9).pressedScale, 0.9);
+    expect(
+      AppShape.blocks
+          .lerp(AppShape.blocks.copyWith(pressedScale: 0.5), 0.5)
+          .pressedScale,
+      0.75,
+    );
+  });
+
+  test('Cristal: thin outline, no shadow, pill buttons that shrink', () {
+    expect(AppShape.glass.outlineWidth, 1.5);
+    expect(AppShape.glass.pieceDepth, 0);
+    expect(AppShape.glass.buttonDepth, 0);
+    expect(AppShape.glass.radiusControl, 14);
+    expect(AppShape.glass.radiusButton, AppSpacing.buttonHeight / 2);
+    expect(AppShape.glass.pressedScale, 0.95);
+  });
+
   test('the Bloques themes carry the Bloques shape', () {
     expect(AppTheme.light().extension<AppShape>(), AppShape.blocks);
     expect(AppTheme.dark().extension<AppShape>(), AppShape.blocks);

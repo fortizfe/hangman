@@ -5,8 +5,25 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 
 void main() {
-  test('the styles to pick from: Bloques first, then Papel', () {
-    expect(AppThemeStyle.all, [AppThemeStyle.blocks, AppThemeStyle.paper]);
+  test('the styles to pick from: Bloques, Papel and Cristal', () {
+    expect(AppThemeStyle.all, [
+      AppThemeStyle.blocks,
+      AppThemeStyle.paper,
+      AppThemeStyle.glass,
+    ]);
+  });
+
+  test('Cristal builds its themes and is named in both languages', () {
+    expect(
+      AppThemeStyle.glass.light().extension<AppPalette>(),
+      AppPalette.glassLight,
+    );
+    expect(
+      AppThemeStyle.glass.dark().extension<AppPalette>(),
+      AppPalette.glassDark,
+    );
+    expect(AppThemeStyle.glass.label(AppLocalizationsEs()), 'Cristal');
+    expect(AppThemeStyle.glass.label(AppLocalizationsEn()), 'Glass');
   });
 
   test('Bloques builds the light and dark Bloques themes', () {

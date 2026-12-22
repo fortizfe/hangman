@@ -3,6 +3,8 @@ import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
+import 'package:hangman/ui/core/widgets/glass_hangman_painter.dart';
 import 'package:hangman/ui/core/theme/paper_drawing_palette.dart';
 import 'package:hangman/ui/core/widgets/paper_hangman_painter.dart';
 import 'package:hangman/ui/core/theme/motion_tokens.dart';
@@ -124,6 +126,56 @@ void main() {
       );
 
       expect(find.bySemanticsLabel('Fallo 3 de 12'), findsOneWidget);
+      handle.dispose();
+    });
+  });
+
+  group('with the Cristal theme', () {
+    testWidgets('draws the rounded-line figure in the theme colours', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        testApp(const HangmanDrawing(stage: 5), theme: AppTheme.glassDark()),
+      );
+
+      final painters = tester
+          .widgetList<CustomPaint>(find.byType(CustomPaint))
+          .map((p) => p.painter);
+      expect(
+        painters.whereType<GlassHangmanPainter>().single.palette,
+        GlassDrawingPalette.dark,
+      );
+      expect(painters.whereType<BlockHangmanPainter>(), isEmpty);
+      expect(painters.whereType<PaperHangmanPainter>(), isEmpty);
+    });
+
+    testWidgets('describes the character, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(
+        testApp(const HangmanDrawing(), theme: AppTheme.glassLight()),
+      );
+      expect(
+        find.bySemanticsLabel(
+          'Un personaje sonriente de cuerpo azul, junto a una horca de trazo '
+          'redondeado',
+        ),
+        findsOneWidget,
+      );
+
+      await tester.pumpWidget(
+        testApp(
+          const HangmanDrawing(),
+          theme: AppTheme.glassLight(),
+          locale: const Locale('en'),
+        ),
+      );
+      expect(
+        find.bySemanticsLabel(
+          'A smiling character with a blue body, next to a gallows drawn with '
+          'rounded lines',
+        ),
+        findsOneWidget,
+      );
       handle.dispose();
     });
   });

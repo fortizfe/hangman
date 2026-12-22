@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/view_models/locale_view_model.dart';
 import '../../core/view_models/theme_view_model.dart';
+import '../../core/widgets/screen_scaffold.dart';
 import 'home_compact_layout.dart';
 import 'home_expanded_layout.dart';
 
@@ -25,7 +26,7 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final isCompact =
         MediaQuery.sizeOf(context).width < AppSpacing.compactBreakpoint;
-    return Scaffold(
+    return ScreenScaffold(
       body: SafeArea(
         child: isCompact
             ? HomeCompactLayout(

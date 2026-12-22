@@ -6,6 +6,7 @@ import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 import 'package:hangman/ui/core/view_models/theme_view_model.dart';
 import 'package:hangman/ui/core/widgets/block_choice.dart';
+import 'package:hangman/ui/core/widgets/block_panel.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/core/widgets/theme_panel.dart';
 import 'package:material_ui/material_ui.dart';
@@ -91,6 +92,15 @@ void main() {
     expect(find.text('Listo'), findsOneWidget);
   });
 
+  testWidgets('its block is opaque even with a translucent theme', (
+    tester,
+  ) async {
+    await open(tester, theme: AppTheme.glassLight());
+
+    final block = tester.widget<BlockPanel>(find.byType(BlockPanel));
+    expect(block.color, AppPalette.glassLight.solidSurface);
+  });
+
   testWidgets('is written in English too', (tester) async {
     await open(tester, locale: const Locale('en'));
 
@@ -154,8 +164,17 @@ void main() {
     await open(tester, theme: AppTheme.dark());
 
     final samples = find.byType(LetterKey).evaluate().toList();
-    expect(Theme.of(samples[0]).extension<AppPalette>(), AppPalette.dark);
-    expect(Theme.of(samples[1]).extension<AppPalette>(), AppPalette.paperDark);
+    // Each sample has the colours of its style; a translucent one shows its
+    // key as over its own background, not tinted by the option behind it.
+    for (final (i, palette) in [
+      AppPalette.dark,
+      AppPalette.paperDark,
+      AppPalette.glassDark,
+    ].indexed) {
+      final sample = Theme.of(samples[i]).extension<AppPalette>()!;
+      expect(sample.ink, palette.ink);
+      expect(sample.surface, palette.solidSurface);
+    }
     expect(find.bySemanticsLabel('A'), findsNothing);
     final keyButton = find
         .descendant(

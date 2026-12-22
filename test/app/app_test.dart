@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hangman/app/app.dart';
@@ -7,7 +8,9 @@ import 'package:hangman/ui/core/theme/app_theme_style.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/view_models/theme_view_model.dart';
+import 'package:hangman/ui/core/widgets/sky_painter.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
+import 'package:hangman/ui/core/widgets/theme_button.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/one_player/widgets/difficulty_screen.dart';
@@ -115,6 +118,67 @@ void main() {
         AppPalette.paperDark,
       );
     });
+
+    testWidgets('picking Cristal brings its font and the sky to the screens', (
+      tester,
+    ) async {
+      final themeViewModel = ThemeViewModel();
+      await pumpApp(tester, const [
+        Locale('es'),
+      ], themeViewModel: themeViewModel);
+      final sky = find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is SkyPainter,
+      );
+      expect(sky, findsNothing);
+
+      await tester.tap(find.byType(ThemeButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cristal'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Listo'));
+      await tester.pumpAndSettle();
+
+      final theme = Theme.of(tester.element(find.byType(HomeScreen)));
+      expect(theme.extension<AppPalette>(), AppPalette.glassLight);
+      expect(theme.textTheme.bodyLarge!.fontFamily, 'Nunito');
+      expect(sky, findsOneWidget);
+
+      await tester.tap(find.text('2 jugadores'));
+      await tester.pumpAndSettle();
+      expect(sky, findsOneWidget);
+    });
+
+    for (final (from, to) in [
+      (AppThemeStyle.blocks, 'Cristal'),
+      (AppThemeStyle.glass, 'Bloques'),
+    ]) {
+      testWidgets('keyboard: picking $to gives the focus back to Tema', (
+        tester,
+      ) async {
+        await pumpApp(tester, const [
+          Locale('es'),
+        ], themeViewModel: ThemeViewModel()..selectStyle(from));
+        bool onThemeButton() {
+          final focused = FocusManager.instance.primaryFocus?.context;
+          return focused != null &&
+              focused.findAncestorWidgetOfExactType<ThemeButton>() != null;
+        }
+
+        for (var i = 0; i < 10 && !onThemeButton(); i++) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+          await tester.pump();
+        }
+        expect(onThemeButton(), isTrue);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(to));
+        await tester.pumpAndSettle();
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+
+        expect(onThemeButton(), isTrue);
+      });
+    }
 
     testWidgets('Auto follows the system again', (tester) async {
       final themeViewModel = ThemeViewModel()..selectMode(ThemeMode.dark);

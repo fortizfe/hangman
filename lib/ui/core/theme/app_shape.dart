@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +17,7 @@ class AppShape extends ThemeExtension<AppShape> {
     required this.buttonDepth,
     required this.radiusControl,
     required this.radiusButton,
+    this.pressedScale = 1,
   });
 
   /// Bloques: chunky toy blocks (the measures of [AppSpacing]).
@@ -36,11 +38,25 @@ class AppShape extends ThemeExtension<AppShape> {
     radiusButton: 20,
   );
 
+  /// Cristal: a hairline, no shadow and pill buttons; a press shrinks the
+  /// piece instead of sinking it.
+  static const glass = AppShape(
+    outlineWidth: 1.5,
+    pieceDepth: 0,
+    buttonDepth: 0,
+    radiusControl: 14,
+    radiusButton: AppSpacing.buttonHeight / 2,
+    pressedScale: 0.95,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 
   /// Width of the contour around pieces, fields and chips.
   final double outlineWidth;
+
+  /// Width of what marks keyboard focus: never a hairline, it has to be seen.
+  double get focusWidth => math.max(2, outlineWidth);
 
   /// How far keys, chips, options and panels sit above their shadow, and how
   /// far they sink when pressed.
@@ -55,6 +71,10 @@ class AppShape extends ThemeExtension<AppShape> {
   /// Corners of the big buttons and dialogs.
   final double radiusButton;
 
+  /// Size of a pressed piece, from its centre: 1 keeps it, below 1 shrinks it
+  /// (for shapes whose pieces have no shadow to sink onto).
+  final double pressedScale;
+
   @override
   AppShape copyWith({
     double? outlineWidth,
@@ -62,6 +82,7 @@ class AppShape extends ThemeExtension<AppShape> {
     double? buttonDepth,
     double? radiusControl,
     double? radiusButton,
+    double? pressedScale,
   }) {
     return AppShape(
       outlineWidth: outlineWidth ?? this.outlineWidth,
@@ -69,6 +90,7 @@ class AppShape extends ThemeExtension<AppShape> {
       buttonDepth: buttonDepth ?? this.buttonDepth,
       radiusControl: radiusControl ?? this.radiusControl,
       radiusButton: radiusButton ?? this.radiusButton,
+      pressedScale: pressedScale ?? this.pressedScale,
     );
   }
 
@@ -81,6 +103,7 @@ class AppShape extends ThemeExtension<AppShape> {
       buttonDepth: lerpDouble(buttonDepth, other.buttonDepth, t)!,
       radiusControl: lerpDouble(radiusControl, other.radiusControl, t)!,
       radiusButton: lerpDouble(radiusButton, other.radiusButton, t)!,
+      pressedScale: lerpDouble(pressedScale, other.pressedScale, t)!,
     );
   }
 }

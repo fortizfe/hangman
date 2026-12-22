@@ -105,7 +105,7 @@ class LetterKey extends StatelessWidget {
                     child: Icon(
                       mark,
                       size: _badgeIconSize,
-                      color: palette.surface,
+                      color: palette.solidSurface,
                     ),
                   ),
                 ),

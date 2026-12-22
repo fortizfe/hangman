@@ -6,8 +6,8 @@ import '../theme/app_spacing.dart';
 import '../theme/motion_tokens.dart';
 
 /// Makes [child] a toy block: it sits on a solid shadow one block deep and
-/// sinks onto it the instant a pointer goes down (dims instead when the system
-/// reduces motion). While keyboard focus is inside, a ring frames the block.
+/// sinks onto it the instant a pointer goes down, shrinking too if the theme's
+/// shape says so (dims instead when the system reduces motion). While keyboard focus is inside, a ring frames the block.
 /// The child keeps its own semantics, focus and taps.
 class BlockPressable extends StatefulWidget {
   const BlockPressable({
@@ -80,7 +80,14 @@ class _BlockPressableState extends State<BlockPressable> {
         : AnimatedContainer(
             duration: MotionTokens.press,
             curve: MotionTokens.pressCurve,
-            transform: Matrix4.translationValues(0, _pressed ? depth : 0, 0),
+            transform: _pressed
+                ? (Matrix4.diagonal3Values(
+                    shape.pressedScale,
+                    shape.pressedScale,
+                    1,
+                  )..setTranslationRaw(0, depth, 0))
+                : Matrix4.identity(),
+            transformAlignment: Alignment.center,
             child: widget.child,
           );
 
@@ -127,7 +134,7 @@ class _BlockPressableState extends State<BlockPressable> {
                         decoration: BoxDecoration(
                           border: Border.all(
                             color: palette.focusRing,
-                            width: shape.outlineWidth,
+                            width: shape.focusWidth,
                           ),
                           borderRadius:
                               widget.borderRadius +

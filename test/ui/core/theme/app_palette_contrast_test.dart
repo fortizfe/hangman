@@ -2,14 +2,9 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 
-double _contrast(Color a, Color b) {
-  final la = a.computeLuminance();
-  final lb = b.computeLuminance();
-  final lighter = la > lb ? la : lb;
-  final darker = la > lb ? lb : la;
-  return (lighter + 0.05) / (darker + 0.05);
-}
+import '../../../helpers/contrast.dart';
 
 void main() {
   test('Papel hit keys are their own green, with the text on it', () {
@@ -32,74 +27,104 @@ void main() {
     }
   });
 
-  for (final (name, palette) in [
-    ('light', AppPalette.light),
-    ('dark', AppPalette.dark),
-    ('paper light', AppPalette.paperLight),
-    ('paper dark', AppPalette.paperDark),
+  test('translucent surfaces composite to an opaque dialog fill', () {
+    for (final palette in [AppPalette.glassLight, AppPalette.glassDark]) {
+      expect(palette.surface.a, lessThan(1));
+      expect(palette.solidSurface.a, 1);
+      expect(
+        palette.solidSurface,
+        Color.alphaBlend(palette.surface, palette.background),
+      );
+    }
+    expect(AppPalette.light.solidSurface, AppPalette.light.surface);
+    expect(AppPalette.paperDark.solidSurface, AppPalette.paperDark.surface);
+  });
+
+  // Glass pieces are translucent: each pair is measured as painted, over the
+  // plain sky and over a cloud.
+  for (final (name, palette, cloud) in [
+    ('light', AppPalette.light, null),
+    ('dark', AppPalette.dark, null),
+    ('paper light', AppPalette.paperLight, null),
+    ('paper dark', AppPalette.paperDark, null),
+    ('glass light', AppPalette.glassLight, GlassDrawingPalette.light.cloud),
+    ('glass dark', AppPalette.glassDark, GlassDrawingPalette.dark.cloud),
   ]) {
+    final backdrops = [
+      palette.background,
+      if (cloud != null) Color.alphaBlend(cloud, palette.background),
+    ];
+
+    /// [colour] as it looks over each backdrop.
+    List<Color> over(Color colour) => [
+      for (final backdrop in backdrops) Color.alphaBlend(colour, backdrop),
+    ];
+
+    final surfaces = over(palette.surface);
+    final muted = over(palette.muted);
+
+    void expectContrast(Color color, List<Color> fills, double ratio) {
+      for (final fill in fills) {
+        expect(contrastRatio(color, fill), greaterThan(ratio), reason: '$fill');
+      }
+    }
+
     group('$name palette meets WCAG AA', () {
       test('ink and inkSoft on background, surface and muted (4.5:1)', () {
         for (final text in [palette.ink, palette.inkSoft]) {
-          for (final fill in [
-            palette.background,
-            palette.surface,
-            palette.muted,
-          ]) {
-            expect(_contrast(text, fill), greaterThan(4.5));
-          }
+          expectContrast(text, [...backdrops, ...surfaces, ...muted], 4.5);
         }
       });
 
       test('onHit on the hit key colour (4.5:1)', () {
-        expect(_contrast(palette.onHit, palette.hit), greaterThan(4.5));
+        expectContrast(palette.onHit, [palette.hit], 4.5);
       });
 
       test('onAccent on the accent (4.5:1)', () {
-        expect(_contrast(palette.onAccent, palette.accent), greaterThan(4.5));
+        expectContrast(palette.onAccent, [palette.accent], 4.5);
       });
 
       test('onPiece on every piece that may carry text (4.5:1)', () {
-        for (final fill in [palette.tomato, palette.sunflower, palette.mint]) {
-          expect(_contrast(palette.onPiece, fill), greaterThan(4.5));
-        }
+        expectContrast(palette.onPiece, [
+          palette.tomato,
+          palette.sunflower,
+          palette.mint,
+        ], 4.5);
       });
 
       test('outline and focus ring stand out from background and surface '
           '(3:1 for UI)', () {
         for (final line in [palette.outline, palette.focusRing]) {
-          expect(_contrast(line, palette.background), greaterThan(3));
-          expect(_contrast(line, palette.surface), greaterThan(3));
+          expectContrast(line, [...backdrops, ...surfaces], 3);
         }
       });
 
       test('the outline also stands out from the muted missed key (3:1)', () {
-        expect(_contrast(palette.outline, palette.muted), greaterThan(3));
+        expectContrast(palette.outline, muted, 3);
       });
 
       test('the accent is a visible control fill on the background (3:1)', () {
-        expect(_contrast(palette.accent, palette.background), greaterThan(3));
+        expectContrast(palette.accent, backdrops, 3);
       });
 
       test('the monster\'s face (onPiece) reads on its lilac head (3:1)', () {
-        expect(_contrast(palette.onPiece, palette.lilac), greaterThan(3));
+        expectContrast(palette.onPiece, [palette.lilac], 3);
       });
 
       test(
         'the monster\'s pupils (onPiece) read on the whites of its eyes',
         () {
-          expect(_contrast(palette.onPiece, palette.shine), greaterThan(4.5));
+          expectContrast(palette.onPiece, [palette.shine], 4.5);
         },
       );
 
       test('the cobalt piece (gallows beam) stands out on the background', () {
-        expect(_contrast(palette.cobalt, palette.background), greaterThan(3));
+        expectContrast(palette.cobalt, backdrops, 3);
       });
 
       test('errors are readable (4.5:1)', () {
-        expect(_contrast(palette.error, palette.background), greaterThan(4.5));
-        expect(_contrast(palette.error, palette.surface), greaterThan(4.5));
-        expect(_contrast(palette.onError, palette.error), greaterThan(4.5));
+        expectContrast(palette.error, [...backdrops, ...surfaces], 4.5);
+        expectContrast(palette.onError, [palette.error], 4.5);
       });
     });
   }

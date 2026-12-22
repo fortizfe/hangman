@@ -32,6 +32,10 @@
   "@hangmanIllustrationPaper": {
     "description": "Screen-reader description of the home illustration with the Papel theme."
   },
+  "hangmanIllustrationGlass": "Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado",
+  "@hangmanIllustrationGlass": {
+    "description": "Screen-reader description of the home illustration with the Cristal theme."
+  },
   "chooseDifficulty": "Elige la dificultad",
   "@chooseDifficulty": {
     "description": "Title of the difficulty picker."
@@ -406,6 +410,10 @@
   "themePaper": "Papel",
   "@themePaper": {
     "description": "Name of the Papel theme in the theme picker."
+  },
+  "themeGlass": "Cristal",
+  "@themeGlass": {
+    "description": "Name of the Cristal theme in the theme picker."
   },
   "theme": "Tema",
   "@theme": {

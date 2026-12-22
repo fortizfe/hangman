@@ -146,6 +146,12 @@ abstract class AppLocalizations {
   /// **'Un niño sonriente, junto a una horca de tiras de papel sobre la hierba'**
   String get hangmanIllustrationPaper;
 
+  /// Screen-reader description of the home illustration with the Cristal theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado'**
+  String get hangmanIllustrationGlass;
+
   /// Title of the difficulty picker.
   ///
   /// In es, this message translates to:
@@ -522,6 +528,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Papel'**
   String get themePaper;
+
+  /// Name of the Cristal theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Cristal'**
+  String get themeGlass;
 
   /// Label of the theme button and title of its panel.
   ///

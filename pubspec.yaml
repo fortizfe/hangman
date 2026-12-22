@@ -40,3 +40,6 @@ flutter:
     - family: Baloo 2
       fonts:
         - asset: assets/fonts/Baloo2-Variable.ttf
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-Variable.ttf
