@@ -167,21 +167,31 @@ abstract final class AppTheme {
   /// A shine along the top of a button or key and a shade along its foot,
   /// both clear of its label.
   static ButtonLayerBuilder _glossy(Color shine) =>
-      (context, states, child) => DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              shine,
-              shine.withValues(alpha: 0),
-              _glossShade.withValues(alpha: 0),
-              _glossShade,
-            ],
-            stops: const [0, 0.18, 0.78, 1],
-          ),
-        ),
-        child: child,
+      (context, states, child) => Builder(
+        builder: (inside) {
+          // FilledButton asks not to be clipped, so the layer takes the shape
+          // of the button's own Material, which only shows from inside it.
+          final shape =
+              inside.findAncestorWidgetOfExactType<Material>()!.shape!
+                  as OutlinedBorder;
+          return DecoratedBox(
+            decoration: ShapeDecoration(
+              shape: shape.copyWith(side: BorderSide.none),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  shine,
+                  shine.withValues(alpha: 0),
+                  _glossShade.withValues(alpha: 0),
+                  _glossShade,
+                ],
+                stops: const [0, 0.18, 0.78, 1],
+              ),
+            ),
+            child: child,
+          );
+        },
       );
 
   /// Jersey 10 is narrow and low: this much bigger it reads like the others.

@@ -40,30 +40,63 @@ void main() {
       }
     });
 
-    testWidgets('Plastilina $name: a button shines over all its face', (
-      tester,
-    ) async {
-      await tester.pumpWidget(
-        testApp(
-          theme: theme,
-          Center(
-            child: FilledButton(onPressed: () {}, child: const Text('Pieza')),
+    // FilledButton never clips, so the shine takes the button's own shape.
+    testWidgets(
+      'Plastilina $name: the shine fills the button, corners and all',
+      (tester) async {
+        const corners = BorderRadius.all(Radius.circular(9));
+        await tester.pumpWidget(
+          testApp(
+            theme: theme,
+            Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  FilledButton(onPressed: () {}, child: const Text('Botón')),
+                  FilledButton(
+                    onPressed: () {},
+                    style: const ButtonStyle(
+                      shape: WidgetStatePropertyAll(
+                        RoundedRectangleBorder(borderRadius: corners),
+                      ),
+                    ),
+                    child: const Text('Tecla'),
+                  ),
+                ],
+              ),
+            ),
           ),
-        ),
-      );
+        );
 
-      final gloss = find.byWidgetPredicate(
-        (w) =>
-            w is DecoratedBox &&
-            w.decoration is BoxDecoration &&
-            (w.decoration as BoxDecoration).gradient != null,
-      );
-      final face = find.descendant(
-        of: find.byType(FilledButton),
-        matching: find.byType(Material),
-      );
-      expect(tester.getSize(gloss), tester.getSize(face));
-    });
+        for (final (label, radius) in [
+          ('Botón', AppShape.clay.radiusButton),
+          ('Tecla', corners),
+        ]) {
+          final button = find.widgetWithText(FilledButton, label);
+          final shine = find.descendant(
+            of: button,
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is DecoratedBox &&
+                  w.decoration is ShapeDecoration &&
+                  (w.decoration as ShapeDecoration).gradient != null,
+            ),
+          );
+          final decoration =
+              tester.widget<DecoratedBox>(shine).decoration as ShapeDecoration;
+          expect(
+            decoration.shape,
+            RoundedRectangleBorder(borderRadius: radius),
+          );
+          expect(
+            tester.getSize(shine),
+            tester.getSize(
+              find.descendant(of: button, matching: find.byType(Material)),
+            ),
+          );
+        }
+      },
+    );
   }
 
   test('the other themes keep flat buttons', () {
