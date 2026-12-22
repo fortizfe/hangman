@@ -12,6 +12,8 @@ import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
+import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../helpers/announcements.dart';
@@ -414,6 +416,30 @@ void main() {
         findsNothing,
       );
     }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
+
+    testWidgets('the dialog is opaque even with a translucent theme', (
+      tester,
+    ) async {
+      setWindowSize(tester, compact);
+      await tester.pumpWidget(
+        testApp(
+          theme: AppTheme.glassDark(),
+          Builder(
+            builder: (context) => Center(
+              child: TextButton(
+                onPressed: () => ExitMatchDialog.show(context),
+                child: const Text('abrir'),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('abrir'));
+      await tester.pumpAndSettle();
+
+      final block = tester.widget<BlockPanel>(find.byType(BlockPanel));
+      expect(block.color, AppPalette.glassDark.solidSurface);
+    });
 
     testWidgets('closing it gives the focus back to Exit', (tester) async {
       await start(tester, screen());

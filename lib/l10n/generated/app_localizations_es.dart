@@ -36,6 +36,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un niño sonriente, junto a una horca de tiras de papel sobre la hierba';
 
   @override
+  String get hangmanIllustrationGlass =>
+      'Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado';
+
+  @override
   String get chooseDifficulty => 'Elige la dificultad';
 
   @override
@@ -301,6 +305,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themePaper => 'Papel';
+
+  @override
+  String get themeGlass => 'Cristal';
 
   @override
   String get theme => 'Tema';

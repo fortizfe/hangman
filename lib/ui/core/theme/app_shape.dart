@@ -37,6 +37,17 @@ class AppShape extends ThemeExtension<AppShape> {
     radiusButton: 20,
   );
 
+  /// Cristal: a hairline, no shadow and pill buttons; a press shrinks the
+  /// piece instead of sinking it.
+  static const glass = AppShape(
+    outlineWidth: 1.5,
+    pieceDepth: 0,
+    buttonDepth: 0,
+    radiusControl: 14,
+    radiusButton: AppSpacing.buttonHeight / 2,
+    pressedScale: 0.95,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 

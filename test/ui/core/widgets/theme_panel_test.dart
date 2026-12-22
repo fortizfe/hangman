@@ -6,6 +6,7 @@ import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 import 'package:hangman/ui/core/view_models/theme_view_model.dart';
 import 'package:hangman/ui/core/widgets/block_choice.dart';
+import 'package:hangman/ui/core/widgets/block_panel.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/core/widgets/theme_panel.dart';
 import 'package:material_ui/material_ui.dart';
@@ -89,6 +90,15 @@ void main() {
     expect(marked('Auto'), isTrue);
     expect(marked('Claro'), isFalse);
     expect(find.text('Listo'), findsOneWidget);
+  });
+
+  testWidgets('its block is opaque even with a translucent theme', (
+    tester,
+  ) async {
+    await open(tester, theme: AppTheme.glassLight());
+
+    final block = tester.widget<BlockPanel>(find.byType(BlockPanel));
+    expect(block.color, AppPalette.glassLight.solidSurface);
   });
 
   testWidgets('is written in English too', (tester) async {

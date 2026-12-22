@@ -3,6 +3,7 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/paper_drawing_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -160,6 +161,49 @@ void main() {
         expect(enabled.borderSide.color, palette.outline);
         expect(enabled.borderSide.width, 2);
         expect(enabled.borderRadius, BorderRadius.circular(12));
+      }
+    });
+  });
+
+  group('Cristal', () {
+    final glass = [
+      (AppTheme.glassLight(), AppPalette.glassLight, Brightness.light),
+      (AppTheme.glassDark(), AppPalette.glassDark, Brightness.dark),
+    ];
+
+    test('carry their palette, shape, drawing colours and Nunito', () {
+      for (final (theme, palette, brightness) in glass) {
+        expect(theme.brightness, brightness);
+        expect(theme.extension<AppPalette>(), palette);
+        expect(theme.extension<AppShape>(), AppShape.glass);
+        expect(theme.textTheme.bodyLarge!.fontFamily, 'Nunito');
+        expect(theme.textTheme.displayMedium!.fontWeight, FontWeight.w900);
+        expect(theme.scaffoldBackgroundColor, palette.background);
+        // Material surfaces (menus, tooltips) must not be see-through.
+        expect(theme.colorScheme.surface, palette.solidSurface);
+        expect(theme.extension<PaperDrawingPalette>(), isNull);
+      }
+      expect(
+        AppTheme.glassLight().extension<GlassDrawingPalette>(),
+        GlassDrawingPalette.light,
+      );
+      expect(
+        AppTheme.glassDark().extension<GlassDrawingPalette>(),
+        GlassDrawingPalette.dark,
+      );
+      expect(AppTheme.light().extension<GlassDrawingPalette>(), isNull);
+      expect(AppTheme.paperLight().extension<GlassDrawingPalette>(), isNull);
+    });
+
+    test('buttons are pills with a thin outline', () {
+      for (final (theme, palette, _) in glass) {
+        final style = theme.filledButtonTheme.style!;
+        expect(
+          style.side!.resolve({}),
+          BorderSide(color: palette.outline, width: 1.5),
+        );
+        final shape = style.shape!.resolve({})! as RoundedRectangleBorder;
+        expect(shape.borderRadius, BorderRadius.circular(32));
       }
     });
   });

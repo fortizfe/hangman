@@ -3,13 +3,16 @@ import 'package:material_ui/material_ui.dart';
 import 'app_palette.dart';
 import 'app_shape.dart';
 import 'app_spacing.dart';
+import 'glass_drawing_palette.dart';
 import 'paper_drawing_palette.dart';
 
-/// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks)
-/// and of Papel (Baloo 2, thin cut-paper pieces).
+/// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
+/// of Papel (Baloo 2, thin cut-paper pieces) and of Cristal (Nunito,
+/// translucent pieces).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const paperFontFamily = 'Baloo 2';
+  static const glassFontFamily = 'Nunito';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -45,6 +48,24 @@ abstract final class AppTheme {
     drawing: PaperDrawingPalette.dark,
   );
 
+  static ThemeData glassLight() => _build(
+    AppPalette.glassLight,
+    Brightness.light,
+    shape: AppShape.glass,
+    family: glassFontFamily,
+    titleWeight: FontWeight.w900,
+    drawing: GlassDrawingPalette.light,
+  );
+
+  static ThemeData glassDark() => _build(
+    AppPalette.glassDark,
+    Brightness.dark,
+    shape: AppShape.glass,
+    family: glassFontFamily,
+    titleWeight: FontWeight.w900,
+    drawing: GlassDrawingPalette.dark,
+  );
+
   static TextStyle _text(
     String family,
     double size,
@@ -56,7 +77,7 @@ abstract final class AppTheme {
       fontFamily: family,
       fontSize: size,
       fontWeight: weight,
-      // Both fonts ship as variable fonts: drive the weight axis explicitly.
+      // The fonts ship as variable fonts: drive the weight axis explicitly.
       fontVariations: [FontVariation.weight(weight.value.toDouble())],
       height: height,
       letterSpacing: letterSpacing,
@@ -88,7 +109,7 @@ abstract final class AppTheme {
     required AppShape shape,
     required String family,
     required FontWeight titleWeight,
-    PaperDrawingPalette? drawing,
+    ThemeExtension<dynamic>? drawing,
   }) {
     TextStyle text(
       double size,
@@ -112,7 +133,7 @@ abstract final class AppTheme {
       onTertiary: p.onPiece,
       error: p.error,
       onError: p.onError,
-      surface: p.surface,
+      surface: p.solidSurface,
       onSurface: p.ink,
     );
 

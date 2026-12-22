@@ -257,6 +257,22 @@ void main() {
     expect(ringRect.bottom, greaterThan(blockRect.bottom));
   });
 
+  testWidgets('the focus ring is at least 2 px, however thin the outline', (
+    tester,
+  ) async {
+    await tester.pumpWidget(block(theme: themeWith(AppShape.glass)));
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+
+    final decoration =
+        tester
+                .widget<DecoratedBox>(find.byKey(BlockPressable.focusRingKey))
+                .decoration
+            as BoxDecoration;
+    expect(decoration.border!.top.width, 2);
+  });
+
   testWidgets('no focus ring when focus came from a tap', (tester) async {
     await tester.pumpWidget(block());
     await tester.tap(find.byKey(childKey));

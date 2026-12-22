@@ -35,6 +35,15 @@ void main() {
     );
   });
 
+  test('Cristal: thin outline, no shadow, pill buttons that shrink', () {
+    expect(AppShape.glass.outlineWidth, 1.5);
+    expect(AppShape.glass.pieceDepth, 0);
+    expect(AppShape.glass.buttonDepth, 0);
+    expect(AppShape.glass.radiusControl, 14);
+    expect(AppShape.glass.radiusButton, AppSpacing.buttonHeight / 2);
+    expect(AppShape.glass.pressedScale, 0.95);
+  });
+
   test('the Bloques themes carry the Bloques shape', () {
     expect(AppTheme.light().extension<AppShape>(), AppShape.blocks);
     expect(AppTheme.dark().extension<AppShape>(), AppShape.blocks);

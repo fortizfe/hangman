@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_palette.dart';
@@ -134,7 +136,8 @@ class _BlockPressableState extends State<BlockPressable> {
                         decoration: BoxDecoration(
                           border: Border.all(
                             color: palette.focusRing,
-                            width: shape.outlineWidth,
+                            // Never a hairline: it has to be seen.
+                            width: math.max(2, shape.outlineWidth),
                           ),
                           borderRadius:
                               widget.borderRadius +

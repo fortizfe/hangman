@@ -126,6 +126,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Cristal, light: translucent pieces under a clear sky.
+  static const glassLight = AppPalette(
+    background: Color(0xFFE6F0FF),
+    surface: Color(0x9EFFFFFF),
+    ink: Color(0xFF10233F),
+    inkSoft: Color(0xFF475A75),
+    accent: Color(0xFF0A62E8),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF5F7391),
+    shadow: Color(0x00000000),
+    tomato: Color(0xFFFF8F82),
+    sunflower: Color(0xFFFFD166),
+    mint: Color(0xFF8FDDB3),
+    lilac: Color(0xFFB9A5F5),
+    cobalt: Color(0xFF0A62E8),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF10233F),
+    hit: Color(0xFFCFF2DD),
+    onHit: Color(0xFF0B5530),
+    muted: Color(0x1410233F),
+    focusRing: Color(0xFF0A62E8),
+    error: Color(0xFFB3261E),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Cristal, dark: the same glass under a night sky.
+  static const glassDark = AppPalette(
+    background: Color(0xFF0B1424),
+    surface: Color(0x8C283854),
+    ink: Color(0xFFEEF4FF),
+    inkSoft: Color(0xFFA9B8CE),
+    accent: Color(0xFF7DB2FF),
+    onAccent: Color(0xFF06101F),
+    outline: Color(0xFF8797B2),
+    shadow: Color(0x00000000),
+    tomato: Color(0xFFFF8F82),
+    sunflower: Color(0xFFFFD166),
+    mint: Color(0xFF8FDDB3),
+    lilac: Color(0xFFB9A5F5),
+    cobalt: Color(0xFF7DB2FF),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF10233F),
+    hit: Color(0xFF174A31),
+    onHit: Color(0xFFA6F2C9),
+    muted: Color(0x0AFFFFFF),
+    focusRing: Color(0xFF7DB2FF),
+    error: Color(0xFFFFB4AB),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 
@@ -189,6 +239,10 @@ class AppPalette extends ThemeExtension<AppPalette> {
 
   /// Text on [error].
   final Color onError;
+
+  /// [surface] without see-through, for what floats over other controls
+  /// (dialogs). The same colour where surfaces are already opaque.
+  Color get solidSurface => Color.alphaBlend(surface, background);
 
   @override
   AppPalette copyWith({

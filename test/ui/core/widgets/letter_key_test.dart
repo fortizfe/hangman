@@ -62,6 +62,27 @@ void main() {
     );
   });
 
+  testWidgets('the mark on a translucent theme is drawn with an opaque fill', (
+    tester,
+  ) async {
+    const glass = AppPalette.glassLight;
+    await tester.pumpWidget(
+      testApp(
+        theme: themeWith(AppShape.glass, palette: glass),
+        Center(
+          child: LetterKey(
+            letter: 'M',
+            state: LetterState.hit,
+            onPressed: () {},
+          ),
+        ),
+      ),
+    );
+
+    final mark = tester.widget<Icon>(find.byIcon(Icons.check_rounded));
+    expect(mark.color, glass.solidSurface);
+  });
+
   testWidgets('a miss is grey, crossed out, with a ✗', (tester) async {
     await tester.pumpWidget(key(LetterState.miss));
 

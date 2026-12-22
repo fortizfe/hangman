@@ -68,7 +68,7 @@ class ThemePanel extends StatelessWidget {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: _maxWidth),
         child: BlockPanel(
-          color: palette.surface,
+          color: palette.solidSurface,
           radius: AppShape.of(context).radiusButton,
           padding: EdgeInsets.all(short ? AppSpacing.m : AppSpacing.l),
           child: SingleChildScrollView(
