@@ -20,7 +20,7 @@ class HintButton extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final palette = Theme.of(context).extension<AppPalette>()!;
     final shape = AppShape.of(context);
-    final radius = BorderRadius.circular(shape.radiusControl);
+    final radius = shape.radiusControl;
     final (background, foreground) = enabled
         ? (palette.sunflower, palette.onPiece)
         : (palette.muted, palette.ink);

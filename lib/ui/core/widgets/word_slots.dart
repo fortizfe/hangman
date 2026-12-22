@@ -104,7 +104,7 @@ class WordSlots extends StatelessWidget {
         decoration: BoxDecoration(
           color: palette.muted,
           border: Border.all(color: palette.outline, width: shape.outlineWidth),
-          borderRadius: BorderRadius.circular(shape.radiusControl / 2),
+          borderRadius: shape.radiusControl / 2,
         ),
         child: Padding(padding: const EdgeInsets.all(2), child: text),
       );

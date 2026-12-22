@@ -50,7 +50,7 @@ class LetterKey extends StatelessWidget {
         l10n.keyMiss,
       ),
     };
-    final radius = BorderRadius.circular(shape.radiusControl);
+    final radius = shape.radiusControl;
 
     final button = SizedBox.square(
       dimension: size,

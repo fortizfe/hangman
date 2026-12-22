@@ -18,6 +18,7 @@ class AppShape extends ThemeExtension<AppShape> {
     required this.radiusControl,
     required this.radiusButton,
     this.pressedScale = 1,
+    this.pressedTilt = 0,
   });
 
   /// Bloques: chunky toy blocks (the measures of [AppSpacing]).
@@ -25,8 +26,8 @@ class AppShape extends ThemeExtension<AppShape> {
     outlineWidth: AppSpacing.outlineWidth,
     pieceDepth: AppSpacing.blockDepth,
     buttonDepth: AppSpacing.blockDepth,
-    radiusControl: AppSpacing.radiusControl,
-    radiusButton: AppSpacing.radiusButton,
+    radiusControl: BorderRadius.all(Radius.circular(AppSpacing.radiusControl)),
+    radiusButton: BorderRadius.all(Radius.circular(AppSpacing.radiusButton)),
   );
 
   /// Papel: cut cardboard with a thin outline and a short shadow.
@@ -34,8 +35,8 @@ class AppShape extends ThemeExtension<AppShape> {
     outlineWidth: 2,
     pieceDepth: 3,
     buttonDepth: 5,
-    radiusControl: 12,
-    radiusButton: 20,
+    radiusControl: BorderRadius.all(Radius.circular(12)),
+    radiusButton: BorderRadius.all(Radius.circular(20)),
   );
 
   /// Cristal: a hairline, no shadow and pill buttons; a press shrinks the
@@ -44,8 +45,10 @@ class AppShape extends ThemeExtension<AppShape> {
     outlineWidth: 1.5,
     pieceDepth: 0,
     buttonDepth: 0,
-    radiusControl: 14,
-    radiusButton: AppSpacing.buttonHeight / 2,
+    radiusControl: BorderRadius.all(Radius.circular(14)),
+    radiusButton: BorderRadius.all(
+      Radius.circular(AppSpacing.buttonHeight / 2),
+    ),
     pressedScale: 0.95,
   );
 
@@ -54,8 +57,10 @@ class AppShape extends ThemeExtension<AppShape> {
     outlineWidth: 1.5,
     pieceDepth: 0,
     buttonDepth: 0,
-    radiusControl: 12,
-    radiusButton: AppSpacing.buttonHeight / 2,
+    radiusControl: BorderRadius.all(Radius.circular(12)),
+    radiusButton: BorderRadius.all(
+      Radius.circular(AppSpacing.buttonHeight / 2),
+    ),
     pressedScale: 0.95,
   );
 
@@ -76,23 +81,27 @@ class AppShape extends ThemeExtension<AppShape> {
   final double buttonDepth;
 
   /// Corners of keys, chips, options and fields.
-  final double radiusControl;
+  final BorderRadius radiusControl;
 
   /// Corners of the big buttons and dialogs.
-  final double radiusButton;
+  final BorderRadius radiusButton;
 
   /// Size of a pressed piece, from its centre: 1 keeps it, below 1 shrinks it
   /// (for shapes whose pieces have no shadow to sink onto).
   final double pressedScale;
+
+  /// How far a pressed piece turns about its centre, in radians.
+  final double pressedTilt;
 
   @override
   AppShape copyWith({
     double? outlineWidth,
     double? pieceDepth,
     double? buttonDepth,
-    double? radiusControl,
-    double? radiusButton,
+    BorderRadius? radiusControl,
+    BorderRadius? radiusButton,
     double? pressedScale,
+    double? pressedTilt,
   }) {
     return AppShape(
       outlineWidth: outlineWidth ?? this.outlineWidth,
@@ -101,6 +110,7 @@ class AppShape extends ThemeExtension<AppShape> {
       radiusControl: radiusControl ?? this.radiusControl,
       radiusButton: radiusButton ?? this.radiusButton,
       pressedScale: pressedScale ?? this.pressedScale,
+      pressedTilt: pressedTilt ?? this.pressedTilt,
     );
   }
 
@@ -111,9 +121,10 @@ class AppShape extends ThemeExtension<AppShape> {
       outlineWidth: lerpDouble(outlineWidth, other.outlineWidth, t)!,
       pieceDepth: lerpDouble(pieceDepth, other.pieceDepth, t)!,
       buttonDepth: lerpDouble(buttonDepth, other.buttonDepth, t)!,
-      radiusControl: lerpDouble(radiusControl, other.radiusControl, t)!,
-      radiusButton: lerpDouble(radiusButton, other.radiusButton, t)!,
+      radiusControl: BorderRadius.lerp(radiusControl, other.radiusControl, t)!,
+      radiusButton: BorderRadius.lerp(radiusButton, other.radiusButton, t)!,
       pressedScale: lerpDouble(pressedScale, other.pressedScale, t)!,
+      pressedTilt: lerpDouble(pressedTilt, other.pressedTilt, t)!,
     );
   }
 }

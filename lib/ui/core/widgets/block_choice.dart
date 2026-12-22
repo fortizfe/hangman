@@ -27,7 +27,7 @@ class BlockChoice<T> extends StatelessWidget {
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
     final shape = AppShape.of(context);
-    final radius = BorderRadius.circular(shape.radiusControl);
+    final radius = shape.radiusControl;
 
     Widget option(T value, String text) {
       final chosen = value == selected;

@@ -20,7 +20,7 @@ class BlockPanel extends StatelessWidget {
   final Widget child;
 
   /// Corner radius; the shape's control radius if null.
-  final double? radius;
+  final BorderRadius? radius;
   final EdgeInsetsGeometry padding;
 
   @override
@@ -32,7 +32,7 @@ class BlockPanel extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: color,
-          borderRadius: BorderRadius.circular(radius ?? shape.radiusControl),
+          borderRadius: radius ?? shape.radiusControl,
           border: Border.all(color: palette.outline, width: shape.outlineWidth),
           boxShadow: [
             BoxShadow(

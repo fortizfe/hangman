@@ -129,7 +129,7 @@ abstract final class AppTheme {
     AppShape shape,
     double width,
   ) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(shape.radiusControl),
+    borderRadius: shape.radiusControl,
     borderSide: BorderSide(color: color, width: width),
   );
 
@@ -197,9 +197,7 @@ abstract final class AppTheme {
           textStyle: WidgetStatePropertyAll(textTheme.titleLarge),
           elevation: const WidgetStatePropertyAll(0),
           shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(shape.radiusButton),
-            ),
+            RoundedRectangleBorder(borderRadius: shape.radiusButton),
           ),
           side: controlSide(p, shape),
         ),
