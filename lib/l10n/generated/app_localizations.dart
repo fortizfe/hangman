@@ -164,6 +164,12 @@ abstract class AppLocalizations {
   /// **'Un robot sonriente hecho de píxeles, junto a una horca de bloques'**
   String get hangmanIllustrationPixel;
 
+  /// Screen-reader description of the home illustration with the Clay theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un osito sonriente de plastilina naranja, junto a una horca de churros de colores'**
+  String get hangmanIllustrationClay;
+
   /// Screen-reader description of the home illustration with the Cristal theme.
   ///
   /// In es, this message translates to:
@@ -564,6 +570,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Píxel'**
   String get themePixel;
+
+  /// Name of the Clay theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Plastilina'**
+  String get themeClay;
 
   /// Name of the Cristal theme in the theme picker.
   ///

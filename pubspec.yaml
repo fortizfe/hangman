@@ -50,6 +50,11 @@ flutter:
     - family: Playpen Sans
       fonts:
         - asset: assets/fonts/PlaypenSans-Variable.ttf
+    - family: Sniglet
+      fonts:
+        - asset: assets/fonts/Sniglet-Regular.ttf
+        - asset: assets/fonts/Sniglet-ExtraBold.ttf
+          weight: 800
     - family: Jersey 10
       fonts:
         - asset: assets/fonts/Jersey10-Regular.ttf

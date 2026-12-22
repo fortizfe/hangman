@@ -41,10 +41,9 @@ Bloqueada por: HU-02 (tocan los mismos ficheros) · Bloquea a: HU-04
 - Una HU, una rama y una PR — usuario (2026-12-22)
 - Buenas prácticas: las mismas del plan 005 — usuario (2026-12-22)
 - Los colores de la maqueta que no cumplan contraste se ajustan — usuario (2026-12-22)
-
-## Textos propuestos, por validar
-El nombre en inglés («Clay») y las dos descripciones del dibujo son
-propuesta de Claude al escribir la HU, no decisión del usuario.
+- Nombre en inglés «Clay» y las dos descripciones del dibujo — usuario (2026-12-22)
+- Con reducir movimiento, la pieza aparece de golpe, sin fundido — usuario (2026-12-22)
+- Teclas y botones llevan un contorno fino de 1,5 px que la maqueta no tiene — usuario (2026-12-22)
 
 ## Buenas prácticas exigidas
 Test-First, matriz de dispositivos, WCAG 2.1 AA, tokens solo en `lib/ui/core/theme/`, una clase por fichero, SOLID/KISS/YAGNI, fuente y su licencia OFL incluidas en la app, sin red ni nada guardado entre visitas. Documentación: `CLAUDE.md`.

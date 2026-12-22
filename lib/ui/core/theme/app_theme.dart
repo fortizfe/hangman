@@ -4,6 +4,7 @@ import 'app_palette.dart';
 import 'app_shape.dart';
 import 'app_spacing.dart';
 import 'chalk_drawing_palette.dart';
+import 'clay_drawing_palette.dart';
 import 'constellation_drawing_palette.dart';
 import 'glass_drawing_palette.dart';
 import 'paper_drawing_palette.dart';
@@ -12,7 +13,8 @@ import 'pixel_drawing_palette.dart';
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
 /// of Papel (Baloo 2, thin cut-paper pieces), of Cristal (Nunito,
 /// translucent pieces), of Constelación (Lexend, a starry sky), of Pizarra
-/// (Playpen Sans, hand-drawn pieces) and of Píxel (Jersey 10, notched blocks).
+/// (Playpen Sans, hand-drawn pieces), of Píxel (Jersey 10, notched blocks) and
+/// of Plastilina (Sniglet, soft glossy pieces).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const paperFontFamily = 'Baloo 2';
@@ -20,6 +22,7 @@ abstract final class AppTheme {
   static const constellationFontFamily = 'Lexend';
   static const chalkFontFamily = 'Playpen Sans';
   static const pixelFontFamily = 'Jersey 10';
+  static const clayFontFamily = 'Sniglet';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -120,7 +123,7 @@ abstract final class AppTheme {
     family: pixelFontFamily,
     titleWeight: FontWeight.w400,
     fontScale: _pixelFontScale,
-    singleWeight: true,
+    uiWeight: FontWeight.w400,
     drawing: PixelDrawingPalette.light,
   );
 
@@ -131,9 +134,65 @@ abstract final class AppTheme {
     family: pixelFontFamily,
     titleWeight: FontWeight.w400,
     fontScale: _pixelFontScale,
-    singleWeight: true,
+    uiWeight: FontWeight.w400,
     drawing: PixelDrawingPalette.dark,
   );
+
+  static ThemeData clayLight() => _build(
+    AppPalette.clayLight,
+    Brightness.light,
+    shape: AppShape.clay,
+    family: clayFontFamily,
+    titleWeight: FontWeight.w800,
+    // Heavy Sniglet smears on keys and on the word.
+    uiWeight: FontWeight.w400,
+    gloss: const Color(0x40FFFFFF),
+    drawing: ClayDrawingPalette.light,
+  );
+
+  static ThemeData clayDark() => _build(
+    AppPalette.clayDark,
+    Brightness.dark,
+    shape: AppShape.clay,
+    family: clayFontFamily,
+    titleWeight: FontWeight.w800,
+    uiWeight: FontWeight.w400,
+    gloss: const Color(0x33FFFFFF),
+    drawing: ClayDrawingPalette.dark,
+  );
+
+  /// The shaded foot of a glossy piece.
+  static const _glossShade = Color(0x1F000000);
+
+  /// A shine along the top of a button or key and a shade along its foot, both
+  /// faint enough for a label that reaches them (two lines at 200 %).
+  static ButtonLayerBuilder _glossy(Color shine) =>
+      (context, states, child) => Builder(
+        builder: (inside) {
+          // FilledButton asks not to be clipped, so the layer takes the shape
+          // of the button's own Material, which only shows from inside it.
+          final shape =
+              inside.findAncestorWidgetOfExactType<Material>()!.shape!
+                  as OutlinedBorder;
+          return DecoratedBox(
+            decoration: ShapeDecoration(
+              shape: shape.copyWith(side: BorderSide.none),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  shine,
+                  shine.withValues(alpha: 0),
+                  _glossShade.withValues(alpha: 0),
+                  _glossShade,
+                ],
+                stops: const [0, 0.18, 0.78, 1],
+              ),
+            ),
+            child: child,
+          );
+        },
+      );
 
   /// Jersey 10 is narrow and low: this much bigger it reads like the others.
   static const _pixelFontScale = 1.32;
@@ -207,8 +266,11 @@ abstract final class AppTheme {
     FontWeight bodyWeight = FontWeight.w400,
     ThemeExtension<dynamic>? drawing,
     double fontScale = 1,
-    // A font with one weight: asking for more would smear its pixels.
-    bool singleWeight = false,
+    // The weight of everything but the big titles, for a font whose heavier
+    // weights would smear (or that has none).
+    FontWeight? uiWeight,
+    // The shine of glossy pieces; flat ones if null.
+    Color? gloss,
   }) {
     TextStyle text(
       double size,
@@ -218,7 +280,7 @@ abstract final class AppTheme {
     }) => _text(
       family,
       size * fontScale,
-      singleWeight ? FontWeight.w400 : weight,
+      weight,
       // Bigger letters on the same line height as the other themes.
       height: height == null ? null : height / fontScale,
       letterSpacing: letterSpacing,
@@ -240,13 +302,13 @@ abstract final class AppTheme {
     final textTheme = TextTheme(
       displaySmall: text(44, titleWeight, height: 1.1, letterSpacing: -0.4),
       displayMedium: text(56, titleWeight, height: 1.05, letterSpacing: -0.5),
-      headlineMedium: text(32, FontWeight.w600, height: 1.2),
-      headlineSmall: text(24, FontWeight.w600, height: 1.2),
-      titleLarge: text(22, FontWeight.w600, height: 1.2),
-      titleMedium: text(17, FontWeight.w500, height: 1.3),
-      bodyLarge: text(17, bodyWeight, height: 1.4),
-      bodyMedium: text(15, bodyWeight, height: 1.4),
-      labelLarge: text(17, FontWeight.w600),
+      headlineMedium: text(32, uiWeight ?? FontWeight.w600, height: 1.2),
+      headlineSmall: text(24, uiWeight ?? FontWeight.w600, height: 1.2),
+      titleLarge: text(22, uiWeight ?? FontWeight.w600, height: 1.2),
+      titleMedium: text(17, uiWeight ?? FontWeight.w500, height: 1.3),
+      bodyLarge: text(17, uiWeight ?? bodyWeight, height: 1.4),
+      bodyMedium: text(15, uiWeight ?? bodyWeight, height: 1.4),
+      labelLarge: text(17, uiWeight ?? FontWeight.w600),
     ).apply(bodyColor: p.ink, displayColor: p.ink);
 
     return ThemeData(
@@ -267,6 +329,7 @@ abstract final class AppTheme {
           elevation: const WidgetStatePropertyAll(0),
           shape: WidgetStatePropertyAll(shape.border(shape.radiusButton)),
           side: controlSide(p, shape),
+          backgroundBuilder: gloss == null ? null : _glossy(gloss),
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(

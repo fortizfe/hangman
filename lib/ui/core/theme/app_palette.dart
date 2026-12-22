@@ -326,6 +326,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Plastilina, light: soft pieces on pink.
+  static const clayLight = AppPalette(
+    background: Color(0xFFFFDCE3),
+    surface: Color(0xFFFFF6F7),
+    ink: Color(0xFF43202B),
+    inkSoft: Color(0xFF6E3F4D),
+    accent: Color(0xFFB8325A),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFFA0586C),
+    shadow: Color(0xFFA0586C),
+    tomato: Color(0xFFF0788F),
+    sunflower: Color(0xFFFFCB5C),
+    mint: Color(0xFF8FD9A8),
+    lilac: Color(0xFFC9A2EE),
+    cobalt: Color(0xFF2A60A6),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF43202B),
+    hit: Color(0xFF8FD9A8),
+    onHit: Color(0xFF143D24),
+    muted: Color(0xFFF3C3CD),
+    focusRing: Color(0xFFB8325A),
+    error: Color(0xFF8E1616),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Plastilina, dark: soft pieces on cocoa.
+  static const clayDark = AppPalette(
+    background: Color(0xFF36231F),
+    surface: Color(0xFF5A3E36),
+    ink: Color(0xFFFFF1EA),
+    inkSoft: Color(0xFFE3C3B6),
+    accent: Color(0xFFFFB44A),
+    onAccent: Color(0xFF3A2000),
+    outline: Color(0xFFB99080),
+    shadow: Color(0xFFB99080),
+    tomato: Color(0xFFFF8C7A),
+    sunflower: Color(0xFFFFCB5C),
+    mint: Color(0xFF8FD9A8),
+    lilac: Color(0xFFC9A2EE),
+    cobalt: Color(0xFF6FA8F0),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF43202B),
+    hit: Color(0xFF8FD9A8),
+    onHit: Color(0xFF143D24),
+    muted: Color(0xFF412B26),
+    focusRing: Color(0xFFFFB44A),
+    error: Color(0xFFFFD6D0),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 

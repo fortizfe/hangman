@@ -20,6 +20,7 @@ class AppShape extends ThemeExtension<AppShape> {
     required this.radiusControl,
     required this.radiusButton,
     this.pressedScale = 1,
+    this._pressedScaleX,
     this.pressedTilt = 0,
     this.stepped = false,
     this.pressDuration = MotionTokens.press,
@@ -100,6 +101,27 @@ class AppShape extends ThemeExtension<AppShape> {
     pressDuration: Duration.zero,
   );
 
+  /// Plastilina: uneven soft corners; a press squashes the piece.
+  static const clay = AppShape(
+    outlineWidth: 1.5,
+    pieceDepth: 4,
+    buttonDepth: 6,
+    radiusControl: BorderRadius.only(
+      topLeft: Radius.circular(18),
+      topRight: Radius.circular(15),
+      bottomRight: Radius.circular(19),
+      bottomLeft: Radius.circular(16),
+    ),
+    radiusButton: BorderRadius.only(
+      topLeft: Radius.circular(28),
+      topRight: Radius.circular(24),
+      bottomRight: Radius.circular(30),
+      bottomLeft: Radius.circular(25),
+    ),
+    pressedScale: 0.88,
+    pressedScaleX: 1.05,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 
@@ -125,6 +147,11 @@ class AppShape extends ThemeExtension<AppShape> {
   /// Size of a pressed piece, from its centre: 1 keeps it, below 1 shrinks it
   /// (for shapes whose pieces have no shadow to sink onto).
   final double pressedScale;
+
+  final double? _pressedScaleX;
+
+  /// Width of a pressed piece: [pressedScale] unless it widens as it squashes.
+  double get pressedScaleX => _pressedScaleX ?? pressedScale;
 
   /// How far a pressed piece turns about its centre, in radians.
   final double pressedTilt;
@@ -168,6 +195,7 @@ class AppShape extends ThemeExtension<AppShape> {
     BorderRadius? radiusControl,
     BorderRadius? radiusButton,
     double? pressedScale,
+    double? pressedScaleX,
     double? pressedTilt,
     bool? stepped,
     Duration? pressDuration,
@@ -179,6 +207,7 @@ class AppShape extends ThemeExtension<AppShape> {
       radiusControl: radiusControl ?? this.radiusControl,
       radiusButton: radiusButton ?? this.radiusButton,
       pressedScale: pressedScale ?? this.pressedScale,
+      pressedScaleX: pressedScaleX ?? _pressedScaleX,
       pressedTilt: pressedTilt ?? this.pressedTilt,
       stepped: stepped ?? this.stepped,
       pressDuration: pressDuration ?? this.pressDuration,
@@ -195,6 +224,7 @@ class AppShape extends ThemeExtension<AppShape> {
       radiusControl: BorderRadius.lerp(radiusControl, other.radiusControl, t)!,
       radiusButton: BorderRadius.lerp(radiusButton, other.radiusButton, t)!,
       pressedScale: lerpDouble(pressedScale, other.pressedScale, t)!,
+      pressedScaleX: lerpDouble(pressedScaleX, other.pressedScaleX, t),
       pressedTilt: lerpDouble(pressedTilt, other.pressedTilt, t)!,
       stepped: t < 0.5 ? stepped : other.stepped,
       pressDuration: t < 0.5 ? pressDuration : other.pressDuration,

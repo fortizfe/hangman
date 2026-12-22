@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
+import 'package:hangman/ui/core/widgets/clay_scenery_painter.dart';
 import 'package:hangman/ui/core/theme/chalk_drawing_palette.dart';
 import 'package:hangman/ui/core/widgets/chalkboard_painter.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
@@ -77,6 +79,24 @@ void main() {
           'palette',
           palette,
         ),
+      );
+    }
+  });
+
+  testWidgets('Plastilina: waves of clay behind the screen', (tester) async {
+    for (final (theme, palette) in [
+      (AppTheme.clayLight(), ClayDrawingPalette.light),
+      (AppTheme.clayDark(), ClayDrawingPalette.dark),
+    ]) {
+      await tester.pumpWidget(screen(theme));
+      await tester.pumpAndSettle();
+
+      final scenery = find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is ClaySceneryPainter,
+      );
+      expect(
+        tester.widget<CustomPaint>(scenery).painter,
+        isA<ClaySceneryPainter>().having((p) => p.palette, 'palette', palette),
       );
     }
   });
