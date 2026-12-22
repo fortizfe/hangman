@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:hangman/ui/core/widgets/pixel_landscape_painter.dart';
 import 'package:hangman/app/app.dart';
 import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
@@ -203,6 +204,32 @@ void main() {
       expect(theme.extension<AppPalette>(), AppPalette.chalkLight);
       expect(theme.textTheme.bodyLarge!.fontFamily, 'Playpen Sans');
       expect(board, findsOneWidget);
+    });
+
+    testWidgets('picking Píxel brings its font and the landscape', (
+      tester,
+    ) async {
+      await pumpApp(tester, const [
+        Locale('es'),
+      ], themeViewModel: ThemeViewModel());
+      final hills = find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is PixelLandscapePainter,
+      );
+      expect(hills, findsNothing);
+
+      await tester.tap(find.byType(ThemeButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(ThemeStyleDropdown));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Píxel').hitTestable());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Listo'));
+      await tester.pumpAndSettle();
+
+      final theme = Theme.of(tester.element(find.byType(HomeScreen)));
+      expect(theme.extension<AppPalette>(), AppPalette.pixelLight);
+      expect(theme.textTheme.bodyLarge!.fontFamily, 'Jersey 10');
+      expect(hills, findsOneWidget);
     });
 
     for (final (from, to) in [

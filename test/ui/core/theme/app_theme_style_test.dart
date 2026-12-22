@@ -5,14 +5,23 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 
 void main() {
-  test('the styles to pick from, Pizarra the fifth', () {
+  test('the styles to pick from, Píxel the sixth', () {
     expect(AppThemeStyle.all, [
       AppThemeStyle.blocks,
       AppThemeStyle.paper,
       AppThemeStyle.glass,
       AppThemeStyle.constellation,
       AppThemeStyle.chalk,
+      AppThemeStyle.pixel,
     ]);
+  });
+
+  test('Píxel builds its themes and is named in both languages', () {
+    const style = AppThemeStyle.pixel;
+    expect(style.light().extension<AppPalette>(), AppPalette.pixelLight);
+    expect(style.dark().extension<AppPalette>(), AppPalette.pixelDark);
+    expect(style.label(AppLocalizationsEs()), 'Píxel');
+    expect(style.label(AppLocalizationsEn()), 'Pixel');
   });
 
   test('Pizarra builds its themes and is named in both languages', () {

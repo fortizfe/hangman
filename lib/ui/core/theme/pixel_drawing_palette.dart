@@ -91,7 +91,22 @@ class PixelDrawingPalette extends ThemeExtension<PixelDrawingPalette> {
   final Color star;
 
   @override
-  PixelDrawingPalette copyWith() => this;
+  PixelDrawingPalette copyWith({Color? hill, Color? cloud}) =>
+      PixelDrawingPalette(
+        wood: wood,
+        woodLight: woodLight,
+        woodDark: woodDark,
+        brace: brace,
+        chain: chain,
+        metal: metal,
+        metalLight: metalLight,
+        metalDark: metalDark,
+        chest: chest,
+        hill: hill ?? this.hill,
+        cloud: cloud ?? this.cloud,
+        moon: moon,
+        star: star,
+      );
 
   /// Switches at once: pixel art does not blend.
   @override

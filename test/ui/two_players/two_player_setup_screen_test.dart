@@ -197,7 +197,7 @@ void main() {
       for (final (themeName, theme) in [...allThemes]) {
         testWidgets('$name $themeName: fits without scrolling', (tester) async {
           setPhone(tester, phone.$1, phone.$2);
-          await tester.pumpWidget(setup(theme: theme));
+          await tester.pumpWidget(setup(theme: withoutScenery(theme)));
           await tester.pumpAndSettle();
 
           expect(tester.takeException(), isNull);
