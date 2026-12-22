@@ -53,8 +53,8 @@ Maqueta salvo lo marcado. Contrastes calculados contra fondo, onda, pieza y tecl
 
 `ClayDrawingPalette`:
 - `wave`: `#FBC9D3` / `#452E28`. `waveLine`: blanco 55 % / `#6B4A40` 55 %.
-- `balls` (amarilla, verde, azul, roja): `#FFE09A`, `#A6E3BC`, `#A9CEFB`, `#FFAEA3` / `#6B4700`, `#1F5637`, `#1F4679`, `#7A2620`. *Ajustado*: sobre las bolitas vivas de la maqueta el texto bajaba hasta 2,1.
-- `ballShade`: negro 10 % / 20 %. `ballShine`: blanco 70 % / 15 %.
+- `balls` (amarilla, verde, azul, roja): `#FFE09A`, `#A6E3BC`, `#A9CEFB`, `#FFAEA3` / `#5E3E00`, `#1B4C31`, `#1F4679`, `#7A2620`. *Ajustado*: sobre las bolitas vivas de la maqueta el texto bajaba hasta 2,1.
+- `ballShade`: negro 10 % / 20 %. `ballShine`: blanco 70 % / 6 % (al 15 % el texto bajaba a 3,4).
 - Dibujo: los colores de la maqueta, con el borde del poste en `#9A6200` (3,5; daba 2,46) y la cuerda en `#9A6AD4` (3,2 en oscuro; daba 2,6).
 
 ## Dibujo y escenario

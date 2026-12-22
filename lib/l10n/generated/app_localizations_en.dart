@@ -48,6 +48,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A smiling pixel robot, next to a gallows made of blocks';
 
   @override
+  String get hangmanIllustrationClay =>
+      'A smiling orange clay bear, next to a gallows made of colourful clay rolls';
+
+  @override
   String get hangmanIllustrationGlass =>
       'A smiling character with a blue body, next to a gallows drawn with rounded lines';
 
@@ -326,6 +330,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themePixel => 'Pixel';
+
+  @override
+  String get themeClay => 'Clay';
 
   @override
   String get themeGlass => 'Glass';

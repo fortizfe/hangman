@@ -48,6 +48,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un robot sonriente hecho de píxeles, junto a una horca de bloques';
 
   @override
+  String get hangmanIllustrationClay =>
+      'Un osito sonriente de plastilina naranja, junto a una horca de churros de colores';
+
+  @override
   String get hangmanIllustrationGlass =>
       'Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado';
 
@@ -326,6 +330,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themePixel => 'Píxel';
+
+  @override
+  String get themeClay => 'Plastilina';
 
   @override
   String get themeGlass => 'Cristal';

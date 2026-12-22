@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
 
@@ -56,6 +57,8 @@ void main() {
     ('chalk dark', AppPalette.chalkDark, null),
     ('pixel light', AppPalette.pixelLight, PixelDrawingPalette.light.hill),
     ('pixel dark', AppPalette.pixelDark, PixelDrawingPalette.dark.hill),
+    ('clay light', AppPalette.clayLight, ClayDrawingPalette.light.wave),
+    ('clay dark', AppPalette.clayDark, ClayDrawingPalette.dark.wave),
   ]) {
     final backdrops = [
       palette.background,

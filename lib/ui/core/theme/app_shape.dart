@@ -101,6 +101,27 @@ class AppShape extends ThemeExtension<AppShape> {
     pressDuration: Duration.zero,
   );
 
+  /// Plastilina: uneven soft corners; a press squashes the piece.
+  static const clay = AppShape(
+    outlineWidth: 1.5,
+    pieceDepth: 4,
+    buttonDepth: 6,
+    radiusControl: BorderRadius.only(
+      topLeft: Radius.circular(18),
+      topRight: Radius.circular(15),
+      bottomRight: Radius.circular(19),
+      bottomLeft: Radius.circular(16),
+    ),
+    radiusButton: BorderRadius.only(
+      topLeft: Radius.circular(28),
+      topRight: Radius.circular(24),
+      bottomRight: Radius.circular(30),
+      bottomLeft: Radius.circular(25),
+    ),
+    pressedScale: 0.88,
+    pressedScaleX: 1.05,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 
