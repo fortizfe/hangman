@@ -164,9 +164,17 @@ void main() {
     await open(tester, theme: AppTheme.dark());
 
     final samples = find.byType(LetterKey).evaluate().toList();
-    expect(Theme.of(samples[0]).extension<AppPalette>(), AppPalette.dark);
-    expect(Theme.of(samples[1]).extension<AppPalette>(), AppPalette.paperDark);
-    expect(Theme.of(samples[2]).extension<AppPalette>(), AppPalette.glassDark);
+    // Each sample has the colours of its style; a translucent one shows its
+    // key as over its own background, not tinted by the option behind it.
+    for (final (i, palette) in [
+      AppPalette.dark,
+      AppPalette.paperDark,
+      AppPalette.glassDark,
+    ].indexed) {
+      final sample = Theme.of(samples[i]).extension<AppPalette>()!;
+      expect(sample.ink, palette.ink);
+      expect(sample.surface, palette.solidSurface);
+    }
     expect(find.bySemanticsLabel('A'), findsNothing);
     final keyButton = find
         .descendant(
