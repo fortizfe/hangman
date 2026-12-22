@@ -38,13 +38,14 @@ fuente: usuario (2026-12-21, «las mismas buenas prácticas» del plan 004)
 | [HU-02](HU-02-tema-papel.md) | Crear el tema «Papel» de cartulina recortada | P2 | web (y android/ios sin build en CI) | HU-01 | [HANGMAN-19](https://fortizfe.atlassian.net/browse/HANGMAN-19) |
 | [HU-03](HU-03-bloques-oscuro-con-relieve.md) | Resaltar los bloques en el tema Bloques oscuro | P2 | web (y android/ios sin build en CI) | — | [HANGMAN-22](https://fortizfe.atlassian.net/browse/HANGMAN-22) |
 | [HU-04](HU-04-tema-cristal.md) | Crear el tema «Cristal» de superficies translúcidas | P2 | web (y android/ios sin build en CI) | HU-02 | [HANGMAN-23](https://fortizfe.atlassian.net/browse/HANGMAN-23) |
+| [HU-05](HU-05-tema-constelacion.md) | Crear el tema «Constelación» de cielo estrellado | P2 | web (y android/ios sin build en CI) | HU-04 | [HANGMAN-24](https://fortizfe.atlassian.net/browse/HANGMAN-24) |
 
 ## Orden de ejecución
 HU-01 → HU-02, con una rama y una PR por HU. HU-01 deja el control y el
 modo funcionando con un solo tema; HU-02 añade Papel como segunda opción del
 mismo control. HU-03 (añadida el 2026-12-22) da relieve a Bloques oscuro
 con una sombra del color del contorno. HU-04 (añadida el
-2026-12-22) suma Cristal como tercera opción.
+2026-12-22) suma Cristal como tercera opción, y HU-05, Constelación como cuarta.
 
 ## Buenas prácticas del plan
 - Tests: Test-First (`test-first`). Tests de widget con la matriz de
@@ -70,7 +71,6 @@ con una sombra del color del contorno. HU-04 (añadida el
 - Recordar tema y modo entre visitas: nunca, mientras el perfil prohíba persistir datos.
 - Cambiar el tema desde la partida u otras pantallas: si los niños piden cambiarlo sin volver a la portada.
 - Colores de `web/` (theme-color de la barra del navegador) según el tema: si la barra en Bloques desentona con Papel.
-- Tema «C · Constelación»: en su propia HU (HANGMAN-24).
 - Desbloquear temas por logros o nivel: no está pedido.
 
 ## Decisiones confirmadas
@@ -88,7 +88,7 @@ con una sombra del color del contorno. HU-04 (añadida el
 - Tema Papel basado en la propuesta B de `docs/temas-futuros.md` — usuario (2026-12-21, HANGMAN-19)
 
 ## Jira
-Epic HANGMAN-21, con HANGMAN-20 (HU-01) y HANGMAN-19 (HU-02) como historias hijas. HANGMAN-20 bloquea a HANGMAN-19. Descripciones de ambas actualizadas el 2026-12-21. HANGMAN-22 (HU-03) cuelga del Epic desde el 2026-12-22. HANGMAN-23 (HU-04), también.
+Epic HANGMAN-21, con HANGMAN-20 (HU-01) y HANGMAN-19 (HU-02) como historias hijas. HANGMAN-20 bloquea a HANGMAN-19. Descripciones de ambas actualizadas el 2026-12-21. HANGMAN-22 (HU-03) cuelga del Epic desde el 2026-12-22. HANGMAN-23 (HU-04) y HANGMAN-24 (HU-05), también.
 
 ## Handoff
-Siguiente paso: `architect` con `.hu/005-temas/HU-04-tema-cristal.md`.
+Siguiente paso: `architect` con `.hu/005-temas/HU-05-tema-constelacion.md`.
