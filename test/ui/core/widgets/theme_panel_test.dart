@@ -166,6 +166,7 @@ void main() {
     final samples = find.byType(LetterKey).evaluate().toList();
     expect(Theme.of(samples[0]).extension<AppPalette>(), AppPalette.dark);
     expect(Theme.of(samples[1]).extension<AppPalette>(), AppPalette.paperDark);
+    expect(Theme.of(samples[2]).extension<AppPalette>(), AppPalette.glassDark);
     expect(find.bySemanticsLabel('A'), findsNothing);
     final keyButton = find
         .descendant(

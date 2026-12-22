@@ -29,9 +29,17 @@ class AppThemeStyle {
     dark: AppTheme.paperDark,
   );
 
-  static const all = [blocks, paper];
+  static const glass = AppThemeStyle(
+    label: _glassLabel,
+    light: AppTheme.glassLight,
+    dark: AppTheme.glassDark,
+  );
+
+  static const all = [blocks, paper, glass];
 
   static String _blocksLabel(AppLocalizations l10n) => l10n.themeBlocks;
 
   static String _paperLabel(AppLocalizations l10n) => l10n.themePaper;
+
+  static String _glassLabel(AppLocalizations l10n) => l10n.themeGlass;
 }

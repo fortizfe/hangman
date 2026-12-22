@@ -8,6 +8,8 @@ final allThemes = <(String, ThemeData)>[
   ('Bloques dark', AppTheme.dark()),
   ('Papel light', AppTheme.paperLight()),
   ('Papel dark', AppTheme.paperDark()),
+  ('Cristal light', AppTheme.glassLight()),
+  ('Cristal dark', AppTheme.glassDark()),
 ];
 
 /// One theme per style, for the layout matrices (every screen on every
@@ -16,4 +18,5 @@ final allThemes = <(String, ThemeData)>[
 final layoutThemes = <(String, ThemeData)>[
   ('Bloques', AppTheme.light()),
   ('Papel', AppTheme.paperLight()),
+  ('Cristal', AppTheme.glassLight()),
 ];

@@ -7,7 +7,9 @@ import 'package:hangman/ui/core/theme/app_theme_style.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
 import 'package:hangman/ui/core/view_models/theme_view_model.dart';
+import 'package:hangman/ui/core/widgets/sky_painter.dart';
 import 'package:hangman/ui/core/widgets/sound_toggle_button.dart';
+import 'package:hangman/ui/core/widgets/theme_button.dart';
 import 'package:hangman/ui/home/widgets/home_screen.dart';
 import 'package:hangman/domain/models/word.dart';
 import 'package:hangman/ui/one_player/widgets/difficulty_screen.dart';
@@ -114,6 +116,35 @@ void main() {
         theme(DifficultyScreen).extension<AppPalette>(),
         AppPalette.paperDark,
       );
+    });
+
+    testWidgets('picking Cristal brings its font and the sky to the screens', (
+      tester,
+    ) async {
+      final themeViewModel = ThemeViewModel();
+      await pumpApp(tester, const [
+        Locale('es'),
+      ], themeViewModel: themeViewModel);
+      final sky = find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is SkyPainter,
+      );
+      expect(sky, findsNothing);
+
+      await tester.tap(find.byType(ThemeButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cristal'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Listo'));
+      await tester.pumpAndSettle();
+
+      final theme = Theme.of(tester.element(find.byType(HomeScreen)));
+      expect(theme.extension<AppPalette>(), AppPalette.glassLight);
+      expect(theme.textTheme.bodyLarge!.fontFamily, 'Nunito');
+      expect(sky, findsOneWidget);
+
+      await tester.tap(find.text('2 jugadores'));
+      await tester.pumpAndSettle();
+      expect(sky, findsOneWidget);
     });
 
     testWidgets('Auto follows the system again', (tester) async {
