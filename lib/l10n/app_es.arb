@@ -446,37 +446,5 @@
   "modeDark": "Oscuro",
   "@modeDark": {
     "description": "Dark mode."
-  },
-  "previousThemes": "Temas anteriores",
-  "@previousThemes": {
-    "description": "Theme panel: tooltip of the arrow to the previous page of themes."
-  },
-  "nextThemes": "Temas siguientes",
-  "@nextThemes": {
-    "description": "Theme panel: tooltip of the arrow to the next page of themes."
-  },
-  "pagePosition": "{page} de {total}",
-  "@pagePosition": {
-    "description": "Theme panel: current page of themes.",
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
-  "pagePositionLabel": "Página {page} de {total}",
-  "@pagePositionLabel": {
-    "description": "Theme panel: current page of themes, for screen readers.",
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
   }
 }

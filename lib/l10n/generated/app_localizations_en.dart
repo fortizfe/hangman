@@ -333,20 +333,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modeDark => 'Dark';
-
-  @override
-  String get previousThemes => 'Previous themes';
-
-  @override
-  String get nextThemes => 'Next themes';
-
-  @override
-  String pagePosition(int page, int total) {
-    return '$page of $total';
-  }
-
-  @override
-  String pagePositionLabel(int page, int total) {
-    return 'Page $page of $total';
-  }
 }

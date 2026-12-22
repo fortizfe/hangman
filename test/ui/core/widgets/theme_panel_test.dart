@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/l10n/generated/app_localizations.dart';
+import 'package:hangman/l10n/generated/app_localizations_es.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
@@ -9,7 +10,7 @@ import 'package:hangman/ui/core/widgets/block_choice.dart';
 import 'package:hangman/ui/core/widgets/block_panel.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/core/widgets/theme_panel.dart';
-import 'package:hangman/ui/core/widgets/theme_style_pages.dart';
+import 'package:hangman/ui/core/widgets/theme_style_dropdown.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/devices.dart';
@@ -25,21 +26,19 @@ const _otherStyle = AppThemeStyle(
 
 String _otherLabel(AppLocalizations l10n) => 'Otro tema';
 
-/// Plausible names for the themes to come, to fill the list up to [count].
-const _futureNames = [
-  'Océano',
-  'Selva',
-  'Dinosaurios',
-  'Caramelo',
-  'Pizarra',
-  'Volcán',
-  'Invierno',
-  'Robots',
-];
-
-List<AppThemeStyle> _styles(int count) => [
+/// The four themes and eight plausible ones to come.
+final _twelveStyles = [
   ...AppThemeStyle.all,
-  for (final name in _futureNames.take(count - AppThemeStyle.all.length))
+  for (final name in const [
+    'Océano',
+    'Selva',
+    'Dinosaurios',
+    'Caramelo',
+    'Pizarra',
+    'Volcán',
+    'Invierno',
+    'Robots',
+  ])
     AppThemeStyle(
       label: (_) => name,
       light: AppTheme.light,
@@ -94,8 +93,19 @@ void main() {
   Finder option(String label) =>
       find.ancestor(of: find.text(label), matching: find.byType(FilledButton));
 
-  AppLocalizations l10nOf(WidgetTester tester) =>
-      AppLocalizations.of(tester.element(find.byType(ThemePanel)));
+  final dropdown = find.byType(DropdownButton<AppThemeStyle>);
+
+  /// Whether the closed list shows [label] as the theme in use.
+  bool shown(String label) => find
+      .descendant(of: dropdown, matching: find.text(label))
+      .hitTestable()
+      .evaluate()
+      .isNotEmpty;
+
+  Future<void> unfold(WidgetTester tester) async {
+    await tester.tap(dropdown);
+    await tester.pumpAndSettle();
+  }
 
   bool marked(String label) => find
       .descendant(of: option(label), matching: find.byIcon(Icons.check_rounded))
@@ -111,8 +121,8 @@ void main() {
     expect(find.text('Tema'), findsOneWidget);
     expect(find.text('Estilo'), findsWidgets);
     expect(find.text('Modo'), findsWidgets);
-    expect(find.text('Bloques'), findsOneWidget);
-    expect(marked('Bloques'), isTrue);
+    expect(shown('Bloques'), isTrue);
+    expect(find.text('Papel').hitTestable(), findsNothing);
     for (final mode in ['Auto', 'Claro', 'Oscuro']) {
       expect(find.text(mode), findsOneWidget);
     }
@@ -164,57 +174,93 @@ void main() {
       styles: const [AppThemeStyle.blocks, _otherStyle],
     );
     await open(tester, viewModel: vm);
+    await unfold(tester);
 
-    expect(find.text('Otro tema'), findsOneWidget);
-    expect(marked('Bloques'), isTrue);
-
-    await tester.tap(find.text('Otro tema'));
+    await tester.tap(find.text('Otro tema').hitTestable());
     await tester.pumpAndSettle();
 
     expect(vm.style, _otherStyle);
-    expect(marked('Otro tema'), isTrue);
-    expect(marked('Bloques'), isFalse);
+    expect(shown('Otro tema'), isTrue);
+    expect(find.byType(ThemePanel), findsOneWidget);
   });
 
-  testWidgets('each style shows a sample key painted with its own theme', (
-    tester,
-  ) async {
-    final vm = ThemeViewModel(
-      styles: const [AppThemeStyle.blocks, _otherStyle],
+  testWidgets('the open list marks the theme in use', (tester) async {
+    await open(tester);
+    await unfold(tester);
+
+    Finder row(String label) => find.ancestor(
+      of: find.text(label).hitTestable(),
+      matching: find.byType(Row),
     );
-    await open(tester, viewModel: vm);
+    final check = find.byIcon(Icons.check_rounded);
 
-    expect(find.byType(LetterKey), findsNWidgets(2));
+    expect(
+      find.descendant(of: row('Bloques').first, matching: check),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: row('Papel').first, matching: check),
+      findsNothing,
+    );
   });
 
-  testWidgets('the sample follows the active mode and is decorative', (
-    tester,
-  ) async {
+  testWidgets('each theme has a sample key painted with its own theme, '
+      'in the active mode and decorative', (tester) async {
     await open(tester, theme: AppTheme.dark());
+    await unfold(tester);
 
-    final samples = find.byType(LetterKey).evaluate().toList();
-    // Each sample has the colours of its style; a translucent one shows its
-    // key as over its own background, not tinted by the option behind it.
-    for (final (i, palette) in [
+    final samples = find.byType(LetterKey).hitTestable(at: Alignment.center);
+    expect(samples, findsNothing, reason: 'a tap goes through to the option');
+    final palettes = [
+      for (final element in find.byType(LetterKey).evaluate())
+        Theme.of(element).extension<AppPalette>()!,
+    ];
+    for (final expected in [
       AppPalette.dark,
       AppPalette.paperDark,
       AppPalette.glassDark,
       AppPalette.constellationDark,
-    ].indexed) {
-      final sample = Theme.of(samples[i]).extension<AppPalette>()!;
-      expect(sample.ink, palette.ink);
-      expect(sample.surface, palette.solidSurface);
+    ]) {
+      expect(
+        palettes.any(
+          (p) => p.ink == expected.ink && p.surface == expected.solidSurface,
+        ),
+        isTrue,
+      );
     }
     expect(find.bySemanticsLabel('A'), findsNothing);
-    final keyButton = find
-        .descendant(
-          of: find.byType(LetterKey),
-          matching: find.byType(FilledButton),
-        )
-        .first;
-    await tester.tap(keyButton, warnIfMissed: false);
-    expect(tester.takeException(), isNull);
-    expect(find.byType(ThemePanel), findsOneWidget);
+  });
+
+  testWidgets('twelve themes: the list scrolls, the panel does not', (
+    tester,
+  ) async {
+    setWindowSize(tester, const Size(640, 320));
+    final vm = ThemeViewModel(styles: _twelveStyles);
+    await open(tester, viewModel: vm);
+    expectNoScroll(tester);
+
+    await unfold(tester);
+    await tester.scrollUntilVisible(
+      find.text('Robots').hitTestable(),
+      100,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Robots').hitTestable());
+    await tester.pumpAndSettle();
+
+    expect(vm.style.label(AppLocalizationsEs()), 'Robots');
+    expect(shown('Robots'), isTrue);
+  });
+
+  testWidgets('the list opens with the theme in use in sight', (tester) async {
+    setWindowSize(tester, const Size(360, 540));
+    final vm = ThemeViewModel(styles: _twelveStyles)
+      ..selectStyle(_twelveStyles.last);
+    await open(tester, viewModel: vm);
+
+    await unfold(tester);
+
+    expect(find.text('Robots').hitTestable(), findsWidgets);
   });
 
   testWidgets('the groups are read as "Estilo" and "Modo"', (tester) async {
@@ -304,6 +350,31 @@ void main() {
     });
   });
 
+  testWidgets('the list opens, moves and picks without a pointer', (
+    tester,
+  ) async {
+    final vm = await open(tester);
+    for (var i = 0; i < 12; i++) {
+      final context = FocusManager.instance.primaryFocus?.context;
+      if (context?.findAncestorWidgetOfExactType<ThemeStyleDropdown>() !=
+          null) {
+        break;
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+    }
+
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+
+    expect(vm.style.label(AppLocalizationsEs()), 'Papel');
+    expect(find.byType(ThemePanel), findsOneWidget);
+  });
+
   group('accessibility', () {
     for (final (name, theme) in [...allThemes]) {
       testWidgets('$name: targets, labels and contrast', (tester) async {
@@ -314,13 +385,18 @@ void main() {
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
         await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
         await expectLater(tester, meetsGuideline(textContrastGuideline));
+
+        await unfold(tester);
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
       });
     }
 
     testWidgets('the options are at least 48 px', (tester) async {
       await open(tester);
 
-      for (final label in ['Bloques', 'Auto', 'Claro', 'Oscuro', 'Listo']) {
+      expect(tester.getSize(dropdown).height, greaterThanOrEqualTo(48));
+      for (final label in ['Auto', 'Claro', 'Oscuro', 'Listo']) {
         final size = tester.getSize(option(label));
         expect(size.height, greaterThanOrEqualTo(48), reason: label);
         expect(size.width, greaterThanOrEqualTo(48), reason: label);
@@ -363,244 +439,6 @@ void main() {
     });
   });
 
-  group('pages', () {
-    Finder arrow(String tooltip) => find.ancestor(
-      of: find.byTooltip(tooltip),
-      matching: find.byType(IconButton),
-    );
-    final previous = arrow('Temas anteriores');
-    final next = arrow('Temas siguientes');
-
-    bool enabled(WidgetTester tester, Finder finder) =>
-        tester.widget<IconButton>(finder).onPressed != null;
-
-    bool focused(Finder finder) {
-      final context = FocusManager.instance.primaryFocus?.context;
-      final button = context?.findAncestorWidgetOfExactType<IconButton>();
-      return identical(button, finder.evaluate().single.widget);
-    }
-
-    Future<void> press(WidgetTester tester, Finder finder) async {
-      await tester.tap(finder);
-      await tester.pumpAndSettle();
-    }
-
-    testWidgets('four themes need no arrows nor position', (tester) async {
-      await open(tester);
-
-      expect(find.byType(ThemeStylePages), findsNothing);
-      expect(previous, findsNothing);
-      expect(next, findsNothing);
-      expect(find.textContaining(' de '), findsNothing);
-    });
-
-    testWidgets('five themes make two pages, the last with one', (
-      tester,
-    ) async {
-      await open(tester, viewModel: ThemeViewModel(styles: _styles(5)));
-
-      expect(find.text('1 de 2'), findsOneWidget);
-      expect(find.text('Océano'), findsNothing);
-
-      await press(tester, next);
-
-      expect(find.text('2 de 2'), findsOneWidget);
-      expect(find.text('Océano'), findsOneWidget);
-      expect(find.text('Bloques'), findsNothing);
-    });
-
-    testWidgets('opens on the page of the theme in use', (tester) async {
-      final styles = _styles(12);
-      final vm = ThemeViewModel(styles: styles)..selectStyle(styles[9]);
-      await open(tester, viewModel: vm);
-
-      expect(find.text('3 de 3'), findsOneWidget);
-      expect(marked(styles[9].label(l10nOf(tester))), isTrue);
-    });
-
-    testWidgets('arrows turn the page, not the theme, and stop at the ends', (
-      tester,
-    ) async {
-      final vm = ThemeViewModel(styles: _styles(12));
-      await open(tester, viewModel: vm);
-
-      expect(enabled(tester, previous), isFalse);
-      expect(enabled(tester, next), isTrue);
-
-      await press(tester, next);
-      expect(find.text('2 de 3'), findsOneWidget);
-      expect(enabled(tester, previous), isTrue);
-
-      await press(tester, next);
-      expect(enabled(tester, next), isFalse);
-      expect(vm.style, AppThemeStyle.blocks);
-
-      await press(tester, previous);
-      expect(find.text('2 de 3'), findsOneWidget);
-    });
-
-    testWidgets('a theme of another page can be picked', (tester) async {
-      final vm = ThemeViewModel(styles: _styles(12));
-      await open(tester, viewModel: vm);
-
-      await press(tester, next);
-      await press(tester, find.text('Selva'));
-
-      expect(vm.style.label(l10nOf(tester)), 'Selva');
-      expect(marked('Selva'), isTrue);
-      expect(find.text('2 de 3'), findsOneWidget);
-    });
-
-    testWidgets('turning the page moves neither the panel nor the arrows', (
-      tester,
-    ) async {
-      setWindowSize(tester, const Size(393, 852));
-      await open(tester, viewModel: ThemeViewModel(styles: _styles(5)));
-      final panel = tester.getRect(find.byType(BlockPanel));
-      final arrowRect = tester.getRect(next);
-
-      await press(tester, next);
-
-      expect(tester.getRect(find.byType(BlockPanel)), panel);
-      expect(tester.getRect(next), arrowRect);
-    });
-
-    testWidgets('the arrows are at least 48 px', (tester) async {
-      await open(tester, viewModel: ThemeViewModel(styles: _styles(12)));
-
-      for (final finder in [previous, next]) {
-        final size = tester.getSize(finder);
-        expect(size.width, greaterThanOrEqualTo(48));
-        expect(size.height, greaterThanOrEqualTo(48));
-      }
-    });
-
-    testWidgets('Tab never reaches a theme of a hidden page', (tester) async {
-      await open(tester, viewModel: ThemeViewModel(styles: _styles(12)));
-      final seen = <String>{};
-
-      for (var i = 0; i < 20; i++) {
-        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-        await tester.pump();
-        final button = FocusManager.instance.primaryFocus?.context
-            ?.findAncestorWidgetOfExactType<FilledButton>();
-        if (button == null) continue;
-        for (final text in tester.widgetList<Text>(
-          find.descendant(
-            of: find.byWidget(button),
-            matching: find.byType(Text),
-          ),
-        )) {
-          seen.add(text.data!);
-        }
-      }
-
-      expect(seen, containsAll(['Bloques', 'Papel', 'Cristal']));
-      expect(seen.intersection(_futureNames.toSet()), isEmpty);
-    });
-
-    testWidgets('at an end the focus moves to the other arrow', (tester) async {
-      await open(tester, viewModel: ThemeViewModel(styles: _styles(5)));
-      Focus.of(tester.element(find.byIcon(Icons.chevron_right_rounded)))
-          .requestFocus();
-      await tester.pump();
-
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-
-      expect(focused(previous), isTrue);
-
-      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-      await tester.pumpAndSettle();
-
-      expect(focused(next), isTrue);
-    });
-
-    testWidgets('the position is announced, in either language', (
-      tester,
-    ) async {
-      final handle = tester.ensureSemantics();
-      for (final (locale, label) in [
-        (const Locale('es'), 'Página 1 de 3'),
-        (const Locale('en'), 'Page 1 of 3'),
-      ]) {
-        await tester.pumpWidget(const SizedBox());
-        await open(
-          tester,
-          viewModel: ThemeViewModel(styles: _styles(12)),
-          locale: locale,
-        );
-
-        expect(
-          tester.getSemantics(find.bySemanticsLabel(label)),
-          isSemantics(label: label, isLiveRegion: true),
-        );
-      }
-      expect(find.byTooltip('Previous themes'), findsOneWidget);
-      expect(find.byTooltip('Next themes'), findsOneWidget);
-      handle.dispose();
-    });
-
-    for (final (name, theme) in [...allThemes]) {
-      testWidgets('$name: arrows pass the guidelines', (tester) async {
-        setWindowSize(tester, const Size(390, 844));
-        await open(
-          tester,
-          theme: theme,
-          viewModel: ThemeViewModel(styles: _styles(12)),
-        );
-        await press(tester, next);
-
-        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-        await expectLater(tester, meetsGuideline(textContrastGuideline));
-      });
-    }
-
-    for (final (name, size, padding) in supportedDevices) {
-      testWidgets('$name: twelve themes fit on every page', (tester) async {
-        setPhone(tester, size, padding);
-        for (final language in ['es', 'en']) {
-          for (final style in AppThemeStyle.all) {
-            final vm = ThemeViewModel(styles: _styles(12))..selectStyle(style);
-            await tester.pumpWidget(const SizedBox());
-            await open(
-              tester,
-              viewModel: vm,
-              theme: style.light(),
-              locale: Locale(language),
-            );
-            for (var page = 0; page < 3; page++) {
-              expectNoScroll(tester);
-              expectControlsInside(tester, size, padding);
-              if (page < 2) {
-                await press(tester, find.byIcon(Icons.chevron_right_rounded));
-              }
-            }
-          }
-        }
-      });
-    }
-
-    testWidgets('below the range or at 200% nothing overflows', (tester) async {
-      for (final (_, size, padding) in belowRange) {
-        setPhone(tester, size, padding);
-        await tester.pumpWidget(const SizedBox());
-        await open(tester, viewModel: ThemeViewModel(styles: _styles(12)));
-        expect(tester.takeException(), isNull);
-      }
-      setPhone(tester, const Size(390, 844), EdgeInsets.zero);
-      await tester.pumpWidget(const SizedBox());
-      await open(
-        tester,
-        viewModel: ThemeViewModel(styles: _styles(12)),
-        textScaler: const TextScaler.linear(2),
-      );
-      expect(tester.takeException(), isNull);
-    });
-  });
-
   group('layout', () {
     for (final (name, size, padding) in supportedDevices) {
       testWidgets('$name: the four themes fit whichever is picked', (
@@ -632,9 +470,7 @@ void main() {
 
       expect(
         tester.getTopLeft(find.byType(BlockChoice<ThemeMode>)).dy,
-        greaterThan(
-          tester.getBottomLeft(find.byType(BlockChoice<AppThemeStyle>)).dy,
-        ),
+        greaterThan(tester.getBottomLeft(find.byType(ThemeStyleDropdown)).dy),
       );
       expectNoScroll(tester);
       expectControlsInside(tester, const Size(360, 540), EdgeInsets.zero);
@@ -649,7 +485,7 @@ void main() {
       expect(
         tester.getBottomLeft(find.text('Estilo')).dy,
         lessThanOrEqualTo(
-          tester.getTopLeft(find.byType(BlockChoice<AppThemeStyle>)).dy,
+          tester.getTopLeft(find.byType(ThemeStyleDropdown)).dy,
         ),
       );
       expectNoScroll(tester);
@@ -661,12 +497,9 @@ void main() {
       setWindowSize(tester, const Size(640, 320));
       await open(tester);
 
-      // Four styles do not fit beside their title, which goes above them.
       expect(
-        tester.getBottomLeft(find.text('Estilo')).dy,
-        lessThanOrEqualTo(
-          tester.getTopLeft(find.byType(BlockChoice<AppThemeStyle>)).dy,
-        ),
+        tester.getCenter(find.text('Estilo')).dy,
+        closeTo(tester.getCenter(find.byType(ThemeStyleDropdown)).dy, 1),
       );
       expect(
         tester.getCenter(find.text('Modo')).dy,

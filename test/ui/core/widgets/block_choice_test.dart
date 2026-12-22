@@ -57,33 +57,6 @@ void main() {
     expect(fill('3 puntos'), palette.surface);
   });
 
-  testWidgets('a sample is drawn before the text of each option', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      testApp(
-        Center(
-          child: BlockChoice<int>(
-            label: 'Tema',
-            options: const [(1, 'Uno'), (2, 'Dos')],
-            selected: 1,
-            onSelected: (_) {},
-            sample: (value) => Text('muestra $value'),
-          ),
-        ),
-      ),
-    );
-
-    expect(find.text('muestra 1'), findsOneWidget);
-    expect(find.text('muestra 2'), findsOneWidget);
-    expect(
-      tester.getTopLeft(find.text('muestra 2')).dx,
-      lessThan(tester.getTopLeft(find.text('Dos')).dx),
-    );
-    expect(checkIn('Uno'), findsOneWidget);
-    expect(checkIn('Dos'), findsNothing);
-  });
-
   testWidgets('every option is a block that sinks', (tester) async {
     await tester.pumpWidget(choice());
 

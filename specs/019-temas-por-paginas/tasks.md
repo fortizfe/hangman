@@ -1,8 +1,7 @@
-# 019 · Temas por páginas — tareas
+# 019 · Temas en lista desplegable — tareas
 
-Rama: `hu-005-06-temas-por-paginas-HANGMAN-25` · PR: `feat: selector de temas por páginas (HANGMAN-25)`
+Rama: `hu-005-06-temas-por-paginas-HANGMAN-25` · PR: `feat: selector de temas en lista desplegable (HANGMAN-25)`
 
-0. **Commit del diseño**: HU-06, README del plan y `specs/019-temas-por-paginas/`. `docs: diseño del selector de temas por páginas (HANGMAN-25)`
-1. **Páginas de temas en el panel**, con `flutter-architecture` + `flutter-design` + `test-first`: tests de `plan.md` en rojo → cadenas ARB, `theme_style_pages.dart`, `theme_panel.dart` (incluido «Listo» en horizontal bajo) → matriz con 12 temas en verde. `feat: temas por páginas en el panel (HANGMAN-25)`
-2. **Documentación**: línea *Theme picker* de `CLAUDE.md`. `docs: temas por páginas en el perfil (HANGMAN-25)`
-3. **Revisión**: format, analyze y test completos; una clase por fichero.
+1. Tests del desplegable en rojo → `theme_style_dropdown.dart` y `theme_panel.dart`; quitar las páginas. (`flutter-design`, `test-first`)
+2. HU, diseño y `CLAUDE.md`.
+3. format, analyze y test.

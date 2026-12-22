@@ -582,30 +582,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Oscuro'**
   String get modeDark;
-
-  /// Theme panel: tooltip of the arrow to the previous page of themes.
-  ///
-  /// In es, this message translates to:
-  /// **'Temas anteriores'**
-  String get previousThemes;
-
-  /// Theme panel: tooltip of the arrow to the next page of themes.
-  ///
-  /// In es, this message translates to:
-  /// **'Temas siguientes'**
-  String get nextThemes;
-
-  /// Theme panel: current page of themes.
-  ///
-  /// In es, this message translates to:
-  /// **'{page} de {total}'**
-  String pagePosition(int page, int total);
-
-  /// Theme panel: current page of themes, for screen readers.
-  ///
-  /// In es, this message translates to:
-  /// **'Página {page} de {total}'**
-  String pagePositionLabel(int page, int total);
 }
 
 class _AppLocalizationsDelegate

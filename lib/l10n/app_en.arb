@@ -79,9 +79,5 @@
   "themeMode": "Mode",
   "modeAuto": "Auto",
   "modeLight": "Light",
-  "modeDark": "Dark",
-  "previousThemes": "Previous themes",
-  "nextThemes": "Next themes",
-  "pagePosition": "{page} of {total}",
-  "pagePositionLabel": "Page {page} of {total}"
+  "modeDark": "Dark"
 }

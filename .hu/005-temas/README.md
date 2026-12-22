@@ -39,7 +39,7 @@ fuente: usuario (2026-12-21, «las mismas buenas prácticas» del plan 004)
 | [HU-03](HU-03-bloques-oscuro-con-relieve.md) | Resaltar los bloques en el tema Bloques oscuro | P2 | web (y android/ios sin build en CI) | — | [HANGMAN-22](https://fortizfe.atlassian.net/browse/HANGMAN-22) |
 | [HU-04](HU-04-tema-cristal.md) | Crear el tema «Cristal» de superficies translúcidas | P2 | web (y android/ios sin build en CI) | HU-02 | [HANGMAN-23](https://fortizfe.atlassian.net/browse/HANGMAN-23) |
 | [HU-05](HU-05-tema-constelacion.md) | Crear el tema «Constelación» de cielo estrellado | P2 | web (y android/ios sin build en CI) | HU-04 | [HANGMAN-24](https://fortizfe.atlassian.net/browse/HANGMAN-24) |
-| [HU-06](HU-06-temas-por-paginas.md) | Elegir tema en una cuadrícula por páginas | P2 | web (y android/ios sin build en CI) | HU-05 | [HANGMAN-25](https://fortizfe.atlassian.net/browse/HANGMAN-25) |
+| [HU-06](HU-06-temas-por-paginas.md) | Elegir tema en una lista desplegable | P2 | web (y android/ios sin build en CI) | HU-05 | [HANGMAN-25](https://fortizfe.atlassian.net/browse/HANGMAN-25) |
 
 ## Orden de ejecución
 HU-01 → HU-02, con una rama y una PR por HU. HU-01 deja el control y el
@@ -47,7 +47,7 @@ modo funcionando con un solo tema; HU-02 añade Papel como segunda opción del
 mismo control. HU-03 (añadida el 2026-12-22) da relieve a Bloques oscuro
 con una sombra del color del contorno. HU-04 (añadida el
 2026-12-22) suma Cristal como tercera opción, y HU-05, Constelación como cuarta.
-HU-06 (añadida el 2026-12-22) reparte los temas en páginas de cuatro.
+HU-06 (añadida el 2026-12-22) pone los temas en una lista desplegable.
 
 ## Buenas prácticas del plan
 - Tests: Test-First (`test-first`). Tests de widget con la matriz de
