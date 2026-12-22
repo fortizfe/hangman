@@ -333,4 +333,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get modeDark => 'Oscuro';
+
+  @override
+  String get previousThemes => 'Temas anteriores';
+
+  @override
+  String get nextThemes => 'Temas siguientes';
+
+  @override
+  String pagePosition(int page, int total) {
+    return '$page de $total';
+  }
+
+  @override
+  String pagePositionLabel(int page, int total) {
+    return 'Página $page de $total';
+  }
 }

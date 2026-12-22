@@ -9,6 +9,7 @@ import '../view_models/theme_view_model.dart';
 import 'block_button.dart';
 import 'block_choice.dart';
 import 'block_panel.dart';
+import 'theme_style_pages.dart';
 import 'theme_style_sample.dart';
 import 'window_height.dart';
 
@@ -67,6 +68,18 @@ class ThemePanel extends StatelessWidget {
             );
     }
 
+    final paged = viewModel.styles.length > ThemeStylePages.pageSize;
+    // The arrows add height: a short window has none to spare, so "Listo"
+    // joins the row of the mode.
+    final doneBesideMode = paged && short;
+    final done = BlockButton(
+      color: palette.accent,
+      icon: Icons.check_rounded,
+      label: Text(l10n.done),
+      onPressed: () => Navigator.of(context).pop(),
+      autofocus: true,
+    );
+
     return Dialog(
       insetPadding: EdgeInsets.symmetric(
         horizontal: tight ? AppSpacing.s : AppSpacing.l,
@@ -108,19 +121,22 @@ class ThemePanel extends StatelessWidget {
                     spacing: AppSpacing.l,
                     runSpacing: gap,
                     children: [
-                      group(
-                        l10n.themeStyle,
-                        BlockChoice<AppThemeStyle>(
-                          label: l10n.themeStyle,
-                          options: [
-                            for (final style in viewModel.styles)
-                              (style, style.label(l10n)),
-                          ],
-                          selected: viewModel.style,
-                          onSelected: viewModel.selectStyle,
-                          sample: (style) => ThemeStyleSample(style: style),
+                      if (paged)
+                        ThemeStylePages(viewModel: viewModel)
+                      else
+                        group(
+                          l10n.themeStyle,
+                          BlockChoice<AppThemeStyle>(
+                            label: l10n.themeStyle,
+                            options: [
+                              for (final style in viewModel.styles)
+                                (style, style.label(l10n)),
+                            ],
+                            selected: viewModel.style,
+                            onSelected: viewModel.selectStyle,
+                            sample: (style) => ThemeStyleSample(style: style),
+                          ),
                         ),
-                      ),
                       group(
                         l10n.themeMode,
                         BlockChoice<ThemeMode>(
@@ -134,15 +150,10 @@ class ThemePanel extends StatelessWidget {
                           onSelected: viewModel.selectMode,
                         ),
                       ),
+                      if (doneBesideMode) done,
                     ],
                   ),
-                  BlockButton(
-                    color: palette.accent,
-                    icon: Icons.check_rounded,
-                    label: Text(l10n.done),
-                    onPressed: () => Navigator.of(context).pop(),
-                    autofocus: true,
-                  ),
+                  if (!doneBesideMode) done,
                 ],
               ),
             ),

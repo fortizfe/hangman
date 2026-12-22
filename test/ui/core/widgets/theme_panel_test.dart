@@ -9,6 +9,7 @@ import 'package:hangman/ui/core/widgets/block_choice.dart';
 import 'package:hangman/ui/core/widgets/block_panel.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/core/widgets/theme_panel.dart';
+import 'package:hangman/ui/core/widgets/theme_style_pages.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/devices.dart';
@@ -23,6 +24,28 @@ const _otherStyle = AppThemeStyle(
 );
 
 String _otherLabel(AppLocalizations l10n) => 'Otro tema';
+
+/// Plausible names for the themes to come, to fill the list up to [count].
+const _futureNames = [
+  'Océano',
+  'Selva',
+  'Dinosaurios',
+  'Caramelo',
+  'Pizarra',
+  'Volcán',
+  'Invierno',
+  'Robots',
+];
+
+List<AppThemeStyle> _styles(int count) => [
+  ...AppThemeStyle.all,
+  for (final name in _futureNames.take(count - AppThemeStyle.all.length))
+    AppThemeStyle(
+      label: (_) => name,
+      light: AppTheme.light,
+      dark: AppTheme.dark,
+    ),
+];
 
 void main() {
   final opener = FocusNode();
@@ -70,6 +93,9 @@ void main() {
 
   Finder option(String label) =>
       find.ancestor(of: find.text(label), matching: find.byType(FilledButton));
+
+  AppLocalizations l10nOf(WidgetTester tester) =>
+      AppLocalizations.of(tester.element(find.byType(ThemePanel)));
 
   bool marked(String label) => find
       .descendant(of: option(label), matching: find.byIcon(Icons.check_rounded))
@@ -334,6 +360,244 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1));
 
       expect(find.byType(ThemePanel), findsOneWidget);
+    });
+  });
+
+  group('pages', () {
+    Finder arrow(String tooltip) => find.ancestor(
+      of: find.byTooltip(tooltip),
+      matching: find.byType(IconButton),
+    );
+    final previous = arrow('Temas anteriores');
+    final next = arrow('Temas siguientes');
+
+    bool enabled(WidgetTester tester, Finder finder) =>
+        tester.widget<IconButton>(finder).onPressed != null;
+
+    bool focused(Finder finder) {
+      final context = FocusManager.instance.primaryFocus?.context;
+      final button = context?.findAncestorWidgetOfExactType<IconButton>();
+      return identical(button, finder.evaluate().single.widget);
+    }
+
+    Future<void> press(WidgetTester tester, Finder finder) async {
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('four themes need no arrows nor position', (tester) async {
+      await open(tester);
+
+      expect(find.byType(ThemeStylePages), findsNothing);
+      expect(previous, findsNothing);
+      expect(next, findsNothing);
+      expect(find.textContaining(' de '), findsNothing);
+    });
+
+    testWidgets('five themes make two pages, the last with one', (
+      tester,
+    ) async {
+      await open(tester, viewModel: ThemeViewModel(styles: _styles(5)));
+
+      expect(find.text('1 de 2'), findsOneWidget);
+      expect(find.text('Océano'), findsNothing);
+
+      await press(tester, next);
+
+      expect(find.text('2 de 2'), findsOneWidget);
+      expect(find.text('Océano'), findsOneWidget);
+      expect(find.text('Bloques'), findsNothing);
+    });
+
+    testWidgets('opens on the page of the theme in use', (tester) async {
+      final styles = _styles(12);
+      final vm = ThemeViewModel(styles: styles)..selectStyle(styles[9]);
+      await open(tester, viewModel: vm);
+
+      expect(find.text('3 de 3'), findsOneWidget);
+      expect(marked(styles[9].label(l10nOf(tester))), isTrue);
+    });
+
+    testWidgets('arrows turn the page, not the theme, and stop at the ends', (
+      tester,
+    ) async {
+      final vm = ThemeViewModel(styles: _styles(12));
+      await open(tester, viewModel: vm);
+
+      expect(enabled(tester, previous), isFalse);
+      expect(enabled(tester, next), isTrue);
+
+      await press(tester, next);
+      expect(find.text('2 de 3'), findsOneWidget);
+      expect(enabled(tester, previous), isTrue);
+
+      await press(tester, next);
+      expect(enabled(tester, next), isFalse);
+      expect(vm.style, AppThemeStyle.blocks);
+
+      await press(tester, previous);
+      expect(find.text('2 de 3'), findsOneWidget);
+    });
+
+    testWidgets('a theme of another page can be picked', (tester) async {
+      final vm = ThemeViewModel(styles: _styles(12));
+      await open(tester, viewModel: vm);
+
+      await press(tester, next);
+      await press(tester, find.text('Selva'));
+
+      expect(vm.style.label(l10nOf(tester)), 'Selva');
+      expect(marked('Selva'), isTrue);
+      expect(find.text('2 de 3'), findsOneWidget);
+    });
+
+    testWidgets('turning the page moves neither the panel nor the arrows', (
+      tester,
+    ) async {
+      setWindowSize(tester, const Size(393, 852));
+      await open(tester, viewModel: ThemeViewModel(styles: _styles(5)));
+      final panel = tester.getRect(find.byType(BlockPanel));
+      final arrowRect = tester.getRect(next);
+
+      await press(tester, next);
+
+      expect(tester.getRect(find.byType(BlockPanel)), panel);
+      expect(tester.getRect(next), arrowRect);
+    });
+
+    testWidgets('the arrows are at least 48 px', (tester) async {
+      await open(tester, viewModel: ThemeViewModel(styles: _styles(12)));
+
+      for (final finder in [previous, next]) {
+        final size = tester.getSize(finder);
+        expect(size.width, greaterThanOrEqualTo(48));
+        expect(size.height, greaterThanOrEqualTo(48));
+      }
+    });
+
+    testWidgets('Tab never reaches a theme of a hidden page', (tester) async {
+      await open(tester, viewModel: ThemeViewModel(styles: _styles(12)));
+      final seen = <String>{};
+
+      for (var i = 0; i < 20; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        final button = FocusManager.instance.primaryFocus?.context
+            ?.findAncestorWidgetOfExactType<FilledButton>();
+        if (button == null) continue;
+        for (final text in tester.widgetList<Text>(
+          find.descendant(
+            of: find.byWidget(button),
+            matching: find.byType(Text),
+          ),
+        )) {
+          seen.add(text.data!);
+        }
+      }
+
+      expect(seen, containsAll(['Bloques', 'Papel', 'Cristal']));
+      expect(seen.intersection(_futureNames.toSet()), isEmpty);
+    });
+
+    testWidgets('at an end the focus moves to the other arrow', (tester) async {
+      await open(tester, viewModel: ThemeViewModel(styles: _styles(5)));
+      Focus.of(tester.element(find.byIcon(Icons.chevron_right_rounded)))
+          .requestFocus();
+      await tester.pump();
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+
+      expect(focused(previous), isTrue);
+
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+
+      expect(focused(next), isTrue);
+    });
+
+    testWidgets('the position is announced, in either language', (
+      tester,
+    ) async {
+      final handle = tester.ensureSemantics();
+      for (final (locale, label) in [
+        (const Locale('es'), 'Página 1 de 3'),
+        (const Locale('en'), 'Page 1 of 3'),
+      ]) {
+        await tester.pumpWidget(const SizedBox());
+        await open(
+          tester,
+          viewModel: ThemeViewModel(styles: _styles(12)),
+          locale: locale,
+        );
+
+        expect(
+          tester.getSemantics(find.bySemanticsLabel(label)),
+          isSemantics(label: label, isLiveRegion: true),
+        );
+      }
+      expect(find.byTooltip('Previous themes'), findsOneWidget);
+      expect(find.byTooltip('Next themes'), findsOneWidget);
+      handle.dispose();
+    });
+
+    for (final (name, theme) in [...allThemes]) {
+      testWidgets('$name: arrows pass the guidelines', (tester) async {
+        setWindowSize(tester, const Size(390, 844));
+        await open(
+          tester,
+          theme: theme,
+          viewModel: ThemeViewModel(styles: _styles(12)),
+        );
+        await press(tester, next);
+
+        await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+        await expectLater(tester, meetsGuideline(textContrastGuideline));
+      });
+    }
+
+    for (final (name, size, padding) in supportedDevices) {
+      testWidgets('$name: twelve themes fit on every page', (tester) async {
+        setPhone(tester, size, padding);
+        for (final language in ['es', 'en']) {
+          for (final style in AppThemeStyle.all) {
+            final vm = ThemeViewModel(styles: _styles(12))..selectStyle(style);
+            await tester.pumpWidget(const SizedBox());
+            await open(
+              tester,
+              viewModel: vm,
+              theme: style.light(),
+              locale: Locale(language),
+            );
+            for (var page = 0; page < 3; page++) {
+              expectNoScroll(tester);
+              expectControlsInside(tester, size, padding);
+              if (page < 2) {
+                await press(tester, find.byIcon(Icons.chevron_right_rounded));
+              }
+            }
+          }
+        }
+      });
+    }
+
+    testWidgets('below the range or at 200% nothing overflows', (tester) async {
+      for (final (_, size, padding) in belowRange) {
+        setPhone(tester, size, padding);
+        await tester.pumpWidget(const SizedBox());
+        await open(tester, viewModel: ThemeViewModel(styles: _styles(12)));
+        expect(tester.takeException(), isNull);
+      }
+      setPhone(tester, const Size(390, 844), EdgeInsets.zero);
+      await tester.pumpWidget(const SizedBox());
+      await open(
+        tester,
+        viewModel: ThemeViewModel(styles: _styles(12)),
+        textScaler: const TextScaler.linear(2),
+      );
+      expect(tester.takeException(), isNull);
     });
   });
 
