@@ -60,7 +60,7 @@ class AppPalette extends ThemeExtension<AppPalette> {
     accent: Color(0xFFFFC83D),
     onAccent: Color(0xFF1B1B3A),
     outline: Color(0xFF8C8CB8),
-    shadow: Color(0xFF05050F),
+    shadow: Color(0xFF8C8CB8),
     tomato: Color(0xFFFF5A4E),
     sunflower: Color(0xFFFFC83D),
     mint: Color(0xFF34C79A),

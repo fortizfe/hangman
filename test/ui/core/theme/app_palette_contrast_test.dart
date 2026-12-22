@@ -26,6 +26,17 @@ void main() {
     }
   });
 
+  test('in Bloques the shadow is the outline colour', () {
+    for (final palette in [AppPalette.light, AppPalette.dark]) {
+      expect(palette.shadow, palette.outline);
+    }
+  });
+
+  test('Bloques dark shadow stands out from the background (1.5:1)', () {
+    final palette = AppPalette.dark;
+    expect(_contrast(palette.shadow, palette.background), greaterThan(1.5));
+  });
+
   for (final (name, palette) in [
     ('light', AppPalette.light),
     ('dark', AppPalette.dark),
