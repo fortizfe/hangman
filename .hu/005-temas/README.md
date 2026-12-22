@@ -39,6 +39,7 @@ fuente: usuario (2026-12-21, «las mismas buenas prácticas» del plan 004)
 | [HU-03](HU-03-bloques-oscuro-con-relieve.md) | Resaltar los bloques en el tema Bloques oscuro | P2 | web (y android/ios sin build en CI) | — | [HANGMAN-22](https://fortizfe.atlassian.net/browse/HANGMAN-22) |
 | [HU-04](HU-04-tema-cristal.md) | Crear el tema «Cristal» de superficies translúcidas | P2 | web (y android/ios sin build en CI) | HU-02 | [HANGMAN-23](https://fortizfe.atlassian.net/browse/HANGMAN-23) |
 | [HU-05](HU-05-tema-constelacion.md) | Crear el tema «Constelación» de cielo estrellado | P2 | web (y android/ios sin build en CI) | HU-04 | [HANGMAN-24](https://fortizfe.atlassian.net/browse/HANGMAN-24) |
+| [HU-06](HU-06-temas-por-paginas.md) | Elegir tema en una cuadrícula por páginas | P2 | web (y android/ios sin build en CI) | HU-05 | [HANGMAN-25](https://fortizfe.atlassian.net/browse/HANGMAN-25) |
 
 ## Orden de ejecución
 HU-01 → HU-02, con una rama y una PR por HU. HU-01 deja el control y el
@@ -46,6 +47,7 @@ modo funcionando con un solo tema; HU-02 añade Papel como segunda opción del
 mismo control. HU-03 (añadida el 2026-12-22) da relieve a Bloques oscuro
 con una sombra del color del contorno. HU-04 (añadida el
 2026-12-22) suma Cristal como tercera opción, y HU-05, Constelación como cuarta.
+HU-06 (añadida el 2026-12-22) reparte los temas en páginas de cuatro.
 
 ## Buenas prácticas del plan
 - Tests: Test-First (`test-first`). Tests de widget con la matriz de
@@ -88,7 +90,7 @@ con una sombra del color del contorno. HU-04 (añadida el
 - Tema Papel basado en la propuesta B de `docs/temas-futuros.md` — usuario (2026-12-21, HANGMAN-19)
 
 ## Jira
-Epic HANGMAN-21, con HANGMAN-20 (HU-01) y HANGMAN-19 (HU-02) como historias hijas. HANGMAN-20 bloquea a HANGMAN-19. Descripciones de ambas actualizadas el 2026-12-21. HANGMAN-22 (HU-03) cuelga del Epic desde el 2026-12-22. HANGMAN-23 (HU-04) y HANGMAN-24 (HU-05), también.
+Epic HANGMAN-21, con HANGMAN-20 (HU-01) y HANGMAN-19 (HU-02) como historias hijas. HANGMAN-20 bloquea a HANGMAN-19. Descripciones de ambas actualizadas el 2026-12-21. HANGMAN-22 (HU-03) cuelga del Epic desde el 2026-12-22. HANGMAN-23 (HU-04), HANGMAN-24 (HU-05) y HANGMAN-25 (HU-06), también.
 
 ## Handoff
-Siguiente paso: `architect` con `.hu/005-temas/HU-05-tema-constelacion.md`.
+Siguiente paso: implementar `specs/019-temas-por-paginas/` (HU-06).
