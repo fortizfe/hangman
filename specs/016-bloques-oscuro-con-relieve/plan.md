@@ -15,8 +15,11 @@ En `app_palette_contrast_test.dart`, junto al test «in Bloques a hit key is
 sunflower…», que ya fija reglas de la paleta Bloques:
 1. `in Bloques the shadow is the outline colour` — para `light` y `dark`,
    `palette.shadow == palette.outline`. Rojo hoy en `dark`.
-2. `Bloques dark shadow stands out from the background (1.5:1)` — con
-   `_contrast`. Rojo hoy (1,12:1).
+
+El ratio sombra/fondo ≥ 1,5:1 no lleva test propio: como la sombra es el
+contorno, lo cubre el test existente «outline and focus ring stand out from
+background and surface (3:1)» (5,6:1 hoy). Un test aparte no podía fallar solo
+(revisión de la PR #18).
 
 Bloques claro y Papel quedan cubiertos por no tocarlos y por los tests de hoy.
 Los tests de widget, la matriz sin scroll y `meetsGuideline` en los cuatro

@@ -15,7 +15,7 @@ igual que en Bloques claro, sin que cambie nada en los otros tres temas.
 
 ## Criterios de aceptación
 - **Given** el tema Bloques en modo oscuro **When** se muestra cualquier pantalla con teclas, botones o paneles (`BlockPressable`, `BlockPanel`) **Then** su sombra sólida es del color del contorno (`#8C8CB8`), igual que en Bloques claro sombra y contorno comparten color.
-- **Given** la paleta de Bloques oscuro **When** se comprueba su contraste **Then** sombra y fondo tienen un ratio ≥ 1,5:1, verificado con un test (con `#8C8CB8` sale 5,6:1).
+- **Given** la paleta de Bloques oscuro **When** se comprueba su contraste **Then** sombra y fondo tienen un ratio ≥ 1,5:1, verificado por test: la sombra es el contorno y el contorno ya se prueba a 3:1 con el fondo (con `#8C8CB8` sale 5,6:1).
 - **Given** Bloques claro, Papel claro o Papel oscuro **When** se usan **Then** su sombra no cambia.
 - **Given** Bloques oscuro **When** se pulsa una pieza **Then** sigue hundiéndose sobre su sombra como hoy (o sin animación con reducir movimiento).
 

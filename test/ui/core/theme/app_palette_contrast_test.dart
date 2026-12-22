@@ -32,11 +32,6 @@ void main() {
     }
   });
 
-  test('Bloques dark shadow stands out from the background (1.5:1)', () {
-    final palette = AppPalette.dark;
-    expect(_contrast(palette.shadow, palette.background), greaterThan(1.5));
-  });
-
   for (final (name, palette) in [
     ('light', AppPalette.light),
     ('dark', AppPalette.dark),
