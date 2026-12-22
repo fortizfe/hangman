@@ -14,6 +14,7 @@ import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/core/widgets/block_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/chalk_hangman_painter.dart';
+import 'package:hangman/ui/core/widgets/clay_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/pixel_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/staged_hangman_painter.dart';
 
@@ -367,6 +368,83 @@ void main() {
           'Un robot sonriente hecho de píxeles, junto a una horca de bloques',
         ),
         ('en', 'A smiling pixel robot, next to a gallows made of blocks'),
+      ]) {
+        await tester.pumpWidget(drawing(12, language: language));
+        await tester.pumpAndSettle();
+        expect(find.bySemanticsLabel(description), findsOneWidget);
+      }
+      handle.dispose();
+    });
+  });
+
+  group('with the Plastilina theme', () {
+    Widget drawing(int stage, {bool reduceMotion = false, String? language}) {
+      final app = testApp(
+        HangmanDrawing(stage: stage),
+        theme: AppTheme.clayLight(),
+        locale: Locale(language ?? 'es'),
+      );
+      return reduceMotion
+          ? MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: app,
+            )
+          : app;
+    }
+
+    ClayHangmanPainter painter(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<ClayHangmanPainter>()
+        .single;
+
+    testWidgets('a miss drops the new piece, which bounces into place', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump();
+      expect(
+        painter(tester).newPieceDrop,
+        closeTo(ClayHangmanPainter.fallDistance, 0.5),
+      );
+
+      var lowest = 0.0;
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 10));
+        final drop = painter(tester).newPieceDrop;
+        if (drop < lowest) lowest = drop;
+      }
+      expect(lowest, lessThan(0));
+
+      await tester.pumpAndSettle();
+      expect(painter(tester).newPieceDrop, closeTo(0, 0.1));
+    });
+
+    testWidgets('with reduced motion the piece is there at once', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3, reduceMotion: true));
+      await tester.pumpWidget(drawing(4, reduceMotion: true));
+      await tester.pump();
+
+      expect(painter(tester).newPieceDrop, 0);
+      expect(painter(tester).newPieceOpacity, 1);
+    });
+
+    testWidgets('describes the bear, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      for (final (language, description) in [
+        (
+          'es',
+          'Un osito sonriente de plastilina naranja, junto a una horca de '
+              'churros de colores',
+        ),
+        (
+          'en',
+          'A smiling orange clay bear, next to a gallows made of colourful '
+              'clay rolls',
+        ),
       ]) {
         await tester.pumpWidget(drawing(12, language: language));
         await tester.pumpAndSettle();

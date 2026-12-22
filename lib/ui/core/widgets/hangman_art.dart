@@ -3,12 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
 import '../theme/chalk_drawing_palette.dart';
+import '../theme/clay_drawing_palette.dart';
 import '../theme/constellation_drawing_palette.dart';
 import '../theme/glass_drawing_palette.dart';
 import '../theme/paper_drawing_palette.dart';
 import '../theme/pixel_drawing_palette.dart';
 import 'block_hangman_painter.dart';
 import 'chalk_hangman_painter.dart';
+import 'clay_hangman_painter.dart';
 import 'constellation_hangman_painter.dart';
 import 'glass_hangman_painter.dart';
 import 'hangman_mood.dart';
@@ -87,6 +89,14 @@ class HangmanArt {
           palette: palette,
           newPieceDrop: drop,
         ),
+      );
+    }
+    if (theme.extension<ClayDrawingPalette>() != null) {
+      return HangmanArt._(
+        description: l10n.hangmanIllustrationClay,
+        arrival: PieceArrival.plop,
+        painter: (stage, mood, drop, opacity, drawn) =>
+            ClayHangmanPainter(stage: stage, mood: mood, newPieceDrop: drop),
       );
     }
     final palette = theme.extension<AppPalette>()!;

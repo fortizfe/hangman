@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/motion_tokens.dart';
+import 'clay_hangman_painter.dart';
 import 'hangman_art.dart';
 import 'hangman_mood.dart';
 import 'piece_arrival.dart';
@@ -12,8 +13,8 @@ import 'staged_hangman_painter.dart';
 /// The hangman drawing of the current theme with its screen-reader
 /// description. When the stage goes up (a miss), the new piece arrives as the
 /// theme says ([PieceArrival]): it drops into place on a short spring, fades in,
-/// is drawn stroke by stroke or hops down. With reduced motion it fades, or is
-/// just there if it would be drawn or hop. Anything else (first build, a new word, the
+/// is drawn stroke by stroke, hops down or plops like clay. With reduced motion
+/// it fades, or is just there if it would be drawn, hop or plop. Anything else (first build, a new word, the
 /// end-of-game face) shows at once. Input never waits for it.
 class HangmanDrawing extends StatefulWidget {
   const HangmanDrawing({
@@ -49,7 +50,7 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       return;
     }
     switch (_arrival(context)) {
-      case PieceArrival.drop:
+      case PieceArrival.drop || PieceArrival.plop:
         _settle.animateWith(SpringSimulation(MotionTokens.blockSnap, 0, 1, 0));
       case PieceArrival.lightUp:
         _settle
@@ -76,13 +77,14 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       HangmanArt.of(Theme.of(context), AppLocalizations.of(context));
 
   /// How a new piece arrives here and now; null if it is just there. With
-  /// reduced motion nothing drops (it fades), and nothing is drawn or hops.
+  /// reduced motion nothing drops (it fades), and nothing is drawn, hops or plops.
   PieceArrival? _arrival(BuildContext context) {
     final arrival = _art(context).arrival;
     if (!MediaQuery.disableAnimationsOf(context)) return arrival;
-    return arrival == PieceArrival.draw || arrival == PieceArrival.hop
-        ? null
-        : PieceArrival.lightUp;
+    return switch (arrival) {
+      PieceArrival.draw || PieceArrival.hop || PieceArrival.plop => null,
+      _ => PieceArrival.lightUp,
+    };
   }
 
   @override
@@ -108,6 +110,7 @@ class _HangmanDrawingState extends State<HangmanDrawing>
             final t = _settle.value;
             final drop = switch (arrival) {
               PieceArrival.drop => (1 - t) * StagedHangmanPainter.dropDistance,
+              PieceArrival.plop => (1 - t) * ClayHangmanPainter.fallDistance,
               PieceArrival.hop =>
                 PixelHangmanPainter.hopDistance *
                     (1 -

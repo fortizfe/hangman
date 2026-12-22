@@ -11,4 +11,7 @@ enum PieceArrival {
 
   /// Comes down in a few steps, as in an old video game.
   hop,
+
+  /// Falls stretched and settles with a bounce, as soft clay.
+  plop,
 }
