@@ -16,7 +16,7 @@
 - **Privacy**: audience is children — no analytics, tracking, cookies or personal data; nothing persisted between visits.
 - **Data**: words in local JSON assets (kid-safe, by language and category). No network calls.
 - **Language**: docs, HUs and UI copy in Spanish (UI also in English via ARB); code identifiers in English.
-- **Gates** (local and CI): `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, `flutter test`, and `flutter test --platform chrome test/data/services/web_audio_sound_effect_player_test.dart` (web audio, skipped by the VM run).
+- **Gates** (local and CI): `dart format --output=none --set-exit-if-changed .`, `flutter analyze`, `flutter test`, and `tool/test_web_audio.sh` (web audio, skipped by the VM run).
 - **CI/CD**: `.github/workflows/ci.yml` — checks, then `flutter build web` + `vercel deploy build/web` (preview on PR, `--prod` on `main`). Secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`. The Vercel project is not Git-connected.
 - **Repo**: github.com/fortizfe/hangman (public), default branch `main`.
 - **HUs**: `.hu/` · designs: `specs/<NNN>/`.
