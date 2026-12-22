@@ -63,6 +63,26 @@ void main() {
     expect(paintsOf(chalk(7, mood: HangmanMood.sleepy)).where(filled), isEmpty);
   });
 
+  test('the twelve pieces stay inside the canvas', () {
+    const canvas = StagedHangmanPainter.designSize;
+
+    for (final mood in HangmanMood.values) {
+      final recording = TestRecordingCanvas();
+      chalk(StagedHangmanPainter.stages, mood: mood).paint(recording, canvas);
+      for (final call in recording.invocations) {
+        if (call.invocation.memberName != #drawPath) continue;
+        final path = call.invocation.positionalArguments.first as Path;
+        final paint = call.invocation.positionalArguments[1] as Paint;
+        final bounds = path.getBounds().inflate(paint.strokeWidth / 2);
+        expect(
+          (Offset.zero & canvas).expandToInclude(bounds),
+          Offset.zero & canvas,
+          reason: '$mood $bounds',
+        );
+      }
+    }
+  });
+
   test('the new piece is drawn stroke by stroke, in order', () {
     // Stage 12 is a leg and then its shoe, each with two passes.
     int paths(double drawn) => paintsOf(chalk(12, drawn: drawn)).length;

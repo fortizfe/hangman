@@ -71,8 +71,6 @@ class HangmanArt {
           stage: stage,
           mood: mood,
           palette: palette,
-          newPieceDrop: drop,
-          newPieceOpacity: opacity,
           newPieceDrawn: drawn,
         ),
       );

@@ -27,8 +27,6 @@ class ChalkHangmanPainter extends StagedHangmanPainter {
     required this.palette,
     this.mood = HangmanMood.happy,
     this.newPieceDrawn = 1,
-    super.newPieceDrop,
-    super.newPieceOpacity,
   });
 
   final ChalkDrawingPalette palette;
