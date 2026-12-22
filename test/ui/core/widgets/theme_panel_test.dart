@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/l10n/generated/app_localizations.dart';
@@ -203,6 +204,60 @@ void main() {
       findsNothing,
     );
   });
+
+  testWidgets('screen readers hear which theme is in use in the open list', (
+    tester,
+  ) async {
+    final handle = tester.ensureSemantics();
+    await open(tester);
+    await unfold(tester);
+
+    expect(
+      tester.getSemantics(find.text('Bloques').hitTestable()),
+      isSemantics(label: 'Bloques', isSelected: true),
+    );
+    expect(
+      tester.getSemantics(find.text('Papel').hitTestable()),
+      isSemantics(label: 'Papel', isSelected: false),
+    );
+    handle.dispose();
+  });
+
+  for (final size in const [Size(360, 540), Size(800, 600)]) {
+    testWidgets('$size: at 200% text no theme name breaks in two', (
+      tester,
+    ) async {
+      setWindowSize(tester, size);
+      await open(
+        tester,
+        viewModel: ThemeViewModel()..selectStyle(AppThemeStyle.constellation),
+        theme: AppTheme.constellationLight(),
+        textScaler: const TextScaler.linear(2),
+      );
+
+      void expectOneLine() {
+        final name = find.text('Constelación').hitTestable();
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.descendant(of: name, matching: find.byType(RichText)),
+        );
+        expect(
+          paragraph
+              .getBoxesForSelection(
+                const TextSelection(baseOffset: 0, extentOffset: 12),
+              )
+              .map((box) => box.top)
+              .toSet(),
+          hasLength(1),
+        );
+        expect(tester.takeException(), isNull);
+      }
+
+      expectOneLine();
+      await tester.ensureVisible(dropdown);
+      await unfold(tester);
+      expectOneLine();
+    });
+  }
 
   testWidgets('each theme has a sample key painted with its own theme, '
       'in the active mode and decorative', (tester) async {

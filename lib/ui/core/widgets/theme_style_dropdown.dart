@@ -34,7 +34,15 @@ class ThemeStyleDropdown extends StatelessWidget {
         spacing: AppSpacing.s,
         children: [
           ThemeStyleSample(style: style),
-          Expanded(child: Text(style.label(l10n))),
+          Expanded(
+            // Large text on a narrow phone: shrink just enough rather than
+            // break the name in the middle.
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(style.label(l10n)),
+            ),
+          ),
           // Never colour alone.
           if (marked) const Icon(Icons.check_rounded),
         ],
@@ -42,7 +50,8 @@ class ThemeStyleDropdown extends StatelessWidget {
     );
 
     return SizedBox(
-      width: _width,
+      // Grows with the text so a name does not break; the panel caps it.
+      width: MediaQuery.textScalerOf(context).scale(_width),
       child: BlockPressable(
         borderRadius: radius,
         child: DecoratedBox(
@@ -81,7 +90,11 @@ class ThemeStyleDropdown extends StatelessWidget {
                     for (final style in styles)
                       DropdownMenuItem(
                         value: style,
-                        child: row(style, marked: style == viewModel.style),
+                        // The check says nothing to screen readers.
+                        child: Semantics(
+                          selected: style == viewModel.style,
+                          child: row(style, marked: style == viewModel.style),
+                        ),
                       ),
                   ],
                 ),
