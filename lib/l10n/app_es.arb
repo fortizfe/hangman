@@ -36,6 +36,10 @@
   "@hangmanIllustrationConstellation": {
     "description": "Screen-reader description of the home illustration with the Constelación theme."
   },
+  "hangmanIllustrationChalk": "Un niño sonriente dibujado a mano, junto a una horca a trazos",
+  "@hangmanIllustrationChalk": {
+    "description": "Screen-reader description of the home illustration with the Pizarra theme."
+  },
   "hangmanIllustrationGlass": "Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado",
   "@hangmanIllustrationGlass": {
     "description": "Screen-reader description of the home illustration with the Cristal theme."
@@ -418,6 +422,10 @@
   "themeConstellation": "Constelación",
   "@themeConstellation": {
     "description": "Name of the Constelación theme in the theme picker."
+  },
+  "themeChalk": "Pizarra",
+  "@themeChalk": {
+    "description": "Name of the Pizarra theme in the theme picker."
   },
   "themeGlass": "Cristal",
   "@themeGlass": {

@@ -152,6 +152,12 @@ abstract class AppLocalizations {
   /// **'Un personaje sonriente hecho de estrellas, junto a una horca dibujada como una constelación'**
   String get hangmanIllustrationConstellation;
 
+  /// Screen-reader description of the home illustration with the Pizarra theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un niño sonriente dibujado a mano, junto a una horca a trazos'**
+  String get hangmanIllustrationChalk;
+
   /// Screen-reader description of the home illustration with the Cristal theme.
   ///
   /// In es, this message translates to:
@@ -540,6 +546,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Constelación'**
   String get themeConstellation;
+
+  /// Name of the Pizarra theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Pizarra'**
+  String get themeChalk;
 
   /// Name of the Cristal theme in the theme picker.
   ///

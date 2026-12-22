@@ -64,6 +64,27 @@ class AppShape extends ThemeExtension<AppShape> {
     pressedScale: 0.95,
   );
 
+  /// Pizarra: corners drawn by hand, no shadow; a press tilts the piece.
+  static const chalk = AppShape(
+    outlineWidth: 2,
+    pieceDepth: 0,
+    buttonDepth: 0,
+    radiusControl: BorderRadius.only(
+      topLeft: Radius.elliptical(14, 6),
+      topRight: Radius.elliptical(5, 13),
+      bottomRight: Radius.elliptical(12, 5),
+      bottomLeft: Radius.elliptical(6, 14),
+    ),
+    radiusButton: BorderRadius.only(
+      topLeft: Radius.elliptical(26, 10),
+      topRight: Radius.elliptical(9, 24),
+      bottomRight: Radius.elliptical(22, 9),
+      bottomLeft: Radius.elliptical(10, 26),
+    ),
+    pressedScale: 0.95,
+    pressedTilt: -2 * math.pi / 180,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 

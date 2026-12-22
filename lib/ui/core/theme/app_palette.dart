@@ -226,6 +226,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Pizarra, light: felt-tip pens on a notebook.
+  static const chalkLight = AppPalette(
+    background: Color(0xFFFFFFFF),
+    surface: Color(0xFFFFFFFF),
+    ink: Color(0xFF26304A),
+    inkSoft: Color(0xFF45506E),
+    accent: Color(0xFF2450C8),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF5B6788),
+    shadow: Color(0x00000000),
+    tomato: Color(0xFFFF8A80),
+    sunflower: Color(0xFFFFE45C),
+    mint: Color(0xFF9ADBC0),
+    lilac: Color(0xFFC9B8F5),
+    cobalt: Color(0xFF2450C8),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF26304A),
+    hit: Color(0xFFFFE45C),
+    onHit: Color(0xFF26304A),
+    muted: Color(0xFFE6EBF4),
+    focusRing: Color(0xFF2450C8),
+    error: Color(0xFFA31C15),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Pizarra, dark: a green chalkboard.
+  static const chalkDark = AppPalette(
+    background: Color(0xFF234A3E),
+    surface: Color(0xFF234A3E),
+    ink: Color(0xFFFAFBF4),
+    inkSoft: Color(0xFFDDEAE2),
+    accent: Color(0xFFFFE98A),
+    onAccent: Color(0xFF2B2A10),
+    outline: Color(0xFFA9C4B6),
+    shadow: Color(0x00000000),
+    tomato: Color(0xFFFFA9B8),
+    sunflower: Color(0xFFFFE98A),
+    mint: Color(0xFF9ADBC0),
+    lilac: Color(0xFFC9B8F5),
+    cobalt: Color(0xFFA8D8FF),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF1C3D33),
+    hit: Color(0xFFFAFBF4),
+    onHit: Color(0xFF1C3D33),
+    muted: Color(0xFF1C3D33),
+    focusRing: Color(0xFFFFE98A),
+    error: Color(0xFFFFD6D0),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 

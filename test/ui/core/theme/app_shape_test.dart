@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
@@ -122,6 +124,35 @@ void main() {
         BorderRadius.circular(12),
         BorderRadius.circular(AppSpacing.buttonHeight / 2),
         0.95,
+      ),
+    );
+  });
+
+  test('Pizarra: uneven hand-drawn corners, no shadow, a tilting press', () {
+    const chalk = AppShape.chalk;
+
+    expect(
+      (chalk.outlineWidth, chalk.pieceDepth, chalk.buttonDepth),
+      (2.0, 0.0, 0.0),
+    );
+    expect(chalk.pressedScale, 0.95);
+    expect(chalk.pressedTilt, closeTo(-2 * math.pi / 180, 1e-9));
+    expect(
+      chalk.radiusControl,
+      const BorderRadius.only(
+        topLeft: Radius.elliptical(14, 6),
+        topRight: Radius.elliptical(5, 13),
+        bottomRight: Radius.elliptical(12, 5),
+        bottomLeft: Radius.elliptical(6, 14),
+      ),
+    );
+    expect(
+      chalk.radiusButton,
+      const BorderRadius.only(
+        topLeft: Radius.elliptical(26, 10),
+        topRight: Radius.elliptical(9, 24),
+        bottomRight: Radius.elliptical(22, 9),
+        bottomLeft: Radius.elliptical(10, 26),
       ),
     );
   });
