@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Partida Arrecife claro</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap">
+<style>
+body{margin:0} a{color:#07363F} a:hover{color:#07363F} a.btn.acc,a.btn.acc:hover{color:#FFFFFF}
+.btn,.key,.chip{font-family:inherit;color:#07363F;background:#F2FFFD;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .12s ease-out,box-shadow .12s ease-out} .btn.acc{background:#0B6670;color:#FFFFFF} .key.hit{background:#FFD36B;color:#3F2A00} .key.miss{background:#A5E2DC;text-decoration:line-through;text-decoration-thickness:2px} .key[disabled]{cursor:default} button:focus-visible,a:focus-visible{outline:3px solid #0B6670;outline-offset:3px} .key{border-radius:50%;box-shadow:inset 0 0 0 1.5px #2F7F86,inset 6px 7px 0 -3px #ffffffcc} .chip{border-radius:24px;box-shadow:inset 0 0 0 1.5px #2F7F86} .btn{border-radius:30px;box-shadow:inset 0 0 0 1.5px #2F7F86} .btn.acc{box-shadow:none} .key.hit{box-shadow:inset 0 0 0 1.5px #8A6410} .key.miss{box-shadow:inset 0 0 0 1.5px #2F7F86} .key:active:not([disabled]),.btn:active,.chip:active{transform:scale(.92)} .pc{transition:opacity .4s ease-out,transform .7s cubic-bezier(.22,1,.36,1)} .off{opacity:0;transform:translateY(34px)} .hide{display:none} @media (prefers-reduced-motion: reduce){.pc,.dr,.key,.btn,.chip{transition:opacity .2s!important}.off{transform:none!important}.key:active,.btn:active,.chip:active{transform:none!important}}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; width: 390px; height: 844px; box-sizing: border-box; background: #C3F0EA; color: #07363F; font-family: 'Quicksand', 'Avenir Next',system-ui,sans-serif; font-weight: 700">
+<svg viewBox="0 0 390 844" width="390" height="844" aria-hidden="true" style="position: absolute; inset: 0; display: block"><linearGradient id="glightg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C3F0EA"/><stop offset="1" stop-color="#8EDDD8"/></linearGradient><rect width="390" height="844" fill="url(#glightg)"/><path d="M120 -10 L170 -10 L60 860 L-90 860Z" fill="#FFFFFF" opacity="0.22"/><path d="M230 -10 L266 -10 L156 860 L20 860Z" fill="#FFFFFF" opacity="0.22"/><path d="M350 -10 L420 -10 L310 860 L140 860Z" fill="#FFFFFF" opacity="0.22"/><path d="M8 850 C-14 700 34 650 8 560 C42 640 2 710 28 850Z" fill="#4FBDB2" opacity=".7"/><path d="M34 850 C12 780 60 730 34 640 C68 720 28 790 54 850Z" fill="#4FBDB2" opacity=".7"/><path d="M352 850 C330 730 378 680 352 590 C386 670 346 740 372 850Z" fill="#4FBDB2" opacity=".7"/><path d="M374 850 C352 660 400 610 374 520 C408 600 368 670 394 850Z" fill="#4FBDB2" opacity=".7"/><g transform="translate(42 330) scale(1 1)"><path d="M-16 0 Q0 -13 16 0 Q0 13 -16 0Z M-12 0 L-26 -9 L-22 0 L-26 9Z" fill="#F4A62A"/><circle cx="8" cy="-2" r="1.8" fill="#07363F"/></g><g transform="translate(352 262) scale(-0.8 0.8)"><path d="M-16 0 Q0 -13 16 0 Q0 13 -16 0Z M-12 0 L-26 -9 L-22 0 L-26 9Z" fill="#F2685C"/><circle cx="8" cy="-2" r="1.8" fill="#07363F"/></g><g transform="translate(330 292) scale(-0.55 0.55)"><path d="M-16 0 Q0 -13 16 0 Q0 13 -16 0Z M-12 0 L-26 -9 L-22 0 L-26 9Z" fill="#F2685C"/><circle cx="8" cy="-2" r="1.8" fill="#07363F"/></g><circle cx="30" cy="420" r="7" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".7"/><circle cx="44" cy="396" r="4" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".7"/><circle cx="362" cy="430" r="9" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".7"/><circle cx="348" cy="404" r="5" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".7"/><circle cx="24" cy="250" r="5" fill="none" stroke="#FFFFFF" stroke-width="2" opacity=".7"/></svg>
+<div style="position: relative; height: 844px; box-sizing: border-box; padding: 54px 12px 34px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<a class="chip" href="portada.html" style="height: 48px; padding: 0 14px 0 10px; font-size: 17px; font-weight: inherit; display: flex; align-items: center; gap: 4px; text-decoration: none; box-sizing: border-box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Volver</a>
+<p style="margin: 0; font-size: 17px">Pista: {{ cat }}</p>
+<button class="chip" aria-label="Sonido activado" style="width: 48px; height: 48px; padding: 0; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path d="M15.500 9.200a4 4 0 0 1 0 5.600M18.200 6.500a8 8 0 0 1 0 11"/></svg></button>
+</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 6px">
+<div aria-hidden="true" style="display: flex; gap: 5px"><sc-for list="{{ dots }}" as="d" hint-placeholder-count="12"><span style="width: 12px; height: 12px; box-sizing: border-box; border-radius: 50%; border: 2px solid #2F7F86; background: {{ d.bg }}"></span></sc-for></div>
+<p aria-live="polite" style="margin: 0; font-size: 17px; line-height: 1.3">{{ left }}</p>
+</div>
+<div style="flex: 1; min-height: 0"><svg viewBox="0 0 200 240" role="img" aria-label="{{ figLabel }}" style="display: block; width: 100%; height: 100%; overflow: visible"><g class="pc {{ p0 }}"><path d="M12 226 Q18 206 42 210 Q60 200 84 211 Q108 205 128 214 Q152 212 162 226 Z" fill="#D9A766"/><path d="M12 226 Q60 216 162 226 Z" fill="#A87838"/><ellipse cx="100" cy="215" rx="4" ry="2.4" fill="#FFB3A6" /><ellipse cx="74" cy="217" rx="3" ry="2" fill="#fff" opacity=".6"/></g><g class="pc {{ p1 }}"><path d="M52 212 C44 170 58 130 50 92 C46 66 54 46 52 28" fill="none" stroke="#B63E37" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M52 212 C44 170 58 130 50 92 C46 66 54 46 52 28" fill="none" stroke="#F2685C" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" /><path d="M50 150 Q34 142 32 122" fill="none" stroke="#B63E37" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M50 150 Q34 142 32 122" fill="none" stroke="#F2685C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><path d="M51 178 Q68 172 70 158" fill="none" stroke="#B63E37" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M51 178 Q68 172 70 158" fill="none" stroke="#F2685C" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="51" cy="196" rx="1.8" ry="1.8" fill="#FFB3A6" /><ellipse cx="49" cy="170" rx="1.8" ry="1.8" fill="#FFB3A6" /><ellipse cx="53" cy="130" rx="1.8" ry="1.8" fill="#FFB3A6" /><ellipse cx="51" cy="104" rx="1.8" ry="1.8" fill="#FFB3A6" /><ellipse cx="50" cy="70" rx="1.8" ry="1.8" fill="#FFB3A6" /><ellipse cx="33" cy="130" rx="1.8" ry="1.8" fill="#FFB3A6" /></g><g class="pc {{ p2 }}"><path d="M52 28 C80 20 108 34 142 26" fill="none" stroke="#B63E37" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M52 28 C80 20 108 34 142 26" fill="none" stroke="#F2685C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M74 26 Q72 14 80 8" fill="none" stroke="#B63E37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M74 26 Q72 14 80 8" fill="none" stroke="#F2685C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><path d="M112 28 Q118 18 114 10" fill="none" stroke="#B63E37" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M112 28 Q118 18 114 10" fill="none" stroke="#F2685C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="66" cy="26" rx="1.8" ry="1.8" fill="#FFB3A6" /><ellipse cx="90" cy="27" rx="1.8" ry="1.8" fill="#FFB3A6" /><ellipse cx="128" cy="28" rx="1.8" ry="1.8" fill="#FFB3A6" /></g><g class="pc {{ p3 }}"><path d="M52 74 Q74 62 88 32" fill="none" stroke="#B63E37" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M52 74 Q74 62 88 32" fill="none" stroke="#F2685C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="68" cy="62" rx="1.8" ry="1.8" fill="#FFB3A6" /><ellipse cx="80" cy="48" rx="1.8" ry="1.8" fill="#FFB3A6" /></g><g class="pc {{ p4 }}"><path d="M137 30 q6 5 0 10 q-6 5 0 10 q5 4 0 10" fill="none" stroke="#AD7710" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(1 1)"/><path d="M137 30 q6 5 0 10 q-6 5 0 10 q5 4 0 10" fill="none" stroke="#F4B93B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /></g><g class="pc {{ p5 }}"><ellipse cx="137.5" cy="88" rx="29" ry="28.5" fill="#AD7710" /><ellipse cx="136" cy="86" rx="28" ry="27.5" fill="#F4B93B" /><rect x="128" y="55" width="16" height="8" rx="3" fill="#AD7710"/><ellipse cx="110" cy="87" rx="4.5" ry="8" fill="#AD7710" /><ellipse cx="162" cy="87" rx="4.5" ry="8" fill="#AD7710" /><ellipse cx="136" cy="88" rx="20.5" ry="19.5" fill="#AD7710" /><ellipse cx="136" cy="88" rx="18" ry="17" fill="#E3FBFF" /><path d="M118 70 Q124 63 133 62" fill="none" stroke="#FFE6A1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /></g><g class="pc {{ p6 }}"><g class="{{ awake }}"><ellipse cx="129" cy="85" rx="3" ry="4" fill="#07363F" /><ellipse cx="144" cy="85" rx="3" ry="4" fill="#07363F" /><ellipse cx="130" cy="83.6" rx="1.1" ry="1.2" fill="#fff" /><ellipse cx="145" cy="83.6" rx="1.1" ry="1.2" fill="#fff" /></g><g class="{{ asleep }}"><path d="M125 85 Q129 89 133 85" fill="none" stroke="#07363F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><path d="M140 85 Q144 89 148 85" fill="none" stroke="#07363F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></g><path d="M131 94 Q136.500 99 142 94" fill="none" stroke="#07363F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="124" cy="93" rx="3.4" ry="2.2" fill="#FF9E8F" /><ellipse cx="149" cy="93" rx="3.4" ry="2.2" fill="#FF9E8F" /><path d="M147 74 Q152 78 153 84" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" /></g><g class="pc {{ p7 }}"><rect x="116.500" y="114.500" width="42" height="49" rx="17" fill="#0B4C5C"/><rect x="115" y="113" width="42" height="49" rx="17" fill="#17758A"/><path d="M121 127 Q121 119 128 118" fill="none" stroke="#56B7C6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><rect x="115" y="141" width="42" height="8" fill="#AD7710"/><rect x="129" y="139" width="14" height="12" rx="3" fill="#F4B93B"/></g><g class="pc {{ p8 }}"><path d="M119 124 Q104 128 97 146" fill="none" stroke="#0B4C5C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M119 124 Q104 128 97 146" fill="none" stroke="#17758A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="96" cy="150" rx="7" ry="7" fill="#F4B93B" /></g><g class="pc {{ p9 }}"><path d="M153 124 Q168 128 175 146" fill="none" stroke="#0B4C5C" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M153 124 Q168 128 175 146" fill="none" stroke="#17758A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /><ellipse cx="176" cy="150" rx="7" ry="7" fill="#F4B93B" /></g><g class="pc {{ p10 }}"><path d="M127 162 L122 190" fill="none" stroke="#0B4C5C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M127 162 L122 190" fill="none" stroke="#17758A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M116 189 L128 191 Q126 204 106 211 Q98 210 101 204 Z" fill="#F2685C"/></g><g class="pc {{ p11 }}"><path d="M145 162 L150 190" fill="none" stroke="#0B4C5C" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" transform="translate(1.5 1.5)"/><path d="M145 162 L150 190" fill="none" stroke="#17758A" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /><path d="M156 189 L144 191 Q146 204 166 211 Q174 210 171 204 Z" fill="#F2685C"/></g></svg></div>
+<div role="img" aria-label="{{ wordLabel }}" style="display: flex; justify-content: center; gap: 8px; height: 54px">
+<sc-for list="{{ slots }}" as="s" hint-placeholder-count="7"><span style="width: 38px; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; text-align: center; font-size: 32px; line-height: 1.2; font-weight: 700; color: {{ s.color }}"><span>{{ s.ch }}</span><span style="height: 4px; border-radius: 2px; background: #07363F"></span></span></sc-for>
+</div>
+<div style="height: 213px; padding-top: 6px; box-sizing: content-box">
+<sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 5px 4px">
+<sc-for list="{{ keys }}" as="k" hint-placeholder-count="27"><button class="key {{ k.cls }}" aria-label="{{ k.label }}" disabled="{{ k.used }}" onClick="{{ k.press }}" style="position: relative; width: 48px; height: 48px; padding: 0; font-size: 22px; font-weight: inherit">{{ k.l }}<sc-if value="{{ k.used }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="position: absolute; top: -4px; right: -4px; width: 18px; height: 18px; border-radius: 50%; background: #07363F; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#C3F0EA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ k.mark }}"/></svg></span></sc-if></button></sc-for>
+</div></sc-if>
+<sc-if value="{{ over }}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 16px; align-items: stretch; padding: 8px 12px 0; text-align: center">
+<h1 style="margin: 0; font-size: 34px; line-height: 1.1; font-weight: 700">{{ endTitle }}</h1>
+<p style="margin: 0; font-size: 17px; color: #1F545D">{{ endText }}</p>
+<button class="btn acc" onClick="{{ next }}" style="height: 60px; font-size: 22px; font-weight: inherit">Otra palabra</button>
+</div></sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+state = { w: 0, used: "EIAOSRU" };
+renderVals() {
+const words = [["BALLENA", "Animales"], ["PULPO", "Animales"], ["BARCO", "Transportes"]];
+const { w, used } = this.state;
+const [word, cat] = words[w % words.length];
+const missed = [...used].filter((l) => !word.includes(l)).length;
+const left = Math.max(0, 12 - missed);
+const won = [...word].every((l) => used.includes(l));
+const lost = left === 0;
+const over = won || lost;
+const out = {
+cat, over, playing: !over,
+left: left === 1 ? 'Te queda 1 fallo' : 'Te quedan ' + left + ' fallos',
+awake: lost ? 'hide' : '', asleep: lost ? '' : 'hide',
+figLabel: 'Dibujo del ahorcado: ' + missed + ' de 12 partes',
+wordLabel: 'Palabra de ' + word.length + ' letras: ' + [...word].map((l) => used.includes(l) || over ? l : 'hueco').join(', '),
+dots: Array.from({ length: 12 }, (_, i) => ({ bg: i < left ? '#E5543F' : 'transparent' })),
+slots: [...word].map((l) => ({ ch: used.includes(l) || over ? l : '\u00a0', color: over && !used.includes(l) ? '#1F545D' : '#07363F' })),
+keys: [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ'].map((l) => {
+const tried = used.includes(l), hit = word.includes(l);
+return { l, used: tried, cls: tried ? (hit ? 'hit' : 'miss') : '',
+label: l + (tried ? (hit ? ', acierto' : ', fallo') : ''),
+mark: hit ? 'M2 6.500l2.700 2.700L10 3.500' : 'M3 3l6 6M9 3l-6 6',
+press: () => this.setState((s) => s.used.includes(l) ? null : { used: s.used + l }) };
+}),
+endTitle: won ? '¡La has adivinado!' : '¡Casi!',
+endText: won ? 'Te sobraban ' + left + ' fallos' : 'La palabra era ' + word,
+next: () => this.setState({ w: w + 1, used: '' }),
+};
+for (let i = 0; i < 12; i++) out['p' + i] = i < missed ? 'on' : 'off';
+return out;
+}
+}
+</script>
+</body>
+</html>
