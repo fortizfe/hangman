@@ -5,4 +5,7 @@ enum PieceArrival {
 
   /// Fades in where it is.
   lightUp,
+
+  /// Is drawn where it is, stroke by stroke.
+  draw,
 }

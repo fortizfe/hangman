@@ -9,9 +9,10 @@ import 'piece_arrival.dart';
 import 'staged_hangman_painter.dart';
 
 /// The hangman drawing of the current theme with its screen-reader
-/// description. When the stage goes up (a miss), the new piece drops into place
-/// on a short spring; with reduced motion, or in a theme whose pieces light up,
-/// it fades in instead. Anything else (first build, a new word, the
+/// description. When the stage goes up (a miss), the new piece arrives as the
+/// theme says ([PieceArrival]): it drops into place on a short spring, fades in
+/// or is drawn stroke by stroke. With reduced motion it fades, or is just there
+/// if it would be drawn. Anything else (first build, a new word, the
 /// end-of-game face) shows at once. Input never waits for it.
 class HangmanDrawing extends StatefulWidget {
   const HangmanDrawing({
@@ -46,21 +47,36 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       if (widget.stage < oldWidget.stage) _settle.value = 1;
       return;
     }
-    if (_fades(context)) {
-      _settle
-        ..value = 0
-        ..animateTo(1, duration: MotionTokens.fade);
-    } else {
-      _settle.animateWith(SpringSimulation(MotionTokens.blockSnap, 0, 1, 0));
+    switch (_arrival(context)) {
+      case PieceArrival.drop:
+        _settle.animateWith(SpringSimulation(MotionTokens.blockSnap, 0, 1, 0));
+      case PieceArrival.lightUp:
+        _settle
+          ..value = 0
+          ..animateTo(1, duration: MotionTokens.fade);
+      case PieceArrival.draw:
+        _settle
+          ..value = 0
+          ..animateTo(
+            1,
+            duration: MotionTokens.draw,
+            curve: MotionTokens.drawCurve,
+          );
+      case null:
+        _settle.value = 1;
     }
   }
 
   HangmanArt _art(BuildContext context) =>
       HangmanArt.of(Theme.of(context), AppLocalizations.of(context));
 
-  bool _fades(BuildContext context) =>
-      MediaQuery.disableAnimationsOf(context) ||
-      _art(context).arrival == PieceArrival.lightUp;
+  /// How a new piece arrives here and now; null if it is just there. With
+  /// reduced motion nothing drops (it fades) and nothing is drawn.
+  PieceArrival? _arrival(BuildContext context) {
+    final arrival = _art(context).arrival;
+    if (!MediaQuery.disableAnimationsOf(context)) return arrival;
+    return arrival == PieceArrival.draw ? null : PieceArrival.lightUp;
+  }
 
   @override
   void dispose() {
@@ -70,7 +86,7 @@ class _HangmanDrawingState extends State<HangmanDrawing>
 
   @override
   Widget build(BuildContext context) {
-    final fades = _fades(context);
+    final arrival = _arrival(context);
     final art = _art(context);
     return Semantics(
       label: widget.semanticLabel ?? art.description,
@@ -83,13 +99,24 @@ class _HangmanDrawingState extends State<HangmanDrawing>
           animation: _settle,
           builder: (context, _) {
             final t = _settle.value;
-            final drop = fades
-                ? 0.0
-                : (1 - t) * StagedHangmanPainter.dropDistance;
-            final opacity = fades ? t.clamp(0.0, 1.0) : 1.0;
+            final drop = arrival == PieceArrival.drop
+                ? (1 - t) * StagedHangmanPainter.dropDistance
+                : 0.0;
+            final opacity = arrival == PieceArrival.lightUp
+                ? t.clamp(0.0, 1.0)
+                : 1.0;
+            final drawn = arrival == PieceArrival.draw
+                ? t.clamp(0.0, 1.0)
+                : 1.0;
             return CustomPaint(
               size: Size.infinite,
-              painter: art.painter(widget.stage, widget.mood, drop, opacity),
+              painter: art.painter(
+                widget.stage,
+                widget.mood,
+                drop,
+                opacity,
+                drawn,
+              ),
             );
           },
         ),
