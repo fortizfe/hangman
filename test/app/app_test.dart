@@ -18,6 +18,7 @@ import 'package:hangman/ui/one_player/widgets/difficulty_screen.dart';
 import 'package:hangman/ui/one_player/widgets/game_screen.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_screen.dart';
 import 'package:hangman/ui/two_players/widgets/two_player_setup_screen.dart';
+import 'package:hangman/ui/core/widgets/theme_style_dropdown.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../fakes/fake_word_repository.dart';
@@ -134,7 +135,9 @@ void main() {
 
       await tester.tap(find.byType(ThemeButton));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Cristal'));
+      await tester.tap(find.byType(ThemeStyleDropdown));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cristal').hitTestable());
       await tester.pumpAndSettle();
       await tester.tap(find.text('Listo'));
       await tester.pumpAndSettle();
@@ -162,7 +165,9 @@ void main() {
 
       await tester.tap(find.byType(ThemeButton));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Constelación'));
+      await tester.tap(find.byType(ThemeStyleDropdown));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Constelación').hitTestable());
       await tester.pumpAndSettle();
       await tester.tap(find.text('Listo'));
       await tester.pumpAndSettle();
@@ -197,7 +202,9 @@ void main() {
         expect(onThemeButton(), isTrue);
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
         await tester.pumpAndSettle();
-        await tester.tap(find.text(to));
+        await tester.tap(find.byType(ThemeStyleDropdown));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(to).hitTestable());
         await tester.pumpAndSettle();
         await tester.sendKeyEvent(LogicalKeyboardKey.escape);
         await tester.pumpAndSettle();
