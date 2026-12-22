@@ -205,4 +205,15 @@ void main() {
     expect(AppShape.blocks.lerp(dry, 1).pressDuration, Duration.zero);
     expect(AppShape.blocks.lerp(dry, 0).stepped, isFalse);
   });
+
+  test('a press keeps the proportions unless the shape widens it', () {
+    expect(AppShape.glass.pressedScaleX, AppShape.glass.pressedScale);
+
+    final squash = AppShape.blocks.copyWith(
+      pressedScale: 0.8,
+      pressedScaleX: 1.2,
+    );
+    expect((squash.pressedScaleX, squash.copyWith().pressedScaleX), (1.2, 1.2));
+    expect(AppShape.blocks.lerp(squash, 0.5).pressedScaleX, closeTo(1.1, 1e-9));
+  });
 }

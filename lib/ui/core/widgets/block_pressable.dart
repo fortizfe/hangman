@@ -84,7 +84,7 @@ class _BlockPressableState extends State<BlockPressable> {
                 ? (Matrix4.rotationZ(shape.pressedTilt)
                     ..multiply(
                       Matrix4.diagonal3Values(
-                        shape.pressedScale,
+                        shape.pressedScaleX,
                         shape.pressedScale,
                         1,
                       ),

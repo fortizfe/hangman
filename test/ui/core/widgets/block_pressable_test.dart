@@ -329,4 +329,25 @@ void main() {
     expect(childTop(tester) - rest, AppSpacing.blockDepth);
     await gesture.up();
   });
+
+  testWidgets('a squashing shape makes the pressed piece wider and lower', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      block(
+        theme: themeWith(
+          AppShape.blocks.copyWith(pressedScale: 0.8, pressedScaleX: 1.2),
+        ),
+      ),
+    );
+    final rest = tester.getRect(find.byKey(childKey));
+
+    final gesture = await tester.startGesture(rest.center);
+    await tester.pumpAndSettle();
+    final pressed = tester.getRect(find.byKey(childKey));
+
+    expect(pressed.width, closeTo(rest.width * 1.2, 0.01));
+    expect(pressed.height, closeTo(rest.height * 0.8, 0.01));
+    await gesture.up();
+  });
 }
