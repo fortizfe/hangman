@@ -16,6 +16,7 @@ class AppShape extends ThemeExtension<AppShape> {
     required this.buttonDepth,
     required this.radiusControl,
     required this.radiusButton,
+    this.pressedScale = 1,
   });
 
   /// Bloques: chunky toy blocks (the measures of [AppSpacing]).
@@ -55,6 +56,10 @@ class AppShape extends ThemeExtension<AppShape> {
   /// Corners of the big buttons and dialogs.
   final double radiusButton;
 
+  /// Size of a pressed piece, from its centre: 1 keeps it, below 1 shrinks it
+  /// (for shapes whose pieces have no shadow to sink onto).
+  final double pressedScale;
+
   @override
   AppShape copyWith({
     double? outlineWidth,
@@ -62,6 +67,7 @@ class AppShape extends ThemeExtension<AppShape> {
     double? buttonDepth,
     double? radiusControl,
     double? radiusButton,
+    double? pressedScale,
   }) {
     return AppShape(
       outlineWidth: outlineWidth ?? this.outlineWidth,
@@ -69,6 +75,7 @@ class AppShape extends ThemeExtension<AppShape> {
       buttonDepth: buttonDepth ?? this.buttonDepth,
       radiusControl: radiusControl ?? this.radiusControl,
       radiusButton: radiusButton ?? this.radiusButton,
+      pressedScale: pressedScale ?? this.pressedScale,
     );
   }
 
@@ -81,6 +88,7 @@ class AppShape extends ThemeExtension<AppShape> {
       buttonDepth: lerpDouble(buttonDepth, other.buttonDepth, t)!,
       radiusControl: lerpDouble(radiusControl, other.radiusControl, t)!,
       radiusButton: lerpDouble(radiusButton, other.radiusButton, t)!,
+      pressedScale: lerpDouble(pressedScale, other.pressedScale, t)!,
     );
   }
 }

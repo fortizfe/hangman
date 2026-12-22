@@ -13,8 +13,9 @@ import '../../../helpers/test_app.dart';
 void main() {
   const childKey = ValueKey('block-child');
 
-  Widget block({bool reduceMotion = false}) {
+  Widget block({bool reduceMotion = false, ThemeData? theme}) {
     final app = testApp(
+      theme: theme,
       Center(
         child: BlockPressable(
           borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
@@ -198,6 +199,43 @@ void main() {
           .opacity,
       MotionTokens.pressedOpacity,
     );
+  });
+
+  testWidgets('a shape with a pressed scale shrinks the piece in place', (
+    tester,
+  ) async {
+    final shrinking = AppShape.blocks.copyWith(
+      pieceDepth: 0,
+      pressedScale: 0.95,
+    );
+    await tester.pumpWidget(block(theme: themeWith(shrinking)));
+    final resting = tester.getRect(find.byKey(childKey));
+
+    final gesture = await tester.startGesture(resting.center);
+    await tester.pumpAndSettle();
+    final pressed = tester.getRect(find.byKey(childKey));
+    expect(pressed.width, closeTo(resting.width * 0.95, 0.01));
+    expect(pressed.center.dx, closeTo(resting.center.dx, 0.01));
+    expect(pressed.center.dy, closeTo(resting.center.dy, 0.01));
+
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(tester.getRect(find.byKey(childKey)), resting);
+  });
+
+  testWidgets('with reduced motion a shrinking piece dims and keeps its size', (
+    tester,
+  ) async {
+    final shrinking = AppShape.blocks.copyWith(pressedScale: 0.95);
+    await tester.pumpWidget(
+      block(reduceMotion: true, theme: themeWith(shrinking)),
+    );
+    final resting = tester.getRect(find.byKey(childKey));
+
+    await tester.startGesture(resting.center);
+    await tester.pumpAndSettle();
+
+    expect(tester.getRect(find.byKey(childKey)), resting);
   });
 
   testWidgets('shows a focus ring around the block only for keyboard focus', (
