@@ -24,9 +24,6 @@ const _otherStyle = AppThemeStyle(
 
 String _otherLabel(AppLocalizations l10n) => 'Otro tema';
 
-String _longLabel(AppLocalizations l10n) =>
-    l10n.localeName == 'es' ? 'Constelación' : 'Constellation';
-
 void main() {
   final opener = FocusNode();
 
@@ -176,6 +173,7 @@ void main() {
       AppPalette.dark,
       AppPalette.paperDark,
       AppPalette.glassDark,
+      AppPalette.constellationDark,
     ].indexed) {
       final sample = Theme.of(samples[i]).extension<AppPalette>()!;
       expect(sample.ink, palette.ink);
@@ -340,24 +338,14 @@ void main() {
   });
 
   group('layout', () {
-    // The panel must fit with four themes, one of them with a long name.
-    const fourth = AppThemeStyle(
-      label: _longLabel,
-      light: AppTheme.glassLight,
-      dark: AppTheme.glassDark,
-    );
-    const styles = [
-      AppThemeStyle.blocks,
-      AppThemeStyle.paper,
-      AppThemeStyle.glass,
-      fourth,
-    ];
     for (final (name, size, padding) in supportedDevices) {
-      testWidgets('$name: four themes fit whichever is picked', (tester) async {
+      testWidgets('$name: the four themes fit whichever is picked', (
+        tester,
+      ) async {
         setPhone(tester, size, padding);
         for (final language in ['es', 'en']) {
-          for (final style in styles) {
-            final vm = ThemeViewModel(styles: styles)..selectStyle(style);
+          for (final style in AppThemeStyle.all) {
+            final vm = ThemeViewModel()..selectStyle(style);
             await tester.pumpWidget(const SizedBox());
             await open(
               tester,
@@ -403,17 +391,17 @@ void main() {
       expectNoScroll(tester);
     });
 
-    testWidgets('a phone in landscape puts each title beside its options', (
+    testWidgets('a phone in landscape puts a title beside options that fit', (
       tester,
     ) async {
       setWindowSize(tester, const Size(640, 320));
       await open(tester);
 
+      // Four styles do not fit beside their title, which goes above them.
       expect(
-        tester.getCenter(find.text('Estilo')).dy,
-        closeTo(
-          tester.getCenter(find.byType(BlockChoice<AppThemeStyle>)).dy,
-          1,
+        tester.getBottomLeft(find.text('Estilo')).dy,
+        lessThanOrEqualTo(
+          tester.getTopLeft(find.byType(BlockChoice<AppThemeStyle>)).dy,
         ),
       );
       expect(
