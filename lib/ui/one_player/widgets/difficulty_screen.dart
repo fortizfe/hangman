@@ -7,6 +7,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/block_button.dart';
+import '../../core/widgets/screen_scaffold.dart';
 
 /// Lets the child pick easy, medium or hard, each with its rules: three
 /// blocks stacked, or side by side in a wide, short window (a phone in
@@ -108,7 +109,7 @@ class DifficultyScreen extends StatelessWidget {
     );
 
     // The bar stays at the top; the title and blocks centre in the rest.
-    return Scaffold(
+    return ScreenScaffold(
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.all(sideBySide ? AppSpacing.s : AppSpacing.l),

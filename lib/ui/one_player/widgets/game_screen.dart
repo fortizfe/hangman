@@ -9,6 +9,7 @@ import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/hangman_round_view.dart';
 import '../../core/widgets/sound_scope.dart';
+import '../../core/widgets/screen_scaffold.dart';
 import '../view_models/game_status.dart';
 import '../view_models/game_view_model.dart';
 import 'game_over_panel.dart';
@@ -77,7 +78,7 @@ class _GameScreenState extends State<GameScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Scaffold(
+    return ScreenScaffold(
       body: ListenableBuilder(
         listenable: _viewModel!,
         builder: (context, _) {

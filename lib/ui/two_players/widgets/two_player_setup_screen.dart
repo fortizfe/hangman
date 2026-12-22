@@ -9,6 +9,7 @@ import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/block_button.dart';
 import '../../core/widgets/block_choice.dart';
 import '../../core/widgets/window_height.dart';
+import '../../core/widgets/screen_scaffold.dart';
 import 'centered_phase.dart';
 
 /// Optional names and the points to win, before a two-player game.
@@ -103,7 +104,7 @@ class _TwoPlayerSetupScreenState extends State<TwoPlayerSetupScreen> {
       onPressed: _start,
     );
 
-    return Scaffold(
+    return ScreenScaffold(
       body: CenteredPhase(
         maxWidth: wide
             ? AppSpacing.maxContentWidth

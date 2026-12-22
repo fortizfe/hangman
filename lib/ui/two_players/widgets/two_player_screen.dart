@@ -9,6 +9,7 @@ import '../../core/theme/motion_tokens.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
 import '../../core/widgets/hangman_round_view.dart';
+import '../../core/widgets/screen_scaffold.dart';
 import '../view_models/two_player_phase.dart';
 import '../view_models/two_player_view_model.dart';
 import 'exit_match_dialog.dart';
@@ -72,7 +73,7 @@ class _TwoPlayerScreenState extends State<TwoPlayerScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ScreenScaffold(
       body: ListenableBuilder(
         listenable: _viewModel,
         builder: (context, _) => AnimatedSwitcher(
