@@ -25,7 +25,7 @@ class ThemeStyleDropdown extends StatelessWidget {
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
     final shape = AppShape.of(context);
-    final radius = BorderRadius.circular(shape.radiusControl);
+    final radius = shape.radiusControl;
     final styles = viewModel.styles;
 
     Widget row(AppThemeStyle style, {required bool marked}) => ConstrainedBox(

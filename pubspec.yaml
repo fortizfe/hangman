@@ -47,3 +47,6 @@ flutter:
     - family: Lexend
       fonts:
         - asset: assets/fonts/Lexend-Variable.ttf
+    - family: Playpen Sans
+      fonts:
+        - asset: assets/fonts/PlaypenSans-Variable.ttf

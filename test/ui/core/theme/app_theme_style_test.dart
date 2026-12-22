@@ -5,13 +5,22 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 
 void main() {
-  test('the styles to pick from, Constelación the fourth', () {
+  test('the styles to pick from, Pizarra the fifth', () {
     expect(AppThemeStyle.all, [
       AppThemeStyle.blocks,
       AppThemeStyle.paper,
       AppThemeStyle.glass,
       AppThemeStyle.constellation,
+      AppThemeStyle.chalk,
     ]);
+  });
+
+  test('Pizarra builds its themes and is named in both languages', () {
+    const style = AppThemeStyle.chalk;
+    expect(style.light().extension<AppPalette>(), AppPalette.chalkLight);
+    expect(style.dark().extension<AppPalette>(), AppPalette.chalkDark);
+    expect(style.label(AppLocalizationsEs()), 'Pizarra');
+    expect(style.label(AppLocalizationsEn()), 'Chalkboard');
   });
 
   test('Constelación builds its themes and is named in both languages', () {

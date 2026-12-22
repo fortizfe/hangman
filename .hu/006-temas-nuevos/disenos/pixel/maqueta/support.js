@@ -1,0 +1,9 @@
+class DCLogic{props={};state={};setState(u){const n=typeof u=='function'?u(this.state):u;if(n){this.state={...this.state,...n};draw()}}}
+let inst,tpl,root;const get=(p,s)=>{p=p.trim();if(p=='true')return true;if(p=='false')return false;return p.split('.').reduce((o,k)=>o?.[k],s)};
+const sub=(t,s)=>t.replace(/\{\{(.+?)\}\}/g,(_,p)=>{const v=get(p,s);if(v===undefined)console.error('HOLE',p);return v});
+function walk(n,s){if(n.nodeType==3)return document.createTextNode(sub(n.data,s));if(n.nodeType!=1)return null;const t=n.localName;const kids=(f,s2)=>{for(const c of n.childNodes){const r=walk(c,s2);r&&f.append(r)}return f};
+if(t=='sc-if')return get(n.getAttribute('value').slice(2,-2),s)?kids(document.createDocumentFragment(),s):null;
+if(t=='sc-for'){const f=document.createDocumentFragment();for(const it of get(n.getAttribute('list').slice(2,-2),s))kids(f,{...s,[n.getAttribute('as')]:it});return f}
+const e=n.cloneNode(false);for(const a of [...n.attributes]){const m=a.value.match(/^\{\{([^}]+)\}\}$/);if(a.name=='onclick'){e.removeAttribute(a.name);e.onclick=get(m[1],s)}else if(a.name=='disabled'){e.disabled=!!get(m[1],s)}else e.setAttribute(a.name,sub(a.value,s))}return kids(e,s)}
+function draw(){const f=document.createDocumentFragment();const v=inst.renderVals();for(const c of tpl.childNodes){const r=walk(c,v);r&&f.append(r)}root.replaceChildren(f)}
+addEventListener('DOMContentLoaded',()=>{const x=document.querySelector('x-dc');const h=x.querySelector('helmet');document.head.append(...h.childNodes);h.remove();tpl=x.cloneNode(true);root=x;const C=new Function('DCLogic',document.querySelector('[data-dc-script]').textContent+';return Component')(DCLogic);inst=new C;draw();window.play=k=>{for(const c of k)[...document.querySelectorAll('.key')].find(b=>b.textContent.trim()==c)?.click()};if(location.hash)play(decodeURI(location.hash.slice(1)))});

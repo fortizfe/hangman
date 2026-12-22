@@ -13,6 +13,7 @@ import 'package:hangman/ui/core/theme/motion_tokens.dart';
 import 'package:hangman/ui/core/widgets/hangman_mood.dart';
 import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/core/widgets/block_hangman_painter.dart';
+import 'package:hangman/ui/core/widgets/chalk_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/staged_hangman_painter.dart';
 
 import 'dart:ui' as ui;
@@ -232,6 +233,72 @@ void main() {
           testApp(
             const HangmanDrawing(),
             theme: AppTheme.constellationLight(),
+            locale: Locale(language),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.bySemanticsLabel(description), findsOneWidget);
+      }
+      handle.dispose();
+    });
+  });
+
+  group('with the Pizarra theme', () {
+    Widget drawing(int stage, {bool reduceMotion = false}) {
+      final app = testApp(
+        HangmanDrawing(stage: stage),
+        theme: AppTheme.chalkLight(),
+      );
+      return reduceMotion
+          ? MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: app,
+            )
+          : app;
+    }
+
+    ChalkHangmanPainter painter(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<ChalkHangmanPainter>()
+        .single;
+
+    testWidgets('a miss draws the new piece where it is', (tester) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump();
+      expect(painter(tester).newPieceDrawn, lessThan(0.1));
+
+      await tester.pump(MotionTokens.draw ~/ 2);
+      expect(painter(tester).newPieceDrawn, inExclusiveRange(0.2, 0.9));
+      expect(painter(tester).newPieceDrop, 0);
+      expect(painter(tester).newPieceOpacity, 1);
+
+      await tester.pumpAndSettle();
+      expect(painter(tester).newPieceDrawn, 1);
+    });
+
+    testWidgets('with reduced motion the piece is there at once', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3, reduceMotion: true));
+      await tester.pumpWidget(drawing(4, reduceMotion: true));
+      await tester.pump();
+
+      expect(painter(tester).newPieceDrawn, 1);
+      expect(painter(tester).newPieceOpacity, 1);
+    });
+
+    testWidgets('describes the child, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      for (final (language, description) in [
+        ('es', 'Un niño sonriente dibujado a mano, junto a una horca a trazos'),
+        ('en', 'A smiling hand-drawn child, next to a sketched gallows'),
+      ]) {
+        await tester.pumpWidget(
+          testApp(
+            const HangmanDrawing(),
+            theme: AppTheme.chalkLight(),
             locale: Locale(language),
           ),
         );

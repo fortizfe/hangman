@@ -238,6 +238,35 @@ void main() {
     expect(tester.getRect(find.byKey(childKey)), resting);
   });
 
+  testWidgets('a shape with a tilt turns the pressed piece', (tester) async {
+    final tilting = AppShape.blocks.copyWith(pieceDepth: 0, pressedTilt: -0.1);
+    await tester.pumpWidget(block(theme: themeWith(tilting)));
+    final child = find.byKey(childKey);
+
+    final gesture = await tester.startGesture(tester.getCenter(child));
+    await tester.pumpAndSettle();
+    expect(tester.getTopRight(child).dy, lessThan(tester.getTopLeft(child).dy));
+
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(tester.getTopRight(child).dy, tester.getTopLeft(child).dy);
+  });
+
+  testWidgets('with reduced motion a tilting piece stays straight', (
+    tester,
+  ) async {
+    final tilting = AppShape.blocks.copyWith(pressedTilt: -0.1);
+    await tester.pumpWidget(
+      block(reduceMotion: true, theme: themeWith(tilting)),
+    );
+    final child = find.byKey(childKey);
+
+    await tester.startGesture(tester.getCenter(child));
+    await tester.pumpAndSettle();
+
+    expect(tester.getTopRight(child).dy, tester.getTopLeft(child).dy);
+  });
+
   testWidgets('shows a focus ring around the block only for keyboard focus', (
     tester,
   ) async {

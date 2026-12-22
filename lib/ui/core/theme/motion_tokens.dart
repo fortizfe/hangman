@@ -18,6 +18,10 @@ abstract final class MotionTokens {
         bounce: 0.3,
       );
 
+  /// A new hand-drawn piece being drawn after a miss.
+  static const Duration draw = Duration(milliseconds: 500);
+  static const Curve drawCurve = Curves.fastOutSlowIn;
+
   /// One-off celebration (winner confetti).
   static const Duration celebration = Duration(milliseconds: 1500);
   static const Curve celebrationCurve = Curves.easeOut;

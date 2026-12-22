@@ -40,6 +40,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A smiling character made of stars, next to a gallows drawn as a constellation';
 
   @override
+  String get hangmanIllustrationChalk =>
+      'A smiling hand-drawn child, next to a sketched gallows';
+
+  @override
   String get hangmanIllustrationGlass =>
       'A smiling character with a blue body, next to a gallows drawn with rounded lines';
 
@@ -312,6 +316,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeConstellation => 'Constellation';
+
+  @override
+  String get themeChalk => 'Chalkboard';
 
   @override
   String get themeGlass => 'Glass';

@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/chalk_drawing_palette.dart';
+import 'package:hangman/ui/core/widgets/chalkboard_painter.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:hangman/ui/core/widgets/screen_scaffold.dart';
 import 'package:hangman/ui/core/widgets/sky_painter.dart';
@@ -30,6 +32,31 @@ void main() {
     (w) => w is CustomPaint && w.painter is StarsPainter,
   );
 
+  Finder chalkboard() => find.byWidgetPredicate(
+    (w) => w is CustomPaint && w.painter is ChalkboardPainter,
+  );
+
+  testWidgets('Pizarra: the notebook or board behind the screen', (
+    tester,
+  ) async {
+    for (final (theme, palette) in [
+      (AppTheme.chalkLight(), ChalkDrawingPalette.light),
+      (AppTheme.chalkDark(), ChalkDrawingPalette.dark),
+    ]) {
+      await tester.pumpWidget(screen(theme));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<CustomPaint>(chalkboard()).painter,
+        isA<ChalkboardPainter>().having((p) => p.palette, 'palette', palette),
+      );
+      expect(
+        tester.widget<Scaffold>(own(Scaffold)).backgroundColor,
+        Colors.transparent,
+      );
+    }
+  });
+
   for (final (name, theme) in [
     ('Bloques', AppTheme.light()),
     ('Papel', AppTheme.paperDark()),
@@ -40,6 +67,7 @@ void main() {
       expect(own(Scaffold), findsOneWidget);
       expect(sky(), findsNothing);
       expect(stars(), findsNothing);
+      expect(chalkboard(), findsNothing);
       expect(
         tester.widget<ColoredBox>(own(ColoredBox).first).color,
         theme.scaffoldBackgroundColor,

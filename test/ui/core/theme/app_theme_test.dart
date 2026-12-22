@@ -3,6 +3,7 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/chalk_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/constellation_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/paper_drawing_palette.dart';
@@ -269,5 +270,50 @@ void main() {
         },
       );
     }
+  });
+
+  group('Pizarra', () {
+    for (final (name, theme, palette, drawing) in [
+      (
+        'light',
+        AppTheme.chalkLight(),
+        AppPalette.chalkLight,
+        ChalkDrawingPalette.light,
+      ),
+      (
+        'dark',
+        AppTheme.chalkDark(),
+        AppPalette.chalkDark,
+        ChalkDrawingPalette.dark,
+      ),
+    ]) {
+      test('$name: palette, shape, drawing colours and Playpen Sans', () {
+        expect(theme.extension<AppPalette>(), palette);
+        expect(theme.extension<AppShape>(), AppShape.chalk);
+        expect(theme.extension<ChalkDrawingPalette>(), drawing);
+        expect(theme.scaffoldBackgroundColor, palette.background);
+        expect(theme.textTheme.bodyLarge!.fontFamily, 'Playpen Sans');
+        expect(theme.textTheme.bodyLarge!.fontWeight, FontWeight.w600);
+        expect(theme.textTheme.displayMedium!.fontWeight, FontWeight.w800);
+      });
+    }
+
+    // OutlineInputBorder only paints circular corners.
+    test('text field corners are round, and still uneven', () {
+      final border =
+          AppTheme.chalkLight().inputDecorationTheme.enabledBorder!
+              as OutlineInputBorder;
+      final corners = border.borderRadius;
+
+      for (final corner in [
+        corners.topLeft,
+        corners.topRight,
+        corners.bottomLeft,
+        corners.bottomRight,
+      ]) {
+        expect(corner.x, corner.y);
+      }
+      expect(corners.topLeft, isNot(corners.bottomRight));
+    });
   });
 }

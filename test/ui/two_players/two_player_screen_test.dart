@@ -942,7 +942,7 @@ void main() {
       for (final (themeName, theme) in [...allThemes]) {
         testWidgets('${device.$1} $themeName: hand-off and dialog meet the '
             'a11y guidelines', (tester) async {
-          await open(tester, device, theme: theme);
+          await open(tester, device, theme: withoutSquares(theme));
           await write(tester, 'osos');
           await expectAccessibleScreen(tester);
 

@@ -48,7 +48,7 @@ class BlockButton extends StatelessWidget {
       null => (palette.surface, palette.ink),
     };
     return BlockPressable(
-      borderRadius: BorderRadius.circular(shape.radiusButton),
+      borderRadius: shape.radiusButton,
       depth: shape.buttonDepth,
       child: FilledButton.icon(
         onPressed: onPressed,

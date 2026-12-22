@@ -3,18 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import 'app_palette.dart';
 import 'app_shape.dart';
 import 'app_spacing.dart';
+import 'chalk_drawing_palette.dart';
 import 'constellation_drawing_palette.dart';
 import 'glass_drawing_palette.dart';
 import 'paper_drawing_palette.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
 /// of Papel (Baloo 2, thin cut-paper pieces), of Cristal (Nunito,
-/// translucent pieces) and of Constelación (Lexend, a starry sky).
+/// translucent pieces), of Constelación (Lexend, a starry sky) and of Pizarra
+/// (Playpen Sans, hand-drawn pieces).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const paperFontFamily = 'Baloo 2';
   static const glassFontFamily = 'Nunito';
   static const constellationFontFamily = 'Lexend';
+  static const chalkFontFamily = 'Playpen Sans';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -88,6 +91,29 @@ abstract final class AppTheme {
     drawing: ConstellationDrawingPalette.dark,
   );
 
+  static ThemeData chalkLight() => _build(
+    AppPalette.chalkLight,
+    Brightness.light,
+    shape: AppShape.chalk,
+    family: chalkFontFamily,
+    titleWeight: FontWeight.w800,
+    bodyWeight: _chalkBodyWeight,
+    drawing: ChalkDrawingPalette.light,
+  );
+
+  static ThemeData chalkDark() => _build(
+    AppPalette.chalkDark,
+    Brightness.dark,
+    shape: AppShape.chalk,
+    family: chalkFontFamily,
+    titleWeight: FontWeight.w800,
+    bodyWeight: _chalkBodyWeight,
+    drawing: ChalkDrawingPalette.dark,
+  );
+
+  /// Handwriting is thin: body text takes a heavier weight.
+  static const _chalkBodyWeight = FontWeight.w600;
+
   /// Nunito is thin: at regular weight a small label washes out.
   static const _glassBodyWeight = FontWeight.w600;
 
@@ -124,12 +150,24 @@ abstract final class AppTheme {
     ),
   );
 
+  /// [OutlineInputBorder] only paints circular corners: each one takes the
+  /// mean of its two radii.
+  static BorderRadius _circular(BorderRadius r) {
+    Radius round(Radius corner) => Radius.circular((corner.x + corner.y) / 2);
+    return BorderRadius.only(
+      topLeft: round(r.topLeft),
+      topRight: round(r.topRight),
+      bottomLeft: round(r.bottomLeft),
+      bottomRight: round(r.bottomRight),
+    );
+  }
+
   static OutlineInputBorder _inputBorder(
     Color color,
     AppShape shape,
     double width,
   ) => OutlineInputBorder(
-    borderRadius: BorderRadius.circular(shape.radiusControl),
+    borderRadius: _circular(shape.radiusControl),
     borderSide: BorderSide(color: color, width: width),
   );
 
@@ -197,9 +235,7 @@ abstract final class AppTheme {
           textStyle: WidgetStatePropertyAll(textTheme.titleLarge),
           elevation: const WidgetStatePropertyAll(0),
           shape: WidgetStatePropertyAll(
-            RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(shape.radiusButton),
-            ),
+            RoundedRectangleBorder(borderRadius: shape.radiusButton),
           ),
           side: controlSide(p, shape),
         ),

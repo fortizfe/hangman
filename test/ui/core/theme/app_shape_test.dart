@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
@@ -11,16 +13,22 @@ void main() {
     expect(AppShape.blocks.outlineWidth, AppSpacing.outlineWidth);
     expect(AppShape.blocks.pieceDepth, AppSpacing.blockDepth);
     expect(AppShape.blocks.buttonDepth, AppSpacing.blockDepth);
-    expect(AppShape.blocks.radiusControl, AppSpacing.radiusControl);
-    expect(AppShape.blocks.radiusButton, AppSpacing.radiusButton);
+    expect(
+      AppShape.blocks.radiusControl,
+      BorderRadius.circular(AppSpacing.radiusControl),
+    );
+    expect(
+      AppShape.blocks.radiusButton,
+      BorderRadius.circular(AppSpacing.radiusButton),
+    );
   });
 
   test('Papel: 2 px outline, shadows of 3 and 5, radii 12 and 20', () {
     expect(AppShape.paper.outlineWidth, 2);
     expect(AppShape.paper.pieceDepth, 3);
     expect(AppShape.paper.buttonDepth, 5);
-    expect(AppShape.paper.radiusControl, 12);
-    expect(AppShape.paper.radiusButton, 20);
+    expect(AppShape.paper.radiusControl, BorderRadius.circular(12));
+    expect(AppShape.paper.radiusButton, BorderRadius.circular(20));
   });
 
   test('Bloques and Papel pieces sink without shrinking', () {
@@ -39,8 +47,11 @@ void main() {
     expect(AppShape.glass.outlineWidth, 1.5);
     expect(AppShape.glass.pieceDepth, 0);
     expect(AppShape.glass.buttonDepth, 0);
-    expect(AppShape.glass.radiusControl, 14);
-    expect(AppShape.glass.radiusButton, AppSpacing.buttonHeight / 2);
+    expect(AppShape.glass.radiusControl, BorderRadius.circular(14));
+    expect(
+      AppShape.glass.radiusButton,
+      BorderRadius.circular(AppSpacing.buttonHeight / 2),
+    );
     expect(AppShape.glass.pressedScale, 0.95);
   });
 
@@ -63,6 +74,21 @@ void main() {
     expect(middle.outlineWidth, 2.5);
     expect(middle.buttonDepth, 5.5);
     expect(AppShape.blocks.lerp(null, 0.5), AppShape.blocks);
+  });
+
+  test('only a shape that says so tilts a pressed piece', () {
+    expect(AppShape.blocks.pressedTilt, 0);
+    final tilted = AppShape.blocks.copyWith(pressedTilt: -0.2);
+    expect(tilted.pressedTilt, -0.2);
+    expect(AppShape.blocks.lerp(tilted, 0.5).pressedTilt, -0.1);
+  });
+
+  test('corners may differ and lerp one by one', () {
+    const uneven = BorderRadius.only(topLeft: Radius.elliptical(20, 8));
+    final shape = AppShape.blocks.copyWith(radiusControl: uneven);
+
+    expect(shape.radiusControl, uneven);
+    expect(AppShape.blocks.lerp(shape, 1).radiusControl, uneven);
   });
 
   testWidgets('of(context) reads the shape of the theme', (tester) async {
@@ -91,7 +117,43 @@ void main() {
         AppShape.constellation.radiusButton,
         AppShape.constellation.pressedScale,
       ),
-      (1.5, 0.0, 0.0, 12.0, AppSpacing.buttonHeight / 2, 0.95),
+      (
+        1.5,
+        0.0,
+        0.0,
+        BorderRadius.circular(12),
+        BorderRadius.circular(AppSpacing.buttonHeight / 2),
+        0.95,
+      ),
+    );
+  });
+
+  test('Pizarra: uneven hand-drawn corners, no shadow, a tilting press', () {
+    const chalk = AppShape.chalk;
+
+    expect(
+      (chalk.outlineWidth, chalk.pieceDepth, chalk.buttonDepth),
+      (2.0, 0.0, 0.0),
+    );
+    expect(chalk.pressedScale, 0.95);
+    expect(chalk.pressedTilt, closeTo(-2 * math.pi / 180, 1e-9));
+    expect(
+      chalk.radiusControl,
+      const BorderRadius.only(
+        topLeft: Radius.elliptical(14, 6),
+        topRight: Radius.elliptical(5, 13),
+        bottomRight: Radius.elliptical(12, 5),
+        bottomLeft: Radius.elliptical(6, 14),
+      ),
+    );
+    expect(
+      chalk.radiusButton,
+      const BorderRadius.only(
+        topLeft: Radius.elliptical(26, 10),
+        topRight: Radius.elliptical(9, 24),
+        bottomRight: Radius.elliptical(22, 9),
+        bottomLeft: Radius.elliptical(10, 26),
+      ),
     );
   });
 }

@@ -2,14 +2,17 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
+import '../theme/chalk_drawing_palette.dart';
 import '../theme/constellation_drawing_palette.dart';
 import '../theme/glass_drawing_palette.dart';
 import '../theme/paper_drawing_palette.dart';
 import 'block_hangman_painter.dart';
+import 'chalk_hangman_painter.dart';
 import 'constellation_hangman_painter.dart';
 import 'glass_hangman_painter.dart';
 import 'hangman_mood.dart';
 import 'paper_hangman_painter.dart';
+import 'piece_arrival.dart';
 
 /// What a theme decides about its hangman drawing, all in one place: what
 /// screen readers hear, who paints it and how a new piece arrives.
@@ -17,7 +20,7 @@ class HangmanArt {
   const HangmanArt._({
     required this.description,
     required this.painter,
-    this.lightsUp = false,
+    this.arrival = PieceArrival.drop,
   });
 
   /// The art of [theme], told apart by the drawing colours it carries.
@@ -25,7 +28,7 @@ class HangmanArt {
     if (theme.extension<PaperDrawingPalette>() case final palette?) {
       return HangmanArt._(
         description: l10n.hangmanIllustrationPaper,
-        painter: (stage, mood, drop, opacity) => PaperHangmanPainter(
+        painter: (stage, mood, drop, opacity, drawn) => PaperHangmanPainter(
           stage: stage,
           mood: mood,
           palette: palette,
@@ -37,7 +40,7 @@ class HangmanArt {
     if (theme.extension<GlassDrawingPalette>() case final palette?) {
       return HangmanArt._(
         description: l10n.hangmanIllustrationGlass,
-        painter: (stage, mood, drop, opacity) => GlassHangmanPainter(
+        painter: (stage, mood, drop, opacity, drawn) => GlassHangmanPainter(
           stage: stage,
           mood: mood,
           palette: palette,
@@ -49,20 +52,33 @@ class HangmanArt {
     if (theme.extension<ConstellationDrawingPalette>() case final palette?) {
       return HangmanArt._(
         description: l10n.hangmanIllustrationConstellation,
-        lightsUp: true,
-        painter: (stage, mood, drop, opacity) => ConstellationHangmanPainter(
+        arrival: PieceArrival.lightUp,
+        painter: (stage, mood, drop, opacity, drawn) =>
+            ConstellationHangmanPainter(
+              stage: stage,
+              mood: mood,
+              palette: palette,
+              newPieceDrop: drop,
+              newPieceOpacity: opacity,
+            ),
+      );
+    }
+    if (theme.extension<ChalkDrawingPalette>() case final palette?) {
+      return HangmanArt._(
+        description: l10n.hangmanIllustrationChalk,
+        arrival: PieceArrival.draw,
+        painter: (stage, mood, drop, opacity, drawn) => ChalkHangmanPainter(
           stage: stage,
           mood: mood,
           palette: palette,
-          newPieceDrop: drop,
-          newPieceOpacity: opacity,
+          newPieceDrawn: drawn,
         ),
       );
     }
     final palette = theme.extension<AppPalette>()!;
     return HangmanArt._(
       description: l10n.hangmanIllustration,
-      painter: (stage, mood, drop, opacity) => BlockHangmanPainter(
+      painter: (stage, mood, drop, opacity, drawn) => BlockHangmanPainter(
         stage: stage,
         mood: mood,
         palette: palette,
@@ -74,16 +90,17 @@ class HangmanArt {
 
   final String description;
 
-  /// The newest piece lights up where it is instead of dropping into place.
-  final bool lightsUp;
+  final PieceArrival arrival;
 
   /// The painter for [stage] pieces, the newest one [drop] design units above
-  /// its place and [opacity] opaque.
+  /// its place, [opacity] opaque and, where pieces are drawn, [drawn] of it on
+  /// the board.
   final CustomPainter Function(
     int stage,
     HangmanMood mood,
     double drop,
     double opacity,
+    double drawn,
   )
   painter;
 }
