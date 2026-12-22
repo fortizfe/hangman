@@ -5,7 +5,7 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 
 void main() {
-  test('the styles to pick from, Píxel the sixth', () {
+  test('the styles to pick from, Plastilina the seventh', () {
     expect(AppThemeStyle.all, [
       AppThemeStyle.blocks,
       AppThemeStyle.paper,
@@ -13,7 +13,16 @@ void main() {
       AppThemeStyle.constellation,
       AppThemeStyle.chalk,
       AppThemeStyle.pixel,
+      AppThemeStyle.clay,
     ]);
+  });
+
+  test('Plastilina builds its themes and is named in both languages', () {
+    const style = AppThemeStyle.clay;
+    expect(style.light().extension<AppPalette>(), AppPalette.clayLight);
+    expect(style.dark().extension<AppPalette>(), AppPalette.clayDark);
+    expect(style.label(AppLocalizationsEs()), 'Plastilina');
+    expect(style.label(AppLocalizationsEn()), 'Clay');
   });
 
   test('Píxel builds its themes and is named in both languages', () {

@@ -1,6 +1,7 @@
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/chalk_drawing_palette.dart';
+import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,6 +20,8 @@ final allThemes = <(String, ThemeData)>[
   ('Pizarra dark', AppTheme.chalkDark()),
   ('Píxel light', AppTheme.pixelLight()),
   ('Píxel dark', AppTheme.pixelDark()),
+  ('Plastilina light', AppTheme.clayLight()),
+  ('Plastilina dark', AppTheme.clayDark()),
 ];
 
 /// One theme per style, for the layout matrices (every screen on every
@@ -31,29 +34,39 @@ final layoutThemes = <(String, ThemeData)>[
   ('Constelación', AppTheme.constellationLight()),
   ('Pizarra', AppTheme.chalkLight()),
   ('Píxel', AppTheme.pixelLight()),
+  ('Plastilina', AppTheme.clayLight()),
 ];
 
-/// [theme] without the squares of the Pizarra notebook or the hills and clouds
-/// of Píxel, for the text contrast guideline on a short text in a wide box:
+/// [theme] without the squares of the Pizarra notebook, the hills and clouds of
+/// Píxel or the waves and balls of Plastilina, for the text contrast guideline on a short text in a wide box:
 /// there the scenery outnumbers the ink and the guideline takes it for the
 /// colour of the text. What text measures on them is checked in
-/// `chalk_drawing_palette_test.dart` and `pixel_drawing_palette_test.dart`.
+/// `chalk_drawing_palette_test.dart`, `pixel_drawing_palette_test.dart` and
+/// `clay_drawing_palette_test.dart`.
 ThemeData withoutScenery(ThemeData theme) {
   const none = Color(0x00000000);
   final chalk = theme.extension<ChalkDrawingPalette>();
   final pixel = theme.extension<PixelDrawingPalette>();
-  if (chalk == null && pixel == null) return theme;
+  final clay = theme.extension<ClayDrawingPalette>();
+  if (chalk == null && pixel == null && clay == null) return theme;
   return theme.copyWith(
-    // The yellow sky alone can still outnumber the ink of a label that sits
+    // A coloured sky alone can still outnumber the ink of a label that sits
     // half on its field; ink on it is measured in
     // `app_palette_contrast_test.dart`.
-    scaffoldBackgroundColor: pixel == null
+    scaffoldBackgroundColor: pixel == null && clay == null
         ? null
         : theme.extension<AppPalette>()!.surface,
     extensions: [
       ...theme.extensions.values,
       ?chalk?.copyWith(grid: none),
       ?pixel?.copyWith(hill: none, cloud: none),
+      ?clay?.copyWith(
+        wave: none,
+        waveLine: none,
+        balls: const [none, none, none, none],
+        ballShade: none,
+        ballShine: none,
+      ),
     ],
   );
 }
