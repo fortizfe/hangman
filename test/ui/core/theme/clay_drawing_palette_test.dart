@@ -59,21 +59,4 @@ void main() {
       }
     });
   }
-
-  test('a glossy foot keeps the text of keys and buttons readable', () {
-    for (final p in [AppPalette.clayLight, AppPalette.clayDark]) {
-      for (final (text, fill) in [
-        (p.ink, p.surface),
-        (p.ink, p.muted),
-        (p.onHit, p.hit),
-        (p.onPiece, p.sunflower),
-      ]) {
-        expect(
-          contrastRatio(text, Color.alphaBlend(const Color(0x1F000000), fill)),
-          greaterThan(4.5),
-          reason: '$text on $fill',
-        );
-      }
-    }
-  });
 }

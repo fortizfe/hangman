@@ -5,6 +5,7 @@ import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/contrast.dart';
 import '../../../helpers/test_app.dart';
 
 void main() {
@@ -97,6 +98,71 @@ void main() {
         }
       },
     );
+  }
+
+  // At 200 % a label takes two lines and fills the button: in a 106 px one its
+  // letters start 10 px from the top and end 10 px from the foot.
+  const letters = 10 / 106;
+
+  for (final (name, theme, p) in [
+    ('light', AppTheme.clayLight(), AppPalette.clayLight),
+    ('dark', AppTheme.clayDark(), AppPalette.clayDark),
+  ]) {
+    testWidgets('Plastilina $name: text reads under the shine and the shade', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        testApp(
+          theme: theme,
+          Center(
+            child: FilledButton(onPressed: () {}, child: const Text('Pieza')),
+          ),
+        ),
+      );
+      final gradient =
+          tester
+                  .widgetList<DecoratedBox>(
+                    find.descendant(
+                      of: find.byType(FilledButton),
+                      matching: find.byType(DecoratedBox),
+                    ),
+                  )
+                  .map((box) => box.decoration)
+                  .whereType<ShapeDecoration>()
+                  .single
+                  .gradient!
+              as LinearGradient;
+
+      /// The colour the gradient paints [t] down the button.
+      Color at(double t) {
+        final stops = gradient.stops!;
+        var i = 0;
+        while (i < stops.length - 2 && t > stops[i + 1]) {
+          i++;
+        }
+        return Color.lerp(
+          gradient.colors[i],
+          gradient.colors[i + 1],
+          (t - stops[i]) / (stops[i + 1] - stops[i]),
+        )!;
+      }
+
+      for (final (text, fill) in [
+        (p.onAccent, p.accent),
+        (p.ink, p.surface),
+        (p.ink, p.muted),
+        (p.onHit, p.hit),
+        (p.onPiece, p.sunflower),
+      ]) {
+        for (final t in [letters, 1 - letters]) {
+          expect(
+            contrastRatio(text, Color.alphaBlend(at(t), fill)),
+            greaterThan(4.5),
+            reason: '$text on $fill at $t',
+          );
+        }
+      }
+    });
   }
 
   test('the other themes keep flat buttons', () {

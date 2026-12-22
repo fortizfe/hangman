@@ -146,7 +146,7 @@ abstract final class AppTheme {
     titleWeight: FontWeight.w800,
     // Heavy Sniglet smears on keys and on the word.
     uiWeight: FontWeight.w400,
-    gloss: const Color(0x80FFFFFF),
+    gloss: const Color(0x40FFFFFF),
     drawing: ClayDrawingPalette.light,
   );
 
@@ -164,8 +164,8 @@ abstract final class AppTheme {
   /// The shaded foot of a glossy piece.
   static const _glossShade = Color(0x1F000000);
 
-  /// A shine along the top of a button or key and a shade along its foot,
-  /// both clear of its label.
+  /// A shine along the top of a button or key and a shade along its foot, both
+  /// faint enough for a label that reaches them (two lines at 200 %).
   static ButtonLayerBuilder _glossy(Color shine) =>
       (context, states, child) => Builder(
         builder: (inside) {

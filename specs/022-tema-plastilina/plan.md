@@ -26,7 +26,7 @@
 - Pulsada: 1,05 de ancho y 0,88 de alto, bajando su canto, en 120 ms.
 
 ## Brillo
-Un degradado vertical en `filledButtonTheme.backgroundBuilder`: blanco arriba (50 % en claro, 20 % en oscuro) que se apaga al 18 % del alto, y negro al 12 % abajo desde el 78 %. El botón lo pinta bajo su texto y el degradado toma la forma del botón (`FilledButton` no recorta), así que llega a teclas, botones y opciones desde un solo sitio. Paneles, chips y desplegable quedan planos: no son teclas ni botones.
+Un degradado vertical en `filledButtonTheme.backgroundBuilder`: blanco arriba (25 % en claro, 20 % en oscuro; al 50 %, el texto a dos líneas al 200 % bajaba a 3,86:1) que se apaga al 18 % del alto, y negro al 12 % abajo desde el 78 %. El botón lo pinta bajo su texto y el degradado toma la forma del botón (`FilledButton` no recorta), así que llega a teclas, botones y opciones desde un solo sitio. Paneles, chips y desplegable quedan planos: no son teclas ni botones.
 
 ## Letra
 Sniglet 800 en los títulos grandes (`displaySmall`, `displayMedium`) y 400 en el resto, también en teclas y palabra. No falta ningún carácter de los ARB ni de `assets/words/`.
