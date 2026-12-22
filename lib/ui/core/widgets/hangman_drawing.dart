@@ -5,6 +5,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../theme/motion_tokens.dart';
 import 'hangman_art.dart';
 import 'hangman_mood.dart';
+import 'piece_arrival.dart';
 import 'staged_hangman_painter.dart';
 
 /// The hangman drawing of the current theme with its screen-reader
@@ -58,7 +59,8 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       HangmanArt.of(Theme.of(context), AppLocalizations.of(context));
 
   bool _fades(BuildContext context) =>
-      MediaQuery.disableAnimationsOf(context) || _art(context).lightsUp;
+      MediaQuery.disableAnimationsOf(context) ||
+      _art(context).arrival == PieceArrival.lightUp;
 
   @override
   void dispose() {
