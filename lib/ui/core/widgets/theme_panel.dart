@@ -4,12 +4,11 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_shape.dart';
 import '../theme/app_spacing.dart';
-import '../theme/app_theme_style.dart';
 import '../view_models/theme_view_model.dart';
 import 'block_button.dart';
 import 'block_choice.dart';
 import 'block_panel.dart';
-import 'theme_style_sample.dart';
+import 'theme_style_dropdown.dart';
 import 'window_height.dart';
 
 /// The theme picker: a Bloques card with the style (one option per theme in
@@ -23,7 +22,7 @@ class ThemePanel extends StatelessWidget {
 
   static const double _maxWidth = 560;
 
-  /// Wider on a phone in landscape, so the styles take fewer rows.
+  /// Wider on a phone in landscape, so each title fits beside its options.
   static const double _shortMaxWidth = 640;
 
   static Future<void> show(BuildContext context, ThemeViewModel viewModel) =>
@@ -42,7 +41,7 @@ class ThemePanel extends StatelessWidget {
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
     final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
-    // Margins and gaps tighten so the four styles fit without scrolling.
+    // Margins and gaps tighten so it all fits without scrolling.
     final tight = isTightWindow(context);
     final gap = tight ? AppSpacing.s : AppSpacing.m;
 
@@ -110,16 +109,7 @@ class ThemePanel extends StatelessWidget {
                     children: [
                       group(
                         l10n.themeStyle,
-                        BlockChoice<AppThemeStyle>(
-                          label: l10n.themeStyle,
-                          options: [
-                            for (final style in viewModel.styles)
-                              (style, style.label(l10n)),
-                          ],
-                          selected: viewModel.style,
-                          onSelected: viewModel.selectStyle,
-                          sample: (style) => ThemeStyleSample(style: style),
-                        ),
+                        ThemeStyleDropdown(viewModel: viewModel),
                       ),
                       group(
                         l10n.themeMode,
