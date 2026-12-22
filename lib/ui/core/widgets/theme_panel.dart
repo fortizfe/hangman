@@ -10,6 +10,7 @@ import 'block_button.dart';
 import 'block_choice.dart';
 import 'block_panel.dart';
 import 'theme_style_sample.dart';
+import 'window_height.dart';
 
 /// The theme picker: a Bloques card with the style (one option per theme in
 /// the list) and the mode (auto, light, dark). Every touch applies at once;
@@ -21,6 +22,9 @@ class ThemePanel extends StatelessWidget {
   final ThemeViewModel viewModel;
 
   static const double _maxWidth = 560;
+
+  /// Wider on a phone in landscape, so the styles take fewer rows.
+  static const double _shortMaxWidth = 640;
 
   static Future<void> show(BuildContext context, ThemeViewModel viewModel) =>
       showDialog<void>(
@@ -38,6 +42,9 @@ class ThemePanel extends StatelessWidget {
     final theme = Theme.of(context);
     final palette = theme.extension<AppPalette>()!;
     final short = MediaQuery.sizeOf(context).height < AppSpacing.shortHeight;
+    // Margins and gaps tighten so the four styles fit without scrolling.
+    final tight = isTightWindow(context);
+    final gap = tight ? AppSpacing.s : AppSpacing.m;
 
     // A short window (a phone in landscape) saves height by putting each title
     // beside its options; if they do not fit side by side, the title goes above.
@@ -62,22 +69,30 @@ class ThemePanel extends StatelessWidget {
 
     return Dialog(
       insetPadding: EdgeInsets.symmetric(
-        horizontal: AppSpacing.l,
-        vertical: short ? AppSpacing.s : AppSpacing.l,
+        horizontal: tight ? AppSpacing.s : AppSpacing.l,
+        vertical: tight ? AppSpacing.s : AppSpacing.l,
       ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: _maxWidth),
+        constraints: BoxConstraints(
+          maxWidth: short ? _shortMaxWidth : _maxWidth,
+        ),
         child: BlockPanel(
           color: palette.solidSurface,
           radius: AppShape.of(context).radiusButton,
-          padding: EdgeInsets.all(short ? AppSpacing.m : AppSpacing.l),
+          padding: EdgeInsets.all(
+            short
+                ? AppSpacing.s
+                : tight
+                ? AppSpacing.m
+                : AppSpacing.l,
+          ),
           child: SingleChildScrollView(
             child: ListenableBuilder(
               listenable: viewModel,
               builder: (context, _) => Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: short ? AppSpacing.s : AppSpacing.m,
+                spacing: gap,
                 children: [
                   Semantics(
                     header: true,
@@ -91,7 +106,7 @@ class ThemePanel extends StatelessWidget {
                   // under the other when they do not.
                   Wrap(
                     spacing: AppSpacing.l,
-                    runSpacing: short ? AppSpacing.s : AppSpacing.m,
+                    runSpacing: gap,
                     children: [
                       group(
                         l10n.themeStyle,

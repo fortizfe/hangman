@@ -11,6 +11,7 @@ import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/core/widgets/theme_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/devices.dart';
 import '../../../helpers/safe_area_matchers.dart';
 import '../../../helpers/test_app.dart';
 import '../../../helpers/themes.dart';
@@ -22,6 +23,9 @@ const _otherStyle = AppThemeStyle(
 );
 
 String _otherLabel(AppLocalizations l10n) => 'Otro tema';
+
+String _longLabel(AppLocalizations l10n) =>
+    l10n.localeName == 'es' ? 'Constelación' : 'Constellation';
 
 void main() {
   final opener = FocusNode();
@@ -36,12 +40,14 @@ void main() {
     textScaler: textScaler,
     locale: locale,
     Builder(
-      builder: (context) => Align(
-        alignment: Alignment.topLeft,
-        child: TextButton(
-          focusNode: opener,
-          onPressed: () => ThemePanel.show(context, viewModel),
-          child: const Text('Abrir'),
+      builder: (context) => SafeArea(
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: TextButton(
+            focusNode: opener,
+            onPressed: () => ThemePanel.show(context, viewModel),
+            child: const Text('Abrir'),
+          ),
         ),
       ),
     ),
@@ -334,6 +340,38 @@ void main() {
   });
 
   group('layout', () {
+    // The panel must fit with four themes, one of them with a long name.
+    const fourth = AppThemeStyle(
+      label: _longLabel,
+      light: AppTheme.glassLight,
+      dark: AppTheme.glassDark,
+    );
+    const styles = [
+      AppThemeStyle.blocks,
+      AppThemeStyle.paper,
+      AppThemeStyle.glass,
+      fourth,
+    ];
+    for (final (name, size, padding) in supportedDevices) {
+      testWidgets('$name: four themes fit whichever is picked', (tester) async {
+        setPhone(tester, size, padding);
+        for (final language in ['es', 'en']) {
+          for (final style in styles) {
+            final vm = ThemeViewModel(styles: styles)..selectStyle(style);
+            await tester.pumpWidget(const SizedBox());
+            await open(
+              tester,
+              viewModel: vm,
+              theme: style.light(),
+              locale: Locale(language),
+            );
+            expectNoScroll(tester);
+            expectControlsInside(tester, size, padding);
+          }
+        }
+      });
+    }
+
     testWidgets('a phone in portrait stacks the groups without scrolling', (
       tester,
     ) async {
