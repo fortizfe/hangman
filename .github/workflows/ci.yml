@@ -32,6 +32,8 @@ jobs:
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze
       - run: flutter test
+      # Web-only code runs in a real browser; the VM run above skips it.
+      - run: flutter test --platform chrome test/data/services/web_audio_sound_effect_player_test.dart
 
   deploy:
     name: Deploy to Vercel

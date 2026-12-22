@@ -17,6 +17,7 @@ dependencies:
   go_router: ^18.2.1
   intl: ^0.20.3
   material_ui: ^1.1.0
+  web: ^1.1.2
 
 dev_dependencies:
   integration_test:
