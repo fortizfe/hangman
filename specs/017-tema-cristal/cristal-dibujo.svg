@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" fill="none" stroke="#10233F" stroke-width="7" stroke-linecap="round">
+  <line x1="24" y1="222" x2="150" y2="222"/>
+  <line x1="52" y1="222" x2="52" y2="26"/>
+  <line x1="52" y1="26" x2="136" y2="26"/>
+  <line x1="52" y1="66" x2="92" y2="26" stroke-width="5"/>
+  <g><line x1="136" y1="26" x2="136" y2="58" stroke="#E0503F" stroke-width="4"/><circle cx="136" cy="61" r="3.5" fill="#E0503F" stroke="none"/></g>
+  <circle cx="136" cy="86" r="24" fill="#FFFFFF" stroke-width="5"/>
+  <g>
+    <g fill="#FFB3AE" stroke="none"><ellipse cx="121" cy="95" rx="5" ry="3"/><ellipse cx="151" cy="95" rx="5" ry="3"/></g>
+    <path d="M130 96 Q136 101 142 96" stroke-width="3"/>
+    <g id="awake" fill="#10233F" stroke="none"><ellipse cx="128" cy="85" rx="3.2" ry="4.2"/><ellipse cx="144" cy="85" rx="3.2" ry="4.2"/><g fill="#FFFFFF"><circle cx="129.2" cy="83.4" r="1.2"/><circle cx="145.2" cy="83.4" r="1.2"/></g></g>
+    <g id="asleep" stroke-width="3" display="none"><path d="M124 85 Q128 89 132 85"/><path d="M140 85 Q144 89 148 85"/></g>
+  </g>
+  <rect x="118" y="112" width="36" height="48" rx="18" fill="#0A62E8" stroke="none"/>
+  <line x1="122" y1="124" x2="100" y2="148"/>
+  <line x1="150" y1="124" x2="172" y2="148"/>
+  <line x1="128" y1="158" x2="118" y2="198"/>
+  <line x1="144" y1="158" x2="154" y2="198"/>
+</svg>
