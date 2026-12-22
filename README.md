@@ -52,7 +52,11 @@ Los mismos que exige el CI:
 dart format --output=none --set-exit-if-changed .
 flutter analyze
 flutter test
+tool/test_web_audio.sh
 ```
+
+El último ejecuta en Chrome headless los tests del audio web, que `flutter
+test` salta. Necesita Chrome (o `CHROME_EXECUTABLE`) y `python3`.
 
 Pruebas de partidas completas (1 y 2 jugadores) en un simulador o dispositivo
 (no corren en CI):
@@ -100,8 +104,9 @@ dart run tool/generate_sounds.dart
 
 Son WAV PCM mono de 16 bits, porque los reproducen todos los navegadores,
 Android e iOS sin códecs. `test/assets/sounds_test.dart` comprueba el formato,
-que cada efecto dure menos de 1 s y que esté la licencia. Se reproducen con
-`audioplayers`. Si un sonido falla (por ejemplo, porque el navegador bloquea el
+que cada efecto dure menos de 1 s y que esté la licencia. En la web se
+reproducen con Web Audio (un solo `AudioContext`, con los efectos decodificados
+al arrancar); en Android e iOS, con `audioplayers`. Si un sonido falla (por ejemplo, porque el navegador bloquea el
 audio), el juego sigue sin él.
 
 ## Estructura
@@ -112,8 +117,8 @@ lib/
   app/                 App, router (go_router) y resolución de idioma
   domain/models/       reglas del juego (Dart puro): dificultad, partida, letras,
                        palabra secreta y marcador de 2 jugadores
-  data/                lectura de las listas de palabras, reproductor de
-                       sonidos (audioplayers) y repositorios
+  data/                lectura de las listas de palabras, reproductores de
+                       sonidos (Web Audio y audioplayers) y repositorios
   l10n/                textos ES/EN (ARB) y código generado
   ui/core/             tema kawaii, estado de idioma y de sonido, widgets
                        compartidos (barra superior con el botón de sonido)

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/app/app.dart';
 import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/data/repositories/word_repository.dart';
-import 'package:hangman/data/services/sound_effect_player.dart';
+import 'package:hangman/data/services/create_sound_effect_player.dart';
 import 'package:hangman/data/services/word_list_asset.dart';
 import 'package:hangman/ui/core/view_models/locale_view_model.dart';
 import 'package:hangman/ui/core/view_models/sound_view_model.dart';
@@ -23,7 +23,9 @@ void main() {
       App(
         localeViewModel: LocaleViewModel()..select(const Locale('es')),
         themeViewModel: ThemeViewModel(),
-        soundViewModel: SoundViewModel(SoundRepository(SoundEffectPlayer())),
+        soundViewModel: SoundViewModel(
+          SoundRepository(createSoundEffectPlayer()),
+        ),
         wordRepository: WordRepository(WordListAsset(rootBundle)),
       ),
     );

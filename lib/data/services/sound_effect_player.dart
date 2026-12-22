@@ -18,7 +18,7 @@ class SoundEffectPlayer {
   /// Short game sounds never interrupt other apps' audio: on iOS an ambient
   /// session (respects the silent switch, mixes with music), on Android no
   /// audio focus. No effect on the web.
-  static Future<void> configureAudioSession() => _quietly(
+  static Future<void> configureAudioSession() => quietly(
     'audio session',
     () => AudioPlayer.global.setAudioContext(audioContext()),
   );
@@ -32,7 +32,7 @@ class SoundEffectPlayer {
     );
   }
 
-  Future<void> play(SoundEffect effect) => _quietly(effect.name, () async {
+  Future<void> play(SoundEffect effect) => quietly(effect.name, () async {
     final player = await (_players[effect] ??= _load(effect));
     await player.stop();
     await player.resume();
@@ -56,7 +56,8 @@ class SoundEffectPlayer {
     }
   }
 
-  static Future<void> _quietly(String what, Future<void> Function() run) async {
+  /// Runs [run], only logging a failure: audio never breaks the game.
+  static Future<void> quietly(String what, Future<void> Function() run) async {
     try {
       await run();
     } catch (error) {
