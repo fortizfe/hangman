@@ -4,13 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 
-double _contrast(Color a, Color b) {
-  final la = a.computeLuminance();
-  final lb = b.computeLuminance();
-  final lighter = la > lb ? la : lb;
-  final darker = la > lb ? lb : la;
-  return (lighter + 0.05) / (darker + 0.05);
-}
+import '../../../helpers/contrast.dart';
 
 void main() {
   test('Papel hit keys are their own green, with the text on it', () {
@@ -71,7 +65,7 @@ void main() {
 
     void expectContrast(Color color, List<Color> fills, double ratio) {
       for (final fill in fills) {
-        expect(_contrast(color, fill), greaterThan(ratio), reason: '$fill');
+        expect(contrastRatio(color, fill), greaterThan(ratio), reason: '$fill');
       }
     }
 

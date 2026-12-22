@@ -78,6 +78,15 @@ void main() {
     expect(tester.getRect(find.byKey(bodyKey)), plain);
   });
 
+  testWidgets('no cloud spills outside its screen', (tester) async {
+    await tester.pumpWidget(screen(AppTheme.glassLight()));
+
+    expect(
+      tester.renderObject(sky()),
+      paints..clipRect(rect: Offset.zero & tester.getSize(sky())),
+    );
+  });
+
   test('repaints only when the cloud colour changes', () {
     final light = SkyPainter(GlassDrawingPalette.light.cloud);
 

@@ -195,6 +195,36 @@ void main() {
       expect(AppTheme.paperLight().extension<GlassDrawingPalette>(), isNull);
     });
 
+    test('body text is heavier: thin Nunito washes out when small', () {
+      for (final (theme, _, _) in glass) {
+        for (final style in [
+          theme.textTheme.bodyLarge!,
+          theme.textTheme.bodyMedium!,
+          theme.inputDecorationTheme.floatingLabelStyle!,
+        ]) {
+          expect(style.fontWeight, FontWeight.w600);
+          expect(style.fontVariations, [const FontVariation.weight(600)]);
+        }
+      }
+      expect(
+        AppTheme.light().textTheme.bodyMedium!.fontWeight,
+        FontWeight.w400,
+      );
+    });
+
+    test('a focused text field is at least 2 px, however thin the outline', () {
+      for (final (theme, _, _) in glass) {
+        final input = theme.inputDecorationTheme;
+        for (final border in [input.focusedBorder, input.focusedErrorBorder]) {
+          expect((border! as OutlineInputBorder).borderSide.width, 2);
+        }
+        expect(
+          (input.enabledBorder! as OutlineInputBorder).borderSide.width,
+          1.5,
+        );
+      }
+    });
+
     test('buttons are pills with a thin outline', () {
       for (final (theme, palette, _) in glass) {
         final style = theme.filledButtonTheme.style!;

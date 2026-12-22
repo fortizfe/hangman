@@ -2,13 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:material_ui/material_ui.dart';
 
-double _contrast(Color a, Color b) {
-  final la = a.computeLuminance();
-  final lb = b.computeLuminance();
-  final lighter = la > lb ? la : lb;
-  final darker = la > lb ? lb : la;
-  return (lighter + 0.05) / (darker + 0.05);
-}
+import '../../../helpers/contrast.dart';
 
 void main() {
   test('rope and body colours come from the mockup, the rope darkened', () {
@@ -26,11 +20,11 @@ void main() {
       final cloud = Color.alphaBlend(palette.cloud, sky);
       for (final backdrop in [sky, cloud]) {
         for (final colour in [palette.line, palette.rope, palette.body]) {
-          expect(_contrast(colour, backdrop), greaterThan(3));
+          expect(contrastRatio(colour, backdrop), greaterThan(3));
         }
       }
       expect(
-        _contrast(GlassDrawingPalette.ink, palette.face),
+        contrastRatio(GlassDrawingPalette.ink, palette.face),
         greaterThan(4.5),
       );
     });

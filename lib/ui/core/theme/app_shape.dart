@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;
 
 import 'package:material_ui/material_ui.dart';
@@ -53,6 +54,9 @@ class AppShape extends ThemeExtension<AppShape> {
 
   /// Width of the contour around pieces, fields and chips.
   final double outlineWidth;
+
+  /// Width of what marks keyboard focus: never a hairline, it has to be seen.
+  double get focusWidth => math.max(2, outlineWidth);
 
   /// How far keys, chips, options and panels sit above their shadow, and how
   /// far they sink when pressed.

@@ -66,6 +66,11 @@ siempre en `#10233F` (en la maqueta quedaban claros sobre claro, invisibles).
   0,94 y 0,97, y la diferencia no justifica dos valores.
 - **Dibujo**: con tres dibujos sigue bastando mirar qué extensión lleva el tema.
 
+- **Texto de cuerpo en 600**: a 400 la etiqueta pequeña de los campos no
+  llegaba al contraste al dibujarse en Linux (CI); la maqueta no usa el 400.
+- **Foco**: anillo y borde de campo enfocado miden al menos 2 px
+  (`AppShape.focusWidth`).
+
 ## Rechazado
 - `BackdropFilter`: fuera de alcance.
 - Un `if (glass)` en los widgets de pieza: la forma sale de `AppShape`.

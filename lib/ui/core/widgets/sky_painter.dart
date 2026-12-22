@@ -22,6 +22,9 @@ class SkyPainter extends CustomPainter {
       ..addOval(Rect.fromCircle(center: const Offset(76, 30), radius: 36))
       ..addOval(Rect.fromCircle(center: const Offset(112, 44), radius: 24))
       ..addRRect(RRect.fromLTRBR(20, 40, 132, 68, const Radius.circular(14)));
+    // The first cloud starts off screen; unclipped it would show over the
+    // previous screen while this one slides in.
+    canvas.clipRect(Offset.zero & size);
     final paint = Paint()..color = cloud;
     for (final (x, y, scale) in _clouds) {
       canvas
