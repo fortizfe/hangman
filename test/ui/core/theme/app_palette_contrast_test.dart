@@ -26,6 +26,12 @@ void main() {
     }
   });
 
+  test('in Bloques the shadow is the outline colour', () {
+    for (final palette in [AppPalette.light, AppPalette.dark]) {
+      expect(palette.shadow, palette.outline);
+    }
+  });
+
   for (final (name, palette) in [
     ('light', AppPalette.light),
     ('dark', AppPalette.dark),
