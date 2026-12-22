@@ -5,12 +5,24 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 
 void main() {
-  test('the styles to pick from: Bloques, Papel and Cristal', () {
+  test('the styles to pick from, Constelación the fourth', () {
     expect(AppThemeStyle.all, [
       AppThemeStyle.blocks,
       AppThemeStyle.paper,
       AppThemeStyle.glass,
+      AppThemeStyle.constellation,
     ]);
+  });
+
+  test('Constelación builds its themes and is named in both languages', () {
+    const style = AppThemeStyle.constellation;
+    expect(
+      style.light().extension<AppPalette>(),
+      AppPalette.constellationLight,
+    );
+    expect(style.dark().extension<AppPalette>(), AppPalette.constellationDark);
+    expect(style.label(AppLocalizationsEs()), 'Constelación');
+    expect(style.label(AppLocalizationsEn()), 'Constellation');
   });
 
   test('Cristal builds its themes and is named in both languages', () {

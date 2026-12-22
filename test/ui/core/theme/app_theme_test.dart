@@ -3,6 +3,7 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/constellation_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/paper_drawing_palette.dart';
 import 'package:material_ui/material_ui.dart';
@@ -236,5 +237,37 @@ void main() {
         expect(shape.borderRadius, BorderRadius.circular(32));
       }
     });
+  });
+
+  group('Constelación', () {
+    for (final (theme, palette, drawing, brightness) in [
+      (
+        AppTheme.constellationLight(),
+        AppPalette.constellationLight,
+        ConstellationDrawingPalette.light,
+        Brightness.light,
+      ),
+      (
+        AppTheme.constellationDark(),
+        AppPalette.constellationDark,
+        ConstellationDrawingPalette.dark,
+        Brightness.dark,
+      ),
+    ]) {
+      test(
+        '${brightness.name}: palette, shape, drawing colours and Lexend',
+        () {
+          expect(theme.brightness, brightness);
+          expect(theme.extension<AppPalette>(), palette);
+          expect(theme.extension<AppShape>(), AppShape.constellation);
+          expect(theme.extension<ConstellationDrawingPalette>(), drawing);
+          expect(theme.extension<GlassDrawingPalette>(), isNull);
+          expect(theme.extension<PaperDrawingPalette>(), isNull);
+          expect(theme.textTheme.bodyLarge!.fontFamily, 'Lexend');
+          expect(theme.textTheme.displayMedium!.fontWeight, FontWeight.w600);
+          expect(theme.colorScheme.surface, palette.solidSurface);
+        },
+      );
+    }
   });
 }

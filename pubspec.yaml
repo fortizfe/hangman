@@ -43,3 +43,6 @@ flutter:
     - family: Nunito
       fonts:
         - asset: assets/fonts/Nunito-Variable.ttf
+    - family: Lexend
+      fonts:
+        - asset: assets/fonts/Lexend-Variable.ttf

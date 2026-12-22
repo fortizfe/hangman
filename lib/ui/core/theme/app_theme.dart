@@ -3,16 +3,18 @@ import 'package:material_ui/material_ui.dart';
 import 'app_palette.dart';
 import 'app_shape.dart';
 import 'app_spacing.dart';
+import 'constellation_drawing_palette.dart';
 import 'glass_drawing_palette.dart';
 import 'paper_drawing_palette.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
-/// of Papel (Baloo 2, thin cut-paper pieces) and of Cristal (Nunito,
-/// translucent pieces).
+/// of Papel (Baloo 2, thin cut-paper pieces), of Cristal (Nunito,
+/// translucent pieces) and of Constelación (Lexend, a starry sky).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const paperFontFamily = 'Baloo 2';
   static const glassFontFamily = 'Nunito';
+  static const constellationFontFamily = 'Lexend';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -66,6 +68,24 @@ abstract final class AppTheme {
     titleWeight: FontWeight.w900,
     bodyWeight: _glassBodyWeight,
     drawing: GlassDrawingPalette.dark,
+  );
+
+  static ThemeData constellationLight() => _build(
+    AppPalette.constellationLight,
+    Brightness.light,
+    shape: AppShape.constellation,
+    family: constellationFontFamily,
+    titleWeight: FontWeight.w600,
+    drawing: ConstellationDrawingPalette.light,
+  );
+
+  static ThemeData constellationDark() => _build(
+    AppPalette.constellationDark,
+    Brightness.dark,
+    shape: AppShape.constellation,
+    family: constellationFontFamily,
+    titleWeight: FontWeight.w600,
+    drawing: ConstellationDrawingPalette.dark,
   );
 
   /// Nunito is thin: at regular weight a small label washes out.

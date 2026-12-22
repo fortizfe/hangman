@@ -49,6 +49,8 @@ void main() {
     ('paper dark', AppPalette.paperDark, null),
     ('glass light', AppPalette.glassLight, GlassDrawingPalette.light.cloud),
     ('glass dark', AppPalette.glassDark, GlassDrawingPalette.dark.cloud),
+    ('constellation light', AppPalette.constellationLight, null),
+    ('constellation dark', AppPalette.constellationDark, null),
   ]) {
     final backdrops = [
       palette.background,

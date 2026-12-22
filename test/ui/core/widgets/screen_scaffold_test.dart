@@ -4,6 +4,7 @@ import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:hangman/ui/core/widgets/screen_scaffold.dart';
 import 'package:hangman/ui/core/widgets/sky_painter.dart';
+import 'package:hangman/ui/core/widgets/stars_painter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/test_app.dart';
@@ -25,6 +26,10 @@ void main() {
     (w) => w is CustomPaint && w.painter is SkyPainter,
   );
 
+  Finder stars() => find.byWidgetPredicate(
+    (w) => w is CustomPaint && w.painter is StarsPainter,
+  );
+
   for (final (name, theme) in [
     ('Bloques', AppTheme.light()),
     ('Papel', AppTheme.paperDark()),
@@ -34,6 +39,7 @@ void main() {
 
       expect(own(Scaffold), findsOneWidget);
       expect(sky(), findsNothing);
+      expect(stars(), findsNothing);
       expect(
         tester.widget<ColoredBox>(own(ColoredBox).first).color,
         theme.scaffoldBackgroundColor,
@@ -68,6 +74,48 @@ void main() {
           .color,
       AppPalette.glassLight.background,
     );
+  });
+
+  testWidgets('Constelación: a still starry sky over its own background', (
+    tester,
+  ) async {
+    await tester.pumpWidget(screen(AppTheme.constellationDark()));
+
+    final sky = tester.renderObject(stars());
+    const colour = Color(0x29FFFFFF);
+    var pattern = paints..circle(color: colour, radius: 1.6);
+    for (var i = 1; i < 28; i++) {
+      pattern = pattern..circle(color: colour);
+    }
+    expect(sky, pattern);
+    expect(
+      tester.getSize(stars()),
+      tester.getSize(find.byType(ScreenScaffold)),
+    );
+    expect(
+      tester
+          .widget<ColoredBox>(
+            find.ancestor(of: stars(), matching: find.byType(ColoredBox)).first,
+          )
+          .color,
+      AppPalette.constellationDark.background,
+    );
+  });
+
+  test('every star is inside the screen, whatever its size', () {
+    const painter = StarsPainter(Color(0xFFFFFFFF));
+    for (final size in const [Size(320, 320), Size(1180, 820)]) {
+      for (final centre in painter.centres(size)) {
+        expect((Offset.zero & size).contains(centre), isTrue);
+      }
+    }
+  });
+
+  test('the stars repaint only when their colour changes', () {
+    const a = StarsPainter(Color(0x29FFFFFF));
+
+    expect(a.shouldRepaint(const StarsPainter(Color(0x29FFFFFF))), isFalse);
+    expect(a.shouldRepaint(const StarsPainter(Color(0x244B3FD1))), isTrue);
   });
 
   testWidgets('the body is laid out the same with and without sky', (

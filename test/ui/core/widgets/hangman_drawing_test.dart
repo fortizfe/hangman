@@ -3,6 +3,8 @@ import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/constellation_drawing_palette.dart';
+import 'package:hangman/ui/core/widgets/constellation_hangman_painter.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:hangman/ui/core/widgets/glass_hangman_painter.dart';
 import 'package:hangman/ui/core/theme/paper_drawing_palette.dart';
@@ -176,6 +178,66 @@ void main() {
         ),
         findsOneWidget,
       );
+      handle.dispose();
+    });
+  });
+
+  group('with the Constelación theme', () {
+    Widget drawing(int stage) => testApp(
+      HangmanDrawing(stage: stage),
+      theme: AppTheme.constellationDark(),
+    );
+
+    ConstellationHangmanPainter painter(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<ConstellationHangmanPainter>()
+        .single;
+
+    testWidgets('draws the figure made of stars', (tester) async {
+      await tester.pumpWidget(drawing(5));
+
+      expect(painter(tester).palette, ConstellationDrawingPalette.dark);
+    });
+
+    testWidgets('a miss lights the new piece up where it is', (tester) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump();
+      expect(painter(tester).newPieceOpacity, lessThan(0.1));
+
+      await tester.pump(MotionTokens.fade ~/ 2);
+      expect(painter(tester).newPieceDrop, 0);
+      expect(painter(tester).newPieceOpacity, closeTo(0.5, 0.1));
+
+      await tester.pumpAndSettle();
+      expect(painter(tester).newPieceOpacity, 1);
+    });
+
+    testWidgets('describes the character, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      for (final (language, description) in [
+        (
+          'es',
+          'Un personaje sonriente hecho de estrellas, junto a una horca '
+              'dibujada como una constelación',
+        ),
+        (
+          'en',
+          'A smiling character made of stars, next to a gallows drawn as a '
+              'constellation',
+        ),
+      ]) {
+        await tester.pumpWidget(
+          testApp(
+            const HangmanDrawing(),
+            theme: AppTheme.constellationLight(),
+            locale: Locale(language),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.bySemanticsLabel(description), findsOneWidget);
+      }
       handle.dispose();
     });
   });

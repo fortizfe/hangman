@@ -11,6 +11,7 @@ import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/core/widgets/theme_panel.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../helpers/devices.dart';
 import '../../../helpers/safe_area_matchers.dart';
 import '../../../helpers/test_app.dart';
 import '../../../helpers/themes.dart';
@@ -36,12 +37,14 @@ void main() {
     textScaler: textScaler,
     locale: locale,
     Builder(
-      builder: (context) => Align(
-        alignment: Alignment.topLeft,
-        child: TextButton(
-          focusNode: opener,
-          onPressed: () => ThemePanel.show(context, viewModel),
-          child: const Text('Abrir'),
+      builder: (context) => SafeArea(
+        child: Align(
+          alignment: Alignment.topLeft,
+          child: TextButton(
+            focusNode: opener,
+            onPressed: () => ThemePanel.show(context, viewModel),
+            child: const Text('Abrir'),
+          ),
         ),
       ),
     ),
@@ -170,6 +173,7 @@ void main() {
       AppPalette.dark,
       AppPalette.paperDark,
       AppPalette.glassDark,
+      AppPalette.constellationDark,
     ].indexed) {
       final sample = Theme.of(samples[i]).extension<AppPalette>()!;
       expect(sample.ink, palette.ink);
@@ -334,6 +338,28 @@ void main() {
   });
 
   group('layout', () {
+    for (final (name, size, padding) in supportedDevices) {
+      testWidgets('$name: the four themes fit whichever is picked', (
+        tester,
+      ) async {
+        setPhone(tester, size, padding);
+        for (final language in ['es', 'en']) {
+          for (final style in AppThemeStyle.all) {
+            final vm = ThemeViewModel()..selectStyle(style);
+            await tester.pumpWidget(const SizedBox());
+            await open(
+              tester,
+              viewModel: vm,
+              theme: style.light(),
+              locale: Locale(language),
+            );
+            expectNoScroll(tester);
+            expectControlsInside(tester, size, padding);
+          }
+        }
+      });
+    }
+
     testWidgets('a phone in portrait stacks the groups without scrolling', (
       tester,
     ) async {
@@ -365,17 +391,17 @@ void main() {
       expectNoScroll(tester);
     });
 
-    testWidgets('a phone in landscape puts each title beside its options', (
+    testWidgets('a phone in landscape puts a title beside options that fit', (
       tester,
     ) async {
       setWindowSize(tester, const Size(640, 320));
       await open(tester);
 
+      // Four styles do not fit beside their title, which goes above them.
       expect(
-        tester.getCenter(find.text('Estilo')).dy,
-        closeTo(
-          tester.getCenter(find.byType(BlockChoice<AppThemeStyle>)).dy,
-          1,
+        tester.getBottomLeft(find.text('Estilo')).dy,
+        lessThanOrEqualTo(
+          tester.getTopLeft(find.byType(BlockChoice<AppThemeStyle>)).dy,
         ),
       );
       expect(

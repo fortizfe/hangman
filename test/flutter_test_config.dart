@@ -3,7 +3,8 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Widget tests measure text with the bundled Fredoka, Baloo 2 and Nunito,
+/// Widget tests measure text with the bundled Fredoka, Baloo 2, Nunito and
+/// Lexend,
 /// not the square test font, so layout checks (what fits on one line) match the app.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -16,5 +17,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   final nunito = FontLoader('Nunito')
     ..addFont(rootBundle.load('assets/fonts/Nunito-Variable.ttf'));
   await nunito.load();
+  final lexend = FontLoader('Lexend')
+    ..addFont(rootBundle.load('assets/fonts/Lexend-Variable.ttf'));
+  await lexend.load();
   await testMain();
 }

@@ -35,11 +35,20 @@ class AppThemeStyle {
     dark: AppTheme.glassDark,
   );
 
-  static const all = [blocks, paper, glass];
+  static const constellation = AppThemeStyle(
+    label: _constellationLabel,
+    light: AppTheme.constellationLight,
+    dark: AppTheme.constellationDark,
+  );
+
+  static const all = [blocks, paper, glass, constellation];
 
   static String _blocksLabel(AppLocalizations l10n) => l10n.themeBlocks;
 
   static String _paperLabel(AppLocalizations l10n) => l10n.themePaper;
 
   static String _glassLabel(AppLocalizations l10n) => l10n.themeGlass;
+
+  static String _constellationLabel(AppLocalizations l10n) =>
+      l10n.themeConstellation;
 }
