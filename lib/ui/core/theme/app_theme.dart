@@ -9,6 +9,7 @@ import 'constellation_drawing_palette.dart';
 import 'glass_drawing_palette.dart';
 import 'paper_drawing_palette.dart';
 import 'pixel_drawing_palette.dart';
+import 'reef_drawing_palette.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
 /// of Papel (Baloo 2, thin cut-paper pieces), of Cristal (Nunito,
@@ -23,6 +24,7 @@ abstract final class AppTheme {
   static const chalkFontFamily = 'Playpen Sans';
   static const pixelFontFamily = 'Jersey 10';
   static const clayFontFamily = 'Sniglet';
+  static const reefFontFamily = 'Quicksand';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -159,6 +161,26 @@ abstract final class AppTheme {
     uiWeight: FontWeight.w400,
     gloss: const Color(0x33FFFFFF),
     drawing: ClayDrawingPalette.dark,
+  );
+
+  static ThemeData reefLight() => _build(
+    AppPalette.reefLight,
+    Brightness.light,
+    shape: AppShape.reef,
+    family: reefFontFamily,
+    titleWeight: FontWeight.w700,
+    uiWeight: FontWeight.w700,
+    drawing: ReefDrawingPalette.light,
+  );
+
+  static ThemeData reefDark() => _build(
+    AppPalette.reefDark,
+    Brightness.dark,
+    shape: AppShape.reef,
+    family: reefFontFamily,
+    titleWeight: FontWeight.w700,
+    uiWeight: FontWeight.w700,
+    drawing: ReefDrawingPalette.dark,
   );
 
   /// The shaded foot of a glossy piece.

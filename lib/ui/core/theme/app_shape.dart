@@ -122,6 +122,20 @@ class AppShape extends ThemeExtension<AppShape> {
     pressedScaleX: 1.05,
   );
 
+  /// Arrecife: bubbles. Round keys, pill buttons, no edge; a press shrinks
+  /// the piece.
+  static const reef = AppShape(
+    outlineWidth: 1.5,
+    pieceDepth: 0,
+    buttonDepth: 0,
+    // Half the biggest key, so every key is a circle.
+    radiusControl: BorderRadius.all(Radius.circular(28)),
+    radiusButton: BorderRadius.all(
+      Radius.circular(AppSpacing.buttonHeight / 2),
+    ),
+    pressedScale: 0.92,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 

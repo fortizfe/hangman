@@ -44,6 +44,10 @@
   "@hangmanIllustrationPixel": {
     "description": "Screen-reader description of the home illustration with the Pixel theme."
   },
+  "hangmanIllustrationReef": "Un buzo sonriente colgado de su manguera de aire, junto a una horca de coral",
+  "@hangmanIllustrationReef": {
+    "description": "Screen-reader description of the home illustration with the Reef theme."
+  },
   "hangmanIllustrationClay": "Un osito sonriente de plastilina naranja, junto a una horca de churros de colores",
   "@hangmanIllustrationClay": {
     "description": "Screen-reader description of the home illustration with the Clay theme."
@@ -438,6 +442,10 @@
   "themePixel": "Píxel",
   "@themePixel": {
     "description": "Name of the Pixel theme in the theme picker."
+  },
+  "themeReef": "Arrecife",
+  "@themeReef": {
+    "description": "Name of the Reef theme in the theme picker."
   },
   "themeClay": "Plastilina",
   "@themeClay": {

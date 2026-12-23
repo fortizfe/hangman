@@ -4,6 +4,7 @@ import 'package:hangman/domain/models/letter_state.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
+import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/widgets/block_pressable.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,6 +42,36 @@ void main() {
     expect(styleOf(tester).foregroundColor!.resolve({}), palette.ink);
     await tester.tap(find.text('M'));
     expect(taps, 1);
+  });
+
+  testWidgets('a round key still answers on the corners of its square', (
+    tester,
+  ) async {
+    var taps = 0;
+    await tester.pumpWidget(
+      testApp(
+        theme: AppTheme.reefLight(),
+        Center(
+          child: LetterKey(
+            letter: 'M',
+            state: LetterState.untried,
+            size: LetterKey.minSize,
+            onPressed: () => taps++,
+          ),
+        ),
+      ),
+    );
+
+    final square = tester.getRect(find.byType(FilledButton));
+    for (final corner in [
+      square.topLeft + const Offset(2, 2),
+      square.topRight + const Offset(-2, 2),
+      square.bottomLeft + const Offset(2, -2),
+      square.bottomRight + const Offset(-2, -2),
+    ]) {
+      await tester.tapAt(corner);
+    }
+    expect(taps, 4);
   });
 
   testWidgets('the key takes the size the keyboard gives it', (tester) async {

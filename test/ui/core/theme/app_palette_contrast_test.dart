@@ -5,6 +5,7 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
+import 'package:hangman/ui/core/theme/reef_drawing_palette.dart';
 
 import '../../../helpers/contrast.dart';
 
@@ -59,6 +60,8 @@ void main() {
     ('pixel dark', AppPalette.pixelDark, PixelDrawingPalette.dark.hill),
     ('clay light', AppPalette.clayLight, ClayDrawingPalette.light.wave),
     ('clay dark', AppPalette.clayDark, ClayDrawingPalette.dark.wave),
+    ('reef light', AppPalette.reefLight, ReefDrawingPalette.light.weed),
+    ('reef dark', AppPalette.reefDark, ReefDrawingPalette.dark.weed),
   ]) {
     final backdrops = [
       palette.background,

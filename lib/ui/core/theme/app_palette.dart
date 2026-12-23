@@ -326,6 +326,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Arrecife, light: a turquoise lagoon.
+  static const reefLight = AppPalette(
+    background: Color(0xFFC3F0EA),
+    surface: Color(0xFFF2FFFD),
+    ink: Color(0xFF07363F),
+    inkSoft: Color(0xFF1A4C55),
+    accent: Color(0xFF0B6670),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF246E75),
+    shadow: Color(0x00000000),
+    tomato: Color(0xFFF58A7A),
+    sunflower: Color(0xFFFFD36B),
+    mint: Color(0xFF7FDDB8),
+    lilac: Color(0xFFB9B6FF),
+    cobalt: Color(0xFF17758A),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF07363F),
+    hit: Color(0xFFFFD36B),
+    onHit: Color(0xFF3F2A00),
+    muted: Color(0xFFA5E2DC),
+    focusRing: Color(0xFF0B6670),
+    error: Color(0xFF8E1616),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Arrecife, dark: the deep sea.
+  static const reefDark = AppPalette(
+    background: Color(0xFF04232D),
+    surface: Color(0xFF0D4152),
+    ink: Color(0xFFE9FFFC),
+    inkSoft: Color(0xFFA5D8D8),
+    accent: Color(0xFF6FF0D0),
+    onAccent: Color(0xFF00332B),
+    outline: Color(0xFF4F9FA8),
+    shadow: Color(0x00000000),
+    tomato: Color(0xFFFF8A75),
+    sunflower: Color(0xFFFFD36B),
+    mint: Color(0xFF7FDDB8),
+    lilac: Color(0xFFB9B6FF),
+    cobalt: Color(0xFF6FC3D6),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF07363F),
+    hit: Color(0xFFFFD36B),
+    onHit: Color(0xFF3F2A00),
+    muted: Color(0xFF062C38),
+    focusRing: Color(0xFF6FF0D0),
+    error: Color(0xFFFFD6D0),
+    onError: Color(0xFF690005),
+  );
+
   /// Plastilina, light: soft pieces on pink.
   static const clayLight = AppPalette(
     background: Color(0xFFFFDCE3),
