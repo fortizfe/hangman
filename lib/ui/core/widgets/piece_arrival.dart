@@ -26,4 +26,7 @@ enum PieceArrival {
 
   /// Rolls in from the left while it appears.
   roll,
+
+  /// Inflates like a balloon while it appears.
+  inflate,
 }
