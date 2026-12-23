@@ -9,6 +9,7 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/ticket_border.dart';
 import 'package:hangman/ui/core/widgets/block_pressable.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
@@ -296,5 +297,58 @@ void main() {
           tester.getRect(find.byType(FilledButton)).top,
       3,
     );
+  });
+
+  testWidgets('in Circo only a hit key is punched, and it keeps its edge', (
+    tester,
+  ) async {
+    for (final state in LetterState.values) {
+      await tester.pumpWidget(
+        testApp(
+          theme: AppTheme.circusLight(),
+          Center(
+            child: LetterKey(letter: 'M', state: state, onPressed: () {}),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        styleOf(tester).shape!.resolve({}),
+        state == LetterState.hit
+            ? isA<TicketBorder>()
+            : isA<RoundedRectangleBorder>(),
+      );
+      expect(find.byKey(BlockPressable.shadowKey), findsOneWidget);
+    }
+  });
+
+  testWidgets('in Circo no letter reaches the notches at 200%', (tester) async {
+    const width = LetterKey.minSize;
+    final room =
+        width - 2 * (TicketBorder.notch + AppShape.circus.outlineWidth);
+    for (final letter in alphabetFor('es')) {
+      await tester.pumpWidget(
+        testApp(
+          theme: AppTheme.circusLight(),
+          MediaQuery(
+            data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+            child: Center(
+              child: LetterKey(
+                letter: letter,
+                state: LetterState.hit,
+                size: width,
+                onPressed: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      expect(
+        tester.getSize(find.text(letter)).width,
+        lessThanOrEqualTo(room),
+        reason: letter,
+      );
+    }
   });
 }
