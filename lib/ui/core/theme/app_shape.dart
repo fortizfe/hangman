@@ -24,6 +24,7 @@ class AppShape extends ThemeExtension<AppShape> {
     this.pressedTilt = 0,
     this.stepped = false,
     this.pressDuration = MotionTokens.press,
+    this.maxKeyTextScale = double.infinity,
   });
 
   /// Bloques: chunky toy blocks (the measures of [AppSpacing]).
@@ -134,6 +135,8 @@ class AppShape extends ThemeExtension<AppShape> {
       Radius.circular(AppSpacing.buttonHeight / 2),
     ),
     pressedScale: 0.92,
+    // At 200 % the tail of Quicksand's Q hangs out of a 48 px circle.
+    maxKeyTextScale: 1.7,
   );
 
   static AppShape of(BuildContext context) =>
@@ -176,6 +179,10 @@ class AppShape extends ThemeExtension<AppShape> {
   /// How long a piece takes to sink; zero snaps it down.
   final Duration pressDuration;
 
+  /// How far the letter of a key grows with the text size; the rest of the
+  /// app always follows it.
+  final double maxKeyTextScale;
+
   /// Outline of a button or key with corners [radius].
   OutlinedBorder border(BorderRadius radius) => stepped
       ? const SteppedBorder()
@@ -213,6 +220,7 @@ class AppShape extends ThemeExtension<AppShape> {
     double? pressedTilt,
     bool? stepped,
     Duration? pressDuration,
+    double? maxKeyTextScale,
   }) {
     return AppShape(
       outlineWidth: outlineWidth ?? this.outlineWidth,
@@ -225,6 +233,7 @@ class AppShape extends ThemeExtension<AppShape> {
       pressedTilt: pressedTilt ?? this.pressedTilt,
       stepped: stepped ?? this.stepped,
       pressDuration: pressDuration ?? this.pressDuration,
+      maxKeyTextScale: maxKeyTextScale ?? this.maxKeyTextScale,
     );
   }
 
@@ -242,6 +251,7 @@ class AppShape extends ThemeExtension<AppShape> {
       pressedTilt: lerpDouble(pressedTilt, other.pressedTilt, t)!,
       stepped: t < 0.5 ? stepped : other.stepped,
       pressDuration: t < 0.5 ? pressDuration : other.pressDuration,
+      maxKeyTextScale: t < 0.5 ? maxKeyTextScale : other.maxKeyTextScale,
     );
   }
 }

@@ -32,6 +32,25 @@ void main() {
     });
   }
 
+  // The round keys' radius would turn a text field into a pill, and its
+  // floating label would sit on the curve.
+  test('text fields keep a straight line for their label', () {
+    for (final theme in [AppTheme.reefLight(), AppTheme.reefDark()]) {
+      final inputs = theme.inputDecorationTheme;
+      for (final border in [
+        inputs.enabledBorder,
+        inputs.focusedBorder,
+        inputs.errorBorder,
+        inputs.focusedErrorBorder,
+      ]) {
+        expect(
+          (border! as OutlineInputBorder).borderRadius,
+          BorderRadius.circular(20),
+        );
+      }
+    }
+  });
+
   test('round keys, pill buttons, no edge and a press that shrinks', () {
     const shape = AppShape.reef;
     expect(shape.outlineWidth, 1.5);
@@ -42,5 +61,7 @@ void main() {
     expect(shape.radiusButton, BorderRadius.circular(32));
     expect(shape.pressedScale, 0.92);
     expect(shape.pressedScaleX, 0.92);
+    expect(shape.maxKeyTextScale, 1.7);
+    expect(AppShape.blocks.maxKeyTextScale, double.infinity);
   });
 }

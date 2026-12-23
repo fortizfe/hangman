@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app_palette.dart';
@@ -258,10 +260,14 @@ abstract final class AppTheme {
     ),
   );
 
+  /// Past this a field is a pill and its floating label sits on the curve.
+  static const double _maxFieldRadius = 20;
+
   /// [OutlineInputBorder] only paints circular corners: each one takes the
-  /// mean of its two radii.
+  /// mean of its two radii, up to [_maxFieldRadius].
   static BorderRadius _circular(BorderRadius r) {
-    Radius round(Radius corner) => Radius.circular((corner.x + corner.y) / 2);
+    Radius round(Radius corner) =>
+        Radius.circular(math.min((corner.x + corner.y) / 2, _maxFieldRadius));
     return BorderRadius.only(
       topLeft: round(r.topLeft),
       topRight: round(r.topRight),

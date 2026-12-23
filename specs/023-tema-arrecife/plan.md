@@ -12,8 +12,8 @@
 | `assets/fonts/Quicksand-Variable.ttf`, `OFL-Quicksand.txt` | Letra (125 KB) y licencia, de `google/fonts` (`ofl/quicksand`). |
 
 **Cambian:**
-- `app_shape.dart`: constante `reef`. Ningún campo nuevo.
-- `app_theme.dart`: `reefLight()`, `reefDark()`. `_build` no cambia.
+- `app_shape.dart`: constante `reef` y `maxKeyTextScale`; `letter_key.dart` lo aplica.
+- `app_theme.dart`: `reefLight()`, `reefDark()`, radio máximo de los campos.
 - `motion_tokens.dart`, `piece_arrival.dart`, `hangman_drawing.dart`, `hangman_art.dart`: `PieceArrival.floatUp`.
 - `app_palette.dart`, `app_theme_style.dart` (`reef`, octava), `screen_scaffold.dart`.
 - ARB: `themeReef`, `hangmanIllustrationReef`.
@@ -22,6 +22,8 @@
 ## Forma y pulsación
 - Contorno 1,5; `pieceDepth` y `buttonDepth` 0; `pressedScale` 0,92 en 120 ms.
 - `radiusControl` 28: la mitad de la tecla más grande (56), así que toda tecla es un círculo, y chips y opciones de 48 px, píldoras. `radiusButton` 32, como Cristal.
+- Con texto grande, la letra de la tecla crece hasta el 170 % (`AppShape.maxKeyTextScale`): al 200 %, el rabo de la «Q» de Quicksand salía del círculo de 48 px. Los demás temas y el resto de textos siguen hasta el 200 %.
+- En los campos de texto el radio se limita a 20: con 28 la etiqueta flotante caía sobre la curva.
 - Objetivo táctil: la tecla sigue ocupando un cuadrado de 48 px o más. El botón de Material lleva al centro los toques de las esquinas; se comprueba con un test.
 
 ## Letra
