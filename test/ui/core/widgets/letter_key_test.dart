@@ -9,6 +9,7 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
+import 'package:hangman/ui/core/theme/ticket_border.dart';
 import 'package:hangman/ui/core/widgets/block_pressable.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:material_ui/material_ui.dart';
@@ -296,5 +297,75 @@ void main() {
           tester.getRect(find.byType(FilledButton)).top,
       3,
     );
+  });
+
+  testWidgets('in Circo only a hit key is punched, and it keeps its edge', (
+    tester,
+  ) async {
+    for (final state in LetterState.values) {
+      await tester.pumpWidget(
+        testApp(
+          theme: AppTheme.circusLight(),
+          Center(
+            child: LetterKey(letter: 'M', state: state, onPressed: () {}),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        styleOf(tester).shape!.resolve({}),
+        state == LetterState.hit
+            ? isA<TicketBorder>()
+            : isA<RoundedRectangleBorder>(),
+      );
+      expect(find.byKey(BlockPressable.shadowKey), findsOneWidget);
+    }
+  });
+
+  Widget circusKey(String letter, LetterState state, double scale) => testApp(
+    theme: AppTheme.circusLight(),
+    MediaQuery(
+      data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+      child: Center(
+        child: LetterKey(
+          letter: letter,
+          state: state,
+          size: LetterKey.minSize,
+          onPressed: () {},
+        ),
+      ),
+    ),
+  );
+
+  testWidgets('in Circo no letter reaches the notches at 200%', (tester) async {
+    final room =
+        LetterKey.minSize -
+        2 * (TicketBorder.notch + AppShape.circus.outlineWidth);
+    for (final letter in alphabetFor('es')) {
+      await tester.pumpWidget(circusKey(letter, LetterState.hit, 2));
+      await tester.pumpAndSettle();
+      // The rect, not the size: it counts the shrinking of a wide letter.
+      expect(
+        tester.getRect(find.text(letter)).width,
+        lessThanOrEqualTo(room + 0.01),
+        reason: letter,
+      );
+    }
+  });
+
+  testWidgets('in Circo a letter that fits grows to 200%', (tester) async {
+    for (final state in [LetterState.untried, LetterState.hit]) {
+      await tester.pumpWidget(circusKey('I', state, 1));
+      await tester.pumpAndSettle();
+      final normal = tester.getRect(find.text('I')).width;
+      await tester.pumpWidget(circusKey('I', state, 2));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(find.text('I')).width,
+        closeTo(2 * normal, 0.5),
+        reason: '$state',
+      );
+    }
   });
 }

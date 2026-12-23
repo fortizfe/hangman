@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Widget tests measure text with the bundled Fredoka,
-/// Playpen Sans, Jersey 10, Sniglet, Quicksand, Comic Neue, Chewy and Baloo 2, not the square test font, so layout
+/// Playpen Sans, Jersey 10, Sniglet, Quicksand, Comic Neue, Chewy, Baloo 2 and Lilita One, not the square test font, so layout
 /// checks (what fits on one line) match the app.
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -33,5 +33,8 @@ Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   final baloo = FontLoader('Baloo 2')
     ..addFont(rootBundle.load('assets/fonts/Baloo2-Bold.ttf'));
   await baloo.load();
+  final lilita = FontLoader('Lilita One')
+    ..addFont(rootBundle.load('assets/fonts/LilitaOne-Regular.ttf'));
+  await lilita.load();
   await testMain();
 }

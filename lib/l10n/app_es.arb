@@ -44,6 +44,10 @@
   "@hangmanIllustrationJungle": {
     "description": "Screen-reader description of the home illustration with the Jungle theme."
   },
+  "hangmanIllustrationCircus": "Un elefante sonriente colgado de un poste de carpa",
+  "@hangmanIllustrationCircus": {
+    "description": "Screen-reader description of the home illustration with the Circus theme."
+  },
   "hangmanIllustrationPolar": "Un pingüino sonriente con bufanda, colgado de una horca de hielo",
   "@hangmanIllustrationPolar": {
     "description": "Screen-reader description of the home illustration with the North Pole theme."
@@ -442,6 +446,10 @@
   "themeJungle": "Selva",
   "@themeJungle": {
     "description": "Name of the Jungle theme in the theme picker."
+  },
+  "themeCircus": "Circo",
+  "@themeCircus": {
+    "description": "Name of the Circus theme in the theme picker."
   },
   "themePolar": "Polo Norte",
   "@themePolar": {

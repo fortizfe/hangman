@@ -4,6 +4,7 @@ import '../../../domain/models/letter_state.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
 import '../theme/app_shape.dart';
+import '../theme/ticket_border.dart';
 import 'block_pressable.dart';
 
 /// One keyboard letter, a toy block that sinks when pressed. Once tried it is
@@ -51,6 +52,30 @@ class LetterKey extends StatelessWidget {
       ),
     };
     final radius = shape.radiusControl;
+    Widget label = Text(
+      letter,
+      textScaler: MediaQuery.textScalerOf(context)
+          .clamp(maxScaleFactor: shape.maxKeyTextScale),
+      style: state == LetterState.miss
+          ? TextStyle(
+              decoration: TextDecoration.lineThrough,
+              decorationColor: foreground,
+              decorationThickness: 2,
+            )
+          : null,
+    );
+    // Between the notches of a punched key, a wide letter shrinks to fit; only
+    // its width counts, as a tall line box holds no ink at top and bottom.
+    if (state == LetterState.hit && shape.ticket) {
+      label = SizedBox(
+        width: size - 2 * (TicketBorder.notch + shape.outlineWidth),
+        height: size,
+        child: OverflowBox(
+          maxHeight: double.infinity,
+          child: FittedBox(fit: BoxFit.scaleDown, child: label),
+        ),
+      );
+    }
 
     final button = SizedBox.square(
       dimension: size,
@@ -62,24 +87,17 @@ class LetterKey extends StatelessWidget {
           backgroundColor: WidgetStatePropertyAll(background),
           foregroundColor: WidgetStatePropertyAll(foreground),
           splashFactory: NoSplash.splashFactory,
-          shape: WidgetStatePropertyAll(shape.border(radius)),
+          shape: WidgetStatePropertyAll(
+            state == LetterState.hit
+                ? shape.hitBorder(radius)
+                : shape.border(radius),
+          ),
           // Always the outline: focus shows as BlockPressable's ring.
           side: WidgetStatePropertyAll(
             BorderSide(color: palette.outline, width: shape.outlineWidth),
           ),
         ),
-        child: Text(
-          letter,
-          textScaler: MediaQuery.textScalerOf(context)
-              .clamp(maxScaleFactor: shape.maxKeyTextScale),
-          style: state == LetterState.miss
-              ? TextStyle(
-                  decoration: TextDecoration.lineThrough,
-                  decorationColor: foreground,
-                  decorationThickness: 2,
-                )
-              : null,
-        ),
+        child: label,
       ),
     );
 

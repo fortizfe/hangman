@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/app_palette.dart';
 import '../theme/chalk_drawing_palette.dart';
+import '../theme/circus_drawing_palette.dart';
 import '../theme/clay_drawing_palette.dart';
 import '../theme/comic_drawing_palette.dart';
 import '../theme/jungle_drawing_palette.dart';
@@ -11,6 +12,7 @@ import '../theme/polar_drawing_palette.dart';
 import '../theme/reef_drawing_palette.dart';
 import 'block_hangman_painter.dart';
 import 'chalk_hangman_painter.dart';
+import 'circus_hangman_painter.dart';
 import 'clay_hangman_painter.dart';
 import 'comic_hangman_painter.dart';
 import 'hangman_mood.dart';
@@ -113,6 +115,19 @@ class HangmanArt {
         ),
       );
     }
+    if (theme.extension<CircusDrawingPalette>() case final palette?) {
+      return HangmanArt._(
+        description: l10n.hangmanIllustrationCircus,
+        arrival: PieceArrival.inflate,
+        painter: (stage, mood, drop, opacity, drawn) => CircusHangmanPainter(
+          stage: stage,
+          mood: mood,
+          palette: palette,
+          newPieceInflated: drawn,
+          newPieceOpacity: opacity,
+        ),
+      );
+    }
     final palette = theme.extension<AppPalette>()!;
     return HangmanArt._(
       description: l10n.hangmanIllustration,
@@ -132,7 +147,7 @@ class HangmanArt {
 
   /// The painter for [stage] pieces, the newest one [drop] design units above
   /// its place, [opacity] opaque and, where pieces are drawn or grow, [drawn] of
-  /// it on the board, of its size, of its swing or of its roll.
+  /// it on the board, of its size, of its swing, of its roll or of its inflation.
   final CustomPainter Function(
     int stage,
     HangmanMood mood,

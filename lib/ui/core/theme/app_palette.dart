@@ -427,6 +427,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Circo, light: the tent in cream.
+  static const circusLight = AppPalette(
+    background: Color(0xFFFFF1E0),
+    surface: Color(0xFFFFFFFF),
+    ink: Color(0xFF3B0D1E),
+    inkSoft: Color(0xFF6A3346),
+    accent: Color(0xFFB0102F),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF7A2438),
+    shadow: Color(0xFF7A2438),
+    tomato: Color(0xFFFF8A70),
+    sunflower: Color(0xFFFFC93C),
+    mint: Color(0xFF6FD08C),
+    lilac: Color(0xFFC9B0FF),
+    cobalt: Color(0xFF1C7C8C),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF3B0D1E),
+    hit: Color(0xFFFFC93C),
+    onHit: Color(0xFF3B0D1E),
+    muted: Color(0xFFF1D8BF),
+    focusRing: Color(0xFF1C7C8C),
+    error: Color(0xFFA31515),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Circo, dark: the tent at night, in maroon.
+  static const circusDark = AppPalette(
+    background: Color(0xFF24091A),
+    surface: Color(0xFF47162F),
+    ink: Color(0xFFFFF1E0),
+    inkSoft: Color(0xFFE5BFC9),
+    accent: Color(0xFFFFC93C),
+    onAccent: Color(0xFF3B0D1E),
+    outline: Color(0xFFC9788F),
+    shadow: Color(0xFFC9788F),
+    tomato: Color(0xFFFF8A70),
+    sunflower: Color(0xFFFFC93C),
+    mint: Color(0xFF6FD08C),
+    lilac: Color(0xFFC9B0FF),
+    cobalt: Color(0xFF5FE0C8),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF3B0D1E),
+    hit: Color(0xFF5FE0C8),
+    onHit: Color(0xFF05302A),
+    muted: Color(0xFF180511),
+    focusRing: Color(0xFFFFC93C),
+    error: Color(0xFFFFD6D0),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 

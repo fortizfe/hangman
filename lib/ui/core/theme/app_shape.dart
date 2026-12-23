@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'app_spacing.dart';
 import 'motion_tokens.dart';
 import 'stepped_border.dart';
+import 'ticket_border.dart';
 
 /// How the pieces of a theme are shaped: the width of their outline, how far
 /// they sit above their shadow (small pieces such as keys, and big buttons)
@@ -24,6 +25,7 @@ class AppShape extends ThemeExtension<AppShape> {
     this.pressedTilt = 0,
     this.slant = 0,
     this.stepped = false,
+    this.ticket = false,
     this.pressDuration = MotionTokens.press,
     this.maxKeyTextScale = double.infinity,
   });
@@ -148,6 +150,21 @@ class AppShape extends ThemeExtension<AppShape> {
     pressDuration: Duration.zero,
   );
 
+  /// Circo: a tent. Pill buttons on an edge; a press squashes the piece like
+  /// a drum.
+  static const circus = AppShape(
+    outlineWidth: 2.5,
+    pieceDepth: 5,
+    buttonDepth: 5,
+    radiusControl: BorderRadius.all(Radius.circular(12)),
+    radiusButton: BorderRadius.all(
+      Radius.circular(AppSpacing.buttonHeight / 2),
+    ),
+    pressedScale: 0.9,
+    pressedScaleX: 1.05,
+    ticket: true,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 
@@ -197,6 +214,9 @@ class AppShape extends ThemeExtension<AppShape> {
   /// Whether corners are a square notch, as in pixel art, instead of round.
   final bool stepped;
 
+  /// Whether a hit key is punched like a ticket.
+  final bool ticket;
+
   /// How long a piece takes to sink; zero snaps it down.
   final Duration pressDuration;
 
@@ -208,6 +228,10 @@ class AppShape extends ThemeExtension<AppShape> {
   OutlinedBorder border(BorderRadius radius) => stepped
       ? const SteppedBorder()
       : RoundedRectangleBorder(borderRadius: radius);
+
+  /// Outline of a key already guessed right.
+  OutlinedBorder hitBorder(BorderRadius radius) =>
+      ticket ? TicketBorder(radius: radius) : border(radius);
 
   /// How a piece is painted: a box with corners [radius], a dot if null.
   Decoration decoration({
@@ -241,6 +265,7 @@ class AppShape extends ThemeExtension<AppShape> {
     double? pressedTilt,
     double? slant,
     bool? stepped,
+    bool? ticket,
     Duration? pressDuration,
     double? maxKeyTextScale,
   }) {
@@ -255,6 +280,7 @@ class AppShape extends ThemeExtension<AppShape> {
       pressedTilt: pressedTilt ?? this.pressedTilt,
       slant: slant ?? this.slant,
       stepped: stepped ?? this.stepped,
+      ticket: ticket ?? this.ticket,
       pressDuration: pressDuration ?? this.pressDuration,
       maxKeyTextScale: maxKeyTextScale ?? this.maxKeyTextScale,
     );
@@ -274,6 +300,7 @@ class AppShape extends ThemeExtension<AppShape> {
       pressedTilt: lerpDouble(pressedTilt, other.pressedTilt, t)!,
       slant: lerpDouble(slant, other.slant, t)!,
       stepped: t < 0.5 ? stepped : other.stepped,
+      ticket: t < 0.5 ? ticket : other.ticket,
       pressDuration: t < 0.5 ? pressDuration : other.pressDuration,
       maxKeyTextScale: t < 0.5 ? maxKeyTextScale : other.maxKeyTextScale,
     );

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/chalk_drawing_palette.dart';
+import '../theme/circus_drawing_palette.dart';
 import '../theme/clay_drawing_palette.dart';
 import '../theme/comic_drawing_palette.dart';
 import '../theme/jungle_drawing_palette.dart';
@@ -8,6 +9,7 @@ import '../theme/pixel_drawing_palette.dart';
 import '../theme/polar_drawing_palette.dart';
 import '../theme/reef_drawing_palette.dart';
 import 'chalkboard_painter.dart';
+import 'circus_scenery_painter.dart';
 import 'clay_scenery_painter.dart';
 import 'halftone_painter.dart';
 import 'jungle_scenery_painter.dart';
@@ -38,6 +40,7 @@ class ScreenScaffold extends StatelessWidget {
     final comic = theme.extension<ComicDrawingPalette>();
     final jungle = theme.extension<JungleDrawingPalette>();
     final polar = theme.extension<PolarDrawingPalette>();
+    final circus = theme.extension<CircusDrawingPalette>();
     return ColoredBox(
       color: theme.scaffoldBackgroundColor,
       child: CustomPaint(
@@ -55,6 +58,8 @@ class ScreenScaffold extends StatelessWidget {
             ? JungleSceneryPainter(jungle.backdrop)
             : polar != null
             ? PolarSceneryPainter(polar)
+            : circus != null
+            ? CircusSceneryPainter(circus, MediaQuery.paddingOf(context))
             : null,
         child: Scaffold(backgroundColor: Colors.transparent, body: body),
       ),

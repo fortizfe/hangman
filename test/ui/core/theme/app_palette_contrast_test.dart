@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
+import 'package:hangman/ui/core/theme/circus_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/comic_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/jungle_drawing_palette.dart';
@@ -47,6 +48,8 @@ void main() {
     ('jungle dark', AppPalette.jungleDark, JungleDrawingPalette.dark.backdrop),
     ('polar light', AppPalette.polarLight, PolarDrawingPalette.light.hill),
     ('polar dark', AppPalette.polarDark, PolarDrawingPalette.dark.hill),
+    ('circus light', AppPalette.circusLight, CircusDrawingPalette.light.awning),
+    ('circus dark', AppPalette.circusDark, CircusDrawingPalette.dark.awning),
   ]) {
     final backdrops = [
       palette.background,

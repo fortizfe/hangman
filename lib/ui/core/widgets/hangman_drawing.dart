@@ -16,8 +16,8 @@ import 'staged_hangman_painter.dart';
 /// description. When the stage goes up (a miss), the new piece arrives as the
 /// theme says ([PieceArrival]): it drops into place on a short spring, fades in,
 /// is drawn stroke by stroke, hops down, plops like clay, floats up, bursts,
-/// swings or rolls in. With reduced motion it fades, or is just there if it
-/// would be drawn, hop, plop, float, burst, swing or roll. Anything else (first build, a new word, the
+/// swings, rolls in or inflates. With reduced motion it fades, or is just there if it
+/// would be drawn, hop, plop, float, burst, swing, roll or inflate. Anything else (first build, a new word, the
 /// end-of-game face) shows at once. Input never waits for it.
 class HangmanDrawing extends StatefulWidget {
   const HangmanDrawing({
@@ -77,13 +77,13 @@ class _HangmanDrawingState extends State<HangmanDrawing>
             duration: MotionTokens.rise,
             curve: MotionTokens.riseCurve,
           );
-      case PieceArrival.roll:
+      case PieceArrival.roll || PieceArrival.inflate:
         _settle
           ..value = 0
           ..animateTo(
             1,
-            duration: MotionTokens.roll,
-            curve: MotionTokens.rollCurve,
+            duration: MotionTokens.arrive,
+            curve: MotionTokens.arriveCurve,
           );
       case PieceArrival.hop:
         _settle
@@ -99,7 +99,7 @@ class _HangmanDrawingState extends State<HangmanDrawing>
 
   /// How a new piece arrives here and now; null if it is just there. With
   /// reduced motion nothing drops (it fades), and nothing is drawn, hops, plops,
-  /// floats, bursts, swings or rolls.
+  /// floats, bursts, swings, rolls or inflates.
   PieceArrival? _arrival(BuildContext context) {
     final arrival = _art(context).arrival;
     if (!MediaQuery.disableAnimationsOf(context)) return arrival;
@@ -110,7 +110,8 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       PieceArrival.floatUp ||
       PieceArrival.burst ||
       PieceArrival.swing ||
-      PieceArrival.roll => null,
+      PieceArrival.roll ||
+      PieceArrival.inflate => null,
       _ => PieceArrival.lightUp,
     };
   }
@@ -150,11 +151,14 @@ class _HangmanDrawingState extends State<HangmanDrawing>
             final opacity = switch (arrival) {
               PieceArrival.lightUp ||
               PieceArrival.floatUp ||
-              PieceArrival.roll => t.clamp(0.0, 1.0),
+              PieceArrival.roll ||
+              PieceArrival.inflate => t.clamp(0.0, 1.0),
               _ => 1.0,
             };
             final drawn = switch (arrival) {
-              PieceArrival.draw || PieceArrival.roll => t.clamp(0.0, 1.0),
+              PieceArrival.draw ||
+              PieceArrival.roll ||
+              PieceArrival.inflate => t.clamp(0.0, 1.0),
               // Not clamped: the spring takes it a little past its size.
               PieceArrival.burst =>
                 ComicHangmanPainter.burstFrom +

@@ -26,9 +26,9 @@ abstract final class MotionTokens {
         bounce: 0.6,
       );
 
-  /// A new piece rolling in over the snow.
-  static const Duration roll = Duration(milliseconds: 450);
-  static const Curve rollCurve = Curves.easeOut;
+  /// A new piece rolling in over the snow or inflating under the tent.
+  static const Duration arrive = Duration(milliseconds: 450);
+  static const Curve arriveCurve = Curves.easeOut;
 
   /// A new hand-drawn piece being drawn after a miss.
   static const Duration draw = Duration(milliseconds: 500);

@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:hangman/ui/core/widgets/circus_hangman_painter.dart';
 import 'package:hangman/domain/models/difficulty.dart';
 import 'package:hangman/domain/models/two_player_match.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
@@ -795,6 +796,75 @@ void main() {
       expect(
         find.bySemanticsLabel(
           'A smiling penguin in a scarf, hanging from an ice gallows',
+        ),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+  });
+
+  group('in Circo', () {
+    Widget drawing(int stage, {bool reduceMotion = false, String? language}) {
+      final app = testApp(
+        HangmanDrawing(stage: stage),
+        theme: AppTheme.circusLight(),
+        locale: Locale(language ?? 'es'),
+      );
+      return reduceMotion
+          ? MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: app,
+            )
+          : app;
+    }
+
+    CircusHangmanPainter painter(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<CircusHangmanPainter>()
+        .single;
+
+    testWidgets('a miss inflates the new piece as it appears', (tester) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump();
+      expect(painter(tester).newPieceInflated, 0);
+      expect(painter(tester).newPieceOpacity, 0);
+
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(painter(tester).newPieceInflated, inExclusiveRange(0, 1));
+      expect(painter(tester).newPieceOpacity, inExclusiveRange(0, 1));
+
+      await tester.pumpAndSettle();
+      expect(painter(tester).newPieceInflated, 1);
+      expect(painter(tester).newPieceOpacity, 1);
+    });
+
+    testWidgets('with reduced motion the piece is there at once', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3, reduceMotion: true));
+      await tester.pumpWidget(drawing(4, reduceMotion: true));
+      await tester.pump();
+
+      expect(painter(tester).newPieceInflated, 1);
+      expect(painter(tester).newPieceOpacity, 1);
+    });
+
+    testWidgets('describes the elephant, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(drawing(12));
+      expect(
+        find.bySemanticsLabel(
+          'Un elefante sonriente colgado de un poste de carpa',
+        ),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(drawing(12, language: 'en'));
+      await tester.pumpAndSettle();
+      expect(
+        find.bySemanticsLabel(
+          'A smiling elephant hanging from a circus tent pole',
         ),
         findsOneWidget,
       );
