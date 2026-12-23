@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'Un buzo sonriente colgado de su manguera de aire, junto a una horca de coral'**
   String get hangmanIllustrationReef;
 
+  /// Screen-reader description of the home illustration with the Jungle theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un mono sonriente colgado de un árbol'**
+  String get hangmanIllustrationJungle;
+
   /// Screen-reader description of the home illustration with the Comic theme.
   ///
   /// In es, this message translates to:
@@ -558,6 +564,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Arrecife'**
   String get themeReef;
+
+  /// Name of the Jungle theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Selva'**
+  String get themeJungle;
 
   /// Name of the Comic theme in the theme picker.
   ///

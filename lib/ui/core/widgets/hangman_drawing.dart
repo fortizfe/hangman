@@ -15,9 +15,9 @@ import 'staged_hangman_painter.dart';
 /// The hangman drawing of the current theme with its screen-reader
 /// description. When the stage goes up (a miss), the new piece arrives as the
 /// theme says ([PieceArrival]): it drops into place on a short spring, fades in,
-/// is drawn stroke by stroke, hops down, plops like clay, floats up or bursts. With
-/// reduced motion it fades, or is just there if it would be drawn, hop, plop,
-/// float or burst. Anything else (first build, a new word, the
+/// is drawn stroke by stroke, hops down, plops like clay, floats up, bursts or
+/// swings. With reduced motion it fades, or is just there if it would be drawn,
+/// hop, plop, float, burst or swing. Anything else (first build, a new word, the
 /// end-of-game face) shows at once. Input never waits for it.
 class HangmanDrawing extends StatefulWidget {
   const HangmanDrawing({
@@ -55,6 +55,8 @@ class _HangmanDrawingState extends State<HangmanDrawing>
     switch (_arrival(context)) {
       case PieceArrival.drop || PieceArrival.plop || PieceArrival.burst:
         _settle.animateWith(SpringSimulation(MotionTokens.blockSnap, 0, 1, 0));
+      case PieceArrival.swing:
+        _settle.animateWith(SpringSimulation(MotionTokens.swing, 0, 1, 0));
       case PieceArrival.lightUp:
         _settle
           ..value = 0
@@ -89,7 +91,7 @@ class _HangmanDrawingState extends State<HangmanDrawing>
 
   /// How a new piece arrives here and now; null if it is just there. With
   /// reduced motion nothing drops (it fades), and nothing is drawn, hops, plops,
-  /// floats or bursts.
+  /// floats, bursts or swings.
   PieceArrival? _arrival(BuildContext context) {
     final arrival = _art(context).arrival;
     if (!MediaQuery.disableAnimationsOf(context)) return arrival;
@@ -98,7 +100,8 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       PieceArrival.hop ||
       PieceArrival.plop ||
       PieceArrival.floatUp ||
-      PieceArrival.burst => null,
+      PieceArrival.burst ||
+      PieceArrival.swing => null,
       _ => PieceArrival.lightUp,
     };
   }
@@ -145,6 +148,8 @@ class _HangmanDrawingState extends State<HangmanDrawing>
               PieceArrival.burst =>
                 ComicHangmanPainter.burstFrom +
                     (1 - ComicHangmanPainter.burstFrom) * t,
+              // Not clamped either: it sways past its place.
+              PieceArrival.swing => t,
               _ => 1.0,
             };
             return CustomPaint(

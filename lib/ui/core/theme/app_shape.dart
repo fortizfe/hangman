@@ -117,6 +117,27 @@ class AppShape extends ThemeExtension<AppShape> {
     slant: 0.5,
   );
 
+  /// Selva: leaves, with two wide corners and two tight ones, on a short
+  /// edge; a press sways the leaf as it goes down.
+  static const jungle = AppShape(
+    outlineWidth: 2,
+    pieceDepth: 4,
+    buttonDepth: 4,
+    radiusControl: BorderRadius.only(
+      topLeft: Radius.circular(22),
+      topRight: Radius.circular(6),
+      bottomRight: Radius.circular(22),
+      bottomLeft: Radius.circular(6),
+    ),
+    radiusButton: BorderRadius.only(
+      topLeft: Radius.circular(30),
+      topRight: Radius.circular(8),
+      bottomRight: Radius.circular(30),
+      bottomLeft: Radius.circular(8),
+    ),
+    pressedTilt: -3 * math.pi / 180,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 

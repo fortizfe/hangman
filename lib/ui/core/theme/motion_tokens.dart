@@ -18,6 +18,14 @@ abstract final class MotionTokens {
         bounce: 0.3,
       );
 
+  /// A new piece swaying into place from where it hangs: enough bounce to be
+  /// seen go past it.
+  static final SpringDescription swing =
+      SpringDescription.withDurationAndBounce(
+        duration: const Duration(milliseconds: 600),
+        bounce: 0.6,
+      );
+
   /// A new hand-drawn piece being drawn after a miss.
   static const Duration draw = Duration(milliseconds: 500);
   static const Curve drawCurve = Curves.fastOutSlowIn;

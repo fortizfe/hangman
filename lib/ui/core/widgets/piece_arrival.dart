@@ -20,4 +20,7 @@ enum PieceArrival {
 
   /// Bursts into place, growing from small and a little past its size.
   burst,
+
+  /// Swings into place from where it hangs, swaying a little past it.
+  swing,
 }

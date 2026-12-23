@@ -327,6 +327,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Selva, light: a clearing by day.
+  static const jungleLight = AppPalette(
+    background: Color(0xFFE4F3CF),
+    surface: Color(0xFFFBFFF2),
+    ink: Color(0xFF17331C),
+    inkSoft: Color(0xFF38573A),
+    accent: Color(0xFF1F6B33),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF3F7040),
+    shadow: Color(0xFF3F7040),
+    tomato: Color(0xFFFF8A70),
+    sunflower: Color(0xFFFFC53D),
+    mint: Color(0xFF6FD08C),
+    lilac: Color(0xFFC9B0FF),
+    cobalt: Color(0xFF1D4ED8),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF17331C),
+    hit: Color(0xFFFFC53D),
+    onHit: Color(0xFF2E2000),
+    muted: Color(0xFFC9E0AC),
+    focusRing: Color(0xFF1D4ED8),
+    error: Color(0xFFA31515),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Selva, dark: the jungle at night.
+  static const jungleDark = AppPalette(
+    background: Color(0xFF0E2418),
+    surface: Color(0xFF1E4230),
+    ink: Color(0xFFF0FBE6),
+    inkSoft: Color(0xFFB9D9B5),
+    accent: Color(0xFFFFC53D),
+    onAccent: Color(0xFF2B1D00),
+    outline: Color(0xFF7FB286),
+    shadow: Color(0xFF7FB286),
+    tomato: Color(0xFFFF8A70),
+    sunflower: Color(0xFFFFC53D),
+    mint: Color(0xFF6FD08C),
+    lilac: Color(0xFFC9B0FF),
+    cobalt: Color(0xFF6FA8FF),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF17331C),
+    hit: Color(0xFF9BE15D),
+    onHit: Color(0xFF14300A),
+    muted: Color(0xFF0A1B12),
+    focusRing: Color(0xFFFFC53D),
+    error: Color(0xFFFFD6D0),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 

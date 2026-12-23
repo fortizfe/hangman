@@ -13,7 +13,16 @@ void main() {
       AppThemeStyle.clay,
       AppThemeStyle.reef,
       AppThemeStyle.comic,
+      AppThemeStyle.jungle,
     ]);
+  });
+
+  test('Selva builds its themes and is named in both languages', () {
+    const style = AppThemeStyle.jungle;
+    expect(style.light().extension<AppPalette>(), AppPalette.jungleLight);
+    expect(style.dark().extension<AppPalette>(), AppPalette.jungleDark);
+    expect(style.label(AppLocalizationsEs()), 'Selva');
+    expect(style.label(AppLocalizationsEn()), 'Jungle');
   });
 
   test('Cómic builds its themes and is named in both languages', () {
