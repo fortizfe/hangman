@@ -17,4 +17,7 @@ enum PieceArrival {
 
   /// Rises into place while it fades in, as if it floated up.
   floatUp,
+
+  /// Bursts into place, growing from small and a little past its size.
+  burst,
 }

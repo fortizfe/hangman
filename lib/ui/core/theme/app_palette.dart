@@ -276,6 +276,57 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Cómic, light: ink and bright colours on cream paper.
+  static const comicLight = AppPalette(
+    background: Color(0xFFFFF4D6),
+    surface: Color(0xFFFFFFFF),
+    ink: Color(0xFF17142B),
+    inkSoft: Color(0xFF46405F),
+    accent: Color(0xFFC8102E),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF17142B),
+    shadow: Color(0xFF17142B),
+    tomato: Color(0xFFFF7A85),
+    sunflower: Color(0xFFFFD400),
+    mint: Color(0xFF5BD6A0),
+    lilac: Color(0xFFC3A6FF),
+    cobalt: Color(0xFF1F63E0),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF17142B),
+    hit: Color(0xFFFFD400),
+    onHit: Color(0xFF17142B),
+    muted: Color(0xFFEBDDB4),
+    // Blue: a red ring would read as a mistake.
+    focusRing: Color(0xFF1F63E0),
+    error: Color(0xFFA31515),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Cómic, dark: a night-time issue.
+  static const comicDark = AppPalette(
+    background: Color(0xFF1A1633),
+    surface: Color(0xFF2D2752),
+    ink: Color(0xFFFFF8E7),
+    inkSoft: Color(0xFFC9C2E8),
+    accent: Color(0xFFFFD400),
+    onAccent: Color(0xFF17142B),
+    outline: Color(0xFF9C94D6),
+    shadow: Color(0xFF9C94D6),
+    tomato: Color(0xFFFF7A85),
+    sunflower: Color(0xFFFFD400),
+    mint: Color(0xFF5BD6A0),
+    lilac: Color(0xFFC3A6FF),
+    cobalt: Color(0xFF5C9BFF),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF17142B),
+    hit: Color(0xFF4FE0F0),
+    onHit: Color(0xFF06282E),
+    muted: Color(0xFF120F26),
+    focusRing: Color(0xFFFFD400),
+    error: Color(0xFFFFD6D0),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 

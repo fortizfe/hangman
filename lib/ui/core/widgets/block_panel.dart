@@ -37,7 +37,7 @@ class BlockPanel extends StatelessWidget {
           shadows: [
             BoxShadow(
               color: palette.shadow,
-              offset: Offset(0, shape.pieceDepth),
+              offset: shape.sink(shape.pieceDepth),
             ),
           ],
         ),

@@ -86,6 +86,7 @@ class ThemePanel extends StatelessWidget {
                 : AppSpacing.l,
           ),
           child: SingleChildScrollView(
+            padding: AppShape.of(context).shadowRoom,
             child: ListenableBuilder(
               listenable: viewModel,
               builder: (context, _) => Column(

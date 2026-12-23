@@ -22,6 +22,7 @@ class AppShape extends ThemeExtension<AppShape> {
     this.pressedScale = 1,
     this._pressedScaleX,
     this.pressedTilt = 0,
+    this.slant = 0,
     this.stepped = false,
     this.pressDuration = MotionTokens.press,
     this.maxKeyTextScale = double.infinity,
@@ -105,6 +106,17 @@ class AppShape extends ThemeExtension<AppShape> {
     maxKeyTextScale: 1.7,
   );
 
+  /// Cómic: nearly square panels with a thick ink line and a shadow cast
+  /// down and to the right; a press sinks the piece along it.
+  static const comic = AppShape(
+    outlineWidth: 3.5,
+    pieceDepth: 4,
+    buttonDepth: 6,
+    radiusControl: BorderRadius.all(Radius.circular(4)),
+    radiusButton: BorderRadius.all(Radius.circular(6)),
+    slant: 0.5,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 
@@ -138,6 +150,18 @@ class AppShape extends ThemeExtension<AppShape> {
 
   /// How far a pressed piece turns about its centre, in radians.
   final double pressedTilt;
+
+  /// How far the shadow goes right for each pixel it goes down; 0 keeps it
+  /// straight below the piece.
+  final double slant;
+
+  /// Where the shadow of a piece [depth] deep lies, and where the piece goes
+  /// when it sinks onto it.
+  Offset sink(double depth) => Offset(depth * slant, depth);
+
+  /// Inner padding a scroll view needs so its clip keeps the sideways shadow
+  /// of the pieces; none where shadows go straight down.
+  EdgeInsets get shadowRoom => EdgeInsets.only(right: sink(buttonDepth).dx);
 
   /// Whether corners are a square notch, as in pixel art, instead of round.
   final bool stepped;
@@ -184,6 +208,7 @@ class AppShape extends ThemeExtension<AppShape> {
     double? pressedScale,
     double? pressedScaleX,
     double? pressedTilt,
+    double? slant,
     bool? stepped,
     Duration? pressDuration,
     double? maxKeyTextScale,
@@ -197,6 +222,7 @@ class AppShape extends ThemeExtension<AppShape> {
       pressedScale: pressedScale ?? this.pressedScale,
       pressedScaleX: pressedScaleX ?? _pressedScaleX,
       pressedTilt: pressedTilt ?? this.pressedTilt,
+      slant: slant ?? this.slant,
       stepped: stepped ?? this.stepped,
       pressDuration: pressDuration ?? this.pressDuration,
       maxKeyTextScale: maxKeyTextScale ?? this.maxKeyTextScale,
@@ -215,6 +241,7 @@ class AppShape extends ThemeExtension<AppShape> {
       pressedScale: lerpDouble(pressedScale, other.pressedScale, t)!,
       pressedScaleX: lerpDouble(pressedScaleX, other.pressedScaleX, t),
       pressedTilt: lerpDouble(pressedTilt, other.pressedTilt, t)!,
+      slant: lerpDouble(slant, other.slant, t)!,
       stepped: t < 0.5 ? stepped : other.stepped,
       pressDuration: t < 0.5 ? pressDuration : other.pressDuration,
       maxKeyTextScale: t < 0.5 ? maxKeyTextScale : other.maxKeyTextScale,

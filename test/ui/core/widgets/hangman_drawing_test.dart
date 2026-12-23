@@ -9,6 +9,7 @@ import 'package:hangman/ui/core/widgets/hangman_drawing.dart';
 import 'package:hangman/ui/core/widgets/block_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/chalk_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/clay_hangman_painter.dart';
+import 'package:hangman/ui/core/widgets/comic_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/pixel_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/reef_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/staged_hangman_painter.dart';
@@ -586,5 +587,79 @@ void main() {
       ),
       throwsAssertionError,
     );
+  });
+
+  group('in Cómic', () {
+    Widget drawing(int stage, {bool reduceMotion = false, String? language}) {
+      final app = testApp(
+        HangmanDrawing(stage: stage),
+        theme: AppTheme.comicLight(),
+        locale: Locale(language ?? 'es'),
+      );
+      return reduceMotion
+          ? MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: app,
+            )
+          : app;
+    }
+
+    ComicHangmanPainter painter(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<ComicHangmanPainter>()
+        .single;
+
+    testWidgets('a miss bursts the new piece from small past its size', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump();
+      expect(
+        painter(tester).newPieceGrown,
+        closeTo(ComicHangmanPainter.burstFrom, 0.02),
+      );
+
+      var biggest = 0.0;
+      for (var i = 0; i < 30; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        final grown = painter(tester).newPieceGrown;
+        if (grown > biggest) biggest = grown;
+      }
+      expect(biggest, greaterThan(1));
+      await tester.pumpAndSettle();
+      expect(painter(tester).newPieceGrown, closeTo(1, 0.001));
+    });
+
+    testWidgets('with reduced motion the piece is there at once', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3, reduceMotion: true));
+      await tester.pumpWidget(drawing(4, reduceMotion: true));
+      await tester.pump();
+
+      expect(painter(tester).newPieceGrown, 1);
+    });
+
+    testWidgets('describes the superhero, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(drawing(12));
+      expect(
+        find.bySemanticsLabel(
+          'Un superhéroe sonriente colgado junto a una horca de viñeta',
+        ),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(drawing(12, language: 'en'));
+      await tester.pumpAndSettle();
+      expect(
+        find.bySemanticsLabel(
+          'A smiling superhero hanging next to a comic-panel gallows',
+        ),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
   });
 }

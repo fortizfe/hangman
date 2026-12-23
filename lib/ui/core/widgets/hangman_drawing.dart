@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../theme/motion_tokens.dart';
 import 'clay_hangman_painter.dart';
+import 'comic_hangman_painter.dart';
 import 'hangman_art.dart';
 import 'hangman_mood.dart';
 import 'piece_arrival.dart';
@@ -14,9 +15,9 @@ import 'staged_hangman_painter.dart';
 /// The hangman drawing of the current theme with its screen-reader
 /// description. When the stage goes up (a miss), the new piece arrives as the
 /// theme says ([PieceArrival]): it drops into place on a short spring, fades in,
-/// is drawn stroke by stroke, hops down, plops like clay or floats up. With
-/// reduced motion it fades, or is just there if it would be drawn, hop, plop or
-/// float. Anything else (first build, a new word, the
+/// is drawn stroke by stroke, hops down, plops like clay, floats up or bursts. With
+/// reduced motion it fades, or is just there if it would be drawn, hop, plop,
+/// float or burst. Anything else (first build, a new word, the
 /// end-of-game face) shows at once. Input never waits for it.
 class HangmanDrawing extends StatefulWidget {
   const HangmanDrawing({
@@ -52,7 +53,7 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       return;
     }
     switch (_arrival(context)) {
-      case PieceArrival.drop || PieceArrival.plop:
+      case PieceArrival.drop || PieceArrival.plop || PieceArrival.burst:
         _settle.animateWith(SpringSimulation(MotionTokens.blockSnap, 0, 1, 0));
       case PieceArrival.lightUp:
         _settle
@@ -87,8 +88,8 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       HangmanArt.of(Theme.of(context), AppLocalizations.of(context));
 
   /// How a new piece arrives here and now; null if it is just there. With
-  /// reduced motion nothing drops (it fades), and nothing is drawn, hops, plops
-  /// or floats.
+  /// reduced motion nothing drops (it fades), and nothing is drawn, hops, plops,
+  /// floats or bursts.
   PieceArrival? _arrival(BuildContext context) {
     final arrival = _art(context).arrival;
     if (!MediaQuery.disableAnimationsOf(context)) return arrival;
@@ -96,7 +97,8 @@ class _HangmanDrawingState extends State<HangmanDrawing>
       PieceArrival.draw ||
       PieceArrival.hop ||
       PieceArrival.plop ||
-      PieceArrival.floatUp => null,
+      PieceArrival.floatUp ||
+      PieceArrival.burst => null,
       _ => PieceArrival.lightUp,
     };
   }
@@ -137,9 +139,14 @@ class _HangmanDrawingState extends State<HangmanDrawing>
               PieceArrival.lightUp || PieceArrival.floatUp => t.clamp(0.0, 1.0),
               _ => 1.0,
             };
-            final drawn = arrival == PieceArrival.draw
-                ? t.clamp(0.0, 1.0)
-                : 1.0;
+            final drawn = switch (arrival) {
+              PieceArrival.draw => t.clamp(0.0, 1.0),
+              // Not clamped: the spring takes it a little past its size.
+              PieceArrival.burst =>
+                ComicHangmanPainter.burstFrom +
+                    (1 - ComicHangmanPainter.burstFrom) * t,
+              _ => 1.0,
+            };
             return CustomPaint(
               size: Size.infinite,
               painter: art.painter(

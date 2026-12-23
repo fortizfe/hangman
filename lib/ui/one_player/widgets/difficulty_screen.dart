@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/difficulty.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../core/theme/app_palette.dart';
+import '../../core/theme/app_shape.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/app_top_bar.dart';
 import '../../core/widgets/back_text_button.dart';
@@ -122,7 +123,9 @@ class DifficultyScreen extends StatelessWidget {
               Expanded(
                 child: Center(
                   child: SingleChildScrollView(
-                    padding: const EdgeInsets.symmetric(vertical: AppSpacing.s),
+                    padding: AppShape.of(context).shadowRoom.add(
+                      const EdgeInsets.symmetric(vertical: AppSpacing.s),
+                    ),
                     child: ConstrainedBox(
                       constraints: BoxConstraints(
                         maxWidth: sideBySide

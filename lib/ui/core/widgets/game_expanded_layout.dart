@@ -4,6 +4,7 @@ import '../theme/app_spacing.dart';
 import 'fill_column.dart';
 import 'letter_key.dart';
 import 'letter_keyboard.dart';
+import '../theme/app_shape.dart';
 
 /// Wide windows: scoreboard (if any) and drawing on the left third, [status]
 /// and the board on the right two thirds. [short] windows (a phone in
@@ -57,14 +58,16 @@ class GameExpandedLayout extends StatelessWidget {
                   child: LayoutBuilder(
                     builder: (context, constraints) {
                       final share = (constraints.maxWidth - gap) * 2 / 3;
-                      final boardWidth = short && share < _minShortBoardWidth
-                          ? _minShortBoardWidth
-                          : share;
+                      // The keys keep their width beside the shadow's room.
+                      final least =
+                          _minShortBoardWidth +
+                          AppShape.of(context).shadowRoom.right;
+                      final boardWidth = short && share < least ? least : share;
                       return Row(
                         children: [
                           Expanded(child: _side(gap)),
                           SizedBox(width: gap),
-                          SizedBox(width: boardWidth, child: _board()),
+                          SizedBox(width: boardWidth, child: _board(context)),
                         ],
                       );
                     },
@@ -93,6 +96,7 @@ class GameExpandedLayout extends StatelessWidget {
     ];
     return LayoutBuilder(
       builder: (context, constraints) => SingleChildScrollView(
+        padding: AppShape.of(context).shadowRoom,
         child: FillColumn(
           fillIndex: children.length - 1,
           minFillHeight: AppSpacing.minSideDrawingHeight,
@@ -103,9 +107,10 @@ class GameExpandedLayout extends StatelessWidget {
     );
   }
 
-  Widget _board() {
+  Widget _board(BuildContext context) {
     return Center(
       child: SingleChildScrollView(
+        padding: AppShape.of(context).shadowRoom,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
