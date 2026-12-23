@@ -6,6 +6,7 @@ import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/comic_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/jungle_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
+import 'package:hangman/ui/core/theme/polar_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/reef_drawing_palette.dart';
 
 import '../../../helpers/contrast.dart';
@@ -44,6 +45,8 @@ void main() {
       JungleDrawingPalette.light.backdrop,
     ),
     ('jungle dark', AppPalette.jungleDark, JungleDrawingPalette.dark.backdrop),
+    ('polar light', AppPalette.polarLight, PolarDrawingPalette.light.hill),
+    ('polar dark', AppPalette.polarDark, PolarDrawingPalette.dark.hill),
   ]) {
     final backdrops = [
       palette.background,

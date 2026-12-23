@@ -7,6 +7,7 @@ import '../theme/clay_drawing_palette.dart';
 import '../theme/comic_drawing_palette.dart';
 import '../theme/jungle_drawing_palette.dart';
 import '../theme/pixel_drawing_palette.dart';
+import '../theme/polar_drawing_palette.dart';
 import '../theme/reef_drawing_palette.dart';
 import 'block_hangman_painter.dart';
 import 'chalk_hangman_painter.dart';
@@ -16,6 +17,7 @@ import 'hangman_mood.dart';
 import 'jungle_hangman_painter.dart';
 import 'piece_arrival.dart';
 import 'pixel_hangman_painter.dart';
+import 'polar_hangman_painter.dart';
 import 'reef_hangman_painter.dart';
 
 /// What a theme decides about its hangman drawing, all in one place: what
@@ -98,6 +100,19 @@ class HangmanArt {
         ),
       );
     }
+    if (theme.extension<PolarDrawingPalette>() case final palette?) {
+      return HangmanArt._(
+        description: l10n.hangmanIllustrationPolar,
+        arrival: PieceArrival.roll,
+        painter: (stage, mood, drop, opacity, drawn) => PolarHangmanPainter(
+          stage: stage,
+          mood: mood,
+          palette: palette,
+          newPieceRolled: drawn,
+          newPieceOpacity: opacity,
+        ),
+      );
+    }
     final palette = theme.extension<AppPalette>()!;
     return HangmanArt._(
       description: l10n.hangmanIllustration,
@@ -117,7 +132,7 @@ class HangmanArt {
 
   /// The painter for [stage] pieces, the newest one [drop] design units above
   /// its place, [opacity] opaque and, where pieces are drawn or grow, [drawn] of
-  /// it on the board, of its size or of its swing.
+  /// it on the board, of its size, of its swing or of its roll.
   final CustomPainter Function(
     int stage,
     HangmanMood mood,

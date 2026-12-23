@@ -23,4 +23,7 @@ enum PieceArrival {
 
   /// Swings into place from where it hangs, swaying a little past it.
   swing,
+
+  /// Rolls in from the left while it appears.
+  roll,
 }
