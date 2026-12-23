@@ -44,6 +44,29 @@ abstract class StagedHangmanPainter extends CustomPainter {
   /// paints it on [canvas] in design units.
   List<VoidCallback> pieces(Canvas canvas);
 
+  /// [parts], each with the point it moves about, as [pieces] wants them:
+  /// [move], if any, transforms the newest one about that point.
+  @protected
+  List<VoidCallback> pivoted(
+    Canvas canvas,
+    List<(Offset, VoidCallback)> parts,
+    VoidCallback? move,
+  ) => [
+    for (final (index, (pivot, paint)) in parts.indexed)
+      if (move == null || index != stage - 1)
+        paint
+      else
+        () {
+          canvas
+            ..save()
+            ..translate(pivot.dx, pivot.dy);
+          move();
+          canvas.translate(-pivot.dx, -pivot.dy);
+          paint();
+          canvas.restore();
+        },
+  ];
+
   @override
   void paint(Canvas canvas, Size size) {
     final scale = math.min(

@@ -10,6 +10,7 @@ import 'package:hangman/ui/core/widgets/block_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/chalk_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/clay_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/comic_hangman_painter.dart';
+import 'package:hangman/ui/core/widgets/jungle_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/pixel_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/reef_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/staged_hangman_painter.dart';
@@ -657,6 +658,74 @@ void main() {
         find.bySemanticsLabel(
           'A smiling superhero hanging next to a comic-panel gallows',
         ),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+  });
+
+  group('in Selva', () {
+    Widget drawing(int stage, {bool reduceMotion = false, String? language}) {
+      final app = testApp(
+        HangmanDrawing(stage: stage),
+        theme: AppTheme.jungleLight(),
+        locale: Locale(language ?? 'es'),
+      );
+      return reduceMotion
+          ? MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: app,
+            )
+          : app;
+    }
+
+    JungleHangmanPainter painter(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<JungleHangmanPainter>()
+        .single;
+
+    testWidgets('a miss swings the new piece past its place and settles', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump();
+      expect(painter(tester).newPieceSwung, closeTo(0, 0.02));
+
+      var furthest = 0.0;
+      for (var i = 0; i < 45; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        final swung = painter(tester).newPieceSwung;
+        if (swung > furthest) furthest = swung;
+      }
+      // At least 2.5° past its place, so the sway can be seen.
+      expect(furthest, greaterThan(1.18));
+      await tester.pumpAndSettle();
+      expect(painter(tester).newPieceSwung, closeTo(1, 0.001));
+    });
+
+    testWidgets('with reduced motion the piece is there at once', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3, reduceMotion: true));
+      await tester.pumpWidget(drawing(4, reduceMotion: true));
+      await tester.pump();
+
+      expect(painter(tester).newPieceSwung, 1);
+    });
+
+    testWidgets('describes the monkey, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(drawing(12));
+      expect(
+        find.bySemanticsLabel('Un mono sonriente colgado de un árbol'),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(drawing(12, language: 'en'));
+      await tester.pumpAndSettle();
+      expect(
+        find.bySemanticsLabel('A smiling monkey hanging from a tree'),
         findsOneWidget,
       );
       handle.dispose();

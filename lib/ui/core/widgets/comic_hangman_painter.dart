@@ -60,7 +60,7 @@ class ComicHangmanPainter extends StagedHangmanPainter {
       ..drawLine(from, to, stroke(15))
       ..drawLine(from, to, stroke(9, palette.suit));
 
-    return _burst(canvas, [
+    return pivoted(canvas, [
       // 1. Base.
       (
         const Offset(82, 221),
@@ -164,29 +164,8 @@ class ComicHangmanPainter extends StagedHangmanPainter {
           shape(box(147, 192, 18, 12, 4), palette.cape);
         },
       ),
-    ]);
+    ], newPieceGrown == 1 ? null : () => canvas.scale(newPieceGrown));
   }
-
-  /// Each piece as [StagedHangmanPainter] wants it, the newest one scaled
-  /// about its centre while it bursts.
-  List<VoidCallback> _burst(
-    Canvas canvas,
-    List<(Offset, VoidCallback)> parts,
-  ) => [
-    for (final (index, (centre, paint)) in parts.indexed)
-      if (index != stage - 1 || newPieceGrown == 1)
-        paint
-      else
-        () {
-          canvas
-            ..save()
-            ..translate(centre.dx, centre.dy)
-            ..scale(newPieceGrown)
-            ..translate(-centre.dx, -centre.dy);
-          paint();
-          canvas.restore();
-        },
-  ];
 
   void _face(
     Canvas canvas,
