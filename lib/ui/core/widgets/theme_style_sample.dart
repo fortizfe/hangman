@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../domain/models/letter_state.dart';
-import '../theme/app_palette.dart';
 import '../theme/app_theme_style.dart';
 import 'letter_key.dart';
 
@@ -20,19 +19,11 @@ class ThemeStyleSample extends StatelessWidget {
     final theme = Theme.brightnessOf(context) == Brightness.dark
         ? style.dark()
         : style.light();
-    final palette = theme.extension<AppPalette>()!;
     return ExcludeSemantics(
       child: ExcludeFocus(
         child: IgnorePointer(
           child: Theme(
-            // Opaque: a translucent key would take the colour of the option
-            // it sits on.
-            data: theme.copyWith(
-              extensions: [
-                ...theme.extensions.values,
-                palette.copyWith(surface: palette.solidSurface),
-              ],
-            ),
+            data: theme,
             child: LetterKey(
               letter: 'A',
               state: LetterState.untried,

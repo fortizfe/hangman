@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
-import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/widgets/block_button.dart';
 import 'package:hangman/ui/core/widgets/block_pressable.dart';
@@ -199,12 +198,12 @@ void main() {
     expect(find.byKey(BlockPressable.focusRingKey), findsOneWidget);
   });
 
-  testWidgets('with the Papel shape: radius 20, 2 px outline, shadow of 5', (
+  testWidgets('with another shape: radius 20, 2 px outline, shadow of 5', (
     tester,
   ) async {
     await tester.pumpWidget(
       testApp(
-        theme: themeWith(AppShape.paper),
+        theme: themeWith(otherShape),
         BlockButton(
           color: palette.accent,
           icon: Icons.star_rounded,
@@ -220,7 +219,7 @@ void main() {
     );
     expect(
       tester.widget<BlockPressable>(find.byType(BlockPressable)).depth,
-      AppShape.paper.buttonDepth,
+      otherShape.buttonDepth,
     );
     expect(
       tester.getRect(find.byKey(BlockPressable.shadowKey)).top -

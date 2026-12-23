@@ -5,12 +5,9 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 
 void main() {
-  test('the styles to pick from, Arrecife the eighth', () {
+  test('the styles to pick from, Arrecife the fifth', () {
     expect(AppThemeStyle.all, [
       AppThemeStyle.blocks,
-      AppThemeStyle.paper,
-      AppThemeStyle.glass,
-      AppThemeStyle.constellation,
       AppThemeStyle.chalk,
       AppThemeStyle.pixel,
       AppThemeStyle.clay,
@@ -50,30 +47,6 @@ void main() {
     expect(style.label(AppLocalizationsEn()), 'Chalkboard');
   });
 
-  test('Constelación builds its themes and is named in both languages', () {
-    const style = AppThemeStyle.constellation;
-    expect(
-      style.light().extension<AppPalette>(),
-      AppPalette.constellationLight,
-    );
-    expect(style.dark().extension<AppPalette>(), AppPalette.constellationDark);
-    expect(style.label(AppLocalizationsEs()), 'Constelación');
-    expect(style.label(AppLocalizationsEn()), 'Constellation');
-  });
-
-  test('Cristal builds its themes and is named in both languages', () {
-    expect(
-      AppThemeStyle.glass.light().extension<AppPalette>(),
-      AppPalette.glassLight,
-    );
-    expect(
-      AppThemeStyle.glass.dark().extension<AppPalette>(),
-      AppPalette.glassDark,
-    );
-    expect(AppThemeStyle.glass.label(AppLocalizationsEs()), 'Cristal');
-    expect(AppThemeStyle.glass.label(AppLocalizationsEn()), 'Glass');
-  });
-
   test('Bloques builds the light and dark Bloques themes', () {
     expect(
       AppThemeStyle.blocks.light().extension<AppPalette>(),
@@ -88,21 +61,5 @@ void main() {
   test('Bloques is named in both languages', () {
     expect(AppThemeStyle.blocks.label(AppLocalizationsEs()), 'Bloques');
     expect(AppThemeStyle.blocks.label(AppLocalizationsEn()), 'Blocks');
-  });
-
-  test('Papel builds the light and dark Papel themes', () {
-    expect(
-      AppThemeStyle.paper.light().extension<AppPalette>(),
-      AppPalette.paperLight,
-    );
-    expect(
-      AppThemeStyle.paper.dark().extension<AppPalette>(),
-      AppPalette.paperDark,
-    );
-  });
-
-  test('Papel is named in both languages', () {
-    expect(AppThemeStyle.paper.label(AppLocalizationsEs()), 'Papel');
-    expect(AppThemeStyle.paper.label(AppLocalizationsEn()), 'Paper');
   });
 }

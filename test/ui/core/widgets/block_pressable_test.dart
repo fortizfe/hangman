@@ -62,7 +62,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       testApp(
-        theme: themeWith(AppShape.paper),
+        theme: themeWith(otherShape),
         Center(
           child: BlockPressable(
             borderRadius: BorderRadius.circular(12),
@@ -79,18 +79,18 @@ void main() {
     expect(
       tester.getRect(find.byKey(BlockPressable.shadowKey)).top -
           childTop(tester),
-      AppShape.paper.pieceDepth,
+      otherShape.pieceDepth,
     );
   });
 
   testWidgets('a given depth beats the one of the shape', (tester) async {
     await tester.pumpWidget(
       testApp(
-        theme: themeWith(AppShape.paper),
+        theme: themeWith(otherShape),
         Center(
           child: BlockPressable(
             borderRadius: BorderRadius.circular(20),
-            depth: AppShape.paper.buttonDepth,
+            depth: otherShape.buttonDepth,
             child: TextButton(
               key: childKey,
               onPressed: () {},
@@ -289,7 +289,7 @@ void main() {
   testWidgets('the focus ring is at least 2 px, however thin the outline', (
     tester,
   ) async {
-    await tester.pumpWidget(block(theme: themeWith(AppShape.glass)));
+    await tester.pumpWidget(block(theme: themeWith(AppShape.reef)));
 
     await tester.sendKeyEvent(LogicalKeyboardKey.tab);
     await tester.pump();

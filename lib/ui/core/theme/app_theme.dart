@@ -7,22 +7,15 @@ import 'app_shape.dart';
 import 'app_spacing.dart';
 import 'chalk_drawing_palette.dart';
 import 'clay_drawing_palette.dart';
-import 'constellation_drawing_palette.dart';
-import 'glass_drawing_palette.dart';
-import 'paper_drawing_palette.dart';
 import 'pixel_drawing_palette.dart';
 import 'reef_drawing_palette.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
-/// of Papel (Baloo 2, thin cut-paper pieces), of Cristal (Nunito,
-/// translucent pieces), of Constelación (Lexend, a starry sky), of Pizarra
-/// (Playpen Sans, hand-drawn pieces), of Píxel (Jersey 10, notched blocks) and
-/// of Plastilina (Sniglet, soft glossy pieces).
+/// of Pizarra (Playpen Sans, hand-drawn pieces), of Píxel (Jersey 10, notched
+/// blocks), of Plastilina (Sniglet, soft glossy pieces) and of Arrecife
+/// (Quicksand, bubbles).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
-  static const paperFontFamily = 'Baloo 2';
-  static const glassFontFamily = 'Nunito';
-  static const constellationFontFamily = 'Lexend';
   static const chalkFontFamily = 'Playpen Sans';
   static const pixelFontFamily = 'Jersey 10';
   static const clayFontFamily = 'Sniglet';
@@ -42,62 +35,6 @@ abstract final class AppTheme {
     shape: AppShape.blocks,
     family: fontFamily,
     titleWeight: FontWeight.w700,
-  );
-
-  static ThemeData paperLight() => _build(
-    AppPalette.paperLight,
-    Brightness.light,
-    shape: AppShape.paper,
-    family: paperFontFamily,
-    titleWeight: FontWeight.w800,
-    drawing: PaperDrawingPalette.light,
-  );
-
-  static ThemeData paperDark() => _build(
-    AppPalette.paperDark,
-    Brightness.dark,
-    shape: AppShape.paper,
-    family: paperFontFamily,
-    titleWeight: FontWeight.w800,
-    drawing: PaperDrawingPalette.dark,
-  );
-
-  static ThemeData glassLight() => _build(
-    AppPalette.glassLight,
-    Brightness.light,
-    shape: AppShape.glass,
-    family: glassFontFamily,
-    titleWeight: FontWeight.w900,
-    bodyWeight: _glassBodyWeight,
-    drawing: GlassDrawingPalette.light,
-  );
-
-  static ThemeData glassDark() => _build(
-    AppPalette.glassDark,
-    Brightness.dark,
-    shape: AppShape.glass,
-    family: glassFontFamily,
-    titleWeight: FontWeight.w900,
-    bodyWeight: _glassBodyWeight,
-    drawing: GlassDrawingPalette.dark,
-  );
-
-  static ThemeData constellationLight() => _build(
-    AppPalette.constellationLight,
-    Brightness.light,
-    shape: AppShape.constellation,
-    family: constellationFontFamily,
-    titleWeight: FontWeight.w600,
-    drawing: ConstellationDrawingPalette.light,
-  );
-
-  static ThemeData constellationDark() => _build(
-    AppPalette.constellationDark,
-    Brightness.dark,
-    shape: AppShape.constellation,
-    family: constellationFontFamily,
-    titleWeight: FontWeight.w600,
-    drawing: ConstellationDrawingPalette.dark,
   );
 
   static ThemeData chalkLight() => _build(
@@ -224,9 +161,6 @@ abstract final class AppTheme {
   /// Handwriting is thin: body text takes a heavier weight.
   static const _chalkBodyWeight = FontWeight.w600;
 
-  /// Nunito is thin: at regular weight a small label washes out.
-  static const _glassBodyWeight = FontWeight.w600;
-
   static TextStyle _text(
     String family,
     double size,
@@ -323,7 +257,7 @@ abstract final class AppTheme {
       onTertiary: p.onPiece,
       error: p.error,
       onError: p.onError,
-      surface: p.solidSurface,
+      surface: p.surface,
       onSurface: p.ink,
     );
 

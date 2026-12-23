@@ -11,12 +11,6 @@ import 'package:material_ui/material_ui.dart';
 final allThemes = <(String, ThemeData)>[
   ('Bloques light', AppTheme.light()),
   ('Bloques dark', AppTheme.dark()),
-  ('Papel light', AppTheme.paperLight()),
-  ('Papel dark', AppTheme.paperDark()),
-  ('Cristal light', AppTheme.glassLight()),
-  ('Cristal dark', AppTheme.glassDark()),
-  ('Constelación light', AppTheme.constellationLight()),
-  ('Constelación dark', AppTheme.constellationDark()),
   ('Pizarra light', AppTheme.chalkLight()),
   ('Pizarra dark', AppTheme.chalkDark()),
   ('Píxel light', AppTheme.pixelLight()),
@@ -32,9 +26,6 @@ final allThemes = <(String, ThemeData)>[
 /// ones only run where colours matter (contrast guidelines).
 final layoutThemes = <(String, ThemeData)>[
   ('Bloques', AppTheme.light()),
-  ('Papel', AppTheme.paperLight()),
-  ('Cristal', AppTheme.glassLight()),
-  ('Constelación', AppTheme.constellationLight()),
   ('Pizarra', AppTheme.chalkLight()),
   ('Píxel', AppTheme.pixelLight()),
   ('Plastilina', AppTheme.clayLight()),

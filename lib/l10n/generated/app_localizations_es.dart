@@ -32,14 +32,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un monstruito lila con cuernos y sonriente, junto a una horca de bloques de colores';
 
   @override
-  String get hangmanIllustrationPaper =>
-      'Un niño sonriente, junto a una horca de tiras de papel sobre la hierba';
-
-  @override
-  String get hangmanIllustrationConstellation =>
-      'Un personaje sonriente hecho de estrellas, junto a una horca dibujada como una constelación';
-
-  @override
   String get hangmanIllustrationChalk =>
       'Un niño sonriente dibujado a mano, junto a una horca a trazos';
 
@@ -54,10 +46,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get hangmanIllustrationClay =>
       'Un osito sonriente de plastilina naranja, junto a una horca de churros de colores';
-
-  @override
-  String get hangmanIllustrationGlass =>
-      'Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado';
 
   @override
   String get chooseDifficulty => 'Elige la dificultad';
@@ -324,12 +312,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get themeBlocks => 'Bloques';
 
   @override
-  String get themePaper => 'Papel';
-
-  @override
-  String get themeConstellation => 'Constelación';
-
-  @override
   String get themeChalk => 'Pizarra';
 
   @override
@@ -340,9 +322,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themeClay => 'Plastilina';
-
-  @override
-  String get themeGlass => 'Cristal';
 
   @override
   String get theme => 'Tema';

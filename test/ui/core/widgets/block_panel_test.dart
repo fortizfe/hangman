@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
-import 'package:hangman/ui/core/theme/app_shape.dart';
 import 'package:hangman/ui/core/theme/app_spacing.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/widgets/block_panel.dart';
@@ -50,13 +49,13 @@ void main() {
     expect(tester.getSize(find.byType(BlockPanel)).height, greaterThan(40));
   });
 
-  testWidgets('with the Papel shape: 2 px outline and a shadow of 3', (
+  testWidgets('with another shape: 2 px outline and a shadow of 3', (
     tester,
   ) async {
     final palette = AppTheme.light().extension<AppPalette>()!;
     await tester.pumpWidget(
       testApp(
-        theme: themeWith(AppShape.paper),
+        theme: themeWith(otherShape),
         Center(
           child: BlockPanel(
             color: palette.lilac,

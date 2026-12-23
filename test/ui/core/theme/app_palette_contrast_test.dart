@@ -3,20 +3,12 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
-import 'package:hangman/ui/core/theme/glass_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/reef_drawing_palette.dart';
 
 import '../../../helpers/contrast.dart';
 
 void main() {
-  test('Papel hit keys are their own green, with the text on it', () {
-    expect(AppPalette.paperLight.hit, const Color(0xFF23786A));
-    expect(AppPalette.paperLight.onHit, const Color(0xFFFFFFFF));
-    expect(AppPalette.paperDark.hit, const Color(0xFF5CC7AE));
-    expect(AppPalette.paperDark.onHit, const Color(0xFF0B2420));
-  });
-
   test('in Bloques a hit key is sunflower with its onPiece text', () {
     for (final palette in [AppPalette.light, AppPalette.dark]) {
       expect(palette.hit, palette.sunflower);
@@ -30,30 +22,10 @@ void main() {
     }
   });
 
-  test('translucent surfaces composite to an opaque dialog fill', () {
-    for (final palette in [AppPalette.glassLight, AppPalette.glassDark]) {
-      expect(palette.surface.a, lessThan(1));
-      expect(palette.solidSurface.a, 1);
-      expect(
-        palette.solidSurface,
-        Color.alphaBlend(palette.surface, palette.background),
-      );
-    }
-    expect(AppPalette.light.solidSurface, AppPalette.light.surface);
-    expect(AppPalette.paperDark.solidSurface, AppPalette.paperDark.surface);
-  });
-
-  // Glass pieces are translucent: each pair is measured as painted, over the
-  // plain sky and over a cloud.
+  // Each pair is measured over the plain background and over the scenery.
   for (final (name, palette, cloud) in [
     ('light', AppPalette.light, null),
     ('dark', AppPalette.dark, null),
-    ('paper light', AppPalette.paperLight, null),
-    ('paper dark', AppPalette.paperDark, null),
-    ('glass light', AppPalette.glassLight, GlassDrawingPalette.light.cloud),
-    ('glass dark', AppPalette.glassDark, GlassDrawingPalette.dark.cloud),
-    ('constellation light', AppPalette.constellationLight, null),
-    ('constellation dark', AppPalette.constellationDark, null),
     ('chalk light', AppPalette.chalkLight, null),
     ('chalk dark', AppPalette.chalkDark, null),
     ('pixel light', AppPalette.pixelLight, PixelDrawingPalette.light.hill),

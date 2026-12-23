@@ -52,7 +52,7 @@ class ExitMatchDialog extends StatelessWidget {
           maxWidth: short ? _maxShortWidth : _maxWidth,
         ),
         child: BlockPanel(
-          color: palette.solidSurface,
+          color: palette.surface,
           radius: AppShape.of(context).radiusButton,
           padding: const EdgeInsets.all(AppSpacing.l),
           child: SingleChildScrollView(

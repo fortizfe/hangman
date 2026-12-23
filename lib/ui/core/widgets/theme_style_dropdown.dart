@@ -73,8 +73,7 @@ class ThemeStyleDropdown extends StatelessWidget {
                   itemHeight: null,
                   padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m),
                   borderRadius: radius,
-                  // Opaque: a translucent list would mix with the panel.
-                  dropdownColor: palette.solidSurface,
+                  dropdownColor: palette.surface,
                   style: theme.textTheme.labelLarge?.copyWith(
                     color: palette.ink,
                   ),
