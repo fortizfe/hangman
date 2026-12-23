@@ -80,4 +80,29 @@ void main() {
       BoxShadow(color: palette.shadow, offset: const Offset(0, 3)),
     ]);
   });
+
+  testWidgets('a slanted shape casts the shadow down and to the right', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      testApp(
+        theme: themeWith(otherShape.copyWith(pieceDepth: 4, slant: 0.5)),
+        const Center(
+          child: BlockPanel(color: Color(0xFFFFFFFF), child: Text('Pieza')),
+        ),
+      ),
+    );
+
+    final decoration =
+        tester
+                .widget<DecoratedBox>(
+                  find.descendant(
+                    of: find.byType(BlockPanel),
+                    matching: find.byType(DecoratedBox),
+                  ),
+                )
+                .decoration
+            as BoxDecoration;
+    expect(decoration.boxShadow!.single.offset, const Offset(2, 4));
+  });
 }

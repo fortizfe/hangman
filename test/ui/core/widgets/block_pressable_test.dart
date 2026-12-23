@@ -12,6 +12,7 @@ import '../../../helpers/test_app.dart';
 
 void main() {
   const childKey = ValueKey('block-child');
+  final slanted = AppShape.blocks.copyWith(pieceDepth: 4, slant: 0.5);
 
   Widget block({bool reduceMotion = false, ThemeData? theme}) {
     final app = testApp(
@@ -349,5 +350,45 @@ void main() {
     expect(pressed.width, closeTo(rest.width * 1.2, 0.01));
     expect(pressed.height, closeTo(rest.height * 0.8, 0.01));
     await gesture.up();
+  });
+
+  testWidgets('a slanted shape casts its shadow down and to the right', (
+    tester,
+  ) async {
+    await tester.pumpWidget(block(theme: themeWith(slanted)));
+    final shadow = tester.getRect(find.byKey(BlockPressable.shadowKey));
+    final child = tester.getRect(find.byKey(childKey));
+
+    expect(shadow.left - child.left, 2);
+    expect(shadow.top - child.top, 4);
+    // The sideways part takes no room: the piece keeps its width and centre.
+    expect(
+      tester.getSize(find.byType(BlockPressable)).width,
+      closeTo(child.width, 0.01),
+    );
+  });
+
+  testWidgets('a slanted piece sinks along its shadow', (tester) async {
+    await tester.pumpWidget(block(theme: themeWith(slanted)));
+    final resting = tester.getRect(find.byKey(childKey));
+
+    final gesture = await tester.startGesture(resting.center);
+    await tester.pumpAndSettle();
+
+    final pressed = tester.getRect(find.byKey(childKey));
+    expect(pressed.topLeft - resting.topLeft, const Offset(2, 4));
+    await gesture.up();
+  });
+
+  testWidgets('the focus ring also goes round a sideways shadow', (
+    tester,
+  ) async {
+    await tester.pumpWidget(block(theme: themeWith(slanted)));
+    await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+    await tester.pump();
+
+    final ring = tester.getRect(find.byKey(BlockPressable.focusRingKey));
+    final child = tester.getRect(find.byKey(childKey));
+    expect(ring.right - child.right, child.left - ring.left + 2);
   });
 }

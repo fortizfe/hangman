@@ -66,6 +66,7 @@ class _BlockPressableState extends State<BlockPressable> {
     final reduceMotion = MediaQuery.disableAnimationsOf(context);
     final shape = AppShape.of(context);
     final depth = widget.depth ?? shape.pieceDepth;
+    final sink = shape.sink(depth);
     final ringInset = -(AppSpacing.focusRingGap + shape.outlineWidth);
     final showRing =
         _focused && _highlightMode == FocusHighlightMode.traditional;
@@ -89,7 +90,7 @@ class _BlockPressableState extends State<BlockPressable> {
                         1,
                       ),
                     )
-                    ..setTranslationRaw(0, depth, 0))
+                    ..setTranslationRaw(sink.dx, sink.dy, 0))
                 : Matrix4.identity(),
             transformAlignment: Alignment.center,
             child: widget.child,
@@ -113,8 +114,8 @@ class _BlockPressableState extends State<BlockPressable> {
               fit: StackFit.passthrough,
               children: [
                 Positioned(
-                  left: 0,
-                  right: 0,
+                  left: sink.dx,
+                  right: -sink.dx,
                   top: depth,
                   bottom: -depth,
                   child: DecoratedBox(
@@ -129,7 +130,7 @@ class _BlockPressableState extends State<BlockPressable> {
                 if (showRing)
                   Positioned(
                     left: ringInset,
-                    right: ringInset,
+                    right: ringInset - sink.dx,
                     top: ringInset,
                     bottom: ringInset - depth,
                     child: IgnorePointer(

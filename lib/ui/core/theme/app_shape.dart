@@ -22,6 +22,7 @@ class AppShape extends ThemeExtension<AppShape> {
     this.pressedScale = 1,
     this._pressedScaleX,
     this.pressedTilt = 0,
+    this.slant = 0,
     this.stepped = false,
     this.pressDuration = MotionTokens.press,
     this.maxKeyTextScale = double.infinity,
@@ -139,6 +140,14 @@ class AppShape extends ThemeExtension<AppShape> {
   /// How far a pressed piece turns about its centre, in radians.
   final double pressedTilt;
 
+  /// How far the shadow goes right for each pixel it goes down; 0 keeps it
+  /// straight below the piece.
+  final double slant;
+
+  /// Where the shadow of a piece [depth] deep lies, and where the piece goes
+  /// when it sinks onto it.
+  Offset sink(double depth) => Offset(depth * slant, depth);
+
   /// Whether corners are a square notch, as in pixel art, instead of round.
   final bool stepped;
 
@@ -184,6 +193,7 @@ class AppShape extends ThemeExtension<AppShape> {
     double? pressedScale,
     double? pressedScaleX,
     double? pressedTilt,
+    double? slant,
     bool? stepped,
     Duration? pressDuration,
     double? maxKeyTextScale,
@@ -197,6 +207,7 @@ class AppShape extends ThemeExtension<AppShape> {
       pressedScale: pressedScale ?? this.pressedScale,
       pressedScaleX: pressedScaleX ?? _pressedScaleX,
       pressedTilt: pressedTilt ?? this.pressedTilt,
+      slant: slant ?? this.slant,
       stepped: stepped ?? this.stepped,
       pressDuration: pressDuration ?? this.pressDuration,
       maxKeyTextScale: maxKeyTextScale ?? this.maxKeyTextScale,
@@ -215,6 +226,7 @@ class AppShape extends ThemeExtension<AppShape> {
       pressedScale: lerpDouble(pressedScale, other.pressedScale, t)!,
       pressedScaleX: lerpDouble(pressedScaleX, other.pressedScaleX, t),
       pressedTilt: lerpDouble(pressedTilt, other.pressedTilt, t)!,
+      slant: lerpDouble(slant, other.slant, t)!,
       stepped: t < 0.5 ? stepped : other.stepped,
       pressDuration: t < 0.5 ? pressDuration : other.pressDuration,
       maxKeyTextScale: t < 0.5 ? maxKeyTextScale : other.maxKeyTextScale,

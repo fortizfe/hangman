@@ -174,4 +174,13 @@ void main() {
     expect((squash.pressedScaleX, squash.copyWith().pressedScaleX), (1.2, 1.2));
     expect(AppShape.blocks.lerp(squash, 0.5).pressedScaleX, closeTo(1.1, 1e-9));
   });
+
+  test('only a shape that says so slants its shadow', () {
+    expect(AppShape.blocks.slant, 0);
+    final slanted = AppShape.blocks.copyWith(slant: 0.5);
+    expect(slanted.slant, 0.5);
+    expect(slanted.sink(4), const Offset(2, 4));
+    expect(AppShape.blocks.sink(4), const Offset(0, 4));
+    expect(AppShape.blocks.lerp(slanted, 0.5).slant, 0.25);
+  });
 }
