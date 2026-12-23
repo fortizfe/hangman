@@ -25,7 +25,7 @@
 - Contorno 2,5; `pieceDepth` y `buttonDepth` 5; `radiusControl` 12; `radiusButton` la mitad de `AppSpacing.buttonHeight`, como Arrecife: píldora en los botones, y los diálogos no se deforman.
 - `pressedScale` 0,9 y `pressedScaleX` 1,05.
 - Muesca de 5 px de radio. Solo cambia la forma de la tecla: el canto de `BlockPressable` sigue entero y se ve por la muesca. El anillo de foco no se ve afectado porque una tecla acertada ya no recibe foco.
-- La letra más ancha, la «W», mide 32 px al 200 % y entre muescas quedan 33. Se comprueba con un test; si no cabe, se limita con `maxKeyTextScale`, que ya existe.
+- La letra más ancha, la «W», mide 32 px al 200 % y entre muescas quedan 33. No cabe: en una tecla acertada, la letra que no entra se encoge (`FittedBox`); las demás crecen hasta el 200 %.
 
 ## Letra
 Lilita One tiene un solo peso: 400 en todo (`titleWeight` y `uiWeight`). Cubre los ARB y `assets/words/` (comprobado).

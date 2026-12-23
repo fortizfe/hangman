@@ -323,31 +323,48 @@ void main() {
     }
   });
 
-  testWidgets('in Circo no letter reaches the notches at 200%', (tester) async {
-    const width = LetterKey.minSize;
-    final room =
-        width - 2 * (TicketBorder.notch + AppShape.circus.outlineWidth);
-    for (final letter in alphabetFor('es')) {
-      await tester.pumpWidget(
-        testApp(
-          theme: AppTheme.circusLight(),
-          MediaQuery(
-            data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-            child: Center(
-              child: LetterKey(
-                letter: letter,
-                state: LetterState.hit,
-                size: width,
-                onPressed: () {},
-              ),
-            ),
-          ),
+  Widget circusKey(String letter, LetterState state, double scale) => testApp(
+    theme: AppTheme.circusLight(),
+    MediaQuery(
+      data: MediaQueryData(textScaler: TextScaler.linear(scale)),
+      child: Center(
+        child: LetterKey(
+          letter: letter,
+          state: state,
+          size: LetterKey.minSize,
+          onPressed: () {},
         ),
-      );
+      ),
+    ),
+  );
+
+  testWidgets('in Circo no letter reaches the notches at 200%', (tester) async {
+    final room =
+        LetterKey.minSize -
+        2 * (TicketBorder.notch + AppShape.circus.outlineWidth);
+    for (final letter in alphabetFor('es')) {
+      await tester.pumpWidget(circusKey(letter, LetterState.hit, 2));
+      await tester.pumpAndSettle();
+      // The rect, not the size: it counts the shrinking of a wide letter.
       expect(
-        tester.getSize(find.text(letter)).width,
-        lessThanOrEqualTo(room),
+        tester.getRect(find.text(letter)).width,
+        lessThanOrEqualTo(room + 0.01),
         reason: letter,
+      );
+    }
+  });
+
+  testWidgets('in Circo a letter that fits grows to 200%', (tester) async {
+    for (final state in [LetterState.untried, LetterState.hit]) {
+      await tester.pumpWidget(circusKey('I', state, 1));
+      await tester.pumpAndSettle();
+      final normal = tester.getRect(find.text('I')).width;
+      await tester.pumpWidget(circusKey('I', state, 2));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(find.text('I')).width,
+        closeTo(2 * normal, 0.5),
+        reason: '$state',
       );
     }
   });

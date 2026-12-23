@@ -55,6 +55,18 @@ void main() {
     }
   });
 
+  test('the bulbs are whole and centred at any width', () {
+    for (final width in [360.0, 377.0, 390.0, 1180.0]) {
+      final row = bulbs(Size(width, 760));
+      expect(row.first.dx, greaterThan(6), reason: '$width');
+      expect(
+        width - row.last.dx,
+        closeTo(row.first.dx, 0.01),
+        reason: '$width',
+      );
+    }
+  });
+
   test('repaints when the palette or the safe area change', () {
     const painter = CircusSceneryPainter(
       CircusDrawingPalette.light,

@@ -46,7 +46,9 @@ class CircusSceneryPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5;
     final y = size.height - safeArea.bottom - _bulbRise;
-    for (var x = _bulbSpacing / 2; x < size.width; x += _bulbSpacing) {
+    final bulbs = (size.width / _bulbSpacing).round();
+    for (var i = 0; i < bulbs; i++) {
+      final x = size.width / bulbs * (i + 0.5);
       canvas
         ..drawCircle(Offset(x, y), _bulb, fill)
         ..drawCircle(Offset(x, y), _bulb, rim);

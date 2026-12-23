@@ -65,10 +65,8 @@ class CircusHangmanPainter extends StagedHangmanPainter {
     void limb(Path path, double width, Color color) => canvas
       ..drawPath(path, stroke(width + 2 * _line))
       ..drawPath(path, stroke(width, color));
-    void stripe(double x, double y, double length) => canvas.drawPath(
-      segment(x, y, x + length, y - length + 1),
-      stroke(6, white),
-    );
+    void stripe(double x, double y, double length) =>
+        canvas.drawPath(segment(x, y, x + length, y - 9), stroke(6, white));
     // A leg with the toes it stands on.
     void leg(double hip, double ankle, double toes) {
       limb(segment(hip, 160, ankle, 195), 9, palette.skin);
@@ -133,7 +131,7 @@ class CircusHangmanPainter extends StagedHangmanPainter {
         ),
       ),
       // 5. Rope.
-      (const Offset(136, 48), () => limb(segment(136, 36, 136, 60), 6, yellow)),
+      (const Offset(136, 48), () => limb(segment(136, 42, 136, 60), 6, yellow)),
       // 6. Head with its ears and party hat.
       (
         const Offset(136, 72),

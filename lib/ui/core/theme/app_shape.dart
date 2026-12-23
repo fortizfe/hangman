@@ -163,8 +163,6 @@ class AppShape extends ThemeExtension<AppShape> {
     pressedScale: 0.9,
     pressedScaleX: 1.05,
     ticket: true,
-    // At 200 % a W would reach into the notches.
-    maxKeyTextScale: 1.5,
   );
 
   static AppShape of(BuildContext context) =>

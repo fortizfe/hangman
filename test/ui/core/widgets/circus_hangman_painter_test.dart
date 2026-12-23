@@ -101,4 +101,37 @@ void main() {
       isTrue,
     );
   });
+
+  /// The paths a stage adds to the one before, with their paint.
+  List<(Rect, Paint)> added(int stage) => [
+    for (final call in calls(
+      circus(stage),
+    ).skip(calls(circus(stage - 1)).length - 1))
+      if (call.memberName == #drawPath)
+        (
+          (call.positionalArguments[0] as Path).getBounds(),
+          call.positionalArguments[1] as Paint,
+        ),
+  ];
+
+  test('the rope does not poke into the beam', () {
+    final rope = added(5);
+    expect(rope, isNotEmpty);
+    for (final (bounds, paint) in rope) {
+      expect(bounds.top - paint.strokeWidth / 2, greaterThanOrEqualTo(36));
+    }
+  });
+
+  test('the stripes of the beam slant as much as those of the pole', () {
+    for (final stage in [2, 3]) {
+      final stripes = [
+        for (final (bounds, paint) in added(stage))
+          if (paint.strokeWidth == 6) bounds,
+      ];
+      expect(stripes, isNotEmpty);
+      for (final stripe in stripes) {
+        expect(stripe.height, 9, reason: 'stage $stage');
+      }
+    }
+  });
 }
