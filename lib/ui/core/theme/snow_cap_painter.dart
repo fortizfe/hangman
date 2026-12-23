@@ -10,7 +10,7 @@ class SnowCapPainter extends CustomPainter {
   final OutlinedBorder shape;
 
   /// Past this text size the tilde of an Ñ reaches the snow of a 48 px key.
-  static const double maxTextScale = 1.15;
+  static const double maxTextScale = 1.1;
 
   /// How far down the snow goes, outline included.
   static const double depth = 6;
