@@ -12,6 +12,7 @@ import 'package:hangman/ui/core/widgets/clay_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/comic_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/jungle_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/pixel_hangman_painter.dart';
+import 'package:hangman/ui/core/widgets/polar_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/reef_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/staged_hangman_painter.dart';
 
@@ -726,6 +727,75 @@ void main() {
       await tester.pumpAndSettle();
       expect(
         find.bySemanticsLabel('A smiling monkey hanging from a tree'),
+        findsOneWidget,
+      );
+      handle.dispose();
+    });
+  });
+
+  group('in Polo Norte', () {
+    Widget drawing(int stage, {bool reduceMotion = false, String? language}) {
+      final app = testApp(
+        HangmanDrawing(stage: stage),
+        theme: AppTheme.polarLight(),
+        locale: Locale(language ?? 'es'),
+      );
+      return reduceMotion
+          ? MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: app,
+            )
+          : app;
+    }
+
+    PolarHangmanPainter painter(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<PolarHangmanPainter>()
+        .single;
+
+    testWidgets('a miss rolls the new piece in as it appears', (tester) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump();
+      expect(painter(tester).newPieceRolled, 0);
+      expect(painter(tester).newPieceOpacity, 0);
+
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(painter(tester).newPieceRolled, inExclusiveRange(0, 1));
+      expect(painter(tester).newPieceOpacity, inExclusiveRange(0, 1));
+
+      await tester.pumpAndSettle();
+      expect(painter(tester).newPieceRolled, 1);
+      expect(painter(tester).newPieceOpacity, 1);
+    });
+
+    testWidgets('with reduced motion the piece is there at once', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3, reduceMotion: true));
+      await tester.pumpWidget(drawing(4, reduceMotion: true));
+      await tester.pump();
+
+      expect(painter(tester).newPieceRolled, 1);
+      expect(painter(tester).newPieceOpacity, 1);
+    });
+
+    testWidgets('describes the penguin, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      await tester.pumpWidget(drawing(12));
+      expect(
+        find.bySemanticsLabel(
+          'Un pingüino sonriente con bufanda, colgado de una horca de hielo',
+        ),
+        findsOneWidget,
+      );
+      await tester.pumpWidget(drawing(12, language: 'en'));
+      await tester.pumpAndSettle();
+      expect(
+        find.bySemanticsLabel(
+          'A smiling penguin in a scarf, hanging from an ice gallows',
+        ),
         findsOneWidget,
       );
       handle.dispose();
