@@ -44,6 +44,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un buzo sonriente colgado de su manguera de aire, junto a una horca de coral';
 
   @override
+  String get hangmanIllustrationJungle =>
+      'Un mono sonriente colgado de un árbol';
+
+  @override
   String get hangmanIllustrationComic =>
       'Un superhéroe sonriente colgado junto a una horca de viñeta';
 
@@ -323,6 +327,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get themeReef => 'Arrecife';
+
+  @override
+  String get themeJungle => 'Selva';
 
   @override
   String get themeComic => 'Cómic';

@@ -8,13 +8,15 @@ import 'app_spacing.dart';
 import 'chalk_drawing_palette.dart';
 import 'clay_drawing_palette.dart';
 import 'comic_drawing_palette.dart';
+import 'jungle_drawing_palette.dart';
 import 'pixel_drawing_palette.dart';
 import 'reef_drawing_palette.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
 /// of Pizarra (Playpen Sans, hand-drawn pieces), of Píxel (Jersey 10, notched
 /// blocks), of Plastilina (Sniglet, soft glossy pieces), of Arrecife
-/// (Quicksand, bubbles) and of Cómic (Comic Neue, inked panels).
+/// (Quicksand, bubbles), of Cómic (Comic Neue, inked panels) and of Selva
+/// (Chewy, leaves).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const chalkFontFamily = 'Playpen Sans';
@@ -22,6 +24,7 @@ abstract final class AppTheme {
   static const clayFontFamily = 'Sniglet';
   static const reefFontFamily = 'Quicksand';
   static const comicFontFamily = 'Comic Neue';
+  static const jungleFontFamily = 'Chewy';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -144,6 +147,28 @@ abstract final class AppTheme {
     // Comic Neue ships in bold only.
     uiWeight: FontWeight.w700,
     drawing: ComicDrawingPalette.dark,
+  );
+
+  static ThemeData jungleLight() => _build(
+    AppPalette.jungleLight,
+    Brightness.light,
+    shape: AppShape.jungle,
+    family: jungleFontFamily,
+    // Chewy ships in one weight.
+    titleWeight: FontWeight.w400,
+    uiWeight: FontWeight.w400,
+    drawing: JungleDrawingPalette.light,
+  );
+
+  static ThemeData jungleDark() => _build(
+    AppPalette.jungleDark,
+    Brightness.dark,
+    shape: AppShape.jungle,
+    family: jungleFontFamily,
+    // Chewy ships in one weight.
+    titleWeight: FontWeight.w400,
+    uiWeight: FontWeight.w400,
+    drawing: JungleDrawingPalette.dark,
   );
 
   /// The shaded foot of a glossy piece.
