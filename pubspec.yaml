@@ -50,6 +50,9 @@ flutter:
     - family: Playpen Sans
       fonts:
         - asset: assets/fonts/PlaypenSans-Variable.ttf
+    - family: Quicksand
+      fonts:
+        - asset: assets/fonts/Quicksand-Variable.ttf
     - family: Sniglet
       fonts:
         - asset: assets/fonts/Sniglet-Regular.ttf

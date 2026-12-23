@@ -59,7 +59,22 @@ class AppThemeStyle {
     dark: AppTheme.clayDark,
   );
 
-  static const all = [blocks, paper, glass, constellation, chalk, pixel, clay];
+  static const reef = AppThemeStyle(
+    label: _reefLabel,
+    light: AppTheme.reefLight,
+    dark: AppTheme.reefDark,
+  );
+
+  static const all = [
+    blocks,
+    paper,
+    glass,
+    constellation,
+    chalk,
+    pixel,
+    clay,
+    reef,
+  ];
 
   static String _blocksLabel(AppLocalizations l10n) => l10n.themeBlocks;
 
@@ -75,4 +90,6 @@ class AppThemeStyle {
   static String _pixelLabel(AppLocalizations l10n) => l10n.themePixel;
 
   static String _clayLabel(AppLocalizations l10n) => l10n.themeClay;
+
+  static String _reefLabel(AppLocalizations l10n) => l10n.themeReef;
 }

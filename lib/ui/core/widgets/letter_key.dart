@@ -70,6 +70,8 @@ class LetterKey extends StatelessWidget {
         ),
         child: Text(
           letter,
+          textScaler: MediaQuery.textScalerOf(context)
+              .clamp(maxScaleFactor: shape.maxKeyTextScale),
           style: state == LetterState.miss
               ? TextStyle(
                   decoration: TextDecoration.lineThrough,

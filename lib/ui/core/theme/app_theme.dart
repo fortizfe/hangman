@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'app_palette.dart';
@@ -9,6 +11,7 @@ import 'constellation_drawing_palette.dart';
 import 'glass_drawing_palette.dart';
 import 'paper_drawing_palette.dart';
 import 'pixel_drawing_palette.dart';
+import 'reef_drawing_palette.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
 /// of Papel (Baloo 2, thin cut-paper pieces), of Cristal (Nunito,
@@ -23,6 +26,7 @@ abstract final class AppTheme {
   static const chalkFontFamily = 'Playpen Sans';
   static const pixelFontFamily = 'Jersey 10';
   static const clayFontFamily = 'Sniglet';
+  static const reefFontFamily = 'Quicksand';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -161,6 +165,26 @@ abstract final class AppTheme {
     drawing: ClayDrawingPalette.dark,
   );
 
+  static ThemeData reefLight() => _build(
+    AppPalette.reefLight,
+    Brightness.light,
+    shape: AppShape.reef,
+    family: reefFontFamily,
+    titleWeight: FontWeight.w700,
+    uiWeight: FontWeight.w700,
+    drawing: ReefDrawingPalette.light,
+  );
+
+  static ThemeData reefDark() => _build(
+    AppPalette.reefDark,
+    Brightness.dark,
+    shape: AppShape.reef,
+    family: reefFontFamily,
+    titleWeight: FontWeight.w700,
+    uiWeight: FontWeight.w700,
+    drawing: ReefDrawingPalette.dark,
+  );
+
   /// The shaded foot of a glossy piece.
   static const _glossShade = Color(0x1F000000);
 
@@ -236,10 +260,14 @@ abstract final class AppTheme {
     ),
   );
 
+  /// Past this a field is a pill and its floating label sits on the curve.
+  static const double _maxFieldRadius = 20;
+
   /// [OutlineInputBorder] only paints circular corners: each one takes the
-  /// mean of its two radii.
+  /// mean of its two radii, up to [_maxFieldRadius].
   static BorderRadius _circular(BorderRadius r) {
-    Radius round(Radius corner) => Radius.circular((corner.x + corner.y) / 2);
+    Radius round(Radius corner) =>
+        Radius.circular(math.min((corner.x + corner.y) / 2, _maxFieldRadius));
     return BorderRadius.only(
       topLeft: round(r.topLeft),
       topRight: round(r.topRight),

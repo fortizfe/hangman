@@ -164,6 +164,12 @@ abstract class AppLocalizations {
   /// **'Un robot sonriente hecho de píxeles, junto a una horca de bloques'**
   String get hangmanIllustrationPixel;
 
+  /// Screen-reader description of the home illustration with the Reef theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un buzo sonriente colgado de su manguera de aire, junto a una horca de coral'**
+  String get hangmanIllustrationReef;
+
   /// Screen-reader description of the home illustration with the Clay theme.
   ///
   /// In es, this message translates to:
@@ -570,6 +576,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Píxel'**
   String get themePixel;
+
+  /// Name of the Reef theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Arrecife'**
+  String get themeReef;
 
   /// Name of the Clay theme in the theme picker.
   ///

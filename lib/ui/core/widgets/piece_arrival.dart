@@ -14,4 +14,7 @@ enum PieceArrival {
 
   /// Falls stretched and settles with a bounce, as soft clay.
   plop,
+
+  /// Rises into place while it fades in, as if it floated up.
+  floatUp,
 }

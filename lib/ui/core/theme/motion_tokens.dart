@@ -26,6 +26,10 @@ abstract final class MotionTokens {
   static const Duration hop = Duration(milliseconds: 240);
   static const int hopSteps = 4;
 
+  /// A new piece floating up into place under the sea.
+  static const Duration rise = Duration(milliseconds: 700);
+  static const Curve riseCurve = Cubic(0.22, 1, 0.36, 1);
+
   /// One-off celebration (winner confetti).
   static const Duration celebration = Duration(milliseconds: 1500);
   static const Curve celebrationCurve = Curves.easeOut;
