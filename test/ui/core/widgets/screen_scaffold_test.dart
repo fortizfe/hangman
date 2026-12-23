@@ -4,6 +4,8 @@ import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/reef_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/comic_drawing_palette.dart';
 import 'package:hangman/ui/core/widgets/halftone_painter.dart';
+import 'package:hangman/ui/core/theme/jungle_drawing_palette.dart';
+import 'package:hangman/ui/core/widgets/jungle_scenery_painter.dart';
 import 'package:hangman/ui/core/widgets/reef_scenery_painter.dart';
 import 'package:hangman/ui/core/widgets/clay_scenery_painter.dart';
 import 'package:hangman/ui/core/theme/chalk_drawing_palette.dart';
@@ -125,6 +127,28 @@ void main() {
       expect(
         tester.widget<CustomPaint>(dots).painter,
         isA<HalftonePainter>().having((p) => p.colour, 'colour', palette.dot),
+      );
+    }
+  });
+
+  testWidgets('Selva: big leaves behind the screen', (tester) async {
+    for (final (theme, palette) in [
+      (AppTheme.jungleLight(), JungleDrawingPalette.light),
+      (AppTheme.jungleDark(), JungleDrawingPalette.dark),
+    ]) {
+      await tester.pumpWidget(screen(theme));
+      await tester.pumpAndSettle();
+
+      final leaves = find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is JungleSceneryPainter,
+      );
+      expect(
+        tester.widget<CustomPaint>(leaves).painter,
+        isA<JungleSceneryPainter>().having(
+          (p) => p.colour,
+          'colour',
+          palette.backdrop,
+        ),
       );
     }
   });

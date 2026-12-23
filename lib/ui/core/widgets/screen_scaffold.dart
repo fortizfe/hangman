@@ -3,17 +3,19 @@ import 'package:material_ui/material_ui.dart';
 import '../theme/chalk_drawing_palette.dart';
 import '../theme/clay_drawing_palette.dart';
 import '../theme/comic_drawing_palette.dart';
+import '../theme/jungle_drawing_palette.dart';
 import '../theme/pixel_drawing_palette.dart';
 import '../theme/reef_drawing_palette.dart';
 import 'chalkboard_painter.dart';
 import 'clay_scenery_painter.dart';
 import 'halftone_painter.dart';
+import 'jungle_scenery_painter.dart';
 import 'pixel_landscape_painter.dart';
 import 'reef_scenery_painter.dart';
 
 /// The [Scaffold] of every screen, with the scenery behind it in the themes
 /// that have one: a notebook or board in Pizarra, hills in Píxel, clay waves in
-/// Plastilina, the sea floor in Arrecife, halftone dots in Cómic. Each screen paints its own, opaque,
+/// Plastilina, the sea floor in Arrecife, halftone dots in Cómic, big leaves in Selva. Each screen paints its own, opaque,
 /// so route transitions never show two screens through each other.
 ///
 /// The tree is the same in every theme: a different one would rebuild the
@@ -31,6 +33,7 @@ class ScreenScaffold extends StatelessWidget {
     final clay = theme.extension<ClayDrawingPalette>();
     final reef = theme.extension<ReefDrawingPalette>();
     final comic = theme.extension<ComicDrawingPalette>();
+    final jungle = theme.extension<JungleDrawingPalette>();
     return ColoredBox(
       color: theme.scaffoldBackgroundColor,
       child: CustomPaint(
@@ -44,6 +47,8 @@ class ScreenScaffold extends StatelessWidget {
             ? ReefSceneryPainter(reef)
             : comic != null
             ? HalftonePainter(comic.dot)
+            : jungle != null
+            ? JungleSceneryPainter(jungle.backdrop)
             : null,
         child: Scaffold(backgroundColor: Colors.transparent, body: body),
       ),
