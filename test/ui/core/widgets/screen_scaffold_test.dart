@@ -15,6 +15,8 @@ import 'package:hangman/ui/core/widgets/chalkboard_painter.dart';
 import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
 import 'package:hangman/ui/core/widgets/pixel_landscape_painter.dart';
 import 'package:hangman/ui/core/widgets/screen_scaffold.dart';
+import 'package:hangman/ui/core/theme/circus_drawing_palette.dart';
+import 'package:hangman/ui/core/widgets/circus_scenery_painter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../helpers/test_app.dart';
@@ -148,6 +150,32 @@ void main() {
         tester.widget<CustomPaint>(snow).painter,
         isA<PolarSceneryPainter>().having((p) => p.palette, 'palette', palette),
       );
+    }
+  });
+
+  testWidgets('Circo: the awning and bulbs keep to the safe area', (
+    tester,
+  ) async {
+    const insets = EdgeInsets.only(top: 47, bottom: 34);
+    for (final (theme, palette) in [
+      (AppTheme.circusLight(), CircusDrawingPalette.light),
+      (AppTheme.circusDark(), CircusDrawingPalette.dark),
+    ]) {
+      await tester.pumpWidget(
+        MediaQuery(
+          data: const MediaQueryData(padding: insets),
+          child: screen(theme),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final paint = tester.widget<CustomPaint>(
+        find.byWidgetPredicate(
+          (w) => w is CustomPaint && w.painter is CircusSceneryPainter,
+        ),
+      );
+      final painter = paint.painter! as CircusSceneryPainter;
+      expect(painter.palette, palette);
+      expect(painter.safeArea, insets);
     }
   });
 
