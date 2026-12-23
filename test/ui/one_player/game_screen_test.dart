@@ -255,7 +255,10 @@ void main() {
       ('portrait', iPhonePortrait),
       ('landscape', iPhoneLandscape),
     ]) {
-      const twelve = Word(text: 'rompecabezas', category: 'Frutas y verduras');
+      const twelve = Word(
+        text: 'rompecabezas',
+        category: 'Ropa y complementos',
+      );
 
       testWidgets('iPhone 16 $name: fits with the button and with the chip', (
         tester,
@@ -269,7 +272,7 @@ void main() {
 
         await tester.tap(find.byType(HintButton));
         await tester.pumpAndSettle();
-        expect(find.text('Pista: Frutas y verduras'), findsOneWidget);
+        expect(find.text('Pista: Ropa y complementos'), findsOneWidget);
         expect(tester.takeException(), isNull);
         expectNoScroll(tester);
         expectControlsInside(tester, phone.$1, phone.$2);
@@ -311,6 +314,36 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
+  });
+
+  group('the longest category names', () {
+    for (final (language, category, hint) in [
+      ('es', 'Ropa y complementos', 'Pista: Ropa y complementos'),
+      ('en', 'Clothes and accessories', 'Hint: Clothes and accessories'),
+    ]) {
+      for (final (themeName, theme) in layoutThemes) {
+        testWidgets('$language $themeName: the chip fits every viewport', (
+          tester,
+        ) async {
+          for (final (device, size, padding) in supportedDevices) {
+            setPhone(tester, size, padding);
+            await tester.pumpWidget(
+              game(
+                words: [Word(text: 'rompecabezas', category: category)],
+                locale: Locale(language),
+                theme: theme,
+              ),
+            );
+            await tester.pumpAndSettle();
+
+            expect(find.text(hint), findsOneWidget, reason: device);
+            expect(tester.takeException(), isNull, reason: device);
+            expectNoScroll(tester);
+            expectControlsInside(tester, size, padding);
+          }
+        });
+      }
+    }
   });
 
   group('board layout', () {

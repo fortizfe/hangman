@@ -75,7 +75,9 @@ por categoría (el nombre de la categoría es la pista que ve el niño):
 ```
 
 - Solo letras, en minúscula, de 4 a 12 letras; las tildes y la ñ se escriben tal cual.
-- Unas 300 por idioma, en las 7 categorías de siempre (de 35 a 50 cada una).
+- Unas 630 por idioma, en 11 categorías (de 45 a 80 cada una): animales,
+  frutas y verduras, comida, juguetes y juegos, naturaleza, cosas de casa,
+  transportes, ropa y complementos, colegio, profesiones, y deportes y música.
   Las listas de ES y EN son independientes, no traducciones.
 - La dificultad no sale de la longitud (en español, una palabra corta cuesta
   más), sino de las letras: cada palabra se puntúa con los fallos de alguien
@@ -87,9 +89,8 @@ por categoría (el nombre de la categoría es la pista que ve el niño):
 - Que sean palabras aptas para niños.
 
 `test/data/word_lists_test.dart` comprueba estas reglas, que no haya
-repetidas, que haya al menos 270 por idioma y 25 por categoría, y que cada
-dificultad tenga al menos 90 palabras por idioma y cueste más de media que la
-anterior.
+repetidas, que haya al menos 45 por categoría, y que cada dificultad tenga al
+menos 200 palabras por idioma y cueste más de media que la anterior.
 
 ## Sonidos
 
