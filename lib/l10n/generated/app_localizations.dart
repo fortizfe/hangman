@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'Un buzo sonriente colgado de su manguera de aire, junto a una horca de coral'**
   String get hangmanIllustrationReef;
 
+  /// Screen-reader description of the home illustration with the Comic theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un superhéroe sonriente colgado junto a una horca de viñeta'**
+  String get hangmanIllustrationComic;
+
   /// Screen-reader description of the home illustration with the Clay theme.
   ///
   /// In es, this message translates to:
@@ -552,6 +558,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Arrecife'**
   String get themeReef;
+
+  /// Name of the Comic theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Cómic'**
+  String get themeComic;
 
   /// Name of the Clay theme in the theme picker.
   ///

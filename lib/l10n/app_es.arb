@@ -40,6 +40,10 @@
   "@hangmanIllustrationReef": {
     "description": "Screen-reader description of the home illustration with the Reef theme."
   },
+  "hangmanIllustrationComic": "Un superhéroe sonriente colgado junto a una horca de viñeta",
+  "@hangmanIllustrationComic": {
+    "description": "Screen-reader description of the home illustration with the Comic theme."
+  },
   "hangmanIllustrationClay": "Un osito sonriente de plastilina naranja, junto a una horca de churros de colores",
   "@hangmanIllustrationClay": {
     "description": "Screen-reader description of the home illustration with the Clay theme."
@@ -426,6 +430,10 @@
   "themeReef": "Arrecife",
   "@themeReef": {
     "description": "Name of the Reef theme in the theme picker."
+  },
+  "themeComic": "Cómic",
+  "@themeComic": {
+    "description": "Name of the Comic theme in the theme picker."
   },
   "themeClay": "Plastilina",
   "@themeClay": {

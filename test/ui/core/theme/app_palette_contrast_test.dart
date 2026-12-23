@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
+import 'package:hangman/ui/core/theme/comic_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/reef_drawing_palette.dart';
 
@@ -34,6 +35,8 @@ void main() {
     ('clay dark', AppPalette.clayDark, ClayDrawingPalette.dark.wave),
     ('reef light', AppPalette.reefLight, ReefDrawingPalette.light.weed),
     ('reef dark', AppPalette.reefDark, ReefDrawingPalette.dark.weed),
+    ('comic light', AppPalette.comicLight, ComicDrawingPalette.light.dot),
+    ('comic dark', AppPalette.comicDark, ComicDrawingPalette.dark.dot),
   ]) {
     final backdrops = [
       palette.background,

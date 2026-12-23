@@ -106,6 +106,17 @@ class AppShape extends ThemeExtension<AppShape> {
     maxKeyTextScale: 1.7,
   );
 
+  /// Cómic: nearly square panels with a thick ink line and a shadow cast
+  /// down and to the right; a press sinks the piece along it.
+  static const comic = AppShape(
+    outlineWidth: 3.5,
+    pieceDepth: 4,
+    buttonDepth: 6,
+    radiusControl: BorderRadius.all(Radius.circular(4)),
+    radiusButton: BorderRadius.all(Radius.circular(6)),
+    slant: 0.5,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 

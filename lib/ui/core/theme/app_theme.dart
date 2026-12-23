@@ -7,19 +7,21 @@ import 'app_shape.dart';
 import 'app_spacing.dart';
 import 'chalk_drawing_palette.dart';
 import 'clay_drawing_palette.dart';
+import 'comic_drawing_palette.dart';
 import 'pixel_drawing_palette.dart';
 import 'reef_drawing_palette.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
 /// of Pizarra (Playpen Sans, hand-drawn pieces), of Píxel (Jersey 10, notched
-/// blocks), of Plastilina (Sniglet, soft glossy pieces) and of Arrecife
-/// (Quicksand, bubbles).
+/// blocks), of Plastilina (Sniglet, soft glossy pieces), of Arrecife
+/// (Quicksand, bubbles) and of Cómic (Comic Neue, inked panels).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const chalkFontFamily = 'Playpen Sans';
   static const pixelFontFamily = 'Jersey 10';
   static const clayFontFamily = 'Sniglet';
   static const reefFontFamily = 'Quicksand';
+  static const comicFontFamily = 'Comic Neue';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -120,6 +122,28 @@ abstract final class AppTheme {
     titleWeight: FontWeight.w700,
     uiWeight: FontWeight.w700,
     drawing: ReefDrawingPalette.dark,
+  );
+
+  static ThemeData comicLight() => _build(
+    AppPalette.comicLight,
+    Brightness.light,
+    shape: AppShape.comic,
+    family: comicFontFamily,
+    titleWeight: FontWeight.w700,
+    // Comic Neue ships in bold only.
+    uiWeight: FontWeight.w700,
+    drawing: ComicDrawingPalette.light,
+  );
+
+  static ThemeData comicDark() => _build(
+    AppPalette.comicDark,
+    Brightness.dark,
+    shape: AppShape.comic,
+    family: comicFontFamily,
+    titleWeight: FontWeight.w700,
+    // Comic Neue ships in bold only.
+    uiWeight: FontWeight.w700,
+    drawing: ComicDrawingPalette.dark,
   );
 
   /// The shaded foot of a glossy piece.
