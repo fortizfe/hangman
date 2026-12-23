@@ -5,14 +5,23 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 
 void main() {
-  test('the styles to pick from, Arrecife the fifth', () {
+  test('the styles to pick from, Cómic the sixth', () {
     expect(AppThemeStyle.all, [
       AppThemeStyle.blocks,
       AppThemeStyle.chalk,
       AppThemeStyle.pixel,
       AppThemeStyle.clay,
       AppThemeStyle.reef,
+      AppThemeStyle.comic,
     ]);
+  });
+
+  test('Cómic builds its themes and is named in both languages', () {
+    const style = AppThemeStyle.comic;
+    expect(style.light().extension<AppPalette>(), AppPalette.comicLight);
+    expect(style.dark().extension<AppPalette>(), AppPalette.comicDark);
+    expect(style.label(AppLocalizationsEs()), 'Cómic');
+    expect(style.label(AppLocalizationsEn()), 'Comic');
   });
 
   test('Arrecife builds its themes and is named in both languages', () {
