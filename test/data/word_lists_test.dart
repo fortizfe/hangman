@@ -16,6 +16,10 @@ const categoryNames = {
     'Naturaleza',
     'Cosas de casa',
     'Transportes',
+    'Ropa y complementos',
+    'Colegio',
+    'Profesiones',
+    'Deportes y música',
   ],
   'en': [
     'Animals',
@@ -25,6 +29,10 @@ const categoryNames = {
     'Nature',
     'Home',
     'Transport',
+    'Clothes and accessories',
+    'School',
+    'Jobs',
+    'Sports and music',
   ],
 };
 
@@ -42,14 +50,14 @@ void main() {
           ...(category['words'] as List).cast<String>(),
       ];
 
-      test('the 7 categories, each with 25+ words', () {
+      test('the 11 categories, each with 45+ words', () {
         expect([
           for (final category in categories) category['name'],
         ], categoryNames[language]);
         for (final category in categories) {
           expect(
             (category['words'] as List).length,
-            greaterThanOrEqualTo(25),
+            greaterThanOrEqualTo(45),
             reason: category['name'] as String,
           );
         }
@@ -75,7 +83,7 @@ void main() {
         expect(words.toSet().length, words.length);
       });
 
-      test('each difficulty has 90+ words and is harder than the last', () {
+      test('each difficulty has 200+ words and is harder than the last', () {
         final split = splitByDifficulty([
           for (final text in words) Word(text: text, category: ''),
         ], language);
@@ -84,8 +92,8 @@ void main() {
           final texts = [for (final w in split[difficulty]!) w.text];
           expect(
             texts.length,
-            greaterThanOrEqualTo(90),
-            reason: '${difficulty.name}: 3 × 90 keeps the bank at 270+ words',
+            greaterThanOrEqualTo(200),
+            reason: '${difficulty.name}: 3 × 200 keeps the bank at 600+ words',
           );
           final mean =
               texts
