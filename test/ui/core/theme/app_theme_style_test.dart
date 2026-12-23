@@ -14,7 +14,16 @@ void main() {
       AppThemeStyle.reef,
       AppThemeStyle.comic,
       AppThemeStyle.jungle,
+      AppThemeStyle.polar,
     ]);
+  });
+
+  test('Polo Norte builds its themes and is named in both languages', () {
+    const style = AppThemeStyle.polar;
+    expect(style.light().extension<AppPalette>(), AppPalette.polarLight);
+    expect(style.dark().extension<AppPalette>(), AppPalette.polarDark);
+    expect(style.label(AppLocalizationsEs()), 'Polo Norte');
+    expect(style.label(AppLocalizationsEn()), 'North Pole');
   });
 
   test('Selva builds its themes and is named in both languages', () {
