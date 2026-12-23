@@ -28,14 +28,6 @@
   "@hangmanIllustration": {
     "description": "Screen-reader description of the home illustration."
   },
-  "hangmanIllustrationPaper": "Un niño sonriente, junto a una horca de tiras de papel sobre la hierba",
-  "@hangmanIllustrationPaper": {
-    "description": "Screen-reader description of the home illustration with the Papel theme."
-  },
-  "hangmanIllustrationConstellation": "Un personaje sonriente hecho de estrellas, junto a una horca dibujada como una constelación",
-  "@hangmanIllustrationConstellation": {
-    "description": "Screen-reader description of the home illustration with the Constelación theme."
-  },
   "hangmanIllustrationChalk": "Un niño sonriente dibujado a mano, junto a una horca a trazos",
   "@hangmanIllustrationChalk": {
     "description": "Screen-reader description of the home illustration with the Pizarra theme."
@@ -51,10 +43,6 @@
   "hangmanIllustrationClay": "Un osito sonriente de plastilina naranja, junto a una horca de churros de colores",
   "@hangmanIllustrationClay": {
     "description": "Screen-reader description of the home illustration with the Clay theme."
-  },
-  "hangmanIllustrationGlass": "Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado",
-  "@hangmanIllustrationGlass": {
-    "description": "Screen-reader description of the home illustration with the Cristal theme."
   },
   "chooseDifficulty": "Elige la dificultad",
   "@chooseDifficulty": {
@@ -427,14 +415,6 @@
   "@themeBlocks": {
     "description": "Name of the Bloques theme in the theme picker."
   },
-  "themePaper": "Papel",
-  "@themePaper": {
-    "description": "Name of the Papel theme in the theme picker."
-  },
-  "themeConstellation": "Constelación",
-  "@themeConstellation": {
-    "description": "Name of the Constelación theme in the theme picker."
-  },
   "themeChalk": "Pizarra",
   "@themeChalk": {
     "description": "Name of the Pizarra theme in the theme picker."
@@ -450,10 +430,6 @@
   "themeClay": "Plastilina",
   "@themeClay": {
     "description": "Name of the Clay theme in the theme picker."
-  },
-  "themeGlass": "Cristal",
-  "@themeGlass": {
-    "description": "Name of the Cristal theme in the theme picker."
   },
   "theme": "Tema",
   "@theme": {

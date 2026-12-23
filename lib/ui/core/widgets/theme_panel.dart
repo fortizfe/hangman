@@ -76,7 +76,7 @@ class ThemePanel extends StatelessWidget {
           maxWidth: short ? _shortMaxWidth : _maxWidth,
         ),
         child: BlockPanel(
-          color: palette.solidSurface,
+          color: palette.surface,
           radius: AppShape.of(context).radiusButton,
           padding: EdgeInsets.all(
             short

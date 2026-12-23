@@ -140,18 +140,6 @@ abstract class AppLocalizations {
   /// **'Un monstruito lila con cuernos y sonriente, junto a una horca de bloques de colores'**
   String get hangmanIllustration;
 
-  /// Screen-reader description of the home illustration with the Papel theme.
-  ///
-  /// In es, this message translates to:
-  /// **'Un niño sonriente, junto a una horca de tiras de papel sobre la hierba'**
-  String get hangmanIllustrationPaper;
-
-  /// Screen-reader description of the home illustration with the Constelación theme.
-  ///
-  /// In es, this message translates to:
-  /// **'Un personaje sonriente hecho de estrellas, junto a una horca dibujada como una constelación'**
-  String get hangmanIllustrationConstellation;
-
   /// Screen-reader description of the home illustration with the Pizarra theme.
   ///
   /// In es, this message translates to:
@@ -175,12 +163,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Un osito sonriente de plastilina naranja, junto a una horca de churros de colores'**
   String get hangmanIllustrationClay;
-
-  /// Screen-reader description of the home illustration with the Cristal theme.
-  ///
-  /// In es, this message translates to:
-  /// **'Un personaje sonriente de cuerpo azul, junto a una horca de trazo redondeado'**
-  String get hangmanIllustrationGlass;
 
   /// Title of the difficulty picker.
   ///
@@ -553,18 +535,6 @@ abstract class AppLocalizations {
   /// **'Bloques'**
   String get themeBlocks;
 
-  /// Name of the Papel theme in the theme picker.
-  ///
-  /// In es, this message translates to:
-  /// **'Papel'**
-  String get themePaper;
-
-  /// Name of the Constelación theme in the theme picker.
-  ///
-  /// In es, this message translates to:
-  /// **'Constelación'**
-  String get themeConstellation;
-
   /// Name of the Pizarra theme in the theme picker.
   ///
   /// In es, this message translates to:
@@ -588,12 +558,6 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Plastilina'**
   String get themeClay;
-
-  /// Name of the Cristal theme in the theme picker.
-  ///
-  /// In es, this message translates to:
-  /// **'Cristal'**
-  String get themeGlass;
 
   /// Label of the theme button and title of its panel.
   ///

@@ -36,40 +36,6 @@ class AppShape extends ThemeExtension<AppShape> {
     radiusButton: BorderRadius.all(Radius.circular(AppSpacing.radiusButton)),
   );
 
-  /// Papel: cut cardboard with a thin outline and a short shadow.
-  static const paper = AppShape(
-    outlineWidth: 2,
-    pieceDepth: 3,
-    buttonDepth: 5,
-    radiusControl: BorderRadius.all(Radius.circular(12)),
-    radiusButton: BorderRadius.all(Radius.circular(20)),
-  );
-
-  /// Cristal: a hairline, no shadow and pill buttons; a press shrinks the
-  /// piece instead of sinking it.
-  static const glass = AppShape(
-    outlineWidth: 1.5,
-    pieceDepth: 0,
-    buttonDepth: 0,
-    radiusControl: BorderRadius.all(Radius.circular(14)),
-    radiusButton: BorderRadius.all(
-      Radius.circular(AppSpacing.buttonHeight / 2),
-    ),
-    pressedScale: 0.95,
-  );
-
-  /// Constelación: like Cristal, with tighter corners.
-  static const constellation = AppShape(
-    outlineWidth: 1.5,
-    pieceDepth: 0,
-    buttonDepth: 0,
-    radiusControl: BorderRadius.all(Radius.circular(12)),
-    radiusButton: BorderRadius.all(
-      Radius.circular(AppSpacing.buttonHeight / 2),
-    ),
-    pressedScale: 0.95,
-  );
-
   /// Pizarra: corners drawn by hand, no shadow; a press tilts the piece.
   static const chalk = AppShape(
     outlineWidth: 2,

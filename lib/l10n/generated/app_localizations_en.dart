@@ -32,14 +32,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'A smiling purple monster with horns, next to a gallows made of colourful blocks';
 
   @override
-  String get hangmanIllustrationPaper =>
-      'A smiling child, next to a gallows made of paper strips on the grass';
-
-  @override
-  String get hangmanIllustrationConstellation =>
-      'A smiling character made of stars, next to a gallows drawn as a constellation';
-
-  @override
   String get hangmanIllustrationChalk =>
       'A smiling hand-drawn child, next to a sketched gallows';
 
@@ -54,10 +46,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get hangmanIllustrationClay =>
       'A smiling orange clay bear, next to a gallows made of colourful clay rolls';
-
-  @override
-  String get hangmanIllustrationGlass =>
-      'A smiling character with a blue body, next to a gallows drawn with rounded lines';
 
   @override
   String get chooseDifficulty => 'Choose the difficulty';
@@ -324,12 +312,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeBlocks => 'Blocks';
 
   @override
-  String get themePaper => 'Paper';
-
-  @override
-  String get themeConstellation => 'Constellation';
-
-  @override
   String get themeChalk => 'Chalkboard';
 
   @override
@@ -340,9 +322,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get themeClay => 'Clay';
-
-  @override
-  String get themeGlass => 'Glass';
 
   @override
   String get theme => 'Theme';

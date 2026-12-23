@@ -26,17 +26,8 @@ void main() {
     );
   });
 
-  test('Papel: 2 px outline, shadows of 3 and 5, radii 12 and 20', () {
-    expect(AppShape.paper.outlineWidth, 2);
-    expect(AppShape.paper.pieceDepth, 3);
-    expect(AppShape.paper.buttonDepth, 5);
-    expect(AppShape.paper.radiusControl, BorderRadius.circular(12));
-    expect(AppShape.paper.radiusButton, BorderRadius.circular(20));
-  });
-
-  test('Bloques and Papel pieces sink without shrinking', () {
+  test('Bloques pieces sink without shrinking', () {
     expect(AppShape.blocks.pressedScale, 1);
-    expect(AppShape.paper.pressedScale, 1);
     expect(AppShape.blocks.copyWith(pressedScale: 0.9).pressedScale, 0.9);
     expect(
       AppShape.blocks
@@ -44,18 +35,6 @@ void main() {
           .pressedScale,
       0.75,
     );
-  });
-
-  test('Cristal: thin outline, no shadow, pill buttons that shrink', () {
-    expect(AppShape.glass.outlineWidth, 1.5);
-    expect(AppShape.glass.pieceDepth, 0);
-    expect(AppShape.glass.buttonDepth, 0);
-    expect(AppShape.glass.radiusControl, BorderRadius.circular(14));
-    expect(
-      AppShape.glass.radiusButton,
-      BorderRadius.circular(AppSpacing.buttonHeight / 2),
-    );
-    expect(AppShape.glass.pressedScale, 0.95);
   });
 
   test('the Bloques themes carry the Bloques shape', () {
@@ -72,9 +51,9 @@ void main() {
   });
 
   test('lerp goes from one shape to the other', () {
-    final middle = AppShape.blocks.lerp(AppShape.paper, 0.5);
+    final middle = AppShape.blocks.lerp(AppShape.pixel, 0.5);
 
-    expect(middle.outlineWidth, 2.5);
+    expect(middle.outlineWidth, 3);
     expect(middle.buttonDepth, 5.5);
     expect(AppShape.blocks.lerp(null, 0.5), AppShape.blocks);
   });
@@ -108,27 +87,6 @@ void main() {
     );
 
     expect(found, AppShape.blocks);
-  });
-
-  test('Constelación is like Cristal with tighter corners', () {
-    expect(
-      (
-        AppShape.constellation.outlineWidth,
-        AppShape.constellation.pieceDepth,
-        AppShape.constellation.buttonDepth,
-        AppShape.constellation.radiusControl,
-        AppShape.constellation.radiusButton,
-        AppShape.constellation.pressedScale,
-      ),
-      (
-        1.5,
-        0.0,
-        0.0,
-        BorderRadius.circular(12),
-        BorderRadius.circular(AppSpacing.buttonHeight / 2),
-        0.95,
-      ),
-    );
   });
 
   test('Pizarra: uneven hand-drawn corners, no shadow, a tilting press', () {
@@ -207,7 +165,7 @@ void main() {
   });
 
   test('a press keeps the proportions unless the shape widens it', () {
-    expect(AppShape.glass.pressedScaleX, AppShape.glass.pressedScale);
+    expect(AppShape.reef.pressedScaleX, AppShape.reef.pressedScale);
 
     final squash = AppShape.blocks.copyWith(
       pressedScale: 0.8,

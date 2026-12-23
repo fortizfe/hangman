@@ -8,7 +8,6 @@ import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 import 'package:hangman/ui/core/view_models/theme_view_model.dart';
 import 'package:hangman/ui/core/widgets/block_choice.dart';
-import 'package:hangman/ui/core/widgets/block_panel.dart';
 import 'package:hangman/ui/core/widgets/letter_key.dart';
 import 'package:hangman/ui/core/widgets/theme_panel.dart';
 import 'package:hangman/ui/core/widgets/theme_style_dropdown.dart';
@@ -27,7 +26,7 @@ const _otherStyle = AppThemeStyle(
 
 String _otherLabel(AppLocalizations l10n) => 'Otro tema';
 
-/// The eight themes and four plausible ones to come.
+/// The five themes and some plausible ones to come.
 final _twelveStyles = [
   ...AppThemeStyle.all,
   for (final name in const ['Océano', 'Selva', 'Dinosaurios', 'Robots'])
@@ -114,22 +113,13 @@ void main() {
     expect(find.text('Estilo'), findsWidgets);
     expect(find.text('Modo'), findsWidgets);
     expect(shown('Bloques'), isTrue);
-    expect(find.text('Papel').hitTestable(), findsNothing);
+    expect(find.text('Pizarra').hitTestable(), findsNothing);
     for (final mode in ['Auto', 'Claro', 'Oscuro']) {
       expect(find.text(mode), findsOneWidget);
     }
     expect(marked('Auto'), isTrue);
     expect(marked('Claro'), isFalse);
     expect(find.text('Listo'), findsOneWidget);
-  });
-
-  testWidgets('its block is opaque even with a translucent theme', (
-    tester,
-  ) async {
-    await open(tester, theme: AppTheme.glassLight());
-
-    final block = tester.widget<BlockPanel>(find.byType(BlockPanel));
-    expect(block.color, AppPalette.glassLight.solidSurface);
   });
 
   testWidgets('is written in English too', (tester) async {
@@ -191,7 +181,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: row('Papel').first, matching: check),
+      find.descendant(of: row('Pizarra').first, matching: check),
       findsNothing,
     );
   });
@@ -208,8 +198,8 @@ void main() {
       isSemantics(label: 'Bloques', isSelected: true),
     );
     expect(
-      tester.getSemantics(find.text('Papel').hitTestable()),
-      isSemantics(label: 'Papel', isSelected: false),
+      tester.getSemantics(find.text('Pizarra').hitTestable()),
+      isSemantics(label: 'Pizarra', isSelected: false),
     );
     handle.dispose();
   });
@@ -221,20 +211,20 @@ void main() {
       setWindowSize(tester, size);
       await open(
         tester,
-        viewModel: ThemeViewModel()..selectStyle(AppThemeStyle.constellation),
-        theme: AppTheme.constellationLight(),
+        viewModel: ThemeViewModel()..selectStyle(AppThemeStyle.clay),
+        theme: AppTheme.clayLight(),
         textScaler: const TextScaler.linear(2),
       );
 
       void expectOneLine() {
-        final name = find.text('Constelación').hitTestable();
+        final name = find.text('Plastilina').hitTestable();
         final paragraph = tester.renderObject<RenderParagraph>(
           find.descendant(of: name, matching: find.byType(RichText)),
         );
         expect(
           paragraph
               .getBoxesForSelection(
-                const TextSelection(baseOffset: 0, extentOffset: 12),
+                const TextSelection(baseOffset: 0, extentOffset: 10),
               )
               .map((box) => box.top)
               .toSet(),
@@ -263,13 +253,13 @@ void main() {
     ];
     for (final expected in [
       AppPalette.dark,
-      AppPalette.paperDark,
-      AppPalette.glassDark,
-      AppPalette.constellationDark,
+      AppPalette.chalkDark,
+      AppPalette.pixelDark,
+      AppPalette.clayDark,
     ]) {
       expect(
         palettes.any(
-          (p) => p.ink == expected.ink && p.surface == expected.solidSurface,
+          (p) => p.ink == expected.ink && p.surface == expected.surface,
         ),
         isTrue,
       );
@@ -417,7 +407,7 @@ void main() {
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
 
-    expect(vm.style.label(AppLocalizationsEs()), 'Papel');
+    expect(vm.style.label(AppLocalizationsEs()), 'Pizarra');
     expect(find.byType(ThemePanel), findsOneWidget);
   });
 

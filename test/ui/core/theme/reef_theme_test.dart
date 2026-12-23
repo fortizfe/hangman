@@ -51,6 +51,15 @@ void main() {
     }
   });
 
+  test('a focused text field is at least 2 px, however thin the outline', () {
+    for (final theme in [AppTheme.reefLight(), AppTheme.reefDark()]) {
+      final inputs = theme.inputDecorationTheme;
+      for (final border in [inputs.focusedBorder, inputs.focusedErrorBorder]) {
+        expect((border! as OutlineInputBorder).borderSide.width, 2);
+      }
+    }
+  });
+
   test('round keys, pill buttons, no edge and a press that shrinks', () {
     const shape = AppShape.reef;
     expect(shape.outlineWidth, 1.5);

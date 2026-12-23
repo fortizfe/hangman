@@ -38,15 +38,6 @@ flutter:
     - family: Fredoka
       fonts:
         - asset: assets/fonts/Fredoka-Variable.ttf
-    - family: Baloo 2
-      fonts:
-        - asset: assets/fonts/Baloo2-Variable.ttf
-    - family: Nunito
-      fonts:
-        - asset: assets/fonts/Nunito-Variable.ttf
-    - family: Lexend
-      fonts:
-        - asset: assets/fonts/Lexend-Variable.ttf
     - family: Playpen Sans
       fonts:
         - asset: assets/fonts/PlaypenSans-Variable.ttf
