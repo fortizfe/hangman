@@ -6,6 +6,7 @@ import 'app_palette.dart';
 import 'app_shape.dart';
 import 'app_spacing.dart';
 import 'chalk_drawing_palette.dart';
+import 'circus_drawing_palette.dart';
 import 'clay_drawing_palette.dart';
 import 'comic_drawing_palette.dart';
 import 'jungle_drawing_palette.dart';
@@ -18,7 +19,8 @@ import 'snow_cap_painter.dart';
 /// of Pizarra (Playpen Sans, hand-drawn pieces), of Píxel (Jersey 10, notched
 /// blocks), of Plastilina (Sniglet, soft glossy pieces), of Arrecife
 /// (Quicksand, bubbles), of Cómic (Comic Neue, inked panels), of Selva
-/// (Chewy, leaves) and of Polo Norte (Baloo 2, snowy blocks).
+/// (Chewy, leaves), of Polo Norte (Baloo 2, snowy blocks) and of Circo
+/// (Lilita One, a tent).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const chalkFontFamily = 'Playpen Sans';
@@ -28,6 +30,7 @@ abstract final class AppTheme {
   static const comicFontFamily = 'Comic Neue';
   static const jungleFontFamily = 'Chewy';
   static const polarFontFamily = 'Baloo 2';
+  static const circusFontFamily = 'Lilita One';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -196,6 +199,28 @@ abstract final class AppTheme {
     uiWeight: FontWeight.w700,
     drawing: PolarDrawingPalette.dark,
     buttonLayer: _snowy,
+  );
+
+  static ThemeData circusLight() => _build(
+    AppPalette.circusLight,
+    Brightness.light,
+    shape: AppShape.circus,
+    family: circusFontFamily,
+    // Lilita One ships in one weight.
+    titleWeight: FontWeight.w400,
+    uiWeight: FontWeight.w400,
+    drawing: CircusDrawingPalette.light,
+  );
+
+  static ThemeData circusDark() => _build(
+    AppPalette.circusDark,
+    Brightness.dark,
+    shape: AppShape.circus,
+    family: circusFontFamily,
+    // Lilita One ships in one weight.
+    titleWeight: FontWeight.w400,
+    uiWeight: FontWeight.w400,
+    drawing: CircusDrawingPalette.dark,
   );
 
   /// The shaded foot of a glossy piece.

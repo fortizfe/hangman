@@ -164,6 +164,12 @@ abstract class AppLocalizations {
   /// **'Un mono sonriente colgado de un árbol'**
   String get hangmanIllustrationJungle;
 
+  /// Screen-reader description of the home illustration with the Circus theme.
+  ///
+  /// In es, this message translates to:
+  /// **'Un elefante sonriente colgado de un poste de carpa'**
+  String get hangmanIllustrationCircus;
+
   /// Screen-reader description of the home illustration with the North Pole theme.
   ///
   /// In es, this message translates to:
@@ -576,6 +582,12 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Selva'**
   String get themeJungle;
+
+  /// Name of the Circus theme in the theme picker.
+  ///
+  /// In es, this message translates to:
+  /// **'Circo'**
+  String get themeCircus;
 
   /// Name of the North Pole theme in the theme picker.
   ///

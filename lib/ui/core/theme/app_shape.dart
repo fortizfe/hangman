@@ -148,6 +148,20 @@ class AppShape extends ThemeExtension<AppShape> {
     pressDuration: Duration.zero,
   );
 
+  /// Circo: a tent. Pill buttons on an edge; a press squashes the piece like
+  /// a drum.
+  static const circus = AppShape(
+    outlineWidth: 2.5,
+    pieceDepth: 5,
+    buttonDepth: 5,
+    radiusControl: BorderRadius.all(Radius.circular(12)),
+    radiusButton: BorderRadius.all(
+      Radius.circular(AppSpacing.buttonHeight / 2),
+    ),
+    pressedScale: 0.9,
+    pressedScaleX: 1.05,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 
