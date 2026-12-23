@@ -7,6 +7,7 @@ import 'package:hangman/ui/core/widgets/reef_scenery_painter.dart';
 import 'package:hangman/ui/core/widgets/halftone_painter.dart';
 import 'package:hangman/ui/core/widgets/jungle_scenery_painter.dart';
 import 'package:hangman/ui/core/widgets/polar_scenery_painter.dart';
+import 'package:hangman/ui/core/widgets/circus_scenery_painter.dart';
 import 'package:hangman/app/app.dart';
 import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
@@ -311,6 +312,31 @@ void main() {
       final theme = Theme.of(tester.element(find.byType(HomeScreen)));
       expect(theme.extension<AppPalette>(), AppPalette.polarLight);
       expect(theme.textTheme.bodyLarge!.fontFamily, 'Baloo 2');
+      expect(scenery, findsOneWidget);
+    });
+
+    testWidgets('picking Circo brings its font and the tent', (tester) async {
+      await pumpApp(tester, const [
+        Locale('es'),
+      ], themeViewModel: ThemeViewModel());
+      final scenery = find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is CircusSceneryPainter,
+      );
+      expect(scenery, findsNothing);
+
+      await tester.tap(find.byType(ThemeButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(ThemeStyleDropdown));
+      await tester.pumpAndSettle();
+      final option = find.text('Circo').hitTestable();
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Listo'));
+      await tester.pumpAndSettle();
+
+      final theme = Theme.of(tester.element(find.byType(HomeScreen)));
+      expect(theme.extension<AppPalette>(), AppPalette.circusLight);
+      expect(theme.textTheme.bodyLarge!.fontFamily, 'Lilita One');
       expect(scenery, findsOneWidget);
     });
 

@@ -65,13 +65,31 @@ class AppThemeStyle {
     dark: AppTheme.polarDark,
   );
 
-  static const all = [blocks, chalk, pixel, clay, reef, comic, jungle, polar];
+  static const circus = AppThemeStyle(
+    label: _circusLabel,
+    light: AppTheme.circusLight,
+    dark: AppTheme.circusDark,
+  );
+
+  static const all = [
+    blocks,
+    chalk,
+    pixel,
+    clay,
+    reef,
+    comic,
+    jungle,
+    polar,
+    circus,
+  ];
 
   static String _blocksLabel(AppLocalizations l10n) => l10n.themeBlocks;
 
   static String _chalkLabel(AppLocalizations l10n) => l10n.themeChalk;
 
   static String _pixelLabel(AppLocalizations l10n) => l10n.themePixel;
+
+  static String _circusLabel(AppLocalizations l10n) => l10n.themeCircus;
 
   static String _clayLabel(AppLocalizations l10n) => l10n.themeClay;
 

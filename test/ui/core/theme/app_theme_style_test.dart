@@ -15,6 +15,7 @@ void main() {
       AppThemeStyle.comic,
       AppThemeStyle.jungle,
       AppThemeStyle.polar,
+      AppThemeStyle.circus,
     ]);
   });
 
@@ -24,6 +25,14 @@ void main() {
     expect(style.dark().extension<AppPalette>(), AppPalette.polarDark);
     expect(style.label(AppLocalizationsEs()), 'Polo Norte');
     expect(style.label(AppLocalizationsEn()), 'North Pole');
+  });
+
+  test('Circo builds its themes and is named in both languages', () {
+    const style = AppThemeStyle.circus;
+    expect(style.light().extension<AppPalette>(), AppPalette.circusLight);
+    expect(style.dark().extension<AppPalette>(), AppPalette.circusDark);
+    expect(style.label(AppLocalizationsEs()), 'Circo');
+    expect(style.label(AppLocalizationsEn()), 'Circus');
   });
 
   test('Selva builds its themes and is named in both languages', () {
