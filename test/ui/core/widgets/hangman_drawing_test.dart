@@ -16,6 +16,7 @@ import 'package:hangman/ui/core/widgets/block_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/chalk_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/clay_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/pixel_hangman_painter.dart';
+import 'package:hangman/ui/core/widgets/reef_hangman_painter.dart';
 import 'package:hangman/ui/core/widgets/staged_hangman_painter.dart';
 
 import 'dart:ui' as ui;
@@ -444,6 +445,84 @@ void main() {
           'en',
           'A smiling orange clay bear, next to a gallows made of colourful '
               'clay rolls',
+        ),
+      ]) {
+        await tester.pumpWidget(drawing(12, language: language));
+        await tester.pumpAndSettle();
+        expect(find.bySemanticsLabel(description), findsOneWidget);
+      }
+      handle.dispose();
+    });
+  });
+
+  group('with the Arrecife theme', () {
+    Widget drawing(int stage, {bool reduceMotion = false, String? language}) {
+      final app = testApp(
+        HangmanDrawing(stage: stage),
+        theme: AppTheme.reefLight(),
+        locale: Locale(language ?? 'es'),
+      );
+      return reduceMotion
+          ? MediaQuery(
+              data: const MediaQueryData(disableAnimations: true),
+              child: app,
+            )
+          : app;
+    }
+
+    ReefHangmanPainter painter(WidgetTester tester) => tester
+        .widgetList<CustomPaint>(find.byType(CustomPaint))
+        .map((p) => p.painter)
+        .whereType<ReefHangmanPainter>()
+        .single;
+
+    testWidgets('a miss floats the new piece up while it appears', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3));
+      await tester.pumpWidget(drawing(4));
+      await tester.pump();
+      expect(
+        painter(tester).newPieceDrop,
+        closeTo(-ReefHangmanPainter.riseDistance, 0.5),
+      );
+      expect(painter(tester).newPieceOpacity, closeTo(0, 0.05));
+
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(
+        painter(tester).newPieceDrop,
+        inExclusiveRange(-ReefHangmanPainter.riseDistance, 0),
+      );
+      expect(painter(tester).newPieceOpacity, inExclusiveRange(0, 1));
+
+      await tester.pumpAndSettle();
+      expect(painter(tester).newPieceDrop, 0);
+      expect(painter(tester).newPieceOpacity, 1);
+    });
+
+    testWidgets('with reduced motion the piece is there at once', (
+      tester,
+    ) async {
+      await tester.pumpWidget(drawing(3, reduceMotion: true));
+      await tester.pumpWidget(drawing(4, reduceMotion: true));
+      await tester.pump();
+
+      expect(painter(tester).newPieceDrop, 0);
+      expect(painter(tester).newPieceOpacity, 1);
+    });
+
+    testWidgets('describes the diver, in both languages', (tester) async {
+      final handle = tester.ensureSemantics();
+      for (final (language, description) in [
+        (
+          'es',
+          'Un buzo sonriente colgado de su manguera de aire, junto a una '
+              'horca de coral',
+        ),
+        (
+          'en',
+          'A smiling diver hanging from their air hose, next to a coral '
+              'gallows',
         ),
       ]) {
         await tester.pumpWidget(drawing(12, language: language));

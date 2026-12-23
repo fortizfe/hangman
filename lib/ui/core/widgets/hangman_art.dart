@@ -8,6 +8,7 @@ import '../theme/constellation_drawing_palette.dart';
 import '../theme/glass_drawing_palette.dart';
 import '../theme/paper_drawing_palette.dart';
 import '../theme/pixel_drawing_palette.dart';
+import '../theme/reef_drawing_palette.dart';
 import 'block_hangman_painter.dart';
 import 'chalk_hangman_painter.dart';
 import 'clay_hangman_painter.dart';
@@ -17,6 +18,7 @@ import 'hangman_mood.dart';
 import 'paper_hangman_painter.dart';
 import 'piece_arrival.dart';
 import 'pixel_hangman_painter.dart';
+import 'reef_hangman_painter.dart';
 
 /// What a theme decides about its hangman drawing, all in one place: what
 /// screen readers hear, who paints it and how a new piece arrives.
@@ -97,6 +99,19 @@ class HangmanArt {
         arrival: PieceArrival.plop,
         painter: (stage, mood, drop, opacity, drawn) =>
             ClayHangmanPainter(stage: stage, mood: mood, newPieceDrop: drop),
+      );
+    }
+    if (theme.extension<ReefDrawingPalette>() case final palette?) {
+      return HangmanArt._(
+        description: l10n.hangmanIllustrationReef,
+        arrival: PieceArrival.floatUp,
+        painter: (stage, mood, drop, opacity, drawn) => ReefHangmanPainter(
+          stage: stage,
+          mood: mood,
+          palette: palette,
+          newPieceDrop: drop,
+          newPieceOpacity: opacity,
+        ),
       );
     }
     final palette = theme.extension<AppPalette>()!;
