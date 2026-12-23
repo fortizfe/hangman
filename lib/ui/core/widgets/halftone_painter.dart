@@ -1,3 +1,5 @@
+import 'dart:ui' show PointMode;
+
 import 'package:material_ui/material_ui.dart';
 
 /// The printed dots of an old comic behind the Cómic screens.
@@ -11,12 +13,19 @@ class HalftonePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final paint = Paint()..color = colour;
-    for (var y = _spacing / 2; y < size.height; y += _spacing) {
-      for (var x = _spacing / 2; x < size.width; x += _spacing) {
-        canvas.drawCircle(Offset(x, y), _radius, paint);
-      }
-    }
+    // One call for them all: this repaints with every animation on screen.
+    canvas.drawPoints(
+      PointMode.points,
+      [
+        for (var y = _spacing / 2; y < size.height; y += _spacing)
+          for (var x = _spacing / 2; x < size.width; x += _spacing)
+            Offset(x, y),
+      ],
+      Paint()
+        ..color = colour
+        ..strokeWidth = _radius * 2
+        ..strokeCap = StrokeCap.round,
+    );
   }
 
   @override
