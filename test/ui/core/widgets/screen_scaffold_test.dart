@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/reef_drawing_palette.dart';
+import 'package:hangman/ui/core/theme/comic_drawing_palette.dart';
+import 'package:hangman/ui/core/widgets/halftone_painter.dart';
 import 'package:hangman/ui/core/widgets/reef_scenery_painter.dart';
 import 'package:hangman/ui/core/widgets/clay_scenery_painter.dart';
 import 'package:hangman/ui/core/theme/chalk_drawing_palette.dart';
@@ -105,6 +107,24 @@ void main() {
       expect(
         tester.widget<CustomPaint>(scenery).painter,
         isA<ReefSceneryPainter>().having((p) => p.palette, 'palette', palette),
+      );
+    }
+  });
+
+  testWidgets('Cómic: halftone dots behind the screen', (tester) async {
+    for (final (theme, palette) in [
+      (AppTheme.comicLight(), ComicDrawingPalette.light),
+      (AppTheme.comicDark(), ComicDrawingPalette.dark),
+    ]) {
+      await tester.pumpWidget(screen(theme));
+      await tester.pumpAndSettle();
+
+      final dots = find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is HalftonePainter,
+      );
+      expect(
+        tester.widget<CustomPaint>(dots).painter,
+        isA<HalftonePainter>().having((p) => p.colour, 'colour', palette.dot),
       );
     }
   });
