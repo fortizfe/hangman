@@ -3,6 +3,7 @@ import 'package:hangman/ui/core/theme/app_theme.dart';
 import 'package:hangman/ui/core/theme/chalk_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/clay_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/comic_drawing_palette.dart';
+import 'package:hangman/ui/core/theme/jungle_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/pixel_drawing_palette.dart';
 import 'package:hangman/ui/core/theme/reef_drawing_palette.dart';
 import 'package:material_ui/material_ui.dart';
@@ -22,6 +23,8 @@ final allThemes = <(String, ThemeData)>[
   ('Arrecife dark', AppTheme.reefDark()),
   ('Cómic light', AppTheme.comicLight()),
   ('Cómic dark', AppTheme.comicDark()),
+  ('Selva light', AppTheme.jungleLight()),
+  ('Selva dark', AppTheme.jungleDark()),
 ];
 
 /// One theme per style, for the layout matrices (every screen on every
@@ -34,15 +37,17 @@ final layoutThemes = <(String, ThemeData)>[
   ('Plastilina', AppTheme.clayLight()),
   ('Arrecife', AppTheme.reefLight()),
   ('Cómic', AppTheme.comicLight()),
+  ('Selva', AppTheme.jungleLight()),
 ];
 
 /// [theme] without the squares of the Pizarra notebook, the hills and clouds of
-/// Píxel, the waves and balls of Plastilina, the sea of Arrecife or the dots of Cómic, for the text
+/// Píxel, the waves and balls of Plastilina, the sea of Arrecife, the dots of Cómic or the leaves of Selva, for the text
 /// contrast guideline on a short text in a wide box: there the scenery
 /// outnumbers the ink and the guideline takes it for the colour of the text.
 /// What text measures on them is checked in `chalk_drawing_palette_test.dart`,
 /// `pixel_drawing_palette_test.dart`, `clay_drawing_palette_test.dart`,
-/// `reef_drawing_palette_test.dart` and `comic_theme_test.dart`.
+/// `reef_drawing_palette_test.dart`, `comic_theme_test.dart` and
+/// `jungle_theme_test.dart`.
 ThemeData withoutScenery(ThemeData theme) {
   const none = Color(0x00000000);
   final chalk = theme.extension<ChalkDrawingPalette>();
@@ -50,11 +55,13 @@ ThemeData withoutScenery(ThemeData theme) {
   final clay = theme.extension<ClayDrawingPalette>();
   final reef = theme.extension<ReefDrawingPalette>();
   final comic = theme.extension<ComicDrawingPalette>();
+  final jungle = theme.extension<JungleDrawingPalette>();
   if (chalk == null &&
       pixel == null &&
       clay == null &&
       reef == null &&
-      comic == null) {
+      comic == null &&
+      jungle == null) {
     return theme;
   }
   return theme.copyWith(
@@ -68,6 +75,7 @@ ThemeData withoutScenery(ThemeData theme) {
       ...theme.extensions.values,
       ?chalk?.copyWith(grid: none),
       ?comic?.copyWith(dot: none),
+      ?jungle?.copyWith(backdrop: none),
       ?pixel?.copyWith(hill: none, cloud: none),
       ?clay?.copyWith(
         wave: none,

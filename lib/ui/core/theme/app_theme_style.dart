@@ -53,7 +53,13 @@ class AppThemeStyle {
     dark: AppTheme.comicDark,
   );
 
-  static const all = [blocks, chalk, pixel, clay, reef, comic];
+  static const jungle = AppThemeStyle(
+    label: _jungleLabel,
+    light: AppTheme.jungleLight,
+    dark: AppTheme.jungleDark,
+  );
+
+  static const all = [blocks, chalk, pixel, clay, reef, comic, jungle];
 
   static String _blocksLabel(AppLocalizations l10n) => l10n.themeBlocks;
 
@@ -64,6 +70,8 @@ class AppThemeStyle {
   static String _clayLabel(AppLocalizations l10n) => l10n.themeClay;
 
   static String _comicLabel(AppLocalizations l10n) => l10n.themeComic;
+
+  static String _jungleLabel(AppLocalizations l10n) => l10n.themeJungle;
 
   static String _reefLabel(AppLocalizations l10n) => l10n.themeReef;
 }

@@ -135,7 +135,7 @@ void main() {
         tester,
       ) async {
         setPhone(tester, phone.$1, phone.$2);
-        await tester.pumpWidget(screen(theme: theme));
+        await tester.pumpWidget(screen(theme: withoutScenery(theme)));
 
         await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
         await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
