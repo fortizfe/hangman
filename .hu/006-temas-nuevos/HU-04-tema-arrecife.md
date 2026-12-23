@@ -41,10 +41,9 @@ Bloqueada por: HU-03 (tocan los mismos ficheros) · Bloquea a: —
 - Una HU, una rama y una PR — usuario (2026-12-22)
 - Buenas prácticas: las mismas del plan 005 — usuario (2026-12-22)
 - Los colores de la maqueta que no cumplan contraste se ajustan — usuario (2026-12-22)
-
-## Textos propuestos, por validar
-El nombre en inglés («Reef») y las dos descripciones del dibujo son
-propuesta de Claude al escribir la HU, no decisión del usuario.
+- Textos ES/EN del nombre y del dibujo, tal cual — usuario (2026-12-23)
+- Con reducir movimiento, la pieza aparece de golpe — usuario (2026-12-23)
+- Teclas sin la media luna de luz de la maqueta — usuario (2026-12-23)
 
 ## Buenas prácticas exigidas
 Test-First, matriz de dispositivos, WCAG 2.1 AA, tokens solo en `lib/ui/core/theme/`, una clase por fichero, SOLID/KISS/YAGNI, fuente y su licencia OFL incluidas en la app, sin red ni nada guardado entre visitas. Documentación: `CLAUDE.md`.
