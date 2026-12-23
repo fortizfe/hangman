@@ -5,7 +5,7 @@ import 'package:hangman/ui/core/theme/app_palette.dart';
 import 'package:hangman/ui/core/theme/app_theme_style.dart';
 
 void main() {
-  test('the styles to pick from, Plastilina the seventh', () {
+  test('the styles to pick from, Arrecife the eighth', () {
     expect(AppThemeStyle.all, [
       AppThemeStyle.blocks,
       AppThemeStyle.paper,
@@ -14,7 +14,16 @@ void main() {
       AppThemeStyle.chalk,
       AppThemeStyle.pixel,
       AppThemeStyle.clay,
+      AppThemeStyle.reef,
     ]);
+  });
+
+  test('Arrecife builds its themes and is named in both languages', () {
+    const style = AppThemeStyle.reef;
+    expect(style.light().extension<AppPalette>(), AppPalette.reefLight);
+    expect(style.dark().extension<AppPalette>(), AppPalette.reefDark);
+    expect(style.label(AppLocalizationsEs()), 'Arrecife');
+    expect(style.label(AppLocalizationsEn()), 'Reef');
   });
 
   test('Plastilina builds its themes and is named in both languages', () {

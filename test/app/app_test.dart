@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hangman/ui/core/widgets/clay_scenery_painter.dart';
 import 'package:hangman/ui/core/widgets/pixel_landscape_painter.dart';
+import 'package:hangman/ui/core/widgets/reef_scenery_painter.dart';
 import 'package:hangman/app/app.dart';
 import 'package:hangman/data/repositories/sound_repository.dart';
 import 'package:hangman/ui/core/theme/app_palette.dart';
@@ -257,6 +258,31 @@ void main() {
       final theme = Theme.of(tester.element(find.byType(HomeScreen)));
       expect(theme.extension<AppPalette>(), AppPalette.clayLight);
       expect(theme.textTheme.bodyLarge!.fontFamily, 'Sniglet');
+      expect(scenery, findsOneWidget);
+    });
+
+    testWidgets('picking Arrecife brings its font and the sea', (tester) async {
+      await pumpApp(tester, const [
+        Locale('es'),
+      ], themeViewModel: ThemeViewModel());
+      final scenery = find.byWidgetPredicate(
+        (w) => w is CustomPaint && w.painter is ReefSceneryPainter,
+      );
+      expect(scenery, findsNothing);
+
+      await tester.tap(find.byType(ThemeButton));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(ThemeStyleDropdown));
+      await tester.pumpAndSettle();
+      final option = find.text('Arrecife').hitTestable();
+      await tester.tap(option);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Listo'));
+      await tester.pumpAndSettle();
+
+      final theme = Theme.of(tester.element(find.byType(HomeScreen)));
+      expect(theme.extension<AppPalette>(), AppPalette.reefLight);
+      expect(theme.textTheme.bodyLarge!.fontFamily, 'Quicksand');
       expect(scenery, findsOneWidget);
     });
 
