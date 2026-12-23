@@ -377,6 +377,56 @@ class AppPalette extends ThemeExtension<AppPalette> {
     onError: Color(0xFF690005),
   );
 
+  /// Polo Norte, light: a day on the snow.
+  static const polarLight = AppPalette(
+    background: Color(0xFFDCEEFB),
+    surface: Color(0xFFFFFFFF),
+    ink: Color(0xFF0E2A47),
+    inkSoft: Color(0xFF35526F),
+    accent: Color(0xFF1259A7),
+    onAccent: Color(0xFFFFFFFF),
+    outline: Color(0xFF44729B),
+    shadow: Color(0xFF44729B),
+    tomato: Color(0xFFFF8A70),
+    sunflower: Color(0xFFFFC53D),
+    mint: Color(0xFF6FD08C),
+    lilac: Color(0xFFC9B0FF),
+    cobalt: Color(0xFF1259A7),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF0E2A47),
+    hit: Color(0xFFFFB347),
+    onHit: Color(0xFF3A2100),
+    muted: Color(0xFFC3DCEF),
+    focusRing: Color(0xFF0E2A47),
+    error: Color(0xFFA31515),
+    onError: Color(0xFFFFFFFF),
+  );
+
+  /// Polo Norte, dark: the polar night.
+  static const polarDark = AppPalette(
+    background: Color(0xFF0B1B33),
+    surface: Color(0xFF1B3356),
+    ink: Color(0xFFEFF7FF),
+    inkSoft: Color(0xFFB4CBE6),
+    accent: Color(0xFF7FE7C4),
+    onAccent: Color(0xFF06291F),
+    outline: Color(0xFF7A9CC6),
+    shadow: Color(0xFF7A9CC6),
+    tomato: Color(0xFFFF8A70),
+    sunflower: Color(0xFFFFC53D),
+    mint: Color(0xFF6FD08C),
+    lilac: Color(0xFFC9B0FF),
+    cobalt: Color(0xFF6FA8FF),
+    shine: Color(0xFFFFFFFF),
+    onPiece: Color(0xFF0E2A47),
+    hit: Color(0xFFFFCE6B),
+    onHit: Color(0xFF3A2600),
+    muted: Color(0xFF081428),
+    focusRing: Color(0xFF7FE7C4),
+    error: Color(0xFFFFD6D0),
+    onError: Color(0xFF690005),
+  );
+
   /// Screen background, also behind the web page and the PWA.
   final Color background;
 

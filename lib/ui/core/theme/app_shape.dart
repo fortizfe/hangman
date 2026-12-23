@@ -138,6 +138,16 @@ class AppShape extends ThemeExtension<AppShape> {
     pressedTilt: -3 * math.pi / 180,
   );
 
+  /// Polo Norte: round blocks on a short edge; a press snaps down.
+  static const polar = AppShape(
+    outlineWidth: 2,
+    pieceDepth: 4,
+    buttonDepth: 4,
+    radiusControl: BorderRadius.all(Radius.circular(16)),
+    radiusButton: BorderRadius.all(Radius.circular(24)),
+    pressDuration: Duration.zero,
+  );
+
   static AppShape of(BuildContext context) =>
       Theme.of(context).extension<AppShape>()!;
 

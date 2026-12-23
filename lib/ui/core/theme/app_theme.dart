@@ -10,13 +10,14 @@ import 'clay_drawing_palette.dart';
 import 'comic_drawing_palette.dart';
 import 'jungle_drawing_palette.dart';
 import 'pixel_drawing_palette.dart';
+import 'polar_drawing_palette.dart';
 import 'reef_drawing_palette.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
 /// of Pizarra (Playpen Sans, hand-drawn pieces), of Píxel (Jersey 10, notched
 /// blocks), of Plastilina (Sniglet, soft glossy pieces), of Arrecife
-/// (Quicksand, bubbles), of Cómic (Comic Neue, inked panels) and of Selva
-/// (Chewy, leaves).
+/// (Quicksand, bubbles), of Cómic (Comic Neue, inked panels), of Selva
+/// (Chewy, leaves) and of Polo Norte (Baloo 2, snowy blocks).
 abstract final class AppTheme {
   static const fontFamily = 'Fredoka';
   static const chalkFontFamily = 'Playpen Sans';
@@ -25,6 +26,7 @@ abstract final class AppTheme {
   static const reefFontFamily = 'Quicksand';
   static const comicFontFamily = 'Comic Neue';
   static const jungleFontFamily = 'Chewy';
+  static const polarFontFamily = 'Baloo 2';
 
   static ThemeData light() => _build(
     AppPalette.light,
@@ -169,6 +171,28 @@ abstract final class AppTheme {
     titleWeight: FontWeight.w400,
     uiWeight: FontWeight.w400,
     drawing: JungleDrawingPalette.dark,
+  );
+
+  static ThemeData polarLight() => _build(
+    AppPalette.polarLight,
+    Brightness.light,
+    shape: AppShape.polar,
+    family: polarFontFamily,
+    titleWeight: FontWeight.w700,
+    // Only the bold of Baloo 2 is bundled.
+    uiWeight: FontWeight.w700,
+    drawing: PolarDrawingPalette.light,
+  );
+
+  static ThemeData polarDark() => _build(
+    AppPalette.polarDark,
+    Brightness.dark,
+    shape: AppShape.polar,
+    family: polarFontFamily,
+    titleWeight: FontWeight.w700,
+    // Only the bold of Baloo 2 is bundled.
+    uiWeight: FontWeight.w700,
+    drawing: PolarDrawingPalette.dark,
   );
 
   /// The shaded foot of a glossy piece.

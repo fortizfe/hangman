@@ -44,6 +44,10 @@
   "@hangmanIllustrationJungle": {
     "description": "Screen-reader description of the home illustration with the Jungle theme."
   },
+  "hangmanIllustrationPolar": "Un pingüino sonriente con bufanda, colgado de una horca de hielo",
+  "@hangmanIllustrationPolar": {
+    "description": "Screen-reader description of the home illustration with the North Pole theme."
+  },
   "hangmanIllustrationComic": "Un superhéroe sonriente colgado junto a una horca de viñeta",
   "@hangmanIllustrationComic": {
     "description": "Screen-reader description of the home illustration with the Comic theme."
@@ -438,6 +442,10 @@
   "themeJungle": "Selva",
   "@themeJungle": {
     "description": "Name of the Jungle theme in the theme picker."
+  },
+  "themePolar": "Polo Norte",
+  "@themePolar": {
+    "description": "Name of the North Pole theme in the theme picker."
   },
   "themeComic": "Cómic",
   "@themeComic": {
