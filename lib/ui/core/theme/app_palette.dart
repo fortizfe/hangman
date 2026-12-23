@@ -296,7 +296,8 @@ class AppPalette extends ThemeExtension<AppPalette> {
     hit: Color(0xFFFFD400),
     onHit: Color(0xFF17142B),
     muted: Color(0xFFEBDDB4),
-    focusRing: Color(0xFFC8102E),
+    // Blue: a red ring would read as a mistake.
+    focusRing: Color(0xFF1F63E0),
     error: Color(0xFFA31515),
     onError: Color(0xFFFFFFFF),
   );

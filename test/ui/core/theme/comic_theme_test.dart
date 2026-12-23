@@ -49,6 +49,11 @@ void main() {
     });
   }
 
+  // A red ring would read as a mistake in the field being typed in.
+  test('light: focus is blue, unlike the red of an error', () {
+    expect(AppPalette.comicLight.focusRing, AppPalette.comicLight.cobalt);
+  });
+
   test('nearly square pieces, a thick outline and a slanted shadow', () {
     const shape = AppShape.comic;
     expect(shape.outlineWidth, 3.5);
