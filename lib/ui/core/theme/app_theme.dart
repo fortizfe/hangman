@@ -12,6 +12,7 @@ import 'jungle_drawing_palette.dart';
 import 'pixel_drawing_palette.dart';
 import 'polar_drawing_palette.dart';
 import 'reef_drawing_palette.dart';
+import 'snow_cap_painter.dart';
 
 /// Builds the light and dark [ThemeData] of Bloques (Fredoka, chunky blocks),
 /// of Pizarra (Playpen Sans, hand-drawn pieces), of Píxel (Jersey 10, notched
@@ -94,7 +95,7 @@ abstract final class AppTheme {
     titleWeight: FontWeight.w800,
     // Heavy Sniglet smears on keys and on the word.
     uiWeight: FontWeight.w400,
-    gloss: const Color(0x40FFFFFF),
+    buttonLayer: _glossy(const Color(0x40FFFFFF)),
     drawing: ClayDrawingPalette.light,
   );
 
@@ -105,7 +106,7 @@ abstract final class AppTheme {
     family: clayFontFamily,
     titleWeight: FontWeight.w800,
     uiWeight: FontWeight.w400,
-    gloss: const Color(0x33FFFFFF),
+    buttonLayer: _glossy(const Color(0x33FFFFFF)),
     drawing: ClayDrawingPalette.dark,
   );
 
@@ -182,6 +183,7 @@ abstract final class AppTheme {
     // Only the bold of Baloo 2 is bundled.
     uiWeight: FontWeight.w700,
     drawing: PolarDrawingPalette.light,
+    buttonLayer: _snowy,
   );
 
   static ThemeData polarDark() => _build(
@@ -193,14 +195,17 @@ abstract final class AppTheme {
     // Only the bold of Baloo 2 is bundled.
     uiWeight: FontWeight.w700,
     drawing: PolarDrawingPalette.dark,
+    buttonLayer: _snowy,
   );
 
   /// The shaded foot of a glossy piece.
   static const _glossShade = Color(0x1F000000);
 
-  /// A shine along the top of a button or key and a shade along its foot, both
-  /// faint enough for a label that reaches them (two lines at 200 %).
-  static ButtonLayerBuilder _glossy(Color shine) =>
+  /// A layer painted on every button and key, cut to its shape.
+  static ButtonLayerBuilder _onShape(
+    Widget Function(BuildContext context, OutlinedBorder shape, Widget? child)
+    layer,
+  ) =>
       (context, states, child) => Builder(
         builder: (inside) {
           // FilledButton asks not to be clipped, so the layer takes the shape
@@ -208,25 +213,44 @@ abstract final class AppTheme {
           final shape =
               inside.findAncestorWidgetOfExactType<Material>()!.shape!
                   as OutlinedBorder;
-          return DecoratedBox(
-            decoration: ShapeDecoration(
-              shape: shape.copyWith(side: BorderSide.none),
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  shine,
-                  shine.withValues(alpha: 0),
-                  _glossShade.withValues(alpha: 0),
-                  _glossShade,
-                ],
-                stops: const [0, 0.18, 0.78, 1],
-              ),
-            ),
-            child: child,
-          );
+          return layer(inside, shape, child);
         },
       );
+
+  /// A shine along the top of a button or key and a shade along its foot, both
+  /// faint enough for a label that reaches them (two lines at 200 %).
+  static ButtonLayerBuilder _glossy(Color shine) => _onShape(
+    (context, shape, child) => DecoratedBox(
+      decoration: ShapeDecoration(
+        shape: shape.copyWith(side: BorderSide.none),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            shine,
+            shine.withValues(alpha: 0),
+            _glossShade.withValues(alpha: 0),
+            _glossShade,
+          ],
+          stops: const [0, 0.18, 0.78, 1],
+        ),
+      ),
+      child: child,
+    ),
+  );
+
+  /// Snow lying along the top of a button or key, under its outline. It melts
+  /// away with enlarged text, whose letters would reach into it.
+  static final ButtonLayerBuilder _snowy = _onShape(
+    (context, shape, child) => CustomPaint(
+      painter:
+          MediaQuery.textScalerOf(context).scale(1) >
+              SnowCapPainter.maxTextScale
+          ? null
+          : SnowCapPainter(shape),
+      child: child,
+    ),
+  );
 
   /// Jersey 10 is narrow and low: this much bigger it reads like the others.
   static const _pixelFontScale = 1.32;
@@ -304,8 +328,8 @@ abstract final class AppTheme {
     // The weight of everything but the big titles, for a font whose heavier
     // weights would smear (or that has none).
     FontWeight? uiWeight,
-    // The shine of glossy pieces; flat ones if null.
-    Color? gloss,
+    // What is painted on every button and key; nothing if null.
+    ButtonLayerBuilder? buttonLayer,
   }) {
     TextStyle text(
       double size,
@@ -364,7 +388,7 @@ abstract final class AppTheme {
           elevation: const WidgetStatePropertyAll(0),
           shape: WidgetStatePropertyAll(shape.border(shape.radiusButton)),
           side: controlSide(p, shape),
-          backgroundBuilder: gloss == null ? null : _glossy(gloss),
+          backgroundBuilder: buttonLayer,
         ),
       ),
       inputDecorationTheme: InputDecorationTheme(

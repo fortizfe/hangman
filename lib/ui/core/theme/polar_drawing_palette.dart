@@ -45,6 +45,9 @@ class PolarDrawingPalette extends ThemeExtension<PolarDrawingPalette> {
   /// Snow and the white of the penguin, the same in both modes.
   static const snow = Color(0xFFFFFFFF);
 
+  /// The edge under the snow on pieces, so it shows on a white key.
+  static const frost = Color(0xFFA9CBEF);
+
   /// The penguin's eyes, the same in both modes.
   static const face = Color(0xFF17142B);
 

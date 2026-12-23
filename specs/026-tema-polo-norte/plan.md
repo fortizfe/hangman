@@ -24,7 +24,7 @@
 ## Forma, pulsación y nieve
 - Contorno 2; `pieceDepth` y `buttonDepth` 4; `radiusControl` 16; `radiusButton` 24; `pressDuration` cero.
 - La nieve ocupa los 6 px de arriba de cada `FilledButton` (4 a la vista, bajo el contorno) con un filo de 1,5 px azul hielo debajo. El contorno se pinta encima y conserva su contraste.
-- En oscuro la tinta es casi blanca: ninguna letra puede tocar la nieve. Se comprueba al 100 % y al 200 %; si una tecla no cabe, se limita con `maxKeyTextScale`, que ya existe.
+- En oscuro la tinta es casi blanca: ninguna letra puede tocar la nieve. Con el texto por encima de 1,15 veces, la tilde de la «Ñ» llegaba a ella, así que teclas y botones quedan sin nieve y las letras crecen hasta el 200 % (usuario, 2026-12-23).
 
 ## Letra
 Baloo 2 pesa 683 KB por el devanagari y sus cinco pesos. Se incluye solo el peso 700 con los caracteres del español y el inglés, como se hizo con Playpen Sans. La licencia no reserva el nombre. Se comprueba que cubre los ARB y `assets/words/`.
@@ -83,7 +83,7 @@ Maqueta salvo lo marcado. Contrastes calculados contra fondo, loma, copo, aurora
 
 ## Pruebas (Test-First)
 - `app_shape`, `polar_theme`: forma, letra, paleta, dibujo y capa de nieve; el brillo de Plastilina no cambia.
-- `snow_cap_painter`: alto, filo y recorte. Letras y textos de botón fuera de la nieve al 100 % y al 200 %.
+- `snow_cap_painter`: alto, filo y recorte. Letras fuera de la nieve al 100 % y a 1,15 veces; sin nieve por encima.
 - Contraste: paleta sobre loma, copo y auroras; línea ≥ 3:1 con fondo, loma, hielo, traje y nieve.
 - `polar_hangman_painter`: 12 fases dentro del lienzo, dormido, pieza a medio rodar.
 - `hangman_drawing`: rueda, aparece y se asienta; con movimiento reducido, de golpe; descripción ES/EN.
