@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/app_spacing.dart';
 import '../../core/widgets/window_height.dart';
+import '../../core/theme/app_shape.dart';
 
 /// Layout of the steps without a board (write, hand-off, winner): the top
 /// bar, then a centred column that scrolls when the text grows. Short windows
@@ -36,6 +37,7 @@ class CenteredPhase extends StatelessWidget {
             Expanded(
               child: Center(
                 child: SingleChildScrollView(
+                  padding: AppShape.of(context).shadowRoom,
                   child: ConstrainedBox(
                     constraints: BoxConstraints(maxWidth: maxWidth),
                     child: Column(

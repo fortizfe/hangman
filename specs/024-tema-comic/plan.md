@@ -23,7 +23,7 @@
 - Contorno 3,5; `radiusControl` 4; `radiusButton` 6; `pieceDepth` 4; `buttonDepth` 6.
 - `AppShape.slant` (0 en los demás temas, 0,5 en Cómic): cuánto se va la sombra a la derecha por cada píxel que baja. Teclas, opciones y paneles, 2 → y 4 ↓; botones, 3 → y 6 ↓.
 - La pieza se hunde ese mismo vector. El anillo de foco abarca también la sombra lateral.
-- El desplazamiento lateral no reserva ancho: se pinta en los 2 px entre teclas y en el margen de la pantalla. El tamaño y el centro de cada pieza no cambian.
+- La pieza no reserva ancho para la sombra: se pinta en los 2 px entre teclas y en el margen de la pantalla. Las zonas con scroll, que recortan cuando no cabe todo, dejan a la derecha `AppShape.shadowRoom` (3 px en Cómic, 0 en los demás).
 
 ## Letra
 Comic Neue 700 en todo (`titleWeight` y `uiWeight`): un solo fichero. La matriz sin scroll y un test de caracteres (ARB y `assets/words/`) lo confirman.
@@ -37,7 +37,8 @@ Maqueta salvo lo marcado. Contrastes calculados contra fondo, punto, pieza y tec
 | surface | `#FFFFFF` | `#2D2752` | maqueta |
 | ink | `#17142B` | `#FFF8E7` | maqueta; ≥ 13 |
 | inkSoft | `#46405F` | `#C9C2E8` | maqueta; ≥ 7,1 |
-| accent, focusRing / onAccent | `#C8102E` / `#FFFFFF` | `#FFD400` / `#17142B` | maqueta; ≥ 4,4 con el fondo |
+| accent / onAccent | `#C8102E` / `#FFFFFF` | `#FFD400` / `#17142B` | maqueta; ≥ 4,4 con el fondo |
+| focusRing | `#1F63E0` | `#FFD400` | claro *ajustado*: el rojo del acento parecía un error |
 | outline, shadow | `#17142B` | `#9C94D6` | maqueta; ≥ 5 |
 | hit / onHit | `#FFD400` / `#17142B` | `#4FE0F0` / `#06282E` | maqueta |
 | muted | `#EBDDB4` | `#120F26` | maqueta |

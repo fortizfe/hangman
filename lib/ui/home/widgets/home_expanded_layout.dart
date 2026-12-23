@@ -9,6 +9,7 @@ import '../../core/widgets/language_selector.dart';
 import '../../core/widgets/theme_button.dart';
 import 'home_title.dart';
 import 'mode_buttons.dart';
+import '../../core/theme/app_shape.dart';
 
 /// Illustration on the left, title and buttons on the right, centred. Short
 /// windows (a phone in landscape) tighten margins and title so it all fits.
@@ -63,6 +64,7 @@ class HomeExpandedLayout extends StatelessWidget {
                     Expanded(
                       child: Center(
                         child: SingleChildScrollView(
+                          padding: AppShape.of(context).shadowRoom,
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             crossAxisAlignment: CrossAxisAlignment.start,

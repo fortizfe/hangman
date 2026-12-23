@@ -159,6 +159,10 @@ class AppShape extends ThemeExtension<AppShape> {
   /// when it sinks onto it.
   Offset sink(double depth) => Offset(depth * slant, depth);
 
+  /// Inner padding a scroll view needs so its clip keeps the sideways shadow
+  /// of the pieces; none where shadows go straight down.
+  EdgeInsets get shadowRoom => EdgeInsets.only(right: sink(buttonDepth).dx);
+
   /// Whether corners are a square notch, as in pixel art, instead of round.
   final bool stepped;
 

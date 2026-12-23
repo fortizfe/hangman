@@ -56,6 +56,7 @@ class ExitMatchDialog extends StatelessWidget {
           radius: AppShape.of(context).radiusButton,
           padding: const EdgeInsets.all(AppSpacing.l),
           child: SingleChildScrollView(
+            padding: AppShape.of(context).shadowRoom,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
